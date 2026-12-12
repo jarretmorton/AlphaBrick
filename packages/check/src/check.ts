@@ -113,7 +113,8 @@ export async function checkModel(
     const own = flattenModel(doc, resolver, f.name).parts.filter((p) => p.origin !== 'missing').map(proper);
     if (!own.length) continue;
     const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main });
-    l3Issues.push(...r.issues);
+    // the main model covers every part: report missing connection data once, from it
+    l3Issues.push(...r.issues.filter((i) => f.name === doc.main || i.code !== 'no-connection-data'));
     if (f.name === doc.main) Object.assign(l3Stats, r.stats);
     else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;
     totalSteps += f.stepCount;
