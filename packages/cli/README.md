@@ -40,6 +40,7 @@ Or as one self-contained file: `npm run build:cli` writes
 
 - Cache: `$ALPHABRICK_CACHE` or `~/.cache/alphabrick` (never committed).
 - Builds repo: custom parts resolve from `parts/custom/<name>/part.dat` as `<name>.dat`.
+- Connection data: every `connections/<set>/parts/*.dat` replaces the Shadow-library file of the same name. `ALPHABRICK_CONNECTIONS` overrides the list; it takes set folders (`connections/spike`), not `connections/`, separated by `:`.
 - Part map: `data/part-map.json` (Rebrickable API; LDraw → Rebrickable/BrickLink IDs).
 
 Parts data: LDraw (CC BY 4.0), LDCad Shadow library (CC BY-SA 4.0),
