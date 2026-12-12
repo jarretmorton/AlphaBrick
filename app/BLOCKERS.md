@@ -4,52 +4,35 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
 
 ## Open
 
-- **Pages cannot deploy until `main` exists.** `deploy.yml` deploys only from
-  pushes to `main` (plan D4, kickoff prompt). The AlphaBrick repo has no
-  `main` branch yet; its default branch is `claude/relaxed-bohr-re40er`. Until
-  `main` exists and the `github-pages` environment allows it, the workflow
-  only builds and tests. Unblock: create `main` (Jarret or lane A), merge
-  `claude/peaceful-euler-5jnp2a`, then check Settings → Environments →
-  github-pages → deployment branches includes `main`.
 - **Real-phone open time not measured yet.** Needs Jarret's phone, a token and
-  a real `packed.mpd`. The emulated numbers are in the session report and
-  `npm run perf -w app` reproduces them. Unblock: open a model on the phone and
-  read the “Opened in …” line on the 3D tab.
-- **`check.json` schema is not fixed (lane A, packages/check).** The Check tab
-  reads it tolerantly but expects this shape first; please confirm or tell me
-  the real one:
-  ```json
-  {
-    "model": "spike-rover", "commit": "<sha>", "date": "<ISO 8601>", "ok": true,
-    "levels": {
-      "L1": { "status": "pass|fail|warn|skip", "issues": [
-        { "severity": "error|warning|info", "message": "…", "file": "model.ldr", "line": 12, "part": "3001.dat", "step": 3 } ] },
-      "L2": {…}, "L3": {…}, "L4": {…}, "step": {…}, "pool": {…}
-    }
-  }
-  ```
-  Also accepted: top-level `L1`…`pool` keys, `levels` as an array with `id`,
-  `pass`/`ok` booleans, `errors`/`warnings`/`floating`/`overage` arrays, and
-  top-level `warnings` tagged with `level`. Fixture:
-  `test-fixtures/small-cart.check.json`.
-- **`packed.mpd` layout is assumed (lane A, `brick pack`).** The viewer expects:
-  optional `0 !COLOUR` preamble (LDConfig lines) before the first `0 FILE`; the
-  model and its submodels first, main model first; then every library file as
-  `0 FILE parts/<name>.dat`, `0 FILE parts/s/<name>.dat`, `0 FILE p/<name>.dat`
-  (bare names also resolve). `scripts/make-fixtures.ts` writes exactly this.
-  If `brick pack` differs, tell me and I will adapt the loader.
+  a real `packed.mpd` in the builds repo. Emulated numbers are in the session
+  report; `npm run perf -w app` reproduces them. Unblock: open a model on the
+  phone and read the “Opened in …” line on the 3D tab.
+- **Live site not seen from the cloud session.** `deploy` succeeds on main,
+  but the session's proxy blocks github.io, so nobody has looked at the
+  deployed page yet. Unblock: open https://jarretmorton.github.io/AlphaBrick/
+  once (the demo models need no token).
 - **Suggestion (not blocking): smaller packed files.** The contents API does
   not gzip raw file responses (checked: full `Content-Length`, no
-  `Content-Encoding`), so transfer time scales with `packed.mpd` size: the
-  rover-sized fixture is 777 KB (132 KB gzipped), about 0.9 s of the 2.3 s
-  open time at 9 Mbit/s. If open time is tight on the real phone, the Action
-  could also write `packed.mpd.gz` and the viewer would read it with
-  `DecompressionStream`. Needs lane A (pack) and lane C (Action); the viewer
-  side is small.
-- **`data/part-map.json` is not built yet (lane A).** Until it exists,
-  BrickLink IDs fall back to LDraw IDs and colours to a built-in table, and the
-  Parts tab flags every such row. The viewer bundles the map at build time,
-  and `deploy.yml` redeploys when it changes.
+  `Content-Encoding`), so transfer time scales with `packed.mpd` size: a
+  rover-sized model packs to ~770 KB (132 KB gzipped), about 0.9 s of the
+  2.3 s emulated open time at 9 Mbit/s. If open time is tight on the real
+  phone, the Action could also write `packed.mpd.gz` and the viewer would read
+  it with `DecompressionStream`. Needs lane A (pack) and lane C (Action).
+
+## Resolved
+
+- 2026-12-12: `main` exists; `deploy.yml` deploys from it (first deploy at
+  cc3b06f, then 4578997).
+- 2026-12-12: `check.json` schema fixed by packages/check (`report.ts`,
+  version 1). The Check tab reads it, including issue part refs (matched by
+  flatten id; all 514 refs of a real report on a 140-part model matched).
+- 2026-12-12: `packed.mpd` layout confirmed against `brick pack` output
+  (colours after the main header, models first, library files under canonical
+  names such as `3001.dat`, `s/…`, `48/…`); the viewer opens it unchanged.
+- 2026-12-12: `data/part-map.json` is built; the Parts tab bundles it as a
+  lazy chunk (122 KB gzipped, loaded only on that tab) and its BrickLink colour
+  IDs agree with the built-in fallback table for the colours checked.
 
 ## Notes for lane A (no action needed now)
 
@@ -66,6 +49,11 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
 
 ## Decisions taken inside the lane (plan does not cover them)
 
+- `scripts/make-fixtures.ts` predates `brick pack`; for real-format fixtures
+  run `brick pack` and `brick check` on a model folder (with
+  `ALPHABRICK_LIBRARY_URL` pointing at a library mirror) and copy
+  `packed.mpd` and `check.json` into `test-fixtures/packed/` as
+  `<name>.mpd` and `<name>.check.json`.
 - Token expiry is entered by hand (browsers cannot read it from GitHub); the
   app warns from 7 days out and on the day (R6).
 - The diff reads `model.mpd` at each commit for part placements (the
