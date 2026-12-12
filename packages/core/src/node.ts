@@ -1,7 +1,9 @@
 /** Node-only helpers: file-system and cached HTTP sources, default cache layout. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ShadowLibrary } from './connections.ts';
 import { normalizeName } from './parse.ts';
 import { libraryCandidates, type FileSource, type Origin } from './resolver.ts';
 
@@ -35,6 +37,7 @@ function readText(p: string): string | null {
 /** A directory laid out like the LDraw library (parts/, p/, models/). Case-insensitive. */
 export class DirSource implements FileSource {
   readonly origin: Origin;
+  readonly syncComplete = true;
   readonly root: string;
   constructor(root: string, origin: Origin = 'official') {
     this.root = root;
@@ -60,6 +63,7 @@ function upperDirs(p: string): string {
  */
 export class CustomPartsSource implements FileSource {
   readonly origin: Origin = 'custom';
+  readonly syncComplete = true;
   readonly root: string;
   constructor(root: string) {
     this.root = root;
@@ -154,17 +158,56 @@ export function defaultLibrarySources(opts: LibraryOptions = {}): FileSource[] {
   return sources;
 }
 
-/** Shadow-library source (same parts/ p/ layout). */
-export function defaultShadowSource(opts: { cache?: string } = {}): FileSource | null {
+/** AlphaBrick's own supplements to the Shadow library (data/shadow-extra, CC BY-SA 4.0). */
+export function shadowExtraDir(): string {
+  if (process.env.ALPHABRICK_SHADOW_EXTRA) return process.env.ALPHABRICK_SHADOW_EXTRA;
+  // next to the CLI bundle (dist/shadow-extra), else the repo's data/shadow-extra
+  const bundled = fileURLToPath(new URL('./shadow-extra/', import.meta.url));
+  return existsSync(bundled) ? bundled : fileURLToPath(new URL('../../../data/shadow-extra/', import.meta.url));
+}
+
+/** Shadow-library sources (same parts/ p/ layout): the library, then AlphaBrick supplements. */
+export function defaultShadowSource(opts: { cache?: string } = {}): FileSource[] {
   const paths = cachePaths(opts.cache);
-  if (existsSync(join(paths.shadow, 'parts'))) return new DirSource(paths.shadow, 'official');
-  if (process.env.ALPHABRICK_SHADOW_URL)
-    return new CachedHttpSource(process.env.ALPHABRICK_SHADOW_URL, 'official', join(paths.http, 'shadow'));
-  return null;
+  const out: FileSource[] = [];
+  if (existsSync(join(paths.shadow, 'parts'))) out.push(new DirSource(paths.shadow, 'official'));
+  else if (process.env.ALPHABRICK_SHADOW_URL)
+    out.push(new CachedHttpSource(process.env.ALPHABRICK_SHADOW_URL, 'official', join(paths.http, 'shadow')));
+  if (existsSync(shadowExtraDir())) out.push(new DirSource(shadowExtraDir(), 'official'));
+  return out;
 }
 
 /** LDConfig.ldr text from the fetched library, if present. */
 export function readLDConfig(opts: { cache?: string } = {}): string | null {
   const paths = cachePaths(opts.cache);
   return readText(join(paths.ldraw, 'LDConfig.ldr')) ?? readText(join(paths.http, 'ldraw', 'ldconfig.ldr'));
+}
+
+/**
+ * Folders of AlphaBrick connection data (connections/<set>/parts/*.dat, CC BY-SA 4.0).
+ * Env ALPHABRICK_CONNECTIONS (path-separated list), else connections/ next to the
+ * CLI bundle, else the repo's connections/.
+ */
+export function connectionDirs(): string[] {
+  if (process.env.ALPHABRICK_CONNECTIONS) return process.env.ALPHABRICK_CONNECTIONS.split(/[:;]/).filter(Boolean);
+  const bundled = fileURLToPath(new URL('./connections/', import.meta.url));
+  const root = existsSync(bundled) ? bundled : fileURLToPath(new URL('../../../connections/', import.meta.url));
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(root, d.name, 'parts')))
+    .map((d) => join(root, d.name));
+}
+
+/**
+ * The Shadow library plus shadow-extra, with every connections/<set>/parts/*.dat
+ * replacing the stock Shadow file of the same name (whole-file override).
+ */
+export function defaultShadowLibrary(opts: { cache?: string; connections?: string[] } = {}): ShadowLibrary {
+  const lib = new ShadowLibrary(defaultShadowSource(opts));
+  for (const dir of opts.connections ?? connectionDirs()) {
+    const parts = join(dir, 'parts');
+    if (!existsSync(parts)) continue;
+    for (const f of readdirSync(parts)) if (f.toLowerCase().endsWith('.dat')) lib.addInline(f, readFileSync(join(parts, f), 'utf8'));
+  }
+  return lib;
 }

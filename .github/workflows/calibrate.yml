@@ -1,0 +1,77 @@
+# Checker calibration (Plan Section 8): runs brick check on real set models from
+# the LDraw OMR against the current official library and Shadow library, and
+# commits tests/calibration/report.json as github-actions[bot].
+name: calibrate
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - packages/core/src/**
+      - packages/check/src/**
+      - scripts/calibrate.ts
+      - tests/library/**
+      - scripts/fetch-*.ts
+      - scripts/omr-sets.json
+      - data/shadow-extra/**
+      - .github/workflows/calibrate.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calibrate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ALPHABRICK_CACHE: ${{ github.workspace }}/.cache/alphabrick
+      # used only if the Shadow library download fails (per-file fetch)
+      ALPHABRICK_SHADOW_URL: https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Cache downloads
+        uses: actions/cache@v4
+        with:
+          path: .cache/alphabrick/downloads
+          key: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-week${{ github.run_number }}
+          restore-keys: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-
+      - run: node scripts/fetch-ldraw.ts
+      - name: Fetch Shadow library
+        run: node scripts/fetch-shadow.ts || echo "::warning::Shadow library download failed; falling back to per-file fetch"
+      - name: Real-part regression tests
+        run: npx vitest run tests/library
+      - name: Fetch OMR models
+        run: node scripts/fetch-omr.ts || echo "::warning::some OMR models could not be fetched"
+      - name: Calibrate
+        run: |
+          node scripts/calibrate.ts --inset 0.5 --out tests/calibration/report.json | tee calibrate.log
+          sed 's/^/::notice::/' calibrate.log
+      - name: Commit report
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # generated files only: re-apply them on top of the latest branch each try,
+          # so a concurrent bot commit can never conflict
+          stash=$(mktemp -d)
+          for f in tests/calibration/report.json; do [ -f "$f" ] && mkdir -p "$stash/$(dirname "$f")" && cp "$f" "$stash/$f"; done
+          for i in 1 2 3 4; do
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            cp -r "$stash"/. .
+            git add tests/calibration/report.json 2>/dev/null || true
+            if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+            git commit -q -m "calibration report for ${GITHUB_SHA::7} [bot]"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

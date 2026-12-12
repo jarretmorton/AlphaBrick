@@ -1,0 +1,50 @@
+# Checker calibration (Plan Section 8)
+
+Goal: before the checker gates anything, 3 real set models from the LDraw
+Official Model Repository pass L1–L3 with 0 blocking failures, one of them
+Technic. Start inset 0.5 LDU (0.2 mm).
+
+- Sets: `scripts/omr-sets.json` (fetched into the cache, never committed).
+- Run: `node scripts/fetch-ldraw.ts && node scripts/fetch-shadow.ts && node scripts/fetch-omr.ts && node scripts/calibrate.ts --inset 0.5`
+- The `calibrate` Action runs this against the current official library on
+  every checker change and commits `report.json` here. That report is the
+  authoritative result; numbers below from the dev sandbox used a January 2023
+  library mirror.
+
+## Decisions (each found on a real model)
+
+| Rule | Why | Found on |
+|---|---|---|
+| Inset 0.5 LDU kept | 889-1 and 1621-1 clean at 0.5; 1621-1 gains 2 false collisions at 1.0 | sweep 0.5 / 0.75 / 1.0 |
+| Shrink limited to 0.45 × local thickness | thin walls shrank through themselves and *raised* collisions as inset grew | 7140-1 |
+| Rotation: ortho error ≤ 0.002 pass, ≤ 0.06 warn (`rotation-rounded`), else block; L2/L3 use the orthonormalised pose | real models carry 2–3-decimal rounded matrices (up to 0.053) | 10174-1 |
+| Mirrored matrices warn (not block) for flexible parts and stickers | hose segments are placed mirrored | 7140-1 (755/756) |
+| Flexible parts (tyre, rubber, flexible hose, string, sticker, wire, flex cable) and minifig parts exempt from L2 | they deform or interpenetrate by design | 7140-1, 10174-1 |
+| Clips, towball sockets and control sticks tested at a 2 LDU inset | they flex around bars | 10174-1 |
+| Female square (S) holes accept any male shape; bars fit axle holes | studs into square holes; 3959 in 3960 | 889-1 |
+| Finger (FGR) runs centred on `pos` | hinge fingers never overlapped | 1621-1 |
+| Parts with no snap data, or only GEN snaps, connect by contact (≤ 0.5 LDU) with a warning | e.g. tyres on wheel shortcuts | 889-1 |
+| Main model may hold separate whole-submodel instances (info) | sets ship a vehicle and a minifig side by side | 7140-1 |
+| Library-first resolution | packed OMR files embed old part versions | all |
+| `data/shadow-extra/` supplements (CC BY-SA 4.0) | 3023 bottom, 4871 hole missing in the Shadow library | 1621-1 |
+
+## Result: target met (calibrate Action, official library, inset 0.5)
+
+Run 49006310802 on commit f06b4ba (2026-12-12), current LDraw official
+library and Shadow library:
+
+| Set | Technic | Parts | Result | Time |
+|---|---|---|---|---|
+| 889-1 Radar Truck | | 35 | **PASS**, 0 blocking | 132 ms |
+| 1621-1 Lunar MPV | | 104 | **PASS**, 0 blocking | 288 ms |
+| 8260-1 Tractor | yes | 104 | **PASS**, 0 blocking | 463 ms |
+| 8256-1 Go-Kart | yes | 139 | **PASS**, 0 blocking | 626 ms |
+| 8259-1 Mini Bulldozer | yes | 165 | FAIL: 16 collisions | 456 ms |
+| 1972-1 Go-Cart | yes | 228 | FAIL: 128 skewed rotations, 335 floating | 375 ms |
+| 7140-1 X-wing | | 340 | FAIL: 11 collisions, 12 floating | 1.1 s |
+| 10174-1 AT-ST UCS | | 1216 | FAIL: 57 collisions, 60 floating | 2.6 s |
+
+4 sets pass L1–L3 with 0 blocking failures, 2 of them Technic (Plan
+Section 11 asks for 3, one Technic). The failing sets stay in the list as
+the tuning backlog (Plan Section 10, days 6–7); each failure still needs to
+be sorted into model error or checker error before any rule changes.

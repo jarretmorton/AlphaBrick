@@ -1,0 +1,122 @@
+/** Shared loading for CLI commands: model paths, build.yaml, library, colours, part map. */
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse as parseYaml } from 'yaml';
+import { parseLDraw, Resolver, ShadowLibrary, type ColourDef, type LDrawDocument } from '@alphabrick/core';
+import { defaultLibrarySources, defaultShadowLibrary, readLDConfig } from '@alphabrick/core/node';
+
+export interface BuildYaml {
+  title?: string;
+  status?: 'draft' | 'ready';
+  locked?: boolean;
+  pool?: string[];
+  sources?: string[];
+  notes?: string;
+}
+
+export interface ModelContext {
+  /** Path of the model file (model.mpd, or the file given). */
+  file: string;
+  /** Model folder (models/<slug>/) or the file's folder. */
+  dir: string;
+  /** True when the model lives in a models/<slug>/ folder with build.yaml. */
+  isBuildFolder: boolean;
+  /** Root of the builds repo (folder holding models/), if found. */
+  buildsRoot?: string;
+  build: BuildYaml;
+  doc: LDrawDocument;
+  resolver: Resolver;
+  shadow: ShadowLibrary;
+  colours: Map<number, ColourDef>;
+}
+
+/** Find the builds-repo root: the nearest ancestor containing models/ or parts/custom/. */
+export function findBuildsRoot(start: string): string | undefined {
+  let d = resolve(start);
+  for (;;) {
+    if (existsSync(join(d, 'models')) || existsSync(join(d, 'parts', 'custom'))) return d;
+    const up = dirname(d);
+    if (up === d) return undefined;
+    d = up;
+  }
+}
+
+/** Accepts a file, a model folder, or a slug under models/. */
+export function resolveModelPath(arg: string): { file: string; dir: string; isBuildFolder: boolean } {
+  const candidates = [arg, join('models', arg)];
+  for (const c of candidates) {
+    if (!existsSync(c)) continue;
+    if (statSync(c).isDirectory()) {
+      for (const name of ['model.mpd', 'model.ldr']) {
+        const f = join(c, name);
+        if (existsSync(f)) return { file: f, dir: c, isBuildFolder: existsSync(join(c, 'build.yaml')) };
+      }
+      continue;
+    }
+    return { file: c, dir: dirname(c), isBuildFolder: existsSync(join(dirname(c), 'build.yaml')) };
+  }
+  throw new Error(`no model found for "${arg}" (looked for a file, a folder with model.mpd, or models/${arg}/model.mpd)`);
+}
+
+export function readBuildYaml(dir: string): BuildYaml {
+  const p = join(dir, 'build.yaml');
+  if (!existsSync(p)) return {};
+  const y = parseYaml(readFileSync(p, 'utf8')) ?? {};
+  if (y.pool != null && !Array.isArray(y.pool)) y.pool = [String(y.pool)];
+  return y;
+}
+
+let ldconfigCache: Map<number, ColourDef> | undefined;
+/** Colours from the fetched LDConfig.ldr (if any). */
+export function libraryColours(): Map<number, ColourDef> {
+  if (!ldconfigCache) {
+    const text = readLDConfig();
+    ldconfigCache = text ? parseLDraw(text).colours : new Map();
+  }
+  return ldconfigCache;
+}
+
+export function parseModelText(text: string, name: string, buildsRoot?: string) {
+  const doc = parseLDraw(text, name);
+  const resolver = new Resolver(defaultLibrarySources({ buildsRoot }), doc);
+  const colours = new Map([...libraryColours(), ...doc.colours]);
+  return { doc, resolver, colours };
+}
+
+export function loadModel(arg: string): ModelContext {
+  const { file, dir, isBuildFolder } = resolveModelPath(arg);
+  const buildsRoot = findBuildsRoot(dir);
+  const { doc, resolver, colours } = parseModelText(readFileSync(file, 'utf8'), file.split(/[\\/]/).pop()!, buildsRoot);
+  return {
+    file,
+    dir,
+    isBuildFolder,
+    buildsRoot,
+    build: readBuildYaml(dir),
+    doc,
+    resolver,
+    shadow: defaultShadowLibrary(),
+    colours,
+  };
+}
+
+export interface PartMap {
+  generated?: string | null;
+  parts: Record<string, [string, string]>;
+  colors: Record<string, [number, number | null, string]>;
+}
+
+let partMapCache: PartMap | undefined;
+/** data/part-map.json (next to the bundle, or in the repo). Empty if not built yet. */
+export function partMap(): PartMap {
+  if (partMapCache) return partMapCache;
+  const here = dirname(fileURLToPath(import.meta.url));
+  for (const p of [process.env.ALPHABRICK_PART_MAP, join(here, 'part-map.json'), join(here, '../../../data/part-map.json')]) {
+    if (p && existsSync(p)) return (partMapCache = JSON.parse(readFileSync(p, 'utf8')));
+  }
+  return (partMapCache = { generated: null, parts: {}, colors: {} });
+}
+
+/** LDraw part name ("3001.dat", "3001") to its map key. */
+export const mapKey = (part: string) => part.toLowerCase().replace(/\.dat$/, '').split('/').pop()!;

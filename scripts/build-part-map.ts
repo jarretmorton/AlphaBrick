@@ -15,14 +15,29 @@ if (!KEY) {
 const out = arg('out') ?? 'data/part-map.json';
 const API = 'https://rebrickable.com/api/v3/lego';
 
+// In GitHub Actions, ::notice:: lines become annotations readable through the checks API.
+const notice = (msg: string) => console.log(process.env.GITHUB_ACTIONS ? `::notice::${msg}` : msg);
+
 async function get(url: string): Promise<any> {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(url, { headers: { Authorization: `key ${KEY}`, Accept: 'application/json' } });
-    if (res.status === 429 && attempt < 8) {
-      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        headers: { Authorization: `key ${KEY}`, Accept: 'application/json' },
+        signal: AbortSignal.timeout(60_000),
+      });
+    } catch (e) {
+      if (attempt < 4) {
+        await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)));
+        continue;
+      }
+      throw new Error(`request failed after retries: ${e} (${url.split('?')[0]})`);
+    }
+    if ((res.status === 429 || res.status >= 500) && attempt < 8) {
+      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
       continue;
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url.replace(KEY!, '***')}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url.split('?')[0]}`);
     return res.json();
   }
 }
@@ -33,11 +48,10 @@ async function all(first: string): Promise<any[]> {
   while (url) {
     const page = await get(url);
     rows.push(...page.results);
-    process.stdout.write(`\r${first.split('?')[0].split('/').slice(-2).join('/')} ${rows.length}/${page.count}`);
+    if (rows.length === page.results.length || !page.next) notice(`${first.split('?')[0].split('/').slice(-2).join('/')}: ${rows.length}/${page.count}`);
     url = page.next;
     await new Promise((r) => setTimeout(r, 1100)); // API limit: ~1 request/second
   }
-  process.stdout.write('\n');
   return rows;
 }
 
@@ -81,4 +95,4 @@ const lines = [
   '}',
 ];
 writeFileSync(out, lines.join('\n') + '\n');
-console.log(`wrote ${out}: ${Object.keys(parts).length} parts, ${Object.keys(colors).length} colours`);
+notice(`wrote ${out}: ${Object.keys(parts).length} parts, ${Object.keys(colors).length} colours`);

@@ -217,10 +217,11 @@ function addScaled(a: Vec3, d: Vec3, t: number): [number, number, number] {
 
 /** Shadow-library lookup: same file names as the LDraw library. */
 export class ShadowLibrary {
-  private source: FileSource | null;
+  private sources: FileSource[];
   private metas = new Map<string, SnapMeta[]>();
-  constructor(source: FileSource | null) {
-    this.source = source;
+  /** Sources are merged: metas from every source that has the file, in order. */
+  constructor(source: FileSource | null | FileSource[]) {
+    this.sources = Array.isArray(source) ? source : source ? [source] : [];
   }
 
   /** Inline shadow content (e.g. connections/spike files) keyed by part name. */
@@ -232,14 +233,15 @@ export class ShadowLibrary {
     const n = canonicalName(name);
     const hit = this.metas.get(n);
     if (hit) return hit;
-    let text: string | null = null;
-    if (this.source) {
+    const list: SnapMeta[] = [];
+    for (const src of this.sources) {
       for (const p of libraryCandidates(n)) {
-        text = await this.source.read(p);
-        if (text != null) break;
+        const text = await src.read(p);
+        if (text == null) continue;
+        list.push(...extractMetas(parseLDraw(text, n).files.values().next().value));
+        break;
       }
     }
-    const list = text ? extractMetas(parseLDraw(text, n).files.values().next().value) : [];
     this.metas.set(n, list);
     return list;
   }
