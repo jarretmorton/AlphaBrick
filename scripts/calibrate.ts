@@ -9,8 +9,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { defaultLibrarySources, defaultShadowSource, readLDConfig } from '@alphabrick/core/node';
+import { parseLDraw, Resolver } from '@alphabrick/core';
+import { defaultLibrarySources, defaultShadowLibrary, readLDConfig } from '@alphabrick/core/node';
 import { checkModel, type CheckReport } from '@alphabrick/check';
 import { arg } from './lib.ts';
 import { omrPath, omrSets } from './fetch-omr.ts';
@@ -33,7 +33,7 @@ for (const s of omrSets()) {
     const doc = parseLDraw(readFileSync(path, 'utf8'), s.file);
     // resolve parts from the current library: packed files embed old part versions
     const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !process.argv.includes('--packed-parts') });
-    const shadow = new ShadowLibrary(defaultShadowSource());
+    const shadow = defaultShadowLibrary();
     const colours = new Set<number>([...libColours.keys(), ...doc.colours.keys()]);
     const clearance = process.argv.includes('--clearance') ? [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4] : undefined;
     const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colours, label: s.file, clearance });

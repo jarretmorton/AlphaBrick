@@ -6,8 +6,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { cachePaths, defaultLibrarySources, defaultShadowSource } from '@alphabrick/core/node';
+import { parseLDraw, Resolver } from '@alphabrick/core';
+import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
 import { checkModel, type CheckReport } from '@alphabrick/check';
 
 const haveLibrary = existsSync(join(cachePaths().ldraw, 'parts')) || !!process.env.ALPHABRICK_LIBRARY_URL;
@@ -18,7 +18,7 @@ const Z = '0 0 -1 0 1 0 1 0 0'; // local x -> world z
 async function check(lines: string[]): Promise<CheckReport> {
   const doc = parseLDraw(`0 Test\n0 Name: test.ldr\n0 !LDRAW_ORG Model\n${lines.map((l) => `1 ${l}`).join('\n')}\n`, 'test.ldr');
   const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: true });
-  return checkModel(doc, resolver, new ShadowLibrary(defaultShadowSource()));
+  return checkModel(doc, resolver, defaultShadowLibrary());
 }
 const blocking = (r: CheckReport) =>
   Object.values(r.levels)

@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { parseLDraw, Resolver, ShadowLibrary, type ColourDef, type LDrawDocument } from '@alphabrick/core';
-import { defaultLibrarySources, defaultShadowSource, readLDConfig } from '@alphabrick/core/node';
+import { defaultLibrarySources, defaultShadowLibrary, readLDConfig } from '@alphabrick/core/node';
 
 export interface BuildYaml {
   title?: string;
@@ -96,7 +96,7 @@ export function loadModel(arg: string): ModelContext {
     build: readBuildYaml(dir),
     doc,
     resolver,
-    shadow: new ShadowLibrary(defaultShadowSource()),
+    shadow: defaultShadowLibrary(),
     colours,
   };
 }

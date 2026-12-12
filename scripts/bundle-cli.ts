@@ -5,7 +5,7 @@
  * Usage: node scripts/bundle-cli.ts
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const root = new URL('../', import.meta.url);
@@ -35,6 +35,14 @@ await build({
 });
 cpSync(new URL('data/part-map.json', root), new URL('part-map.json', dist));
 cpSync(new URL('data/shadow-extra/', root), new URL('shadow-extra/', dist), { recursive: true });
+// AlphaBrick connection data (CC BY-SA 4.0): only the parts/ overrides and licences
+if (existsSync(new URL('connections/', root)))
+  for (const d of readdirSync(new URL('connections/', root), { withFileTypes: true })) {
+    if (!d.isDirectory() || !existsSync(new URL(`connections/${d.name}/parts/`, root))) continue;
+    cpSync(new URL(`connections/${d.name}/parts/`, root), new URL(`connections/${d.name}/parts/`, dist), { recursive: true });
+    for (const f of ['LICENSE', 'README.md'])
+      if (existsSync(new URL(`connections/${d.name}/${f}`, root))) cpSync(new URL(`connections/${d.name}/${f}`, root), new URL(`connections/${d.name}/${f}`, dist));
+  }
 let commit = 'unknown';
 try {
   commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();

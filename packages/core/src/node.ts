@@ -1,8 +1,9 @@
 /** Node-only helpers: file-system and cached HTTP sources, default cache layout. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ShadowLibrary } from './connections.ts';
 import { normalizeName } from './parse.ts';
 import { libraryCandidates, type FileSource, type Origin } from './resolver.ts';
 
@@ -180,4 +181,33 @@ export function defaultShadowSource(opts: { cache?: string } = {}): FileSource[]
 export function readLDConfig(opts: { cache?: string } = {}): string | null {
   const paths = cachePaths(opts.cache);
   return readText(join(paths.ldraw, 'LDConfig.ldr')) ?? readText(join(paths.http, 'ldraw', 'ldconfig.ldr'));
+}
+
+/**
+ * Folders of AlphaBrick connection data (connections/<set>/parts/*.dat, CC BY-SA 4.0).
+ * Env ALPHABRICK_CONNECTIONS (path-separated list), else connections/ next to the
+ * CLI bundle, else the repo's connections/.
+ */
+export function connectionDirs(): string[] {
+  if (process.env.ALPHABRICK_CONNECTIONS) return process.env.ALPHABRICK_CONNECTIONS.split(/[:;]/).filter(Boolean);
+  const bundled = fileURLToPath(new URL('./connections/', import.meta.url));
+  const root = existsSync(bundled) ? bundled : fileURLToPath(new URL('../../../connections/', import.meta.url));
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(root, d.name, 'parts')))
+    .map((d) => join(root, d.name));
+}
+
+/**
+ * The Shadow library plus shadow-extra, with every connections/<set>/parts/*.dat
+ * replacing the stock Shadow file of the same name (whole-file override).
+ */
+export function defaultShadowLibrary(opts: { cache?: string; connections?: string[] } = {}): ShadowLibrary {
+  const lib = new ShadowLibrary(defaultShadowSource(opts));
+  for (const dir of opts.connections ?? connectionDirs()) {
+    const parts = join(dir, 'parts');
+    if (!existsSync(parts)) continue;
+    for (const f of readdirSync(parts)) if (f.toLowerCase().endsWith('.dat')) lib.addInline(f, readFileSync(join(parts, f), 'utf8'));
+  }
+  return lib;
 }

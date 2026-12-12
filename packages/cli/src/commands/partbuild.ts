@@ -6,9 +6,10 @@ import { findBuildsRoot } from '../context.ts';
 
 export const help = `brick part build <name> [--python python3]
   Regenerates parts/custom/<name>/part.dat and part.stl from part.py.
-  Contract: part.py is run from the builds-repo root as
-    python3 parts/custom/<name>/part.py --dat <part.dat> --stl <part.stl> [--printer printer.yaml]
-  and must write both files (build123d; not bundled here).`;
+  Runs the builds repo's pipeline from its root:
+    python3 parts/build.py <name>
+  (build123d; not bundled here). Without parts/build.py, falls back to
+    python3 parts/custom/<name>/part.py --dat <part.dat> --stl <part.stl> [--printer printer.yaml]`;
 
 export async function run(a: Args): Promise<number> {
   const [sub, name] = a._;
@@ -27,8 +28,9 @@ export async function run(a: Args): Promise<number> {
     console.error(`missing ${py}`);
     return 1;
   }
-  const args = [py, '--dat', join(dir, 'part.dat'), '--stl', join(dir, 'part.stl')];
-  if (existsSync(join(root, 'printer.yaml'))) args.push('--printer', join(root, 'printer.yaml'));
+  const pipeline = join(root, 'parts', 'build.py');
+  const args = existsSync(pipeline) ? [pipeline, name] : [py, '--dat', join(dir, 'part.dat'), '--stl', join(dir, 'part.stl')];
+  if (!existsSync(pipeline) && existsSync(join(root, 'printer.yaml'))) args.push('--printer', join(root, 'printer.yaml'));
   const r = spawnSync(String(a.flags.python ?? 'python3'), args, { cwd: root, stdio: 'inherit' });
   if (r.error) {
     console.error(`could not run python: ${r.error.message}`);
