@@ -1,4 +1,4 @@
-// npx vitest run connections/spike
+// npx vitest run --root connections/spike
 import assert from "node:assert/strict";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
