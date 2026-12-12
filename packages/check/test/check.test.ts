@@ -52,6 +52,15 @@ describe('checkModel', () => {
     expect(side.levels.L2.status).toBe('pass');
   });
 
+  it('L2: interlocking chain links are exempt, also through a moved-to alias', async () => {
+    const alias = '0 FILE parts/oldlink.dat\n0 ~Moved to newlink\n0 Name: oldlink.dat\n0 !LDRAW_ORG Part Alias\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 newlink.dat\n0 NOFILE\n'
+      + '0 FILE parts/newlink.dat\n0 Chain Link Test\n0 Name: newlink.dat\n0 !LDRAW_ORG Part\n0 BFC CERTIFY CCW\n1 16 0 0 0 4 0 0 0 4 0 0 0 4 box.dat\n0 NOFILE\n';
+    const text = model(['4 0 0 0', '4 0 -24 0']).replace('0 NOFILE\n', `1 0 0 -24 0 ${I} oldlink.dat\n1 0 3 -24 0 ${I} oldlink.dat\n0 NOFILE\n${alias}`);
+    const r = await check(text);
+    expect(codes(r, 'L2')).toEqual([]);
+    expect(String(r.levels.L2.stats?.exempt)).toContain('oldlink.dat');
+  });
+
   it('L3: a brick not attached to anything is floating', async () => {
     const r = await check(model(['4 0 0 0', '1 60 0 0']));
     expect(codes(r, 'L3')).toContain('block:floating');

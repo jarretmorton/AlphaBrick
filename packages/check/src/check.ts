@@ -21,9 +21,11 @@ export const DEFAULT_INSET = 0.5;
 /**
  * Parts that deform in use and legitimately overlap rigid geometry in LDraw
  * models (rubber stretched over rims, flexible tubing...). Matched against the
- * part's LDraw description. Exempt parts are listed in the L2 stats.
+ * part's LDraw description (following "~Moved to" aliases). Chain links
+ * interlock by design (lane C: 92338c01 links 208/209 in serpent-island).
+ * Exempt parts are listed in the L2 stats.
  */
-export const FLEXIBLE_DESCRIPTION = /^~?(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Technic Flex Cable)\b/i;
+export const FLEXIBLE_DESCRIPTION = /^~?(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Technic Flex Cable|Chain)\b/i;
 
 /**
  * Minifig parts come assembled and their LDraw geometry overlaps at the
@@ -81,7 +83,7 @@ export async function checkModel(
   await Promise.all([...new Set(parts.map((p) => p.part))].map((p) => cm.preload(p)));
   const store = new MeshStore(resolver, inset);
 
-  const description = (part: string) => resolver.get(part)?.file.description ?? '';
+  const description = (part: string) => partDescription(resolver, part);
   const l1 = checkL1(doc, resolver, parts, missing, {
     colours: opts.colours ?? new Set(),
     // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
@@ -189,4 +191,15 @@ export function stepCheck(parts: PartInstance[], l3: L3Result, model: string): I
     }
   }
   return issues;
+}
+
+/**
+ * A part's LDraw description, following "~Moved to X" aliases (the alias file
+ * holds one reference to its new name) so rules match the part it became.
+ */
+export function partDescription(resolver: Resolver, part: string, depth = 0): string {
+  const f = resolver.get(part)?.file;
+  const d = f?.description ?? '';
+  if (depth < 4 && /^~Moved to\b/i.test(d) && f?.refs.length === 1) return partDescription(resolver, f.refs[0].file, depth + 1);
+  return d;
 }
