@@ -150,4 +150,16 @@ describe('connections', () => {
     const cm = new ConnectionModel(new Resolver([], doc), shadow);
     expect(cm.snaps('plate.dat')).toHaveLength(4);
   });
+  it('counts a hole added by two stacked patches once', async () => {
+    // hub.dat includes hubp01.dat (as u9363 includes u9363p01); both patches add the same hole
+    const shadow = new ShadowLibrary(null);
+    shadow.addInline('hole.dat', '0 !LDCAD SNAP_CYL [id=connhol3] [gender=F] [caps=none] [secs=R 8 2 R 6 16 R 8 2] [center=true]\n');
+    shadow.addInline('hub.dat', '0 !LDCAD SNAP_INCL [ref=hole.dat] [pos=0 -41 -20]\n');
+    shadow.addInline('hubp01.dat', '0 !LDCAD SNAP_INCL [ref=hole.dat] [pos=0 -41 -20]\n0 !LDCAD SNAP_INCL [ref=hole.dat] [pos=0 -41 20]\n');
+    const doc = parseLDraw(
+      '0 FILE hub.dat\n0 !LDRAW_ORG Part\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 hubp01.dat\n0 FILE hubp01.dat\n0 !LDRAW_ORG Part\n3 16 0 0 0 1 0 0 0 0 1\n0 FILE hole.dat\n0 !LDRAW_ORG Primitive\n',
+    );
+    const cm = new ConnectionModel(new Resolver([], doc), shadow);
+    expect(cm.snaps('hub.dat').map((s) => s.origin[2])).toEqual([-20, 20]);
+  });
 });

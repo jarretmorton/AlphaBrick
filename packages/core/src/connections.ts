@@ -332,6 +332,7 @@ export class ConnectionModel {
         }
       }
     }
+    acc = dedupeSnaps(acc);
     this.cache.set(n, acc);
     return acc;
   }
@@ -351,3 +352,29 @@ export function placeSnaps(snaps: Snap[], m: Mat): Snap[] {
   return snaps.map((s) => transformSnap(s, m, 'none'));
 }
 
+
+/**
+ * Drop exact duplicates (same kind, gender, group, shape and pose), keeping the
+ * first. Two connection patches that both add a hole the library file already
+ * has, or a part that includes a hub through two paths, then count it once.
+ */
+export function dedupeSnaps(snaps: Snap[]): Snap[] {
+  const r = (v: number) => (Math.round(v * 1000) / 1000 || 0).toFixed(3);
+  const seen = new Set<string>();
+  return snaps.filter((s) => {
+    const key = [
+      s.kind,
+      s.gender,
+      s.group ?? '',
+      s.caps,
+      s.scale ?? '',
+      r(s.t0),
+      ...s.origin.map(r),
+      ...s.axis.map(r),
+      s.secs.map((x) => `${x.shape}${r(x.radius)}/${r(x.length)}`).join(','),
+    ].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
