@@ -61,6 +61,15 @@ describe('checkModel', () => {
     expect(String(r.levels.L2.stats?.exempt)).toContain('oldlink.dat');
   });
 
+  it('L2: a collision inside a submodel placed twice names each instance', async () => {
+    const sub = `0 FILE sub.ldr\n0 Sub\n0 Name: sub.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 10 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 16 0 0 0 ${I} sub.ldr\n1 16 0 0 100 ${I} sub.ldr\n0 NOFILE\n${sub}${library}`;
+    const msgs = (await check(text)).levels.L2.issues.map((i) => i.message);
+    expect(msgs).toHaveLength(2);
+    expect(msgs[0]).toContain('instance at root line 5');
+    expect(msgs[1]).toContain('instance at root line 6');
+  });
+
   it('L3: a brick not attached to anything is floating', async () => {
     const r = await check(model(['4 0 0 0', '1 60 0 0']));
     expect(codes(r, 'L3')).toContain('block:floating');

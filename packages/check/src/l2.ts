@@ -80,7 +80,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
         level: 'L2',
         severity: 'block',
         code: 'collision',
-        message: `${a.part} ${desc(store, a.part)} (line ${a.line}) intersects ${b.part} ${desc(store, b.part)} (line ${b.line})`,
+        message: `${a.part} ${desc(store, a.part)} (${where(a)}) intersects ${b.part} ${desc(store, b.part)} (${where(b)})`,
         parts: [ref(a), ref(b)],
       });
     }
@@ -109,4 +109,9 @@ export function clearanceInset(stores: MeshStore[], a: PartInstance, b: PartInst
 function desc(store: MeshStore, part: string): string {
   const d = store.resolver.get(part)?.file.description;
   return d ? `"${d.replace(/^~/, '').replace(/\s+/g, ' ')}"` : '';
+}
+
+/** Where a part sits; a part inside a submodel names the instance, since a submodel placed twice collides twice. */
+function where(p: PartInstance): string {
+  return p.path.length > 1 ? `line ${p.line} of ${p.file}, instance at root line ${p.topLine}` : `line ${p.line}`;
 }
