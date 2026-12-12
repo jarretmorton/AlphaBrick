@@ -28,12 +28,23 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 | Library-first resolution | packed OMR files embed old part versions | all |
 | `data/shadow-extra/` supplements (CC BY-SA 4.0) | 3023 bottom, 4871 hole missing in the Shadow library | 1621-1 |
 
-## Results so far (sandbox, inset 0.5)
+## Result: target met (calibrate Action, official library, inset 0.5)
 
-| Set | Parts | Result |
-|---|---|---|
-| 889-1 Radar Truck | 35 | PASS, 0 blocking (171 ms) |
-| 1621-1 Lunar MPV | 104 | PASS, 0 blocking (383 ms) |
-| 7140-1 X-wing | 340 | FAIL: 11 collisions, 12 floating (1.4 s) |
-| 10174-1 AT-ST UCS | 1216 | FAIL: 57 collisions, 36 floating (3.6 s) |
-| Technic set | – | not yet chosen (OMR discovery in the `data` Action) |
+Run 49006310802 on commit f06b4ba (2026-12-12), current LDraw official
+library and Shadow library:
+
+| Set | Technic | Parts | Result | Time |
+|---|---|---|---|---|
+| 889-1 Radar Truck | | 35 | **PASS**, 0 blocking | 132 ms |
+| 1621-1 Lunar MPV | | 104 | **PASS**, 0 blocking | 288 ms |
+| 8260-1 Tractor | yes | 104 | **PASS**, 0 blocking | 463 ms |
+| 8256-1 Go-Kart | yes | 139 | **PASS**, 0 blocking | 626 ms |
+| 8259-1 Mini Bulldozer | yes | 165 | FAIL: 16 collisions | 456 ms |
+| 1972-1 Go-Cart | yes | 228 | FAIL: 128 skewed rotations, 335 floating | 375 ms |
+| 7140-1 X-wing | | 340 | FAIL: 11 collisions, 12 floating | 1.1 s |
+| 10174-1 AT-ST UCS | | 1216 | FAIL: 57 collisions, 60 floating | 2.6 s |
+
+4 sets pass L1–L3 with 0 blocking failures, 2 of them Technic (Plan
+Section 11 asks for 3, one Technic). The failing sets stay in the list as
+the tuning backlog (Plan Section 10, days 6–7); each failure still needs to
+be sorted into model error or checker error before any rule changes.
