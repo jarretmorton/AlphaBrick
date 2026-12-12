@@ -1,0 +1,165 @@
+import {
+  ConnectionModel,
+  flattenModel,
+  modelFiles,
+  orthonormalize,
+  rotationError,
+  type LDrawDocument,
+  type PartInstance,
+  type Resolver,
+  type ShadowLibrary,
+} from '@alphabrick/core';
+import { checkL1 } from './l1.ts';
+import { checkL2 } from './l2.ts';
+import { checkL3, DEFAULT_L3, UnionFind, type L3Result, type L3Tolerances } from './l3.ts';
+import { MeshStore } from './meshes.ts';
+import { checkL4, checkPool, type PoolData, type RealWorldData } from './realworld.ts';
+import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
+
+export const DEFAULT_INSET = 0.5;
+
+/**
+ * Parts that deform in use and legitimately overlap rigid geometry in LDraw
+ * models (rubber stretched over rims, flexible tubing...). Matched against the
+ * part's LDraw description. Exempt parts are listed in the L2 stats.
+ */
+export const FLEXIBLE_DESCRIPTION = /^~?(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Technic Flex Cable)\b/i;
+
+export interface CheckOptions {
+  /** Collision inset in LDU (Plan Section 8: start 0.5 LDU = 0.2 mm). */
+  inset?: number;
+  /** Valid LDConfig colour codes; empty skips the colour check. */
+  colours?: Set<number>;
+  tolerances?: Partial<L3Tolerances>;
+  realWorld?: RealWorldData;
+  pool?: PoolData;
+  /** Skip the per-step check (faster). */
+  noSteps?: boolean;
+  /** Parts excluded from L2 (flexible parts and the like). */
+  l2Exempt?: (part: string) => boolean;
+  /** Label for the report (path of the model). */
+  label?: string;
+}
+
+/** Run L1–L4, step and pool checks on a parsed model. */
+export async function checkModel(
+  doc: LDrawDocument,
+  resolver: Resolver,
+  shadow: ShadowLibrary,
+  opts: CheckOptions = {},
+): Promise<CheckReport> {
+  const t0 = performance.now();
+  const inset = opts.inset ?? DEFAULT_INSET;
+  const tol = { ...DEFAULT_L3, ...opts.tolerances };
+  resolver.addDocument(doc);
+
+  // load every file the model needs, then connection data for every placed part
+  const missing = new Map<string, string[]>();
+  for (const f of modelFiles(doc, resolver)) {
+    const r = await resolver.loadTree(f.name);
+    for (const [k, v] of r.missing) missing.set(k, [...(missing.get(k) ?? []), ...v]);
+  }
+  const { parts } = flattenModel(doc, resolver);
+  const cm = new ConnectionModel(resolver, shadow);
+  await Promise.all([...new Set(parts.map((p) => p.part))].map((p) => cm.preload(p)));
+  const store = new MeshStore(resolver, inset);
+
+  const description = (part: string) => resolver.get(part)?.file.description ?? '';
+  const l1 = checkL1(doc, resolver, parts, missing, {
+    colours: opts.colours ?? new Set(),
+    mirrorOk: (part) => /^~?Sticker\b/i.test(description(part)),
+  });
+  // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest rotation
+  const usable = parts.filter((p) => p.origin !== 'missing').map(proper);
+
+  const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part));
+  const exempt = opts.l2Exempt ?? flexible;
+  const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
+  const l2 = checkL2(store, usable, { exempt });
+
+  // L3 on the main model and on each submodel on its own
+  const l3Issues: Issue[] = [];
+  const stepIssues: Issue[] = [];
+  const l3Stats: Record<string, number | string> = {};
+  const models = modelFiles(doc, resolver);
+  let totalSteps = 0;
+  for (const f of models) {
+    const own = flattenModel(doc, resolver, f.name).parts.filter((p) => p.origin !== 'missing').map(proper);
+    if (!own.length) continue;
+    const r = checkL3(own, cm, store, f.name, tol);
+    l3Issues.push(...r.issues);
+    if (f.name === doc.main) Object.assign(l3Stats, r.stats);
+    else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;
+    totalSteps += f.stepCount;
+    if (!opts.noSteps) stepIssues.push(...stepCheck(own, r, f.name));
+  }
+
+  const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld) : [];
+  const pool = opts.pool ? checkPool(usable, opts.pool) : null;
+
+  const levels: CheckReport['levels'] = {
+    L1: { status: levelStatus(l1), issues: l1, stats: { parts: parts.length, unresolved: missing.size } },
+    L2: { status: levelStatus(l2.issues), issues: l2.issues, stats: { ...l2.stats, inset, exempt: exemptParts.join(' ') } },
+    L3: { status: levelStatus(l3Issues), issues: l3Issues, stats: l3Stats },
+    L4: {
+      status: levelStatus(l4Issues, !opts.realWorld),
+      issues: l4Issues,
+      note: opts.realWorld ? undefined : 'Rebrickable data or part map not available',
+    },
+    step: {
+      status: levelStatus(stepIssues, !!opts.noSteps),
+      issues: stepIssues,
+      note: 'L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed.',
+    },
+    pool: pool
+      ? { status: levelStatus(pool.issues), issues: pool.issues, stats: { sets: opts.pool!.sets.join(' '), overage: pool.overage } }
+      : { status: 'skipped', issues: [], note: 'no pool in build.yaml' },
+  };
+  const blocking = [levels.L1, levels.L2, levels.L3].reduce((n, l) => n + l.issues.filter((i) => i.severity === 'block').length, 0);
+  const warnings = Object.values(levels).reduce((n, l) => n + l.issues.filter((i) => i.severity === 'warn').length, 0);
+  return {
+    version: 1,
+    model: opts.label ?? doc.main,
+    checker: { version: CHECKER_VERSION, inset },
+    summary: {
+      pass: blocking === 0,
+      blocking,
+      warnings,
+      parts: parts.length,
+      submodels: models.length - 1,
+      steps: totalSteps,
+      ms: Math.round(performance.now() - t0),
+    },
+    levels,
+  };
+}
+
+function proper(p: PartInstance): PartInstance {
+  const { orthoError, det } = rotationError(p.matrix);
+  return orthoError > 2e-3 && det > 0 ? { ...p, matrix: orthonormalize(p.matrix) } : p;
+}
+
+/** Step check: L3 on each cumulative step of one model file (warn only, D14). */
+export function stepCheck(parts: PartInstance[], l3: L3Result, model: string): Issue[] {
+  const issues: Issue[] = [];
+  const steps = [...new Set(parts.map((p) => p.step))].sort((a, b) => a - b);
+  for (const s of steps.slice(0, -1)) {
+    const members = parts.map((p, i) => (p.step <= s ? i : -1)).filter((i) => i >= 0);
+    const inStep = new Set(members);
+    const uf = new UnionFind(parts.length);
+    for (const e of l3.edges) if (inStep.has(e.a) && inStep.has(e.b)) uf.union(e.a, e.b);
+    const comps = uf.groups(members);
+    const loose = comps.slice(1).reduce((n, c) => n + c.length, 0);
+    if (loose > 0) {
+      issues.push({
+        level: 'step',
+        severity: 'warn',
+        code: 'floating-at-step',
+        model,
+        step: s + 1,
+        message: `${model} step ${s + 1}: ${loose} part${loose > 1 ? 's' : ''} in ${comps.length - 1} separate group${comps.length > 2 ? 's' : ''} until a later step`,
+      });
+    }
+  }
+  return issues;
+}

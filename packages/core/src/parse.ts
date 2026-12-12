@@ -76,6 +76,14 @@ export function normalizeName(name: string): string {
   return name.trim().replace(/\\/g, '/').toLowerCase();
 }
 
+/**
+ * Library identity of a file name: packed files store parts as parts/x.dat and
+ * primitives as p/x.dat, while models reference x.dat. Strip those prefixes.
+ */
+export function canonicalName(name: string): string {
+  return normalizeName(name).replace(/^(parts|p)\//, '');
+}
+
 export function parseColourCode(tok: string): number {
   if (/^0x/i.test(tok)) return parseInt(tok.slice(2), 16);
   if (/^#/.test(tok)) return parseInt(tok.slice(1), 16) | 0x2000000;
@@ -132,10 +140,21 @@ export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocumen
   const doc: LDrawDocument = { files: new Map(), order: [], main: '', colours: new Map(), issues: [] };
   const hasFileMeta = rawLines.some((l) => /^\s*0\s+FILE\s+/.test(l));
 
-  let cur: Builder | null = hasFileMeta ? null : newBuilder(defaultName);
+  // Content before the first 0 FILE is the main model when it has geometry
+  // (three.js packed files), and is dropped otherwise (e.g. an LDConfig header).
+  let cur: Builder | null = newBuilder(defaultName);
+  let preamble = hasFileMeta;
   let curSource: string[] = [];
   const finish = () => {
     if (!cur) return;
+    if (preamble) {
+      preamble = false;
+      if (!cur.file.lines.some((l) => l.kind !== 0)) {
+        cur = null;
+        curSource = [];
+        return;
+      }
+    }
     // steps after the last part (e.g. a closing 0 STEP) are empty: drop them
     const f = cur.file;
     f.stepCount = f.refs.reduce((m, r) => Math.max(m, r.step + 1), 1);
@@ -178,13 +197,13 @@ export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocumen
         const c = parseColourMeta(meta);
         if (c) doc.colours.set(c.code, c);
       }
-      if (!cur) continue; // preamble outside any FILE (e.g. LDConfig in packed files)
+      if (!cur) continue; // between 0 NOFILE and the next 0 FILE
       curSource.push(raw);
       handleMeta(cur, meta, lineNo);
       continue;
     }
     if (!cur) {
-      doc.issues.push({ file: '', line: lineNo, message: 'geometry outside any 0 FILE' });
+      doc.issues.push({ file: '', line: lineNo, message: 'geometry after 0 NOFILE outside any 0 FILE' });
       continue;
     }
     curSource.push(raw);
@@ -277,5 +296,9 @@ export function isPartFile(f: LDrawFile): boolean {
   if (['part', 'subpart', 'primitive', '8_primitive', '48_primitive', 'shortcut', 'part alias', 'shortcut alias', 'part physical_colour', 'shortcut physical_colour'].includes(t))
     return true;
   if (t === 'model' || t === 'submodel') return false;
-  return /^(parts|p)\//.test(f.name);
+  if (/^(parts|p)\//.test(f.name)) return true;
+  // raw geometry means a part, whatever the header says (inline custom parts in OMR files)
+  if (f.lines.some((l) => l.kind === 3 || l.kind === 4)) return true;
+  // an inline .dat without a model header is a custom part
+  return !t && f.name.endsWith('.dat');
 }

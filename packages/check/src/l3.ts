@@ -1,0 +1,279 @@
+/**
+ * L3 Connectivity: connection points from Shadow-library metas. Two points
+ * connect when they are coaxial, overlap along the axis, have compatible
+ * shapes and opposite genders. Parts without any connection data are treated
+ * as connected by contact (and listed as warnings). Each model and submodel
+ * must be one connected body.
+ */
+import { placeSnaps, type ConnectionModel, type PartInstance, type Snap } from '@alphabrick/core';
+import { overlappingPairs, partBounds } from './l2.ts';
+import { Vector3 } from 'three';
+import { relativeMatrix, type MeshStore } from './meshes.ts';
+import { ref } from './l1.ts';
+import type { Issue } from './report.ts';
+
+export interface L3Tolerances {
+  /** Max distance between axes (LDU). */
+  lateral: number;
+  /** Min |cos| between axes. */
+  parallel: number;
+  /** Min overlap along the axis (LDU). */
+  overlap: number;
+  /** Max radius difference for compatible sections (LDU). */
+  radius: number;
+  /** Max mesh distance counted as contact for parts without connection data (LDU). */
+  contact: number;
+}
+
+export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5 };
+
+export type EdgeKind = 'snap' | 'contact';
+export interface Edge {
+  a: number;
+  b: number;
+  kind: EdgeKind;
+}
+
+interface WorldSnap {
+  part: number;
+  snap: Snap;
+  start: [number, number, number];
+  total: number;
+}
+
+const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+function compatible(male: { shape: string; radius: number }, female: { shape: string; radius: number }, tol: number): boolean {
+  // a bar (R 4) is held by the inner corners of an axle hole
+  if (female.shape === 'A' && (male.shape === 'R' || male.shape === 'L') && Math.abs(male.radius - 4) <= tol) return true;
+  if (Math.abs(male.radius - female.radius) > tol) return false;
+  const round = (s: string) => s === 'R' || s === 'L';
+  // round holes take round pegs and axles; axle holes take axles; square holes take anything that fits
+  if (round(female.shape)) return round(male.shape) || male.shape === 'A';
+  if (female.shape === 'A') return male.shape === 'A';
+  if (female.shape === 'S') return true;
+  return false;
+}
+
+/** Do two placed snaps connect? */
+export function snapsConnect(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boolean {
+  const a = x.snap;
+  const b = y.snap;
+  if (a.kind === 'gen' || b.kind === 'gen') {
+    if (a.kind !== b.kind || a.gender === b.gender || (a.group ?? '') !== (b.group ?? '')) return false;
+    const d = [b.origin[0] - a.origin[0], b.origin[1] - a.origin[1], b.origin[2] - a.origin[2]];
+    return Math.hypot(d[0], d[1], d[2]) <= 1;
+  }
+  const fingers = a.kind === 'fgr' && b.kind === 'fgr';
+  if (!fingers) {
+    if (a.kind === 'fgr' || b.kind === 'fgr') return false;
+    if (a.gender === b.gender) return false;
+  }
+  const c = dot(a.axis, b.axis);
+  if (Math.abs(c) < tol.parallel) return false;
+  const d = [y.start[0] - x.start[0], y.start[1] - x.start[1], y.start[2] - x.start[2]];
+  const along = dot(d, a.axis);
+  const lat = Math.hypot(d[0] - along * a.axis[0], d[1] - along * a.axis[1], d[2] - along * a.axis[2]);
+  if (lat > tol.lateral) return false;
+  // sections of a in a's axis coordinates; b mapped into the same coordinates
+  const dir = Math.sign(c);
+  let ta = 0;
+  for (const sa of a.secs) {
+    const a0 = ta;
+    const a1 = ta + sa.length;
+    ta = a1;
+    let tb = 0;
+    for (const sb of b.secs) {
+      const p = along + dir * tb;
+      const q = along + dir * (tb + sb.length);
+      tb += sb.length;
+      const ov = Math.min(a1, Math.max(p, q)) - Math.max(a0, Math.min(p, q));
+      if (ov < tol.overlap) continue;
+      if (fingers) {
+        if (Math.abs(sa.radius - sb.radius) <= 2 * tol.radius) return true;
+        continue;
+      }
+      const [male, female] = a.gender === 'M' ? [sa, sb] : [sb, sa];
+      if (compatible(male, female, tol.radius)) return true;
+    }
+  }
+  return false;
+}
+
+function worldSnaps(parts: PartInstance[], cm: ConnectionModel): WorldSnap[][] {
+  return parts.map((p) =>
+    placeSnaps(cm.snaps(p.part), p.matrix).map((s) => {
+      const total = s.secs.reduce((t, x) => t + x.length, 0);
+      return {
+        part: p.id,
+        snap: s,
+        total,
+        start: [s.origin[0] + s.axis[0] * s.t0, s.origin[1] + s.axis[1] * s.t0, s.origin[2] + s.axis[2] * s.t0] as [number, number, number],
+      };
+    }),
+  );
+}
+
+const hit = () => ({ point: new Vector3(), distance: 0, faceIndex: 0 });
+
+export interface L3Result {
+  issues: Issue[];
+  edges: Edge[];
+  /** Parts (by index) with no connection data at all. */
+  noData: number[];
+  components: number[][];
+  stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; ms: number };
+}
+
+export class UnionFind {
+  parent: Int32Array;
+  constructor(n: number) {
+    this.parent = Int32Array.from({ length: n }, (_, i) => i);
+  }
+  find(x: number): number {
+    while (this.parent[x] !== x) {
+      this.parent[x] = this.parent[this.parent[x]];
+      x = this.parent[x];
+    }
+    return x;
+  }
+  union(a: number, b: number) {
+    const ra = this.find(a);
+    const rb = this.find(b);
+    if (ra !== rb) this.parent[ra] = rb;
+  }
+  groups(members: Iterable<number>): number[][] {
+    const m = new Map<number, number[]>();
+    for (const i of members) {
+      const r = this.find(i);
+      m.set(r, [...(m.get(r) ?? []), i]);
+    }
+    return [...m.values()].sort((a, b) => b.length - a.length);
+  }
+}
+
+/** Connection graph of a set of placed parts (indices are positions in `parts`). */
+export function connectionGraph(
+  parts: PartInstance[],
+  cm: ConnectionModel,
+  store: MeshStore,
+  tol: L3Tolerances = DEFAULT_L3,
+): { edges: Edge[]; noData: number[]; snapCount: number } {
+  const local = parts.map((p, i) => ({ ...p, id: i }));
+  const ws = worldSnaps(local, cm);
+  // Parts with no data, or only generic (SNAP_GEN) data whose partners are often
+  // missing from the library (e.g. tyre/rim groups), connect by contact.
+  const noData = local.filter((_, i) => ws[i].every((s) => s.snap.kind === 'gen')).map((p) => p.id);
+  const edges: Edge[] = [];
+  const linked = new Set<string>();
+  const addEdge = (a: number, b: number, kind: EdgeKind) => {
+    const k = a < b ? `${a},${b}` : `${b},${a}`;
+    if (linked.has(k)) return;
+    linked.add(k);
+    edges.push({ a: Math.min(a, b), b: Math.max(a, b), kind });
+  };
+
+  // spatial hash of snap segments
+  const CELL = 20;
+  const grid = new Map<string, WorldSnap[]>();
+  const all = ws.flat();
+  for (const s of all) {
+    const end = [s.start[0] + s.snap.axis[0] * s.total, s.start[1] + s.snap.axis[1] * s.total, s.start[2] + s.snap.axis[2] * s.total];
+    const lo = [0, 1, 2].map((k) => Math.floor((Math.min(s.start[k], end[k]) - 1) / CELL));
+    const hi = [0, 1, 2].map((k) => Math.floor((Math.max(s.start[k], end[k]) + 1) / CELL));
+    for (let x = lo[0]; x <= hi[0]; x++)
+      for (let y = lo[1]; y <= hi[1]; y++)
+        for (let z = lo[2]; z <= hi[2]; z++) {
+          const k = `${x},${y},${z}`;
+          const list = grid.get(k);
+          if (list) list.push(s);
+          else grid.set(k, [s]);
+        }
+  }
+  for (const list of grid.values()) {
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const x = list[i];
+        const y = list[j];
+        if (x.part === y.part) continue;
+        const k = x.part < y.part ? `${x.part},${y.part}` : `${y.part},${x.part}`;
+        if (linked.has(k)) continue;
+        if (snapsConnect(x, y, tol)) addEdge(x.part, y.part, 'snap');
+      }
+    }
+  }
+
+  // contact for parts without connection data
+  if (noData.length) {
+    const nd = new Set(noData);
+    const bounds = partBounds(store, local);
+    for (const [i, j] of overlappingPairs(bounds, -tol.contact)) {
+      if (!nd.has(i) && !nd.has(j)) continue;
+      const k = `${i},${j}`;
+      if (linked.has(k)) continue;
+      const ma = store.contact(local[i].part);
+      const mb = store.contact(local[j].part);
+      if (!ma || !mb) continue;
+      const m = relativeMatrix(local[i].matrix, local[j].matrix);
+      if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, tol.contact)) {
+        addEdge(i, j, 'contact');
+      }
+    }
+  }
+  return { edges, noData, snapCount: all.length };
+}
+
+/** Run L3 on one model file's parts. `model` labels the issues. */
+export function checkL3(
+  parts: PartInstance[],
+  cm: ConnectionModel,
+  store: MeshStore,
+  model: string,
+  tol: L3Tolerances = DEFAULT_L3,
+): L3Result {
+  const t0 = performance.now();
+  const { edges, noData, snapCount } = connectionGraph(parts, cm, store, tol);
+  const uf = new UnionFind(parts.length);
+  for (const e of edges) uf.union(e.a, e.b);
+  const components = uf.groups(parts.map((_, i) => i));
+  const issues: Issue[] = [];
+  if (noData.length) {
+    const byPart = new Map<string, number>();
+    for (const i of noData) byPart.set(parts[i].part, (byPart.get(parts[i].part) ?? 0) + 1);
+    issues.push({
+      level: 'L3',
+      severity: 'warn',
+      code: 'no-connection-data',
+      model,
+      message: `${noData.length} parts have no (or only generic) connection data and count as connected by contact: ${[...byPart].map(([p, n]) => `${p}×${n}`).join(', ')}`,
+      parts: noData.map((i) => ref(parts[i])),
+    });
+  }
+  let floating = 0;
+  for (const comp of components.slice(1)) {
+    floating += comp.length;
+    const names = comp.slice(0, 6).map((i) => `${parts[i].part} (line ${parts[i].line})`).join(', ');
+    issues.push({
+      level: 'L3',
+      severity: 'block',
+      code: 'floating',
+      model,
+      message: `${comp.length} part${comp.length > 1 ? 's' : ''} not connected to the main body in ${model}: ${names}${comp.length > 6 ? ', …' : ''}`,
+      parts: comp.map((i) => ref(parts[i])),
+    });
+  }
+  return {
+    issues,
+    edges,
+    noData,
+    components,
+    stats: {
+      snaps: snapCount,
+      snapEdges: edges.filter((e) => e.kind === 'snap').length,
+      contactEdges: edges.filter((e) => e.kind === 'contact').length,
+      components: components.length,
+      floating,
+      ms: Math.round(performance.now() - t0),
+    },
+  };
+}

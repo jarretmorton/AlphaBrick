@@ -100,3 +100,23 @@ export const normalize = (a: Vec3): Vec3 => {
   const l = len(a);
   return l > 0 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 0, 0];
 };
+
+/** Nearest proper rotation (polar decomposition by iteration), keeping the translation. */
+export function orthonormalize(m: Mat): Mat {
+  let r = Float64Array.from(m);
+  for (let k = 0; k < 20; k++) {
+    // R <- (R + R^-T) / 2
+    const inv = invert(r);
+    const next = Float64Array.from(r);
+    let delta = 0;
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++) {
+        const v = (r[3 + i * 3 + j] + inv[3 + j * 3 + i]) / 2;
+        delta = Math.max(delta, Math.abs(v - r[3 + i * 3 + j]));
+        next[3 + i * 3 + j] = v;
+      }
+    r = next;
+    if (delta < 1e-12) break;
+  }
+  return r;
+}

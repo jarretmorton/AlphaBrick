@@ -7,7 +7,7 @@
  * or is centred on the position when center=true.
  */
 import { applyDir, apply, len, normalize, type Mat, type Vec3 } from './math.ts';
-import { normalizeName, parseLDraw, type LDrawFile } from './parse.ts';
+import { canonicalName, parseLDraw, type LDrawFile } from './parse.ts';
 import type { FileSource, Resolver } from './resolver.ts';
 import { libraryCandidates } from './resolver.ts';
 
@@ -155,7 +155,8 @@ export function snapsFromMeta(meta: SnapMeta, source: string): Snap[] {
         gender: (p.genderofs ?? 'M').toUpperCase().startsWith('F') ? 'F' : 'M',
         origin,
         axis,
-        t0: truthy(p.center) ? -total / 2 : 0,
+        // finger runs are centred on pos unless center=false (a 1 x 2 hinge spans -20..20)
+        t0: p.center != null && !truthy(p.center) ? 0 : -total / 2,
         secs: [{ shape: 'R', radius: Number(p.radius ?? 4), length: total }],
         caps: 'none',
         source,
@@ -224,11 +225,11 @@ export class ShadowLibrary {
 
   /** Inline shadow content (e.g. connections/spike files) keyed by part name. */
   addInline(name: string, text: string) {
-    this.metas.set(normalizeName(name), extractMetas(parseLDraw(text, name).files.values().next().value));
+    this.metas.set(canonicalName(name), extractMetas(parseLDraw(text, name).files.values().next().value));
   }
 
   async load(name: string): Promise<SnapMeta[]> {
-    const n = normalizeName(name);
+    const n = canonicalName(name);
     const hit = this.metas.get(n);
     if (hit) return hit;
     let text: string | null = null;
@@ -244,7 +245,7 @@ export class ShadowLibrary {
   }
 
   get(name: string): SnapMeta[] | undefined {
-    return this.metas.get(normalizeName(name));
+    return this.metas.get(canonicalName(name));
   }
 }
 
@@ -279,21 +280,21 @@ export class ConnectionModel {
   /** Preload shadow files for a part and every file it references. */
   async preload(name: string): Promise<void> {
     const seen = new Set<string>();
-    const queue = [normalizeName(name)];
+    const queue = [canonicalName(name)];
     while (queue.length) {
       const batch = queue.splice(0, 32).filter((n) => !seen.has(n) && (seen.add(n), true));
       const metas = await Promise.all(batch.map((n) => this.shadow.load(n)));
       batch.forEach((n, i) => {
         const f = this.resolver.get(n)?.file;
         if (f) for (const r of f.refs) queue.push(r.file);
-        for (const m of metas[i]) if (m.type === 'SNAP_INCL' && m.params.ref) queue.push(normalizeName(m.params.ref));
+        for (const m of metas[i]) if (m.type === 'SNAP_INCL' && m.params.ref) queue.push(canonicalName(m.params.ref));
       });
     }
   }
 
   /** Snaps of a part (call preload first). */
   snaps(name: string, depth = 0): Snap[] {
-    const n = normalizeName(name);
+    const n = canonicalName(name);
     const hit = this.cache.get(n);
     if (hit) return hit;
     if (depth > 32) return [];

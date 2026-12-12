@@ -1,5 +1,5 @@
 import { identity, mul, type Mat } from './math.ts';
-import { isPartFile, normalizeName, type LDrawDocument, type LDrawFile, type RefLine } from './parse.ts';
+import { canonicalName, isPartFile, normalizeName, type LDrawDocument, type LDrawFile, type RefLine } from './parse.ts';
 import type { Origin, Resolver } from './resolver.ts';
 
 export interface PartInstance {
@@ -27,15 +27,20 @@ export interface FlattenResult {
   cycles: string[];
 }
 
-/** Is this reference a submodel (inline model file) rather than a part? */
-export function isSubmodel(doc: LDrawDocument, name: string): boolean {
+/**
+ * Is this reference a submodel (inline model file) rather than a part? A file
+ * that places primitives directly is a custom part, not a submodel.
+ */
+export function isSubmodel(doc: LDrawDocument, name: string, resolver?: Resolver): boolean {
   const f = doc.files.get(normalizeName(name));
-  return !!f && !isPartFile(f);
+  if (!f || isPartFile(f)) return false;
+  if (resolver && f.refs.some((r) => resolver.get(r.file)?.path.startsWith('p/'))) return false;
+  return true;
 }
 
 /** Files of the document that are models (main model plus submodels), in file order. */
-export function modelFiles(doc: LDrawDocument): LDrawFile[] {
-  return doc.order.map((n) => doc.files.get(n)!).filter((f) => f.name === doc.main || !isPartFile(f));
+export function modelFiles(doc: LDrawDocument, resolver?: Resolver): LDrawFile[] {
+  return doc.order.map((n) => doc.files.get(n)!).filter((f) => f.name === doc.main || isSubmodel(doc, f.name, resolver));
 }
 
 /**
@@ -59,7 +64,7 @@ export function flattenModel(
       if (topStep == null && opts.maxStep != null && ref.step > opts.maxStep) continue;
       const c = effectiveColour(ref, color);
       const wm = mul(m, ref.matrix);
-      if (isSubmodel(doc, ref.file)) {
+      if (isSubmodel(doc, ref.file, resolver)) {
         const sub = doc.files.get(ref.file)!;
         if (path.includes(sub.name) || sub.name === f.name) {
           cycles.push(sub.name);
@@ -71,7 +76,7 @@ export function flattenModel(
       const r = resolver.get(ref.file);
       parts.push({
         id: parts.length,
-        part: ref.file,
+        part: canonicalName(ref.file),
         color: c,
         matrix: wm,
         path,
