@@ -7,7 +7,7 @@
  *   node scripts/fetch-omr.ts                 download the listed models
  *   node scripts/fetch-omr.ts --discover [q]  list OMR model links (optionally filtered), for choosing sets
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { download, flag, paths } from './lib.ts';
 
@@ -20,6 +20,8 @@ export interface OmrSet {
   file: string;
   /** Full URL; defaults to OMR_BASE + file. */
   url?: string;
+  /** "setId:modelId" on library.ldraw.org/omr: fetched via the page's download action. */
+  livewire?: string;
 }
 
 export const OMR_BASE = 'https://library.ldraw.org/library/omr/';
@@ -111,14 +113,93 @@ async function discover(query: string | undefined) {
   console.log(out.join('\n'));
 }
 
+const unescapeHtml = (v: string) => v.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+/**
+ * Run an OMR set page's "download model" table action the way the page's
+ * button does (Livewire update POST with the page's CSRF token and cookies).
+ * Saves the file into <cache>/omr/ when the action returns one, and prints
+ * the response shape so the file URL pattern can be pinned in omr-sets.json.
+ */
+export async function livewireDownload(setId: string, modelId: string, dest?: string): Promise<string[]> {
+  const out: string[] = [];
+  const pageUrl = `https://library.ldraw.org/omr/sets/${setId}`;
+  const page = await fetch(pageUrl, { signal: AbortSignal.timeout(30_000) });
+  const html = await page.text();
+  const cookies = page.headers.getSetCookie().map((c) => c.split(';')[0]);
+  const csrf = html.match(/<meta name="csrf-token" content="([^"]+)"/)?.[1] ?? html.match(/data-csrf="([^"]+)"/)?.[1];
+  const updateUri = unescapeHtml(html.match(/data-update-uri="([^"]+)"/)?.[1] ?? '/livewire/update');
+  const at = html.indexOf(`model\\u0022:${modelId}}`);
+  const snaps = [...html.matchAll(/wire:snapshot="([^"]+)"/g)];
+  const snap = snaps.filter((m) => at < 0 || m.index < at).at(-1) ?? snaps[0];
+  out.push(`# livewire set ${setId} model ${modelId}: csrf ${csrf ? 'yes' : 'no'}, update ${updateUri}, ${snaps.length} components, action at ${at}`);
+  if (!csrf || !snap) return out;
+  for (const method of ['downloadModel', 'viewModel']) {
+    const body = {
+      _token: csrf,
+      components: [{ snapshot: unescapeHtml(snap[1]), updates: {}, calls: [{ path: '', method: 'mountAction', params: [method, { model: Number(modelId) }, { recordKey: modelId }] }] }],
+    };
+    const res = await fetch(new URL(updateUri, pageUrl), {
+      method: 'POST',
+      signal: AbortSignal.timeout(60_000),
+      headers: { 'content-type': 'application/json', 'x-livewire': '', 'x-csrf-token': csrf, cookie: cookies.join('; '), referer: pageUrl },
+      body: JSON.stringify(body),
+    });
+    const text = await res.text();
+    out.push(`## ${method}: HTTP ${res.status}, ${text.length} bytes, ${res.headers.get('content-type')}`);
+    let json: any;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      out.push(`   ${text.slice(0, 300).replace(/\s+/g, ' ')}`);
+      continue;
+    }
+    const eff = json.components?.[0]?.effects ?? {};
+    out.push(`   effects: ${Object.keys(eff).join(', ')}`);
+    const { html: effHtml, ...rest } = eff;
+    const dl = rest.download;
+    if (dl?.content) {
+      const name = String(dl.name ?? `${setId}-${modelId}.mpd`);
+      mkdirSync(paths.omr, { recursive: true });
+      writeFileSync(dest ?? join(paths.omr, name.toLowerCase().replace(/\s+/g, '-')), Buffer.from(dl.content, 'base64'));
+      out.push(`   downloaded ${name} (${Buffer.from(dl.content, 'base64').length} bytes)`);
+      delete rest.download.content;
+    }
+    out.push(`   ${JSON.stringify(rest).slice(0, 600)}`);
+    const urls = [...new Set([...String(effHtml ?? '').matchAll(/https?:\/\/[^"'\s<>]+/g)].map((m) => m[0]))].filter((u) => /omr|library|\.mpd|\.ldr/i.test(u));
+    out.push(...urls.slice(0, 20).map((u) => `   url ${u}`));
+  }
+  return out;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (flag('discover')) {
+  if (flag('livewire')) {
+    // --livewire setId:modelId [setId:modelId...]
+    const i = process.argv.indexOf('--livewire');
+    for (const pair of process.argv.slice(i + 1).filter((a) => !a.startsWith('--'))) {
+      const [setId, modelId] = pair.split(':');
+      try {
+        console.log((await livewireDownload(setId, modelId)).join('\n'));
+      } catch (e) {
+        console.log(`# livewire ${pair}: ${e}`);
+      }
+    }
+  } else if (flag('discover')) {
     const i = process.argv.indexOf('--discover');
     await discover(process.argv[i + 1]?.startsWith('--') ? undefined : process.argv[i + 1]);
   } else {
     let failed = 0;
     for (const s of omrSets()) {
       try {
+        if (s.livewire) {
+          if (!existsSync(omrPath(s))) {
+            const [setId, modelId] = s.livewire.split(':');
+            const log = await livewireDownload(setId, modelId, omrPath(s));
+            if (!existsSync(omrPath(s))) throw new Error(log.join(' | '));
+          }
+          console.log(`have    ${omrPath(s)}`);
+          continue;
+        }
         await download(s.url ?? OMR_BASE + encodeURIComponent(s.file), omrPath(s), 3650);
       } catch (e) {
         failed++;

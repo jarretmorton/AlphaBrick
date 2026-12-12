@@ -41,20 +41,25 @@ jobs:
         run: |
           if [ -z "$REBRICKABLE_API_KEY" ]; then
             echo "::warning::REBRICKABLE_API_KEY is not set; part map not rebuilt"
+          elif [ "${{ github.event_name }}" = push ] && node -e "const g=require('./data/part-map.json').generated; process.exit(g && Date.now()-Date.parse(g) < 7*864e5 ? 0 : 1)"; then
+            echo "::notice::part map is less than 7 days old; not rebuilt on push"
           else
             node scripts/build-part-map.ts --out data/part-map.json
           fi
       - name: OMR discovery
         run: |
           mkdir -p tests/calibration
-          node scripts/fetch-omr.ts --discover technic > tests/calibration/omr-discover.txt 2>&1 || true
+          # small Technic sets (2007-2009); setId:modelId from the discovery list
+          node scripts/fetch-omr.ts --livewire 903:1058 904:1060 905:1062 1157:1430 > tests/calibration/omr-livewire.txt 2>&1 || true
+          sed 's/^/::notice::/' tests/calibration/omr-livewire.txt || true
+          ls -la ~/.cache/alphabrick/omr 2>/dev/null || true
           grep -E '^#|^   ' tests/calibration/omr-discover.txt | sed 's/^/::notice::/' || true
       - name: Commit results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git status --short
-          git add data/part-map.json tests/calibration/omr-discover.txt 2>/dev/null || true
+          git add data/part-map.json tests/calibration/omr-discover.txt tests/calibration/omr-livewire.txt 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "data: refresh part map and OMR discovery list [bot]"
           for i in 1 2 3 4; do
