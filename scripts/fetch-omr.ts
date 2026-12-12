@@ -33,22 +33,76 @@ export function omrPath(s: OmrSet): string {
   return join(paths.omr, s.file.toLowerCase());
 }
 
-async function discover(query: string | undefined) {
-  const pages = ['https://library.ldraw.org/omr/sets', 'https://library.ldraw.org/omr'];
-  if (query) pages.unshift(`https://library.ldraw.org/omr/sets?search=${encodeURIComponent(query)}`, `https://library.ldraw.org/omr/sets?tableSearch=${encodeURIComponent(query)}`);
-  const out: string[] = [];
-  mkdirSync(join(paths.omr, 'discover'), { recursive: true });
-  for (const [i, url] of pages.entries()) {
-    try {
-      const res = await fetch(url);
-      const html = await res.text();
-      writeFileSync(join(paths.omr, 'discover', `page-${i}.html`), html);
-      const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => /\.(mpd|ldr)\b|omr\/sets\/\d+/i.test(h));
-      out.push(`# ${url} -> HTTP ${res.status}, ${html.length} bytes, ${links.length} links`, ...[...new Set(links)]);
-    } catch (e) {
-      out.push(`# ${url} -> ${e}`);
+const strip = (html: string) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+async function get(url: string): Promise<string> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(30_000), headers: { 'user-agent': 'alphabrick-calibration' } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+/** Each OMR set link with the text of its table row (or the text right after it). */
+function setRows(html: string): Map<string, string> {
+  const rows = new Map<string, string>();
+  const chunks = html.includes('<tr') ? html.split(/<tr\b/i) : [html];
+  for (const c of chunks) {
+    for (const m of c.matchAll(/href="([^"]*omr\/sets\/(\d+))"/g)) {
+      if (rows.has(m[2])) continue;
+      const text = chunks.length > 1 ? strip(c.split(/<\/tr>/i)[0]) : strip(c.slice(m.index, m.index + 1500)).slice(0, 200);
+      rows.set(m[2], text.slice(0, 240));
     }
   }
+  return rows;
+}
+
+/**
+ * List OMR sets (id, row text) across the paginated set list, then the
+ * model file links of the sets whose row matches the query.
+ */
+async function discover(query: string | undefined) {
+  const out: string[] = [];
+  const all = new Map<string, string>();
+  mkdirSync(join(paths.omr, 'discover'), { recursive: true });
+  for (let page = 1; page <= 80; page++) {
+    const url = `https://library.ldraw.org/omr/sets?page=${page}`;
+    let html: string;
+    try {
+      html = await get(url);
+    } catch (e) {
+      out.push(`# ${url} -> ${e}`);
+      break;
+    }
+    if (page === 1) writeFileSync(join(paths.omr, 'discover', 'page-1.html'), html);
+    const rows = setRows(html);
+    const fresh = [...rows].filter(([id]) => !all.has(id));
+    if (!fresh.length) {
+      out.push(`# pagination ended at page ${page} (${all.size} sets)`);
+      break;
+    }
+    for (const [id, t] of fresh) all.set(id, t);
+  }
+  const q = query ? new RegExp(query, 'i') : null;
+  const hits = [...all].filter(([, t]) => !q || q.test(t));
+  out.push(`# ${hits.length} of ${all.size} sets match ${query ?? '(all)'}`);
+  for (const [id, t] of hits.slice(0, 40)) {
+    out.push(`## sets/${id}: ${t}`);
+    try {
+      const html = await get(`https://library.ldraw.org/omr/sets/${id}`);
+      const files = [...new Set([...html.matchAll(/href="([^"]+\.(?:mpd|ldr|zip))"/gi)].map((m) => m[1]))];
+      out.push(...files.map((f) => `   ${f}`));
+    } catch (e) {
+      out.push(`   ${e}`);
+    }
+  }
+  if (!q) out.push(...[...all].map(([id, t]) => `sets/${id}: ${t}`));
   console.log(out.join('\n'));
 }
 
