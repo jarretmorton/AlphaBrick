@@ -51,15 +51,17 @@ jobs:
       - run: node scripts/fetch-ldraw.ts
       - name: Fetch Shadow library
         run: node scripts/fetch-shadow.ts || echo "::warning::Shadow library download failed; falling back to per-file fetch"
-      - name: Real-part regression tests
-        run: npx vitest run tests/library
       - name: Fetch OMR models
         run: node scripts/fetch-omr.ts || echo "::warning::some OMR models could not be fetched"
       - name: Calibrate
+        id: calibrate
         run: |
           node scripts/calibrate.ts --inset 0.5 --out tests/calibration/report.json | tee calibrate.log
           sed 's/^/::notice::/' calibrate.log
+      - name: Real-part regression tests
+        run: npx vitest run tests/library
       - name: Commit report
+        if: always() && steps.calibrate.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

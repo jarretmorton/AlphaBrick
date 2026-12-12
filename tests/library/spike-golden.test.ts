@@ -50,7 +50,12 @@ describe.skipIf(!haveLibrary || !haveShadow || !golden.length)('SPIKE golden con
         if (i < 0) unmatched.push(`${w.gender} at ${w.pos.join(' ')}`);
         else left.splice(i, 1);
       }
-      expect(unmatched).toEqual([]);
+      const tree = (n: string, depth = 0): string[] => {
+        const r = resolver.get(n);
+        if (!r || depth > 2) return [];
+        return [...new Set(r.file.refs.map((x) => x.file))].filter((f) => !f.includes('/')).flatMap((f) => [`${'  '.repeat(depth)}${f}`, ...tree(f, depth + 1)]);
+      };
+      expect(unmatched, `subfiles of ${g.part}:\n${tree(g.part).join('\n')}`).toEqual([]);
       expect(left.map((h) => `${h.gender} at ${h.origin.join(' ')} (${h.source})`)).toEqual([]);
     });
   }
