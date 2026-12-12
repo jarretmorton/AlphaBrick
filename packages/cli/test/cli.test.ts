@@ -130,3 +130,14 @@ describe('brick command', () => {
     expect(() => execFileSync(process.execPath, [brick, 'check', f, '--no-write'], { env, encoding: 'utf8' })).toThrow();
   });
 });
+
+describe('csv', () => {
+  it('reads quoted commas, doubled quotes, CRLF and newlines inside quotes', () => {
+    const text = 'part_num,name,cat\r\n3001,"Brick 2 x 4",11\r\n3002,"Brick, ""wide""",11\n3003,"two\nlines",12\n';
+    expect(parseCsv(text)).toEqual([
+      { part_num: '3001', name: 'Brick 2 x 4', cat: '11' },
+      { part_num: '3002', name: 'Brick, "wide"', cat: '11' },
+      { part_num: '3003', name: 'two\nlines', cat: '12' },
+    ]);
+  });
+});

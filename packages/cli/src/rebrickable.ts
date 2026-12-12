@@ -6,39 +6,74 @@ import { cachePaths } from '@alphabrick/core/node';
 import type { PartMapper, PoolData, RealWorldData } from '@alphabrick/check';
 import { mapKey, partMap } from './context.ts';
 
-/** Minimal RFC 4180 CSV parser (quoted fields, doubled quotes). */
+/**
+ * Minimal RFC 4180 CSV reader (quoted fields, doubled quotes, newlines inside
+ * quotes): calls row() per record. Lines without quotes take a fast split.
+ */
+export function eachCsvRow(text: string, row: (fields: string[]) => void): void {
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    let end = text.indexOf('\n', i);
+    if (end < 0) end = n;
+    const line = text.charCodeAt(end - 1) === 13 ? text.slice(i, end - 1) : text.slice(i, end);
+    if (!line.includes('"')) {
+      if (line.length) row(line.split(','));
+      i = end + 1;
+      continue;
+    }
+    // quoted record: may span lines
+    const rec: string[] = [];
+    let field = '';
+    let q = false;
+    let j = i;
+    for (; j < n; j++) {
+      const c = text[j];
+      if (q) {
+        if (c === '"') {
+          if (text[j + 1] === '"') {
+            field += '"';
+            j++;
+          } else q = false;
+        } else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') {
+        rec.push(field);
+        field = '';
+      } else if (c === '\n' || c === '\r') break;
+      else field += c;
+    }
+    rec.push(field);
+    row(rec);
+    if (text[j] === '\r' && text[j + 1] === '\n') j++;
+    i = j + 1;
+  }
+}
+
 export function parseCsv(text: string): Record<string, string>[] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = '';
-  let q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else q = false;
-      } else field += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') {
-      row.push(field);
-      field = '';
-    } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else field += c;
-  }
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  const [head, ...body] = rows;
-  return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  let head: string[] | null = null;
+  const out: Record<string, string>[] = [];
+  eachCsvRow(text, (r) => {
+    if (!head) head = r;
+    else if (r.length > 1) out.push(Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  });
+  return out;
+}
+
+/**
+ * Stream a large dump (inventory_parts has over a million rows) without
+ * building row objects: col(name) gives a column index, row() sees each record.
+ */
+export function scanTable(name: string, row: (r: string[], col: (c: string) => number) => void): boolean {
+  const p = join(cachePaths().rebrickable, `${name}.csv.gz`);
+  if (!existsSync(p)) return false;
+  let idx: Map<string, number> | null = null;
+  const col = (c: string) => idx!.get(c) ?? -1;
+  eachCsvRow(gunzipSync(readFileSync(p)).toString('utf8'), (r) => {
+    if (!idx) idx = new Map(r.map((h, i) => [h, i]));
+    else if (r.length > 1) row(r, col);
+  });
+  return true;
 }
 
 const tableCache = new Map<string, Record<string, string>[]>();
@@ -74,15 +109,23 @@ export function reverseMapper() {
   return { part: (rb: string) => parts.get(rb) ?? rb, colour: (rb: number) => colours.get(rb) ?? null };
 }
 
-export function realWorld(): RealWorldData | undefined {
-  const inv = table('inventory_parts');
-  const parts = table('parts');
-  if (!inv || !parts) return undefined;
+/**
+ * L4 data. With onlyParts (LDraw names used by the model), only those parts'
+ * rows are kept, which keeps memory small on the full dumps.
+ */
+export function realWorld(onlyParts?: Iterable<string>): RealWorldData | undefined {
+  const m = mapper();
+  const keep = onlyParts ? new Set([...onlyParts].map((p) => m.part(p))) : null;
   const produced = new Set<string>();
-  for (const r of inv) produced.add(`${r.part_num}|${r.color_id}`);
-  for (const r of table('elements') ?? []) produced.add(`${r.part_num}|${r.color_id}`);
-  const known = new Set(parts.map((r) => r.part_num));
-  return { mapper: mapper(), produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p) };
+  const add = (r: string[], col: (c: string) => number) => {
+    const part = r[col('part_num')];
+    if (!keep || keep.has(part)) produced.add(`${part}|${r[col('color_id')]}`);
+  };
+  if (!scanTable('inventory_parts', add)) return undefined;
+  scanTable('elements', add);
+  const known = new Set<string>();
+  if (!scanTable('parts', (r, col) => (!keep || keep.has(r[col('part_num')])) && known.add(r[col('part_num')]))) return undefined;
+  return { mapper: m, produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p) };
 }
 
 export const normaliseSet = (s: string) => (/-\d+$/.test(s) ? s : `${s}-1`);
@@ -96,27 +139,37 @@ export interface PoolRow {
 }
 
 /** Inventory of a set (latest version), including sub-sets and minifig parts. */
-export function setInventory(setNum: string, depth = 0): PoolRow[] | null {
+export function setInventory(setNum: string): PoolRow[] | null {
   const inventories = table('inventories');
-  const parts = table('inventory_parts');
-  if (!inventories || !parts) return null;
-  const set = normaliseSet(setNum);
-  const versions = inventories.filter((r) => r.set_num === set);
-  if (!versions.length) return depth === 0 ? [] : null;
-  const latest = versions.reduce((a, b) => (Number(b.version) > Number(a.version) ? b : a));
-  const rows: PoolRow[] = parts
-    .filter((r) => r.inventory_id === latest.id)
-    .map((r) => ({ part: r.part_num, color: Number(r.color_id), quantity: Number(r.quantity), spare: r.is_spare === 'True' || r.is_spare === 't', source: set }));
-  if (depth < 3) {
-    for (const r of table('inventory_minifigs') ?? []) {
-      if (r.inventory_id !== latest.id) continue;
-      for (const x of setInventory(r.fig_num, depth + 1) ?? []) rows.push({ ...x, quantity: x.quantity * Number(r.quantity), source: r.fig_num });
-    }
-    for (const r of table('inventory_sets') ?? []) {
-      if (r.inventory_id !== latest.id) continue;
-      for (const x of setInventory(r.set_num, depth + 1) ?? []) rows.push({ ...x, quantity: x.quantity * Number(r.quantity), source: r.set_num });
-    }
+  if (!inventories || !hasRebrickable()) return null;
+  const latest = new Map<string, { id: string; version: number }>();
+  for (const r of inventories) {
+    const v = Number(r.version);
+    if (!latest.has(r.set_num) || v > latest.get(r.set_num)!.version) latest.set(r.set_num, { id: r.id, version: v });
   }
+  const figs = table('inventory_minifigs') ?? [];
+  const subs = table('inventory_sets') ?? [];
+  // inventory id -> how many of it the set holds, and the set/fig it came from
+  const want = new Map<string, { quantity: number; source: string }>();
+  const visit = (num: string, quantity: number, depth: number) => {
+    const inv = latest.get(num);
+    if (!inv) return;
+    const w = want.get(inv.id);
+    want.set(inv.id, { quantity: (w?.quantity ?? 0) + quantity, source: num });
+    if (depth >= 3) return;
+    for (const r of figs) if (r.inventory_id === inv.id) visit(r.fig_num, quantity * Number(r.quantity), depth + 1);
+    for (const r of subs) if (r.inventory_id === inv.id) visit(r.set_num, quantity * Number(r.quantity), depth + 1);
+  };
+  const set = normaliseSet(setNum);
+  visit(set, 1, 0);
+  if (!want.size) return [];
+  const rows: PoolRow[] = [];
+  scanTable('inventory_parts', (r, col) => {
+    const w = want.get(r[col('inventory_id')]);
+    if (!w) return;
+    const spare = r[col('is_spare')];
+    rows.push({ part: r[col('part_num')], color: Number(r[col('color_id')]), quantity: Number(r[col('quantity')]) * w.quantity, spare: spare === 'True' || spare === 't', source: w.source });
+  });
   return rows;
 }
 
