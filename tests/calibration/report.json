@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T17:51:20.324Z",
+  "generated": "2026-12-12T17:54:20.836Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 23,
       "parts": 340,
-      "ms": 1456,
+      "ms": 1179,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -30,7 +30,7 @@
         "candidatePairs": 701,
         "testedPairs": 376,
         "collisions": 11,
-        "ms": 840,
+        "ms": 716,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -40,7 +40,7 @@
         "contactEdges": 179,
         "components": 9,
         "floating": 114,
-        "ms": 145,
+        "ms": 115,
         "submodelFloating": 13
       },
       "blockingIssues": [
@@ -99,7 +99,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 183,
+      "ms": 135,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -116,7 +116,7 @@
         "candidatePairs": 72,
         "testedPairs": 28,
         "collisions": 0,
-        "ms": 74,
+        "ms": 60,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -126,7 +126,7 @@
         "contactEdges": 8,
         "components": 1,
         "floating": 0,
-        "ms": 18,
+        "ms": 12,
         "submodelFloating": 0
       },
       "blockingIssues": [],
@@ -143,7 +143,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 389,
+      "ms": 286,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -160,7 +160,7 @@
         "candidatePairs": 255,
         "testedPairs": 181,
         "collisions": 0,
-        "ms": 206,
+        "ms": 165,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -170,7 +170,7 @@
         "contactEdges": 24,
         "components": 2,
         "floating": 0,
-        "ms": 20,
+        "ms": 19,
         "submodelFloating": 0
       },
       "blockingIssues": [],
@@ -186,7 +186,7 @@
       "pass": false,
       "blocking": 117,
       "parts": 1216,
-      "ms": 3444,
+      "ms": 2642,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -207,7 +207,7 @@
         "candidatePairs": 5018,
         "testedPairs": 4442,
         "collisions": 57,
-        "ms": 2483,
+        "ms": 1927,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -217,7 +217,7 @@
         "contactEdges": 290,
         "components": 25,
         "floating": 91,
-        "ms": 239,
+        "ms": 188,
         "submodelFloating": 99
       },
       "blockingIssues": [
@@ -303,6 +303,268 @@
         "44567.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
         "47457.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
         "4477.dat rotation is imprecise (error 0.0071); checked as the nearest rotation"
+      ]
+    },
+    {
+      "set": "8259-1",
+      "title": "Mini Bulldozer",
+      "technic": true,
+      "inset": 0.5,
+      "pass": false,
+      "blocking": 16,
+      "parts": 165,
+      "ms": 445,
+      "levels": {
+        "L1": "pass",
+        "L2": "fail",
+        "L3": "pass",
+        "L4": "skipped",
+        "step": "warn",
+        "pool": "skipped"
+      },
+      "byCode": {
+        "L2:collision:block": 16,
+        "L3:separate-model:info": 2,
+        "step:floating-at-step:warn": 4
+      },
+      "l2": {
+        "candidatePairs": 292,
+        "testedPairs": 292,
+        "collisions": 16,
+        "ms": 368,
+        "inset": 0.5,
+        "exempt": ""
+      },
+      "l3": {
+        "snaps": 958,
+        "snapEdges": 198,
+        "contactEdges": 0,
+        "components": 3,
+        "floating": 0,
+        "ms": 6,
+        "submodelFloating": 0
+      },
+      "blockingIssues": [
+        "4019.dat \"Technic Gear 16 Tooth\" (line 64) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 214)",
+        "3647.dat \"Technic Gear 8 Tooth\" (line 55) intersects 4716.dat \"Technic Worm Gear 2L\" (line 78)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 190)",
+        "3873.dat \"Technic Chain Tread 2.5 Wide\" (line 190) intersects 32065.dat \"Technic Beam 7 x 0.5\" (line 110)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 191)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 192)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 200)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 201)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 202)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 203)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 204)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 102) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 205)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 213)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 214)",
+        "4019.dat \"Technic Gear 16 Tooth\" (line 76) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 215)",
+        "3873.dat \"Technic Chain Tread 2.5 Wide\" (line 215) intersects 32065.dat \"Technic Beam 7 x 0.5\" (line 110)"
+      ],
+      "warnings": [
+        "8259 - mini bulldozer.ldr step 28: 52 parts in 2 separate groups until a later step",
+        "8259 - mini bulldozer.ldr step 29: 52 parts in 2 separate groups until a later step",
+        "8259 - mini bulldozer.ldr step 30: 52 parts in 2 separate groups until a later step",
+        "8259 - blade-2.ldr step 1: 1 part in 1 separate group until a later step"
+      ]
+    },
+    {
+      "set": "8260-1",
+      "title": "Tractor",
+      "technic": true,
+      "inset": 0.5,
+      "pass": true,
+      "blocking": 0,
+      "parts": 104,
+      "ms": 450,
+      "levels": {
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "warn",
+        "L4": "skipped",
+        "step": "pass",
+        "pool": "skipped"
+      },
+      "byCode": {
+        "L3:no-connection-data:warn": 1
+      },
+      "l2": {
+        "candidatePairs": 201,
+        "testedPairs": 193,
+        "collisions": 0,
+        "ms": 346,
+        "inset": 0.5,
+        "exempt": "56898.dat 56897.dat"
+      },
+      "l3": {
+        "snaps": 274,
+        "snapEdges": 134,
+        "contactEdges": 5,
+        "components": 1,
+        "floating": 0,
+        "ms": 19,
+        "submodelFloating": 0
+      },
+      "blockingIssues": [],
+      "warnings": [
+        "5 parts have no (or only generic) connection data and count as connected by contact: 47508.dat×1, 56898.dat×2, 56897.dat×2"
+      ]
+    },
+    {
+      "set": "1972-1",
+      "title": "Go-Cart",
+      "technic": true,
+      "inset": 0.5,
+      "pass": false,
+      "blocking": 465,
+      "parts": 228,
+      "ms": 371,
+      "levels": {
+        "L1": "fail",
+        "L2": "fail",
+        "L3": "fail",
+        "L4": "skipped",
+        "step": "warn",
+        "pool": "skipped"
+      },
+      "byCode": {
+        "L1:rotation:block": 128,
+        "L2:collision:block": 2,
+        "L3:no-connection-data:warn": 1,
+        "L3:floating:block": 335,
+        "step:floating-at-step:warn": 7
+      },
+      "l2": {
+        "candidatePairs": 403,
+        "testedPairs": 383,
+        "collisions": 2,
+        "ms": 175,
+        "inset": 0.5,
+        "exempt": "3959.dat 3483.dat"
+      },
+      "l3": {
+        "snaps": 669,
+        "snapEdges": 107,
+        "contactEdges": 38,
+        "components": 107,
+        "floating": 122,
+        "ms": 61,
+        "submodelFloating": 246
+      },
+      "blockingIssues": [
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
+        "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)"
+      ],
+      "warnings": [
+        "136 parts have no (or only generic) connection data and count as connected by contact: 71533k03.dat×128, 3483.dat×8",
+        "1972 - go kart.ldr step 1: 1 part in 1 separate group until a later step",
+        "1972 - go kart.ldr step 4: 1 part in 1 separate group until a later step",
+        "1972 - go kart.ldr step 8: 2 parts in 2 separate groups until a later step",
+        "1972 - go kart.ldr step 9: 122 parts in 106 separate groups until a later step",
+        "1972 - go kart.ldr step 10: 122 parts in 106 separate groups until a later step",
+        "1972 - go kart.ldr step 11: 122 parts in 106 separate groups until a later step",
+        "1972 - seat.ldr step 2: 4 parts in 4 separate groups until a later step"
+      ]
+    },
+    {
+      "set": "8256-1",
+      "title": "Go-Kart",
+      "technic": true,
+      "inset": 0.5,
+      "pass": true,
+      "blocking": 0,
+      "parts": 139,
+      "ms": 649,
+      "levels": {
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "warn",
+        "L4": "skipped",
+        "step": "pass",
+        "pool": "skipped"
+      },
+      "byCode": {
+        "L3:no-connection-data:warn": 1
+      },
+      "l2": {
+        "candidatePairs": 292,
+        "testedPairs": 284,
+        "collisions": 0,
+        "ms": 530,
+        "inset": 0.5,
+        "exempt": "58090.dat"
+      },
+      "l3": {
+        "snaps": 422,
+        "snapEdges": 169,
+        "contactEdges": 4,
+        "components": 1,
+        "floating": 0,
+        "ms": 17,
+        "submodelFloating": 0
+      },
+      "blockingIssues": [],
+      "warnings": [
+        "4 parts have no (or only generic) connection data and count as connected by contact: 58090.dat×4"
       ]
     }
   ]
