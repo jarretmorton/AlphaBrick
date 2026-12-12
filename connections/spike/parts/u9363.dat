@@ -1,0 +1,12 @@
+0 LDCad shadow info for "Electric Powered Up Angular Motor Drive Hub"
+
+0 Author: AlphaBrick (connections/spike)
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+
+0 !HISTORY 2026-12-12 {AlphaBrick} Initial info for u9363.dat
+
+0 //The drive hub has four pin holes around its axle hole. Three are drawn with
+0 //connhol3.dat and inherit its snap info; the fourth, at 0 0 -20 next to the
+0 //zero-position marker, is drawn with peghole.dat and a cylinder, so it has
+0 //none. This adds it with the same info and depth (18 LDU) as its siblings.
+0 !LDCAD SNAP_INCL [ref=connhol3.dat] [pos=0 10 -20]
