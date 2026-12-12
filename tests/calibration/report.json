@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T20:18:53.345Z",
+  "generated": "2026-12-12T20:20:56.220Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 23,
       "parts": 340,
-      "ms": 1461,
+      "ms": 1035,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -30,17 +30,17 @@
         "candidatePairs": 701,
         "testedPairs": 376,
         "collisions": 11,
-        "ms": 843,
+        "ms": 627,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
       "l3": {
-        "snaps": 3342,
+        "snaps": 3099,
         "snapEdges": 391,
         "contactEdges": 179,
         "components": 9,
         "floating": 114,
-        "ms": 144,
+        "ms": 100,
         "submodelFloating": 13
       },
       "blockingIssues": [
@@ -99,7 +99,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 182,
+      "ms": 132,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -116,17 +116,17 @@
         "candidatePairs": 72,
         "testedPairs": 28,
         "collisions": 0,
-        "ms": 74,
+        "ms": 57,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
       "l3": {
-        "snaps": 234,
+        "snaps": 208,
         "snapEdges": 33,
         "contactEdges": 8,
         "components": 1,
         "floating": 0,
-        "ms": 16,
+        "ms": 13,
         "submodelFloating": 0
       },
       "blockingIssues": [],
@@ -143,7 +143,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 382,
+      "ms": 275,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -160,17 +160,17 @@
         "candidatePairs": 255,
         "testedPairs": 181,
         "collisions": 0,
-        "ms": 207,
+        "ms": 158,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
       "l3": {
-        "snaps": 692,
+        "snaps": 638,
         "snapEdges": 113,
         "contactEdges": 24,
         "components": 2,
         "floating": 0,
-        "ms": 20,
+        "ms": 15,
         "submodelFloating": 0
       },
       "blockingIssues": [],
@@ -186,7 +186,7 @@
       "pass": false,
       "blocking": 117,
       "parts": 1216,
-      "ms": 3455,
+      "ms": 2405,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -207,17 +207,17 @@
         "candidatePairs": 5018,
         "testedPairs": 4442,
         "collisions": 57,
-        "ms": 2511,
+        "ms": 1761,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
       "l3": {
-        "snaps": 11895,
+        "snaps": 11637,
         "snapEdges": 1539,
         "contactEdges": 290,
         "components": 25,
         "floating": 91,
-        "ms": 223,
+        "ms": 168,
         "submodelFloating": 99
       },
       "blockingIssues": [
@@ -313,7 +313,7 @@
       "pass": false,
       "blocking": 16,
       "parts": 165,
-      "ms": 576,
+      "ms": 413,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -331,17 +331,17 @@
         "candidatePairs": 292,
         "testedPairs": 292,
         "collisions": 16,
-        "ms": 466,
+        "ms": 338,
         "inset": 0.5,
         "exempt": ""
       },
       "l3": {
-        "snaps": 958,
+        "snaps": 910,
         "snapEdges": 198,
         "contactEdges": 0,
         "components": 3,
         "floating": 0,
-        "ms": 3,
+        "ms": 4,
         "submodelFloating": 0
       },
       "blockingIssues": [
@@ -377,7 +377,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 575,
+      "ms": 416,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -393,17 +393,17 @@
         "candidatePairs": 201,
         "testedPairs": 193,
         "collisions": 0,
-        "ms": 431,
+        "ms": 321,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
       "l3": {
-        "snaps": 274,
+        "snaps": 264,
         "snapEdges": 134,
         "contactEdges": 5,
         "components": 1,
         "floating": 0,
-        "ms": 22,
+        "ms": 16,
         "submodelFloating": 0
       },
       "blockingIssues": [],
@@ -419,7 +419,7 @@
       "pass": false,
       "blocking": 465,
       "parts": 228,
-      "ms": 478,
+      "ms": 346,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -439,17 +439,17 @@
         "candidatePairs": 403,
         "testedPairs": 383,
         "collisions": 2,
-        "ms": 214,
+        "ms": 163,
         "inset": 0.5,
         "exempt": "3959.dat 3483.dat"
       },
       "l3": {
-        "snaps": 669,
+        "snaps": 656,
         "snapEdges": 107,
         "contactEdges": 38,
         "components": 107,
         "floating": 122,
-        "ms": 81,
+        "ms": 59,
         "submodelFloating": 246
       },
       "blockingIssues": [
@@ -533,7 +533,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 817,
+      "ms": 582,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -549,17 +549,17 @@
         "candidatePairs": 292,
         "testedPairs": 284,
         "collisions": 0,
-        "ms": 661,
+        "ms": 481,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
       "l3": {
-        "snaps": 422,
+        "snaps": 413,
         "snapEdges": 169,
         "contactEdges": 4,
         "components": 1,
         "floating": 0,
-        "ms": 19,
+        "ms": 14,
         "submodelFloating": 0
       },
       "blockingIssues": [],
