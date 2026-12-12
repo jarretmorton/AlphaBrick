@@ -1,42 +1,163 @@
 # pagination ended at page 61 (1494 sets)
 # 184 of 1494 sets match technic
 ## sets/91: 850-1 Fork Lift Truck Technic &gt; Expert Builder 1977 3
+   href https://library.ldraw.org/omr/sets/91
+   href https://library.ldraw.org/images/LDraw_Green_64x64.png
+   href https://library.ldraw.org/images/LDraw_Black_64x64.png
+   href https://library.ldraw.org/fonts/filament/filament/inter/index.css?v=5.12.5.0
+   href https://library.ldraw.org/build/assets/app-CQH1DNoI.css
+   href https://library.ldraw.org
+   href $dispatch('open-modal', { id: 'site-search' })
+   href $dispatch(&#039;close-modal&#039;, { id: &#039;site-search&#039; })
+   href ! $event.target.closest('.fi-input-wrp-actions') && $dispatch('focus-input')
+   href https://library.ldraw.org/login
+   href #
+   href https://www.ldraw.org
+   href https://library.ldraw.org/parts/list
+   href https://library.ldraw.org/tracker
+   href https://library.ldraw.org/omr
+   href https://library.ldraw.org/updates?latest
+   href https://library.ldraw.org/updates
+   href https://library.ldraw.org/pbg
+   href https://library.ldraw.org/model-viewer
+   href https://library.ldraw.org/users
+   href https://library.ldraw.org/documentation
+   href https://library.ldraw.org/omr/sets
+   href https://library.ldraw.org/omr/make-compliant
+   href openModal(101)
+   href openModal(102)
+   href openModal(103)
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:101}'), JSON.parse('{\u0022recordKey\u0022:\u0022101\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:101}'), JSON.parse('{\u0022recordKey\u0022:\u0022101\u0022}'))
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:102}'), JSON.parse('{\u0022recordKey\u0022:\u0022102\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:102}'), JSON.parse('{\u0022recordKey\u0022:\u0022102\u0022}'))
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:103}'), JSON.parse('{\u0022recordKey\u0022:\u0022103\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:103}'), JSON.parse('{\u0022recordKey\u0022:\u0022103\u0022}'))
+   href $dispatch(&#039;close-modal&#039;, { id: &#039;ldbi&#039; })
+   href $dispatch('ldbi-default-mode')
+   href $dispatch('ldbi-stud-logos')
+   href $dispatch('ldbi-physical-mode')
+   href https://www.ldraw.org/docs-main/licenses/legal-info.html
+   href https://www.lego.com
+   href https://library.ldraw.org/build/assets/app-Chv5QODT.js
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:101}'), JSON.parse('{\u0022recordKey\u0022:\u0022101\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:102}'), JSON.parse('{\u0022recordKey\u0022:\u0022102\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:103}'), JSON.parse('{\u0022recordKey\u0022:\u0022103\u0022}'))
 ## sets/1180: 851-1 Tractor Technic &gt; Expert Builder 1977 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1460}'), JSON.parse('{\u0022recordKey\u0022:\u00221460\u0022}'))
 ## sets/1181: 852-1 Reconnaisance Helicopter Technic &gt; Expert Builder 1977 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1461}'), JSON.parse('{\u0022recordKey\u0022:\u00221461\u0022}'))
 ## sets/1020: 854-1 Go-Kart Technic &gt; Expert Builder 1978 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1218}'), JSON.parse('{\u0022recordKey\u0022:\u00221218\u0022}'))
 ## sets/92: 950-1 Fork Lift Technic &gt; Expert Builder 1979 3
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:104}'), JSON.parse('{\u0022recordKey\u0022:\u0022104\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:105}'), JSON.parse('{\u0022recordKey\u0022:\u0022105\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:106}'), JSON.parse('{\u0022recordKey\u0022:\u0022106\u0022}'))
 ## sets/1182: 952-1 Farm Tractor Technic &gt; Expert Builder 1978 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1462}'), JSON.parse('{\u0022recordKey\u0022:\u00221462\u0022}'))
 ## sets/1004: 956-1 Auto Chassis Technic &gt; Expert Builder 1978 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1198}'), JSON.parse('{\u0022recordKey\u0022:\u00221198\u0022}'))
 ## sets/1157: 1972-1 Go-Cart Technic 1985 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1430}'), JSON.parse('{\u0022recordKey\u0022:\u00221430\u0022}'))
 ## sets/937: 8001-1 Battle Droid Technic &gt; Star Wars 2000 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1103}'), JSON.parse('{\u0022recordKey\u0022:\u00221103\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1104}'), JSON.parse('{\u0022recordKey\u0022:\u00221104\u0022}'))
 ## sets/939: 8002-1 Destroyer Droid Technic &gt; Star Wars 2000 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1106}'), JSON.parse('{\u0022recordKey\u0022:\u00221106\u0022}'))
 ## sets/938: 8012-1 Super Battle Droid Technic &gt; Star Wars 2002 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1105}'), JSON.parse('{\u0022recordKey\u0022:\u00221105\u0022}'))
 ## sets/766: 8020-1 Universal Building Set Technic &gt; Universal Building Set 1984 6
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:842}'), JSON.parse('{\u0022recordKey\u0022:\u0022842\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:843}'), JSON.parse('{\u0022recordKey\u0022:\u0022843\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:844}'), JSON.parse('{\u0022recordKey\u0022:\u0022844\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:845}'), JSON.parse('{\u0022recordKey\u0022:\u0022845\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:846}'), JSON.parse('{\u0022recordKey\u0022:\u0022846\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:847}'), JSON.parse('{\u0022recordKey\u0022:\u0022847\u0022}'))
 ## sets/767: 8022-1 TECHNIC Starter Set Technic &gt; Universal Building Set 1993 4
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:848}'), JSON.parse('{\u0022recordKey\u0022:\u0022848\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:849}'), JSON.parse('{\u0022recordKey\u0022:\u0022849\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:850}'), JSON.parse('{\u0022recordKey\u0022:\u0022850\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:851}'), JSON.parse('{\u0022recordKey\u0022:\u0022851\u0022}'))
 ## sets/695: 8024-1 Universal Building Set Technic &gt; Universal Building Set 1989 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:764}'), JSON.parse('{\u0022recordKey\u0022:\u0022764\u0022}'))
 ## sets/931: 8032-1 Universal Set Technic &gt; Universal Building Set 1994 6
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1090}'), JSON.parse('{\u0022recordKey\u0022:\u00221090\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1091}'), JSON.parse('{\u0022recordKey\u0022:\u00221091\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1092}'), JSON.parse('{\u0022recordKey\u0022:\u00221092\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1093}'), JSON.parse('{\u0022recordKey\u0022:\u00221093\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1094}'), JSON.parse('{\u0022recordKey\u0022:\u00221094\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1095}'), JSON.parse('{\u0022recordKey\u0022:\u00221095\u0022}'))
 ## sets/334: 8049-1 Tractor with Log Loader Technic 2010 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:364}'), JSON.parse('{\u0022recordKey\u0022:\u0022364\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:365}'), JSON.parse('{\u0022recordKey\u0022:\u0022365\u0022}'))
 ## sets/950: 8054-1 Universal Building Set Technic &gt; Universal Building Set 1989 3
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1130}'), JSON.parse('{\u0022recordKey\u0022:\u00221130\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1131}'), JSON.parse('{\u0022recordKey\u0022:\u00221131\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1132}'), JSON.parse('{\u0022recordKey\u0022:\u00221132\u0022}'))
 ## sets/943: 8062-1 Universal Set with Storage Case Technic &gt; Universal Building Set 1994 6
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1111}'), JSON.parse('{\u0022recordKey\u0022:\u00221111\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1112}'), JSON.parse('{\u0022recordKey\u0022:\u00221112\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1113}'), JSON.parse('{\u0022recordKey\u0022:\u00221113\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1114}'), JSON.parse('{\u0022recordKey\u0022:\u00221114\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1115}'), JSON.parse('{\u0022recordKey\u0022:\u00221115\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1116}'), JSON.parse('{\u0022recordKey\u0022:\u00221116\u0022}'))
 ## sets/768: 8063-1 Tractor with Trailer Technic 2009 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:852}'), JSON.parse('{\u0022recordKey\u0022:\u0022852\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:853}'), JSON.parse('{\u0022recordKey\u0022:\u0022853\u0022}'))
 ## sets/694: 8074-1 Universal Building Set with Flex System Technic &gt; Universal Building Set 1991 4
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:759}'), JSON.parse('{\u0022recordKey\u0022:\u0022759\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:760}'), JSON.parse('{\u0022recordKey\u0022:\u0022760\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:761}'), JSON.parse('{\u0022recordKey\u0022:\u0022761\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:762}'), JSON.parse('{\u0022recordKey\u0022:\u0022762\u0022}'))
 ## sets/1143: 8081-1 Extreme Cruiser Technic 2011 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1409}'), JSON.parse('{\u0022recordKey\u0022:\u00221409\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1449}'), JSON.parse('{\u0022recordKey\u0022:\u00221449\u0022}'))
 ## sets/1689: 8094-1 TECHNIC Control Centre Technic &gt; Universal Building Set 1990 4
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1859}'), JSON.parse('{\u0022recordKey\u0022:\u00221859\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1860}'), JSON.parse('{\u0022recordKey\u0022:\u00221860\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1861}'), JSON.parse('{\u0022recordKey\u0022:\u00221861\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1862}'), JSON.parse('{\u0022recordKey\u0022:\u00221862\u0022}'))
 ## sets/1097: 8110-1 Mercedes-Benz Unimog U400 Technic 2011 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1464}'), JSON.parse('{\u0022recordKey\u0022:\u00221464\u0022}'))
 ## sets/338: 8202-1 Blast Off Chopper with Bungee Cord Power! Technic &gt; Competition 1998 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:369}'), JSON.parse('{\u0022recordKey\u0022:\u0022369\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:370}'), JSON.parse('{\u0022recordKey\u0022:\u0022370\u0022}'))
 ## sets/224: 8203-1 Rover Discovery Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:248}'), JSON.parse('{\u0022recordKey\u0022:\u0022248\u0022}'))
 ## sets/225: 8204-1 Sky Flyer I Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:249}'), JSON.parse('{\u0022recordKey\u0022:\u0022249\u0022}'))
 ## sets/226: 8208-1 Custom Cruiser Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:250}'), JSON.parse('{\u0022recordKey\u0022:\u0022250\u0022}'))
 ## sets/227: 8209-1 Future F1 Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:251}'), JSON.parse('{\u0022recordKey\u0022:\u0022251\u0022}'))
 ## sets/228: 8217-1 The Wasp Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:252}'), JSON.parse('{\u0022recordKey\u0022:\u0022252\u0022}'))
 ## sets/229: 8218-1 Trike Tourer Technic 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:253}'), JSON.parse('{\u0022recordKey\u0022:\u0022253\u0022}'))
 ## sets/40: 8245-1 Robot's Revenge Technic &gt; Competition 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:43}'), JSON.parse('{\u0022recordKey\u0022:\u002243\u0022}'))
 ## sets/903: 8256-1 Go-Kart Technic 2009 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1058}'), JSON.parse('{\u0022recordKey\u0022:\u00221058\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1059}'), JSON.parse('{\u0022recordKey\u0022:\u00221059\u0022}'))
 ## sets/41: 8257-1 Cyber Strikers Technic &gt; Competition 1998 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:44}'), JSON.parse('{\u0022recordKey\u0022:\u002244\u0022}'))
 ## sets/847: 8258-1 Crane Truck Technic 2009 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:964}'), JSON.parse('{\u0022recordKey\u0022:\u0022964\u0022}'))
 ## sets/904: 8259-1 Mini Bulldozer Technic 2009 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1060}'), JSON.parse('{\u0022recordKey\u0022:\u00221060\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1061}'), JSON.parse('{\u0022recordKey\u0022:\u00221061\u0022}'))
 ## sets/905: 8260-1 Tractor Technic 2009 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1062}'), JSON.parse('{\u0022recordKey\u0022:\u00221062\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1063}'), JSON.parse('{\u0022recordKey\u0022:\u00221063\u0022}'))
 ## sets/906: 8261-1 Rally Truck Technic 2009 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1064}'), JSON.parse('{\u0022recordKey\u0022:\u00221064\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1065}'), JSON.parse('{\u0022recordKey\u0022:\u00221065\u0022}'))
 ## sets/1149: 8270-1 Rough Terrain Crane Technic 2007 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1416}'), JSON.parse('{\u0022recordKey\u0022:\u00221416\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1417}'), JSON.parse('{\u0022recordKey\u0022:\u00221417\u0022}'))
 ## sets/848: 8272-1 Snowmobile Technic 2007 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:965}'), JSON.parse('{\u0022recordKey\u0022:\u0022965\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:966}'), JSON.parse('{\u0022recordKey\u0022:\u0022966\u0022}'))
 ## sets/849: 8273-1 Off Road Truck Technic 2007 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:967}'), JSON.parse('{\u0022recordKey\u0022:\u0022967\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:968}'), JSON.parse('{\u0022recordKey\u0022:\u0022968\u0022}'))
