@@ -5,6 +5,7 @@ import {
   normalizeName,
   parseLDraw,
   Resolver,
+  type FileSource,
   type LDrawDocument,
   type PartInstance,
 } from '@alphabrick/core';
@@ -31,9 +32,33 @@ export interface LoadedModel {
   partName(part: string): string;
 }
 
-export async function loadModel(text: string, name = 'model.mpd'): Promise<LoadedModel> {
+/**
+ * Serves files from other parsed documents (e.g. packed.mpd at another
+ * commit), so a model.mpd can borrow part geometry it does not carry.
+ */
+export class DocumentSource implements FileSource {
+  readonly origin = 'inline' as const;
+  private files = new Map<string, string>();
+  constructor(docs: LDrawDocument[]) {
+    for (const d of docs) for (const [n, f] of d.files) if (!this.files.has(n)) this.files.set(n, f.source);
+  }
+  candidates(name: string) {
+    const n = normalizeName(name);
+    return [n, `parts/${n}`, `p/${n}`];
+  }
+  readSync(path: string) {
+    return this.files.get(normalizeName(path)) ?? null;
+  }
+  async read(path: string) {
+    return this.readSync(path);
+  }
+}
+
+export async function loadModel(text: string, name = 'model.mpd', opts: { fallback?: LDrawDocument[] } = {}): Promise<LoadedModel> {
   const doc = parseLDraw(text, name);
-  const resolver = new Resolver([], doc);
+  const resolver = new Resolver(opts.fallback?.length ? [new DocumentSource(opts.fallback)] : [], doc);
+  // colours defined in a fallback (packed) document apply too
+  for (const d of opts.fallback ?? []) for (const [k, c] of d.colours) if (!doc.colours.has(k)) doc.colours.set(k, c);
   const { missing } = await resolver.loadTree(doc.main);
   const cache = new Map<string, PartInstance[]>();
   const files = modelFiles(doc).map((f) => ({

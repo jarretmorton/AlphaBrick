@@ -1,0 +1,695 @@
+/**
+ * One model: 3D view, steps, parts list and export, check results, diff.
+ * The model is fetched and parsed once; tabs, submodel and step changes only
+ * rewrite instance buffers.
+ */
+import { isSubmodel, parseLDraw, type PartInstance } from '@alphabrick/core';
+import { readCheck, type CheckSummary } from '../lib/check.ts';
+import { diffParts, type DiffKind } from '../lib/diff.ts';
+import { GitHubError, type CommitInfo } from '../lib/github.ts';
+import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
+import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
+import { loadSettings } from '../lib/settings.ts';
+import { DemoSource, RepoSource, type ModelSource } from '../source.ts';
+import { ModelScene, type InstanceState } from '../viewer/scene.ts';
+import { View3D } from '../viewer/view3d.ts';
+import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
+
+export type Tab = 'view' | 'steps' | 'parts' | 'check' | 'diff';
+export const TABS: { id: Tab; label: string }[] = [
+  { id: 'view', label: '3D' },
+  { id: 'steps', label: 'Steps' },
+  { id: 'parts', label: 'Parts' },
+  { id: 'check', label: 'Check' },
+  { id: 'diff', label: 'Diff' },
+];
+
+export interface ModelRoute {
+  kind: 'repo' | 'demo';
+  slug: string;
+  tab: Tab;
+  file?: string;
+  step?: number;
+}
+
+export function routeHash(r: ModelRoute): string {
+  const q = new URLSearchParams();
+  if (r.file) q.set('file', r.file);
+  if (r.step != null) q.set('step', String(r.step + 1));
+  const qs = q.toString();
+  return `#/${r.kind}/${encodeURIComponent(r.slug)}/${r.tab}${qs ? `?${qs}` : ''}`;
+}
+
+export interface Timing {
+  start: number;
+  fetch?: number;
+  parse?: number;
+  meshes?: number;
+  firstFrame?: number;
+  total?: number;
+  bytes?: number;
+  parts?: number;
+  distinctParts?: number;
+  triangles?: number;
+  cached?: boolean;
+}
+
+declare global {
+  interface Window {
+    __alphabrick?: { timing: Timing; error?: string };
+  }
+}
+
+const FADE = 0.6;
+const DIFF_COLOURS: Record<DiffKind, number> = { same: 0xb0b4ba, added: 0x16a34a, removed: 0xdc2626, moved: 0xf59e0b, recoloured: 0x7c3aed };
+const DIFF_LABELS: Record<DiffKind, string> = { same: 'unchanged', added: 'added', removed: 'removed', moved: 'moved', recoloured: 'recoloured' };
+
+let partMapPromise: Promise<PartMap | null> | null = null;
+/** data/part-map.json is bundled when it exists in the repo at build time. */
+function loadPartMap(): Promise<PartMap | null> {
+  if (!partMapPromise) {
+    const mods = import.meta.glob('../../../data/part-map.json', { import: 'default' }) as Record<string, () => Promise<PartMap>>;
+    const f = Object.values(mods)[0];
+    partMapPromise = f ? f().catch(() => null) : Promise.resolve(null);
+  }
+  return partMapPromise;
+}
+
+export class ModelPage {
+  readonly el: HTMLElement;
+  route: ModelRoute;
+  private source: ModelSource;
+  private stage: HTMLElement;
+  private panel: HTMLElement;
+  private tabsEl: HTMLElement;
+  private fileSelect: HTMLSelectElement;
+  private infoCard: HTMLElement;
+  private overlay: HTMLElement;
+  private view: View3D | null = null;
+  private model: LoadedModel | null = null;
+  private packedFile: 'packed.mpd' | 'model.mpd' = 'packed.mpd';
+  private scenes = new Map<string, ModelScene>();
+  private diffScene: ModelScene | null = null;
+  private current: ModelScene | null = null;
+  private timing: Timing = { start: performance.now() };
+  private check: Promise<CheckSummary | null> | null = null;
+  private disposed = false;
+  private picked: PartInstance | null = null;
+  private highlight: Set<string> | null = null;
+  private keyHandler = (e: KeyboardEvent) => this.onKey(e);
+
+  constructor(route: ModelRoute) {
+    this.route = route;
+    this.source = route.kind === 'demo' ? new DemoSource() : new RepoSource(loadSettings(localStorage));
+    this.fileSelect = h('select', { class: 'file-select', 'aria-label': 'Model or submodel', onchange: () => this.go({ file: this.fileSelect.value || undefined, step: undefined }) });
+    this.fileSelect.hidden = true;
+    this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
+    this.infoCard = h('div', { class: 'info-card', hidden: true });
+    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard);
+    this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
+    this.panel = h('div', { class: 'panel' });
+    this.el = h(
+      'section',
+      { class: 'model-page' },
+      h('header', { class: 'model-bar' }, h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'), h('h1', null, route.slug), this.fileSelect),
+      this.stage,
+      h('div', { class: 'side' }, this.tabsEl, this.panel),
+    );
+    window.__alphabrick = { timing: this.timing };
+    document.addEventListener('keydown', this.keyHandler);
+    void this.load();
+  }
+
+  private async load() {
+    try {
+      const t = this.timing;
+      const { text, file } = await this.source.packed(this.route.slug);
+      t.fetch = performance.now() - t.start;
+      t.bytes = text.length;
+      this.packedFile = file;
+      if (this.disposed) return;
+      this.model = await loadModel(text, file);
+      t.parse = performance.now() - t.start - t.fetch;
+      if (this.disposed) return;
+      this.el.querySelector('h1')!.textContent = this.model.files[0]?.title ?? this.route.slug;
+      document.title = `${this.el.querySelector('h1')!.textContent} · AlphaBrick`;
+      if (this.model.files.length > 1) {
+        this.fileSelect.replaceChildren(...this.model.files.map((f) => h('option', { value: f.isMain ? '' : f.name }, f.isMain ? `Whole build` : `Submodel: ${f.title}`)));
+        this.fileSelect.hidden = false;
+      }
+      this.view = new View3D(this.stage);
+      this.view.onPick = (p) => this.onPick(p);
+      const m0 = performance.now();
+      const scene = this.sceneFor(this.fileName());
+      t.meshes = performance.now() - m0;
+      t.parts = scene.parts.length;
+      t.distinctParts = new Set(scene.parts.map((p) => p.part)).size;
+      t.triangles = scene.triangles;
+      this.render();
+      const f0 = performance.now();
+      this.view.renderNow();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      t.firstFrame = performance.now() - f0;
+      t.total = performance.now() - t.start;
+      this.overlay.remove();
+      this.renderPanel();
+    } catch (err) {
+      if (this.disposed) return;
+      window.__alphabrick = { timing: this.timing, error: String(err) };
+      this.overlay.replaceChildren(errorBox(err, this.errorActions(err)));
+      this.overlay.classList.add('failed');
+      this.renderTabs();
+    }
+  }
+
+  private errorActions(err: unknown) {
+    if (err instanceof GitHubError && ['unauthorized', 'forbidden', 'not-found', 'no-token'].includes(err.kind))
+      return [h('a', { class: 'button', href: '#/settings' }, 'Open settings')];
+    return [h('button', { onclick: () => location.reload() }, 'Retry')];
+  }
+
+  private fileName(): string {
+    return this.route.file && this.model?.files.some((f) => f.name === this.route.file) ? this.route.file : this.model!.doc.main;
+  }
+
+  private sceneFor(file: string): ModelScene {
+    let s = this.scenes.get(file);
+    if (!s) this.scenes.set(file, (s = new ModelScene(this.model!, this.model!.flatten(file))));
+    return s;
+  }
+
+  /** Navigate within the page, keeping history clean for step changes. */
+  go(patch: Partial<ModelRoute>, replace = false) {
+    const r = { ...this.route, ...patch };
+    const hash = routeHash(r);
+    if (replace) {
+      history.replaceState(null, '', hash);
+      this.update(r);
+    } else location.hash = hash;
+  }
+
+  /** Called by the router when only the tab, file or step changed. */
+  update(route: ModelRoute) {
+    const fileChanged = route.file !== this.route.file;
+    const tabChanged = route.tab !== this.route.tab;
+    this.route = route;
+    if (!this.model || !this.view) {
+      this.renderTabs();
+      return;
+    }
+    if (fileChanged || tabChanged) {
+      this.picked = null;
+      this.highlight = null;
+      this.infoCard.hidden = true;
+    }
+    this.render(fileChanged || (tabChanged && (route.tab === 'diff' || this.current === this.diffScene)));
+    this.renderPanel();
+  }
+
+  /** Show the right scene with the right instance states. */
+  private render(refit = false) {
+    if (!this.model || !this.view) return;
+    if (this.route.tab === 'diff' && this.diffScene) {
+      if (this.current !== this.diffScene) {
+        this.current = this.diffScene;
+        this.view.setModel(this.diffScene, true);
+      }
+      this.view.requestRender();
+      return;
+    }
+    const file = this.fileName();
+    const scene = this.sceneFor(file);
+    if (this.current !== scene) {
+      this.current = scene;
+      this.view.setModel(scene, true);
+    } else if (refit) this.view.fit();
+    scene.apply(this.stateFn());
+    this.view.requestRender();
+  }
+
+  private stateFn(): (p: PartInstance) => InstanceState {
+    const tab = this.route.tab;
+    if (tab === 'steps') {
+      const step = this.stepIndex();
+      return (p) => (p.step > step ? { visible: false } : { visible: true, fade: p.step < step ? FADE : 0 });
+    }
+    if (this.highlight) {
+      const hl = this.highlight;
+      return (p) => ({ visible: true, fade: hl.has(`${p.part}|${p.color}`) ? 0 : 0.8 });
+    }
+    if (this.picked) {
+      const id = this.picked.id;
+      return (p) => ({ visible: true, fade: p.id === id ? 0 : 0.7 });
+    }
+    return () => ({ visible: true });
+  }
+
+  private stepCount(): number {
+    const f = this.model!.files.find((x) => x.name === this.fileName());
+    return Math.max(1, f?.stepCount ?? 1);
+  }
+
+  private stepIndex(): number {
+    const n = this.stepCount();
+    const s = this.route.step ?? n - 1;
+    return Math.min(Math.max(0, s), n - 1);
+  }
+
+  private onPick(p: PartInstance | null) {
+    if (this.route.tab === 'diff' || !this.model) return;
+    this.picked = p;
+    this.highlight = null;
+    if (!p) {
+      this.infoCard.hidden = true;
+    } else {
+      const c = this.model.colours.get(p.color);
+      this.infoCard.replaceChildren(
+        h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
+        h('div', { class: 'name' }, this.model.partName(p.part)),
+        h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
+        h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
+      );
+      this.infoCard.hidden = false;
+    }
+    if (this.route.tab !== 'steps') this.render();
+  }
+
+  private onKey(e: KeyboardEvent) {
+    if (this.route.tab !== 'steps' || !this.model || (e.target as HTMLElement)?.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.go({ step: Math.min(this.stepIndex() + 1, this.stepCount() - 1) }, true);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.go({ step: Math.max(this.stepIndex() - 1, 0) }, true);
+    else return;
+    e.preventDefault();
+  }
+
+  private renderTabs() {
+    this.tabsEl.replaceChildren(
+      ...TABS.map((t) =>
+        h('a', { href: routeHash({ ...this.route, tab: t.id, step: t.id === 'steps' ? this.route.step : undefined }), role: 'tab', class: t.id === this.route.tab ? 'active' : '', 'aria-selected': String(t.id === this.route.tab) }, t.label),
+      ),
+    );
+    this.fileSelect.value = this.route.file ?? '';
+  }
+
+  private renderPanel() {
+    this.renderTabs();
+    if (!this.model) return;
+    const p = this.panel;
+    p.replaceChildren();
+    switch (this.route.tab) {
+      case 'view':
+        return this.panelView(p);
+      case 'steps':
+        return this.panelSteps(p);
+      case 'parts':
+        return this.panelParts(p);
+      case 'check':
+        return void this.panelCheck(p);
+      case 'diff':
+        return void this.panelDiff(p);
+    }
+  }
+
+  // ---- 3D tab -------------------------------------------------------------
+
+  private panelView(p: HTMLElement) {
+    const m = this.model!;
+    const t = this.timing;
+    const parts = m.flatten(this.fileName());
+    const missing = [...m.missing.keys()];
+    append(p, [
+      h(
+        'dl',
+        { class: 'stats' },
+        h('dt', null, 'Parts'),
+        h('dd', null, parts.length),
+        h('dt', null, 'Distinct'),
+        h('dd', null, new Set(parts.map((x) => `${x.part}|${x.color}`)).size),
+        h('dt', null, 'Steps'),
+        h('dd', null, this.stepCount()),
+        h('dt', null, 'Submodels'),
+        h('dd', null, m.files.length - 1),
+      ),
+      this.packedFile === 'model.mpd'
+        ? h('p', { class: 'warn' }, 'No packed.mpd yet, so library parts have no geometry and show as boxes. The builds-repo Action writes packed.mpd after `brick pack`.')
+        : null,
+      missing.length ? h('p', { class: 'warn' }, `${missing.length} part file(s) missing from ${this.packedFile} (shown as boxes): ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? '…' : ''}`) : null,
+      m.doc.issues.length ? h('details', { class: 'warn' }, h('summary', null, `${m.doc.issues.length} parse issue(s)`), h('ul', null, m.doc.issues.slice(0, 50).map((i) => h('li', null, `${i.file || '(top)'}:${i.line} ${i.message}`)))) : null,
+      t.total != null
+        ? h(
+            'p',
+            { class: 'muted timing' },
+            `Opened in ${fmtMs(t.total)}: fetch ${fmtMs(t.fetch!)} (${(t.bytes! / 1024).toFixed(0)} KB) · parse ${fmtMs(t.parse!)} · meshes ${fmtMs(t.meshes!)} · first frame ${fmtMs(t.firstFrame!)}; ${t.distinctParts} distinct parts, ${(t.triangles! / 1000).toFixed(0)}k triangles.`,
+          )
+        : null,
+      h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
+      h('p', { class: 'hint' }, 'Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan · tap a part for its name.'),
+    ]);
+  }
+
+  // ---- Steps tab ----------------------------------------------------------
+
+  private panelSteps(p: HTMLElement) {
+    const m = this.model!;
+    const file = this.fileName();
+    const n = this.stepCount();
+    const k = this.stepIndex();
+    const steps = partsByStep(m.flatten(file), n);
+    const slider = h('input', { type: 'range', min: '1', max: String(n), value: String(k + 1), 'aria-label': 'Step', oninput: () => this.go({ step: Number(slider.value) - 1 }, true) });
+    const nav = h(
+      'div',
+      { class: 'step-nav' },
+      h('button', { class: 'step-btn', disabled: k === 0, 'aria-label': 'Previous step', onclick: () => this.go({ step: k - 1 }, true) }, '‹'),
+      h('div', { class: 'step-label' }, h('strong', null, `Step ${k + 1}`), ` of ${n}`),
+      h('button', { class: 'step-btn', disabled: k >= n - 1, 'aria-label': 'Next step', onclick: () => this.go({ step: k + 1 }, true) }, '›'),
+    );
+    // group this step's parts: submodels placed in this step are one entry each
+    const here = steps[k] ?? [];
+    // submodels placed in this step: count the root file's own references
+    const subs = new Map<string, number>();
+    for (const r of m.doc.files.get(file)?.refs ?? []) if (r.step === k && isSubmodel(m.doc, r.file)) subs.set(r.file, (subs.get(r.file) ?? 0) + 1);
+    const rows = new Map<string, { part: string; color: number; qty: number }>();
+    for (const x of here) {
+      if (x.path.length > 1) continue;
+      const key = `${x.part}|${x.color}`;
+      const r = rows.get(key);
+      if (r) r.qty++;
+      else rows.set(key, { part: x.part, color: x.color, qty: 1 });
+    }
+    const list = h('ul', { class: 'step-parts' });
+    for (const [sub, qty] of subs) {
+      const f = m.files.find((x) => x.name === sub);
+      list.append(
+        h(
+          'li',
+          null,
+          h('span', { class: 'qty' }, `${qty}×`),
+          h('span', { class: 'sub-icon' }, '▣'),
+          h('span', { class: 'pname' }, `Submodel: ${f?.title ?? sub}`),
+          h('button', { class: 'small', onclick: () => this.go({ file: sub, step: 0 }) }, 'Build it'),
+        ),
+      );
+    }
+    for (const r of [...rows.values()].sort((a, b) => a.part.localeCompare(b.part))) {
+      const c = m.colours.get(r.color);
+      list.append(h('li', null, h('span', { class: 'qty' }, `${r.qty}×`), swatch(c.value, c.name), h('span', { class: 'pname' }, m.partName(r.part), h('small', null, ` ${r.part.replace(/\.dat$/, '')} · ${c.name}`))));
+    }
+    if (!here.length) list.append(h('li', { class: 'muted' }, 'No parts in this step.'));
+    const total = steps.slice(0, k + 1).reduce((a, s) => a + s.length, 0);
+    p.append(
+      nav,
+      slider,
+      h('p', { class: 'muted' }, `${here.length} new part(s) in this step (bright); ${total - here.length} from earlier steps (faded).`),
+      list,
+      h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view'), file !== m.doc.main ? h('button', { onclick: () => this.go({ file: undefined, step: undefined }) }, 'Back to whole build') : null),
+    );
+  }
+
+  // ---- Parts tab ----------------------------------------------------------
+
+  private uncheckedKey() {
+    return `alphabrick.unchecked.${this.route.kind}.${this.route.slug}`;
+  }
+
+  private panelParts(p: HTMLElement) {
+    const m = this.model!;
+    const body = h('div', null, h('p', { class: 'muted' }, 'Loading part map…'));
+    p.append(body);
+    void loadPartMap().then((partMap) => {
+      if (this.route.tab !== 'parts') return;
+      const rows = buildPartRows(m.flatten(m.doc.main), { colours: m.colours, partName: m.partName, partMap });
+      let unchecked = new Set<string>();
+      try {
+        unchecked = new Set(JSON.parse(localStorage.getItem(this.uncheckedKey()) ?? '[]') as string[]);
+      } catch {
+        /* ignore */
+      }
+      const saveChecks = () => localStorage.setItem(this.uncheckedKey(), JSON.stringify([...unchecked]));
+      const selected = () => rows.filter((r) => !unchecked.has(r.key));
+      const summary = h('p', { class: 'summary' });
+      const updateSummary = () => {
+        const sel = selected();
+        summary.textContent = `${sel.length} of ${rows.length} rows checked · ${sel.reduce((a, r) => a + r.qty, 0)} of ${rows.reduce((a, r) => a + r.qty, 0)} parts`;
+      };
+      const boxes: HTMLInputElement[] = [];
+      const tbody = h('tbody');
+      for (const r of rows) {
+        const cb = h('input', {
+          type: 'checkbox',
+          checked: !unchecked.has(r.key),
+          'aria-label': `Include ${r.name} in ${r.colourName}`,
+          onchange: () => {
+            if (cb.checked) unchecked.delete(r.key);
+            else unchecked.add(r.key);
+            saveChecks();
+            updateSummary();
+          },
+        });
+        boxes.push(cb);
+        const flags = [!r.partMapped ? 'ID from LDraw' : '', r.bricklinkColour == null ? 'no BrickLink colour' : !r.colourMapped ? 'colour from built-in table' : ''].filter(Boolean);
+        tbody.append(
+          h(
+            'tr',
+            { class: this.highlight?.has(r.key) ? 'hl' : '' },
+            h('td', null, cb),
+            h('td', { class: 'num' }, r.qty),
+            h('td', null, swatch(r.colourValue, r.colourName)),
+            h(
+              'td',
+              null,
+              h('button', { class: 'link', title: 'Highlight in 3D', onclick: () => this.toggleHighlight(r) }, r.name),
+              h('small', null, ` ${r.bricklinkId}${r.bricklinkId !== r.ldrawId ? ` (LDraw ${r.ldrawId})` : ''} · ${r.colourName}`),
+              flags.length ? h('small', { class: 'flag' }, ` · ${flags.join(', ')}`) : null,
+            ),
+          ),
+        );
+      }
+      const setAll = (on: boolean) => {
+        unchecked = on ? new Set() : new Set(rows.map((r) => r.key));
+        boxes.forEach((b) => (b.checked = on));
+        saveChecks();
+        updateSummary();
+      };
+      const condition = h('select', { 'aria-label': 'Condition' }, h('option', { value: 'X' }, 'Any condition'), h('option', { value: 'N' }, 'New'), h('option', { value: 'U' }, 'Used'));
+      const note = h('p', { class: 'muted', 'aria-live': 'polite' });
+      const xml = () => toBrickLinkXml(selected(), { condition: condition.value as 'N' | 'U' | 'X' });
+      updateSummary();
+      replace(
+        body,
+        summary,
+        h(
+          'div',
+          { class: 'actions' },
+          h('button', { onclick: () => setAll(true) }, 'Check all'),
+          h('button', { onclick: () => setAll(false) }, 'Uncheck all'),
+          condition,
+        ),
+        h(
+          'div',
+          { class: 'actions' },
+          h('button', { class: 'primary', onclick: () => download(`${this.route.slug}-wanted.xml`, xml(), 'application/xml') }, 'BrickLink XML'),
+          h('button', { onclick: async () => (note.textContent = (await copyText(xml())) ? 'XML copied: paste it at bricklink.com/v2/wanted/upload.page' : 'Copy failed; use the download.') }, 'Copy XML'),
+          h('button', { onclick: () => download(`${this.route.slug}-parts.csv`, toCsv(selected()), 'text/csv') }, 'CSV'),
+        ),
+        note,
+        partMap ? null : h('p', { class: 'muted' }, 'data/part-map.json is not built yet: BrickLink IDs fall back to LDraw IDs and colours to a built-in table. Check flagged rows before ordering.'),
+        h('table', { class: 'parts' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Qty'), h('th', null, ''), h('th', null, 'Part'))), tbody),
+      );
+    });
+  }
+
+  private toggleHighlight(r: PartRow) {
+    this.highlight = this.highlight?.has(r.key) ? null : new Set([r.key]);
+    this.picked = null;
+    if (this.route.file) {
+      this.go({ file: undefined });
+      return;
+    }
+    this.render();
+    this.panel.querySelectorAll('tr.hl').forEach((x) => x.classList.remove('hl'));
+    if (this.highlight) [...this.panel.querySelectorAll('tbody tr')].find((tr) => tr.textContent?.includes(r.name) && tr.innerHTML.includes(r.colourName))?.classList.add('hl');
+  }
+
+  // ---- Check tab ----------------------------------------------------------
+
+  private async panelCheck(p: HTMLElement) {
+    p.append(h('p', { class: 'muted' }, 'Loading check.json…'));
+    if (!this.check) this.check = this.source.check(this.route.slug).then((j) => (j == null ? null : readCheck(j)));
+    let c: CheckSummary | null;
+    try {
+      c = await this.check;
+    } catch (err) {
+      this.check = null;
+      if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
+      return;
+    }
+    if (this.route.tab !== 'check') return;
+    if (!c) {
+      p.replaceChildren(h('p', null, 'No check.json next to this model yet. The builds-repo Action writes it after `brick check`.'));
+      return;
+    }
+    const icon = { pass: '✓', fail: '✗', warn: '!', skip: '–', unknown: '?' };
+    p.replaceChildren(
+      h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL', c.commit ? h('small', null, ` · ${c.commit.slice(0, 7)}`) : null, c.date ? h('small', null, ` · ${c.date}`) : null),
+      h(
+        'ul',
+        { class: 'levels' },
+        c.levels.map((l) =>
+          h(
+            'li',
+            { class: `level status-${l.status}` },
+            h('div', { class: 'level-head' }, h('span', { class: 'icon' }, icon[l.status]), h('strong', null, `${l.id} ${l.label}`), h('span', { class: 'gate' }, l.gate), h('span', { class: 'st' }, l.status)),
+            l.items.length ? h('ul', { class: 'items' }, l.items.map((i) => h('li', { class: `sev-${i.severity}` }, i.message, i.where ? h('small', null, ` (${i.where})`) : null))) : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---- Diff tab -----------------------------------------------------------
+
+  private commits: Promise<CommitInfo[]> | null = null;
+  private diffSel: { old: string; new: string } | null = null;
+  private diffPanel: HTMLElement | null = null;
+
+  private async panelDiff(p: HTMLElement) {
+    p.append(h('p', { class: 'muted' }, 'Loading history…'));
+    if (!this.commits) this.commits = this.source.commits(this.route.slug);
+    let commits: CommitInfo[];
+    try {
+      commits = await this.commits;
+    } catch (err) {
+      this.commits = null;
+      if (this.route.tab === 'diff') p.replaceChildren(errorBox(err, this.errorActions(err)));
+      return;
+    }
+    if (this.route.tab !== 'diff') return;
+    if (commits.length < 2) {
+      p.replaceChildren(h('p', null, 'This model has only one version so far, so there is nothing to compare.'));
+      return;
+    }
+    const label = (c: CommitInfo) => `${c.sha.length === 40 ? c.sha.slice(0, 7) + ' ' : ''}${c.message.split('\n')[0].slice(0, 70)}${c.bot ? ' (generated)' : ''}${c.date ? ` · ${c.date.slice(0, 10)}` : ''}`;
+    const sel = this.diffSel ?? { new: commits[0].sha, old: (commits.slice(1).find((c) => !c.bot) ?? commits[1]).sha };
+    const mk = (value: string) => h('select', null, commits.map((c) => h('option', { value: c.sha, selected: c.sha === value }, label(c))));
+    const oldSel = mk(sel.old);
+    const newSel = mk(sel.new);
+    this.diffPanel = h('div', { class: 'diff-result' });
+    const run = () => {
+      this.diffSel = { old: oldSel.value, new: newSel.value };
+      void this.runDiff(this.diffSel.old, this.diffSel.new);
+    };
+    p.replaceChildren(
+      h('label', null, 'Old', oldSel),
+      h('label', null, 'New', newSel),
+      h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: run }, 'Compare'), h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
+      this.diffPanel,
+    );
+    if (this.diffScene && this.diffResultEl) this.diffPanel.append(this.diffResultEl);
+    else run();
+  }
+
+  private diffResultEl: HTMLElement | null = null;
+  private diffShowSame = true;
+
+  private async runDiff(oldRef: string, newRef: string) {
+    const out = this.diffPanel!;
+    out.replaceChildren(h('p', { class: 'muted' }, 'Comparing…'));
+    try {
+      const [a, b] = await Promise.all([this.source.at(this.route.slug, oldRef), this.source.at(this.route.slug, newRef)]);
+      const textA = a.model ?? a.packed;
+      const textB = b.model ?? b.packed;
+      if (textA == null || textB == null) throw new Error(`model.mpd is missing at ${textA == null ? oldRef.slice(0, 7) : newRef.slice(0, 7)}.`);
+      const packedDocs = [b.packed, a.packed].filter((x): x is string => x != null).map((t) => parseLDraw(t));
+      const docA = parseLDraw(textA, 'model.mpd');
+      const latest = this.model ? [this.model.doc] : [];
+      const la = await loadModel(textA, 'model.mpd', { fallback: [...packedDocs, ...latest] });
+      const lb = await loadModel(textB, 'model.mpd', { fallback: [...packedDocs, docA, ...latest] });
+      const d = diffParts(la.flatten(), lb.flatten());
+
+      const items: { p: PartInstance; kind: DiffKind; old: boolean }[] = [];
+      for (const e of d.entries) {
+        if (e.b) items.push({ p: e.b, kind: e.kind, old: false });
+        if (e.kind === 'removed' || e.kind === 'moved') items.push({ p: e.a!, kind: e.kind, old: true });
+      }
+      const parts = items.map((it, i) => ({ ...it.p, id: i }));
+      const kindOf = items.map((it) => it);
+      this.diffScene?.dispose();
+      this.diffScene = new ModelScene(lb, parts);
+      const applyStates = () =>
+        this.diffScene!.apply((p) => {
+          const it = kindOf[p.id];
+          if (it.kind === 'same') return this.diffShowSame ? { visible: true, fade: 0.75 } : { visible: false };
+          if (it.old) return { visible: true, ghost: true, tint: DIFF_COLOURS[it.kind] };
+          return { visible: true, tint: DIFF_COLOURS[it.kind] };
+        });
+      applyStates();
+      if (this.route.tab === 'diff') {
+        this.current = this.diffScene;
+        this.view?.setModel(this.diffScene, true);
+      }
+
+      // change list grouped by kind, part and colour
+      const groups = new Map<string, { kind: DiffKind; part: string; color: number; qty: number; dist: number }>();
+      for (const e of d.entries) {
+        if (e.kind === 'same') continue;
+        const p = (e.b ?? e.a)!;
+        const k = `${e.kind}|${p.part}|${p.color}`;
+        const g = groups.get(k) ?? { kind: e.kind, part: p.part, color: p.color, qty: 0, dist: 0 };
+        g.qty++;
+        g.dist = Math.max(g.dist, e.distance ?? 0);
+        groups.set(k, g);
+      }
+      const showSame = h('input', {
+        type: 'checkbox',
+        checked: this.diffShowSame,
+        onchange: () => {
+          this.diffShowSame = showSame.checked;
+          applyStates();
+          this.view?.requestRender();
+        },
+      });
+      const legend = h(
+        'ul',
+        { class: 'legend' },
+        (['added', 'removed', 'moved', 'recoloured', 'same'] as DiffKind[]).map((k) => h('li', null, swatch('#' + DIFF_COLOURS[k].toString(16).padStart(6, '0')), ` ${d.counts[k]} ${DIFF_LABELS[k]}`)),
+      );
+      const changes = [...groups.values()].sort((x, y) => x.kind.localeCompare(y.kind) || x.part.localeCompare(y.part));
+      this.diffResultEl = h(
+        'div',
+        null,
+        legend,
+        h('label', { class: 'inline' }, showSame, ' Show unchanged parts (faded)'),
+        changes.length
+          ? h(
+              'ul',
+              { class: 'changes' },
+              changes.map((g) => {
+                const c = lb.colours.get(g.color);
+                return h(
+                  'li',
+                  null,
+                  h('span', { class: `kind kind-${g.kind}` }, DIFF_LABELS[g.kind]),
+                  h('span', { class: 'qty' }, `${g.qty}×`),
+                  swatch(c.value, c.name),
+                  h('span', { class: 'pname' }, (lb.resolver.get(g.part) ? lb : la).partName(g.part), h('small', null, ` ${g.part.replace(/\.dat$/, '')} · ${c.name}${g.kind === 'moved' ? ` · up to ${(g.dist * 0.4).toFixed(1)} mm` : ''}`)),
+                );
+              }),
+            )
+          : h('p', null, 'No part-level changes between these versions.'),
+        h('p', { class: 'hint' }, 'Moved parts: solid at the new place, see-through at the old place. Removed parts are see-through red.'),
+      );
+      out.replaceChildren(this.diffResultEl);
+    } catch (err) {
+      out.replaceChildren(errorBox(err, this.errorActions(err)));
+    }
+  }
+
+  dispose() {
+    this.disposed = true;
+    document.removeEventListener('keydown', this.keyHandler);
+    for (const s of this.scenes.values()) s.dispose();
+    this.diffScene?.dispose();
+    this.view?.setModel(null);
+    this.view?.dispose();
+  }
+}
