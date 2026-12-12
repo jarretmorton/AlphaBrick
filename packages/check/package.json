@@ -1,0 +1,13 @@
+{
+  "name": "@alphabrick/check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@alphabrick/core": "0.1.0",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

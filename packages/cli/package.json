@@ -1,0 +1,12 @@
+{
+  "name": "@alphabrick/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": { "brick": "./src/brick.ts" },
+  "dependencies": {
+    "@alphabrick/core": "0.1.0",
+    "@alphabrick/check": "0.1.0"
+  }
+}

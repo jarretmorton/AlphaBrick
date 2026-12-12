@@ -1,0 +1,35 @@
+{
+  "name": "alphabrick",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal brick-compatible CAD toolkit: LDraw parser, build checker, CLI and viewer",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "brick": "node packages/cli/src/brick.ts",
+    "build:cli": "node scripts/bundle-cli.ts",
+    "fetch:ldraw": "node scripts/fetch-ldraw.ts",
+    "fetch:shadow": "node scripts/fetch-shadow.ts",
+    "fetch:rebrickable": "node scripts/fetch-rebrickable.ts",
+    "fetch:omr": "node scripts/fetch-omr.ts",
+    "build:part-map": "node scripts/build-part-map.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "@types/yauzl": "^3.4.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yauzl": "^3.4.0"
+  }
+}
