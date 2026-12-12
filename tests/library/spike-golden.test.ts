@@ -56,7 +56,7 @@ describe.skipIf(!haveLibrary || !haveShadow || !golden.length)('SPIKE golden con
         return [...new Set(r.file.refs.map((x) => x.file))].filter((f) => !f.includes('/')).flatMap((f) => [`${'  '.repeat(depth)}${f}`, ...tree(f, depth + 1)]);
       };
       expect(unmatched, `subfiles of ${g.part}:\n${tree(g.part).join('\n')}`).toEqual([]);
-      expect(left.map((h) => `${h.gender} at ${h.origin.join(' ')} (${h.source})`)).toEqual([]);
+      expect(left.map((h) => `${h.gender} at ${h.origin.join(' ')} (${h.source})`), `subfiles of ${g.part}:\n${tree(g.part).join('\n')}`).toEqual([]);
     });
   }
 });
