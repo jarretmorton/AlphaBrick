@@ -30,7 +30,11 @@ export interface LoadedModel {
   flatten(root?: string): PartInstance[];
   /** Human name of a part ("Brick 2 x 4"), from its file's description. */
   partName(part: string): string;
+  /** The part a "~Moved to …" alias file points at (itself if not an alias). */
+  canonical(part: string): string;
 }
+
+const MOVED_RE = /^~?Moved to\s+(\S+)/i;
 
 /**
  * Serves files from other parsed documents (e.g. packed.mpd at another
@@ -67,6 +71,17 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
     stepCount: f.stepCount,
     isMain: f.name === doc.main,
   }));
+  const canonical = (part: string): string => {
+    let p = normalizeName(part);
+    for (let i = 0; i < 4; i++) {
+      const m = MOVED_RE.exec(resolver.get(p)?.file.description ?? '');
+      if (!m) break;
+      const next = normalizeName(m[1].endsWith('.dat') ? m[1] : `${m[1]}.dat`);
+      if (!resolver.get(next)) break;
+      p = next;
+    }
+    return p;
+  };
   return {
     doc,
     resolver,
@@ -80,10 +95,11 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
       return hit;
     },
     partName(part: string) {
-      const r = resolver.get(part);
-      const d = r?.file.description?.trim();
-      return d ? d.replace(/^~/, '') : part.replace(/\.dat$/i, '');
+      const target = canonical(part);
+      const d = resolver.get(target)?.file.description?.trim();
+      return d ? d.replace(/^[~_=|]+/, '') : target.replace(/\.dat$/i, '');
     },
+    canonical,
   };
 }
 

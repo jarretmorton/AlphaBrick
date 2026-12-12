@@ -90,7 +90,8 @@ export class View3D {
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
     const fitH = r / Math.sin(fov / 2);
     const fitW = r / Math.sin(Math.atan(Math.tan(fov / 2) * this.camera.aspect));
-    const d = Math.max(fitH, fitW) * 1.05;
+    // the bounding sphere overestimates a box-shaped model: pull in a little
+    const d = Math.max(fitH, fitW) * 0.85;
     const dir = keepDirection
       ? this.camera.position.clone().sub(this.controls.target).normalize()
       : new THREE.Vector3(1, 0.8, 1.3).normalize();

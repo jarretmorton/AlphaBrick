@@ -34,6 +34,17 @@ describe('loadModel', async () => {
     expect(m.colours.get(71).bricklink).toBe(86);
     expect(m.colours.get(47).alpha).toBe(128);
   });
+  it('follows "~Moved to" aliases for names and the parts list', async () => {
+    const mv = await loadModel(
+      '0 FILE a.ldr\n1 0 0 0 0 1 0 0 0 1 0 0 0 1 old.dat\n1 0 0 -8 0 1 0 0 0 1 0 0 0 1 new.dat\n0 NOFILE\n' +
+        '0 FILE old.dat\n0 ~Moved to new\n0 !LDRAW_ORG Part UPDATE 2020-01\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 new.dat\n0 NOFILE\n' +
+        '0 FILE new.dat\n0 Technic Bush 1/2 Smooth\n0 !LDRAW_ORG Part\n0 NOFILE\n',
+    );
+    expect(mv.canonical('old.dat')).toBe('new.dat');
+    expect(mv.partName('old.dat')).toBe('Technic Bush 1/2 Smooth');
+    const rows = buildPartRows(mv.flatten(), { colours: mv.colours, partName: mv.partName, canonical: mv.canonical });
+    expect(rows.map((r) => [r.ldrawId, r.qty])).toEqual([['new', 2]]);
+  });
   it('reports parts missing from the packed file', async () => {
     const bad = await loadModel('0 FILE a.ldr\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 nope.dat\n');
     expect([...bad.missing.keys()]).toEqual(['nope.dat']);

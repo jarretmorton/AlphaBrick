@@ -235,7 +235,8 @@ export class ModelPage {
     }
     if (this.highlight) {
       const hl = this.highlight;
-      return (p) => ({ visible: true, fade: hl.has(`${p.part}|${p.color}`) ? 0 : 0.8 });
+      const m = this.model!;
+      return (p) => ({ visible: true, fade: hl.has(`${m.canonical(p.part)}|${p.color}`) ? 0 : 0.8 });
     }
     if (this.picked) {
       const id = this.picked.id;
@@ -339,7 +340,7 @@ export class ModelPage {
         ? h(
             'p',
             { class: 'muted timing' },
-            `Opened in ${fmtMs(t.total)}: fetch ${fmtMs(t.fetch!)} (${(t.bytes! / 1024).toFixed(0)} KB) · parse ${fmtMs(t.parse!)} · meshes ${fmtMs(t.meshes!)} · first frame ${fmtMs(t.firstFrame!)}; ${t.distinctParts} distinct parts, ${(t.triangles! / 1000).toFixed(0)}k triangles.`,
+            `Opened in ${fmtMs(t.total)}: fetch ${fmtMs(t.fetch!)} (${(t.bytes! / 1024).toFixed(0)} KB) · parse ${fmtMs(t.parse!)} · meshes ${fmtMs(t.meshes!)} · first frame ${fmtMs(t.firstFrame!)}; ${t.distinctParts} part files, ${(t.triangles! / 1000).toFixed(0)}k triangles.`,
           )
         : null,
       h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
@@ -417,7 +418,7 @@ export class ModelPage {
     p.append(body);
     void loadPartMap().then((partMap) => {
       if (this.route.tab !== 'parts') return;
-      const rows = buildPartRows(m.flatten(m.doc.main), { colours: m.colours, partName: m.partName, partMap });
+      const rows = buildPartRows(m.flatten(m.doc.main), { colours: m.colours, partName: (x) => m.partName(x), canonical: (x) => m.canonical(x), partMap });
       let unchecked = new Set<string>();
       try {
         unchecked = new Set(JSON.parse(localStorage.getItem(this.uncheckedKey()) ?? '[]') as string[]);

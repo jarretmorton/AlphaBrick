@@ -39,10 +39,13 @@ export function ldrawId(part: string): string {
 
 export function buildPartRows(
   parts: PartInstance[],
-  opts: { colours: ColourTable; partName: (p: string) => string; partMap?: PartMap | null },
+  opts: { colours: ColourTable; partName: (p: string) => string; partMap?: PartMap | null; canonical?: (p: string) => string },
 ): PartRow[] {
   const map = opts.partMap ?? {};
-  return partCounts(parts).map(({ part, color, count }) => {
+  const canon = opts.canonical;
+  // "~Moved to" aliases are counted under the part they moved to
+  const counted = canon ? parts.map((p) => ({ ...p, part: canon(p.part) })) : parts;
+  return partCounts(counted).map(({ part, color, count }) => {
     const id = ldrawId(part);
     const pm = map.parts?.[id];
     const cm = map.colors?.[String(color)];
