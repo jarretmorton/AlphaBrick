@@ -1,0 +1,350 @@
+/**
+ * Connection points from LDCad Shadow-library metas (CC BY-SA 4.0 data,
+ * https://www.melkert.net/LDCad/tech/meta). Supported: SNAP_CYL, SNAP_CLP,
+ * SNAP_FGR, SNAP_GEN, SNAP_INCL, SNAP_CLEAR, with pos/ori/grid/center/scale.
+ *
+ * A cylinder snap runs from its position along the local -Y axis (LDraw "up"),
+ * or is centred on the position when center=true.
+ */
+import { applyDir, apply, len, normalize, type Mat, type Vec3 } from './math.ts';
+import { normalizeName, parseLDraw, type LDrawFile } from './parse.ts';
+import type { FileSource, Resolver } from './resolver.ts';
+import { libraryCandidates } from './resolver.ts';
+
+export type SnapKind = 'cyl' | 'clp' | 'fgr' | 'gen';
+export type Shape = 'R' | 'A' | 'S' | 'L';
+
+export interface Section {
+  shape: Shape;
+  radius: number;
+  length: number;
+}
+
+export interface Snap {
+  kind: SnapKind;
+  id?: string;
+  group?: string;
+  gender: 'M' | 'F';
+  /** Start (or centre, see t0) of the axis. */
+  origin: Vec3;
+  /** Unit axis direction along which sections extend. */
+  axis: Vec3;
+  /** Offset along the axis where the first section starts (negative when centred). */
+  t0: number;
+  secs: Section[];
+  caps: string;
+  /** Shadow file the snap was defined in (for reports). */
+  source: string;
+  /** LDCad scale mode when the defining file is referenced scaled: none, YOnly, ROnly, YandR. */
+  scale?: string;
+}
+
+export interface SnapMeta {
+  type: 'SNAP_CYL' | 'SNAP_CLP' | 'SNAP_FGR' | 'SNAP_GEN' | 'SNAP_INCL' | 'SNAP_CLEAR';
+  params: Record<string, string>;
+}
+
+/** Parse `!LDCAD SNAP_xxx [k=v] [k=v]` lines. Returns null for other lines. */
+export function parseSnapMeta(text: string): SnapMeta | null {
+  const m = /^!LDCAD\s+(SNAP_CYL|SNAP_CLP|SNAP_FGR|SNAP_GEN|SNAP_INCL|SNAP_CLEAR)\b(.*)$/.exec(text.trim());
+  if (!m) return null;
+  const params: Record<string, string> = {};
+  const re = /\[\s*([A-Za-z_]+)\s*=\s*([^\]]*)\]/g;
+  let p: RegExpExecArray | null;
+  while ((p = re.exec(m[2]))) params[p[1].toLowerCase()] = p[2].trim();
+  return { type: m[1] as SnapMeta['type'], params };
+}
+
+function nums(s: string | undefined): number[] {
+  return s ? s.trim().split(/\s+/).map(Number) : [];
+}
+
+/** 3x3 ori + pos as an LDraw affine. */
+function metaMatrix(params: Record<string, string>): Mat {
+  const pos = nums(params.pos);
+  const ori = nums(params.ori);
+  const r = Float64Array.of(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1);
+  if (pos.length === 3) r.set(pos, 0);
+  if (ori.length === 9) r.set(ori, 3);
+  return r;
+}
+
+/** Expand grid=[C] nx [C] nz sx sz into offsets in the snap's local X/Z plane. */
+export function gridOffsets(spec: string | undefined): Vec3[] {
+  if (!spec) return [[0, 0, 0]];
+  const t = spec.trim().split(/\s+/);
+  let i = 0;
+  const axis = () => {
+    let centred = false;
+    if (t[i]?.toUpperCase() === 'C') {
+      centred = true;
+      i++;
+    }
+    return { centred, n: Number(t[i++]) };
+  };
+  const x = axis();
+  const z = axis();
+  const sx = Number(t[i++]);
+  const sz = Number(t[i++]);
+  if (![x.n, z.n, sx, sz].every(Number.isFinite)) return [[0, 0, 0]];
+  const out: Vec3[] = [];
+  for (let a = 0; a < x.n; a++)
+    for (let b = 0; b < z.n; b++)
+      out.push([(x.centred ? a - (x.n - 1) / 2 : a) * sx, 0, (z.centred ? b - (z.n - 1) / 2 : b) * sz]);
+  return out;
+}
+
+function parseSecs(s: string | undefined): Section[] {
+  const t = (s ?? '').trim().split(/\s+/).filter(Boolean);
+  const out: Section[] = [];
+  for (let i = 0; i + 2 < t.length; i += 3) {
+    const raw = t[i].toUpperCase();
+    const shape: Shape = raw === 'A' ? 'A' : raw === 'S' ? 'S' : raw.includes('L') ? 'L' : 'R';
+    out.push({ shape, radius: Number(t[i + 1]), length: Number(t[i + 2]) });
+  }
+  return out;
+}
+
+const truthy = (v: string | undefined) => v != null && /^(true|yes|1)$/i.test(v);
+
+/** Snaps defined directly by one meta (grid expanded), in the meta's file coordinates. */
+export function snapsFromMeta(meta: SnapMeta, source: string): Snap[] {
+  const p = meta.params;
+  const base = metaMatrix(p);
+  const out: Snap[] = [];
+  for (const off of gridOffsets(p.grid)) {
+    const m = Float64Array.from(base);
+    const o = apply(base, off[0], off[1], off[2]);
+    m[0] = o[0];
+    m[1] = o[1];
+    m[2] = o[2];
+    const axis = normalize(applyDir(m, 0, -1, 0));
+    const origin: Vec3 = [m[0], m[1], m[2]];
+    let snap: Snap | null = null;
+    if (meta.type === 'SNAP_CYL') {
+      const secs = parseSecs(p.secs);
+      const total = secs.reduce((s, x) => s + x.length, 0);
+      snap = {
+        kind: 'cyl',
+        gender: (p.gender ?? 'M').toUpperCase().startsWith('F') ? 'F' : 'M',
+        origin,
+        axis,
+        t0: truthy(p.center) ? -total / 2 : 0,
+        secs,
+        caps: p.caps ?? 'one',
+        source,
+      };
+    } else if (meta.type === 'SNAP_CLP') {
+      const radius = Number(p.radius ?? 4);
+      const length = Number(p.length ?? 8);
+      snap = {
+        kind: 'clp',
+        gender: 'F',
+        origin,
+        axis,
+        t0: truthy(p.center) ? -length / 2 : 0,
+        secs: [{ shape: 'R', radius, length }],
+        caps: 'none',
+        source,
+      };
+    } else if (meta.type === 'SNAP_FGR') {
+      const seq = nums(p.seq);
+      const total = seq.reduce((s, x) => s + x, 0);
+      snap = {
+        kind: 'fgr',
+        gender: (p.genderofs ?? 'M').toUpperCase().startsWith('F') ? 'F' : 'M',
+        origin,
+        axis,
+        t0: truthy(p.center) ? -total / 2 : 0,
+        secs: [{ shape: 'R', radius: Number(p.radius ?? 4), length: total }],
+        caps: 'none',
+        source,
+      };
+    } else if (meta.type === 'SNAP_GEN') {
+      snap = {
+        kind: 'gen',
+        gender: (p.gender ?? 'M').toUpperCase().startsWith('F') ? 'F' : 'M',
+        origin,
+        axis,
+        t0: 0,
+        secs: [],
+        caps: 'none',
+        source,
+      };
+    }
+    if (snap) {
+      if (p.id) snap.id = p.id;
+      if (p.group) snap.group = p.group;
+      out.push(snap);
+    }
+  }
+  return out;
+}
+
+/** Apply an affine transform to a snap. Scaling follows the snap's scale mode. */
+export function transformSnap(s: Snap, m: Mat, scaleMode = 'none'): Snap {
+  const ax = applyDir(m, s.axis[0], s.axis[1], s.axis[2]);
+  const ys = len(ax);
+  // radial scale: transform a vector perpendicular to the axis
+  const perp: Vec3 = Math.abs(s.axis[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+  const d = perp[0] * s.axis[0] + perp[1] * s.axis[1] + perp[2] * s.axis[2];
+  const pv: Vec3 = [perp[0] - d * s.axis[0], perp[1] - d * s.axis[1], perp[2] - d * s.axis[2]];
+  const pl = len(pv);
+  const rs = pl > 0 ? len(applyDir(m, pv[0] / pl, pv[1] / pl, pv[2] / pl)) : 1;
+  const mode = scaleMode.toLowerCase();
+  const sy = mode === 'yonly' || mode === 'yandr' ? ys : 1;
+  const sr = mode === 'ronly' || mode === 'yandr' ? rs : 1;
+  // keep the axis centre fixed when the length is not scaled
+  const centreLocal = s.t0 + s.secs.reduce((a, x) => a + x.length, 0) / 2;
+  const centreWorld = apply(m, ...addScaled(s.origin, s.axis, centreLocal));
+  const axis = normalize(ax);
+  const secs = s.secs.map((x) => ({ shape: x.shape, radius: x.radius * sr, length: x.length * sy }));
+  const total = secs.reduce((a, x) => a + x.length, 0);
+  const t0 = s.t0 * sy;
+  const centreNew = t0 + total / 2;
+  const origin: Vec3 = [
+    centreWorld[0] - axis[0] * centreNew,
+    centreWorld[1] - axis[1] * centreNew,
+    centreWorld[2] - axis[2] * centreNew,
+  ];
+  return { ...s, origin, axis, t0, secs };
+}
+
+function addScaled(a: Vec3, d: Vec3, t: number): [number, number, number] {
+  return [a[0] + d[0] * t, a[1] + d[1] * t, a[2] + d[2] * t];
+}
+
+/** Shadow-library lookup: same file names as the LDraw library. */
+export class ShadowLibrary {
+  private source: FileSource | null;
+  private metas = new Map<string, SnapMeta[]>();
+  constructor(source: FileSource | null) {
+    this.source = source;
+  }
+
+  /** Inline shadow content (e.g. connections/spike files) keyed by part name. */
+  addInline(name: string, text: string) {
+    this.metas.set(normalizeName(name), extractMetas(parseLDraw(text, name).files.values().next().value));
+  }
+
+  async load(name: string): Promise<SnapMeta[]> {
+    const n = normalizeName(name);
+    const hit = this.metas.get(n);
+    if (hit) return hit;
+    let text: string | null = null;
+    if (this.source) {
+      for (const p of libraryCandidates(n)) {
+        text = await this.source.read(p);
+        if (text != null) break;
+      }
+    }
+    const list = text ? extractMetas(parseLDraw(text, n).files.values().next().value) : [];
+    this.metas.set(n, list);
+    return list;
+  }
+
+  get(name: string): SnapMeta[] | undefined {
+    return this.metas.get(normalizeName(name));
+  }
+}
+
+function extractMetas(f: LDrawFile | undefined): SnapMeta[] {
+  if (!f) return [];
+  const out: SnapMeta[] = [];
+  for (const l of f.lines) if (l.kind === 0) {
+    const m = parseSnapMeta(l.text);
+    if (m) out.push(m);
+  }
+  return out;
+}
+
+/** Snap metas written inside LDraw files themselves (custom parts, connections/spike). */
+function inlineMetas(f: LDrawFile): SnapMeta[] {
+  return extractMetas(f);
+}
+
+/**
+ * Connection set of a part in its own coordinates: inherited from subfiles,
+ * then modified by the part's shadow metas (SNAP_CLEAR, SNAP_INCL, SNAP_*).
+ */
+export class ConnectionModel {
+  private cache = new Map<string, Snap[]>();
+  readonly resolver: Resolver;
+  readonly shadow: ShadowLibrary;
+  constructor(resolver: Resolver, shadow: ShadowLibrary) {
+    this.resolver = resolver;
+    this.shadow = shadow;
+  }
+
+  /** Preload shadow files for a part and every file it references. */
+  async preload(name: string): Promise<void> {
+    const seen = new Set<string>();
+    const queue = [normalizeName(name)];
+    while (queue.length) {
+      const batch = queue.splice(0, 32).filter((n) => !seen.has(n) && (seen.add(n), true));
+      const metas = await Promise.all(batch.map((n) => this.shadow.load(n)));
+      batch.forEach((n, i) => {
+        const f = this.resolver.get(n)?.file;
+        if (f) for (const r of f.refs) queue.push(r.file);
+        for (const m of metas[i]) if (m.type === 'SNAP_INCL' && m.params.ref) queue.push(normalizeName(m.params.ref));
+      });
+    }
+  }
+
+  /** Snaps of a part (call preload first). */
+  snaps(name: string, depth = 0): Snap[] {
+    const n = normalizeName(name);
+    const hit = this.cache.get(n);
+    if (hit) return hit;
+    if (depth > 32) return [];
+    let acc: Snap[] = [];
+    const f = this.resolver.get(n)?.file;
+    if (f) {
+      for (const r of f.refs) {
+        for (const s of this.snaps(r.file, depth + 1)) acc.push(transformSnap(s, r.matrix, scaleOf(s)));
+      }
+    }
+    const metas = [...(f ? inlineMetas(f) : []), ...(this.shadow.get(n) ?? [])];
+    for (const meta of metas) {
+      if (meta.type === 'SNAP_CLEAR') {
+        const id = meta.params.id;
+        acc = id ? acc.filter((s) => s.id !== id) : [];
+      } else if (meta.type === 'SNAP_INCL') {
+        const ref = meta.params.ref;
+        if (!ref) continue;
+        const inc = this.snaps(ref, depth + 1);
+        const base = metaMatrix(meta.params);
+        for (const off of gridOffsets(meta.params.grid)) {
+          const o = apply(base, off[0], off[1], off[2]);
+          const m = Float64Array.from(base);
+          m[0] = o[0];
+          m[1] = o[1];
+          m[2] = o[2];
+          for (const s of inc) acc.push(transformSnap(s, m, scaleOf(s)));
+        }
+      } else {
+        for (const s of snapsFromMeta(meta, n)) {
+          if (meta.params.scale) s.scale = meta.params.scale;
+          acc.push(s);
+        }
+      }
+    }
+    this.cache.set(n, acc);
+    return acc;
+  }
+
+  /** True if the part or anything it includes carries any snap metas. */
+  hasData(name: string): boolean {
+    return this.snaps(name).length > 0;
+  }
+}
+
+function scaleOf(s: Snap): string {
+  return s.scale ?? 'none';
+}
+
+/** World-space snaps for a placed part. */
+export function placeSnaps(snaps: Snap[], m: Mat): Snap[] {
+  return snaps.map((s) => transformSnap(s, m, 'none'));
+}
+

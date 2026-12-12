@@ -1,0 +1,40 @@
+0 FILE main.ldr
+0 Two bricks and a submodel
+0 Name: main.ldr
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Model
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+0 STEP
+1 1 0 -24 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+0 STEP
+1 16 0 -48 0 1 0 0 0 1 0 0 0 1 sub.ldr
+0 STEP
+0 NOFILE
+0 FILE sub.ldr
+0 Sub assembly
+0 Name: sub.ldr
+0 !LDRAW_ORG Model
+1 14 0 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+0 NOFILE
+0 FILE parts/testbrick.dat
+0 Test Brick 1 x 1 (cube 20 x 24 x 20)
+0 Name: testbrick.dat
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Unofficial_Part
+0 BFC CERTIFY CCW
+1 16 0 12 0 10 0 0 0 12 0 0 0 10 box.dat
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 20] [pos=0 24 0]
+0 NOFILE
+0 FILE p/box.dat
+0 Box (unit cube -1..1)
+0 Name: box.dat
+0 !LDRAW_ORG Primitive
+0 BFC CERTIFY CCW
+4 16 1 1 1 1 1 -1 -1 1 -1 -1 1 1
+4 16 -1 -1 -1 1 -1 -1 1 -1 1 -1 -1 1
+4 16 1 1 1 1 -1 1 1 -1 -1 1 1 -1
+4 16 -1 -1 -1 -1 -1 1 -1 1 1 -1 1 -1
+4 16 -1 1 1 -1 -1 1 1 -1 1 1 1 1
+4 16 1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1
+0 NOFILE
