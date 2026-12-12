@@ -1,0 +1,5 @@
+0 AlphaBrick shadow supplement for "Slope Brick 45  4 x  2 Double Inverted with Open Centre"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // A stud fits inside the centre anti-stud tube (e.g. a 2 x 2 dish's hollow stud, OMR 1621-1).
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 24 0]

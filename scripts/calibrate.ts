@@ -31,10 +31,12 @@ for (const s of omrSets()) {
   }
   for (const inset of insets) {
     const doc = parseLDraw(readFileSync(path, 'utf8'), s.file);
-    const resolver = new Resolver(defaultLibrarySources(), doc);
+    // resolve parts from the current library: packed files embed old part versions
+    const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !process.argv.includes('--packed-parts') });
     const shadow = new ShadowLibrary(defaultShadowSource());
     const colours = new Set<number>([...libColours.keys(), ...doc.colours.keys()]);
-    const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colours, label: s.file });
+    const clearance = process.argv.includes('--clearance') ? [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4] : undefined;
+    const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colours, label: s.file, clearance });
     const byCode: Record<string, number> = {};
     for (const l of Object.values(r.levels)) for (const i of l.issues) byCode[`${i.level}:${i.code}:${i.severity}`] = (byCode[`${i.level}:${i.code}:${i.severity}`] ?? 0) + 1;
     const row = {

@@ -4,7 +4,7 @@
  * stacked faces) do not count.
  */
 import { transformedBounds, type PartInstance } from '@alphabrick/core';
-import { relativeMatrix, type MeshStore } from './meshes.ts';
+import { relativeMatrix, type CollisionMesh, type MeshStore } from './meshes.ts';
 import { ref } from './l1.ts';
 import type { Issue } from './report.ts';
 
@@ -33,6 +33,18 @@ export function overlappingPairs(bounds: Bounds[], margin = 0): [number, number]
   return pairs;
 }
 
+function intersects(ma: CollisionMesh, mb: CollisionMesh, a: PartInstance, b: PartInstance): boolean {
+  // test the smaller mesh against the larger BVH
+  const [big, small, pb, ps] = ma.mesh.triangleCount >= mb.mesh.triangleCount ? [ma, mb, a, b] : [mb, ma, b, a];
+  return big.bvh.intersectsGeometry(small.geometry, relativeMatrix(pb.matrix, ps.matrix));
+}
+
+function compliantHit(store: MeshStore, a: PartInstance, b: PartInstance): boolean {
+  const ma = store.collision(a.part);
+  const mb = store.collision(b.part);
+  return !!ma && !!mb && intersects(ma, mb, a, b);
+}
+
 export interface CollisionResult {
   issues: Issue[];
   pairs: [number, number][];
@@ -42,6 +54,8 @@ export interface CollisionResult {
 export interface L2Options {
   /** Parts never tested for collision (flexible parts, stickers...), by part name. */
   exempt?: (part: string) => boolean;
+  /** Parts with compliant features (clips, sockets) tested with `compliant.inset`. */
+  compliant?: { test: (part: string) => boolean; store: MeshStore };
 }
 
 export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options = {}): CollisionResult {
@@ -60,15 +74,13 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
     const mb = store.collision(b.part);
     if (!ma || !mb) continue;
     tested++;
-    // test the smaller mesh against the larger BVH
-    const [big, small, pb, ps] = ma.mesh.triangleCount >= mb.mesh.triangleCount ? [ma, mb, a, b] : [mb, ma, b, a];
-    if (big.bvh.intersectsGeometry(small.geometry, relativeMatrix(pb.matrix, ps.matrix))) {
+    if (intersects(ma, mb, a, b) && !(opts.compliant && (opts.compliant.test(a.part) || opts.compliant.test(b.part)) && !compliantHit(opts.compliant.store, a, b))) {
       pairs.push([i, j]);
       issues.push({
         level: 'L2',
         severity: 'block',
         code: 'collision',
-        message: `${a.part} (line ${a.line}) intersects ${b.part} (line ${b.line})`,
+        message: `${a.part} ${desc(store, a.part)} (line ${a.line}) intersects ${b.part} ${desc(store, b.part)} (line ${b.line})`,
         parts: [ref(a), ref(b)],
       });
     }
@@ -78,4 +90,23 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
     pairs,
     stats: { candidatePairs: candidates.length, testedPairs: tested, collisions: pairs.length, ms: Math.round(performance.now() - t0) },
   };
+}
+
+/**
+ * Smallest inset (from `steps`) at which a colliding pair no longer
+ * intersects: a measure of how deep the overlap is. Infinity if none clears.
+ */
+export function clearanceInset(stores: MeshStore[], a: PartInstance, b: PartInstance): number {
+  for (const store of stores) {
+    const ma = store.collision(a.part);
+    const mb = store.collision(b.part);
+    if (!ma || !mb) return store.inset;
+    if (!ma.bvh.intersectsGeometry(mb.geometry, relativeMatrix(a.matrix, b.matrix))) return store.inset;
+  }
+  return Infinity;
+}
+
+function desc(store: MeshStore, part: string): string {
+  const d = store.resolver.get(part)?.file.description;
+  return d ? `"${d.replace(/^~/, '').replace(/\s+/g, ' ')}"` : '';
 }

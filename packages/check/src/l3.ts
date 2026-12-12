@@ -125,6 +125,16 @@ export interface L3Result {
   stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; ms: number };
 }
 
+function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
+  const count = new Map<number, number>();
+  for (const i of comp) {
+    if (parts[i].path.length < 2) return false;
+    count.set(parts[i].topLine, (count.get(parts[i].topLine) ?? 0) + 1);
+  }
+  for (const [top, n] of count) if (perTop.get(top) !== n) return false;
+  return true;
+}
+
 export class UnionFind {
   parent: Int32Array;
   constructor(n: number) {
@@ -230,6 +240,7 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
+  opts: { separateModels?: boolean } = {},
 ): L3Result {
   const t0 = performance.now();
   const { edges, noData, snapCount } = connectionGraph(parts, cm, store, tol);
@@ -250,7 +261,21 @@ export function checkL3(
     });
   }
   let floating = 0;
+  const perTop = new Map<number, number>();
+  for (const p of parts) perTop.set(p.topLine, (perTop.get(p.topLine) ?? 0) + 1);
   for (const comp of components.slice(1)) {
+    // A set's main file often places several separate models (vehicle, robot,
+    // minifig). A group made only of whole submodel instances is one of those.
+    if (opts.separateModels && isWholeSubmodels(comp, parts, perTop)) {
+      issues.push({
+        level: 'L3',
+        severity: 'info',
+        code: 'separate-model',
+        model,
+        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)`,
+      });
+      continue;
+    }
     floating += comp.length;
     const names = comp.slice(0, 6).map((i) => `${parts[i].part} (line ${parts[i].line})`).join(', ');
     issues.push({

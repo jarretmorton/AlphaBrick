@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { normalizeName } from './parse.ts';
 import { libraryCandidates, type FileSource, type Origin } from './resolver.ts';
 
@@ -35,6 +36,7 @@ function readText(p: string): string | null {
 /** A directory laid out like the LDraw library (parts/, p/, models/). Case-insensitive. */
 export class DirSource implements FileSource {
   readonly origin: Origin;
+  readonly syncComplete = true;
   readonly root: string;
   constructor(root: string, origin: Origin = 'official') {
     this.root = root;
@@ -60,6 +62,7 @@ function upperDirs(p: string): string {
  */
 export class CustomPartsSource implements FileSource {
   readonly origin: Origin = 'custom';
+  readonly syncComplete = true;
   readonly root: string;
   constructor(root: string) {
     this.root = root;
@@ -154,13 +157,20 @@ export function defaultLibrarySources(opts: LibraryOptions = {}): FileSource[] {
   return sources;
 }
 
-/** Shadow-library source (same parts/ p/ layout). */
-export function defaultShadowSource(opts: { cache?: string } = {}): FileSource | null {
+/** AlphaBrick's own supplements to the Shadow library (data/shadow-extra, CC BY-SA 4.0). */
+export function shadowExtraDir(): string {
+  return process.env.ALPHABRICK_SHADOW_EXTRA || fileURLToPath(new URL('../../../data/shadow-extra/', import.meta.url));
+}
+
+/** Shadow-library sources (same parts/ p/ layout): the library, then AlphaBrick supplements. */
+export function defaultShadowSource(opts: { cache?: string } = {}): FileSource[] {
   const paths = cachePaths(opts.cache);
-  if (existsSync(join(paths.shadow, 'parts'))) return new DirSource(paths.shadow, 'official');
-  if (process.env.ALPHABRICK_SHADOW_URL)
-    return new CachedHttpSource(process.env.ALPHABRICK_SHADOW_URL, 'official', join(paths.http, 'shadow'));
-  return null;
+  const out: FileSource[] = [];
+  if (existsSync(join(paths.shadow, 'parts'))) out.push(new DirSource(paths.shadow, 'official'));
+  else if (process.env.ALPHABRICK_SHADOW_URL)
+    out.push(new CachedHttpSource(process.env.ALPHABRICK_SHADOW_URL, 'official', join(paths.http, 'shadow')));
+  if (existsSync(shadowExtraDir())) out.push(new DirSource(shadowExtraDir(), 'official'));
+  return out;
 }
 
 /** LDConfig.ldr text from the fetched library, if present. */

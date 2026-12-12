@@ -18,6 +18,8 @@ export interface PartInstance {
   line: number;
   /** Step (0-based) of the top-level line this part came from, in the root file. */
   step: number;
+  /** Line in the root file that placed this part or the submodel containing it. */
+  topLine: number;
   origin: Origin | 'missing';
 }
 
@@ -58,9 +60,10 @@ export function flattenModel(
   const rootFile = doc.files.get(normalizeName(root));
   if (!rootFile) return { parts, cycles };
 
-  const walk = (f: LDrawFile, m: Mat, color: number, path: string[], topStep: number | null) => {
+  const walk = (f: LDrawFile, m: Mat, color: number, path: string[], topStep: number | null, top: number | null) => {
     for (const ref of f.refs) {
       const step = topStep ?? ref.step;
+      const topLine = top ?? ref.line;
       if (topStep == null && opts.maxStep != null && ref.step > opts.maxStep) continue;
       const c = effectiveColour(ref, color);
       const wm = mul(m, ref.matrix);
@@ -70,7 +73,7 @@ export function flattenModel(
           cycles.push(sub.name);
           continue;
         }
-        walk(sub, wm, c, [...path, sub.name], step);
+        walk(sub, wm, c, [...path, sub.name], step, topLine);
         continue;
       }
       const r = resolver.get(ref.file);
@@ -83,11 +86,12 @@ export function flattenModel(
         file: f.name,
         line: ref.line,
         step,
+        topLine,
         origin: r ? r.origin : 'missing',
       });
     }
   };
-  walk(rootFile, identity(), 16, [rootFile.name], null);
+  walk(rootFile, identity(), 16, [rootFile.name], null, null);
   return { parts, cycles };
 }
 

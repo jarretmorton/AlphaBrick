@@ -1,4 +1,4 @@
-import { normalizeName, parseLDraw, type LDrawDocument, type LDrawFile } from './parse.ts';
+import { canonicalName, isPartFile, normalizeName, parseLDraw, type LDrawDocument, type LDrawFile } from './parse.ts';
 
 export type Origin = 'inline' | 'official' | 'unofficial' | 'custom';
 
@@ -9,6 +9,8 @@ export interface FileSource {
   read(path: string): Promise<string | null>;
   /** Optional synchronous read, used when available to avoid async overhead. */
   readSync?(path: string): string | null;
+  /** True if readSync returning null means the file does not exist (not just "not cached"). */
+  readonly syncComplete?: boolean;
   /** Paths to try for a reference name. Defaults to parts/, p/, models/. */
   candidates?(name: string): string[];
 }
@@ -34,14 +36,32 @@ function inlineCandidates(name: string): string[] {
  * Resolves reference names in search order: inline (MPD subfiles), then each
  * source in the order given (official, unofficial, custom by convention).
  */
+export interface ResolverOptions {
+  /**
+   * Prefer library copies over parts embedded in the document (packed files
+   * carry old part versions). Submodels always come from the document.
+   */
+  libraryFirst?: boolean;
+}
+
 export class Resolver {
   private cache = new Map<string, Resolved | null>();
   private inline = new Map<string, LDrawFile>();
   readonly sources: FileSource[];
+  readonly libraryFirst: boolean;
 
-  constructor(sources: FileSource[] = [], doc?: LDrawDocument) {
+  constructor(sources: FileSource[] = [], doc?: LDrawDocument, opts: ResolverOptions = {}) {
     this.sources = sources;
+    this.libraryFirst = !!opts.libraryFirst;
     if (doc) this.addDocument(doc);
+  }
+
+  private inlineMatch(n: string): Resolved | null {
+    for (const c of inlineCandidates(n)) {
+      const f = this.inline.get(c);
+      if (f) return { file: f, origin: 'inline', path: c };
+    }
+    return null;
   }
 
   addDocument(doc: LDrawDocument) {
@@ -50,15 +70,12 @@ export class Resolver {
 
   /** Synchronous lookup of something already loaded (or inline). */
   get(name: string): Resolved | null {
-    const n = normalizeName(name);
+    const n = canonicalName(name);
     if (this.cache.has(n)) return this.cache.get(n)!;
-    for (const c of inlineCandidates(n)) {
-      const f = this.inline.get(c);
-      if (f) {
-        const r: Resolved = { file: f, origin: 'inline', path: c };
-        this.cache.set(n, r);
-        return r;
-      }
+    const local = this.inlineMatch(n);
+    if (local && !(this.libraryFirst && isPartFile(local.file))) {
+      this.cache.set(n, local);
+      return local;
     }
     for (const src of this.sources) {
       if (!src.readSync) continue;
@@ -67,25 +84,31 @@ export class Resolver {
         if (text != null) return this.store(n, text, src.origin, path);
       }
     }
+    if (local && this.sources.every((s) => s.syncComplete)) {
+      this.cache.set(n, local);
+      return local;
+    }
     return null;
   }
 
   isLoaded(name: string): boolean {
-    return this.cache.has(normalizeName(name));
+    return this.cache.has(canonicalName(name));
   }
 
   async resolve(name: string): Promise<Resolved | null> {
-    const n = normalizeName(name);
+    const n = canonicalName(name);
     const hit = this.get(n);
     if (hit || this.cache.has(n)) return hit;
     for (const src of this.sources) {
+      if (src.syncComplete) continue; // already tried by get()
       for (const path of src.candidates?.(n) ?? libraryCandidates(n)) {
         const text = await src.read(path);
         if (text != null) return this.store(n, text, src.origin, path);
       }
     }
-    this.cache.set(n, null);
-    return null;
+    const local = this.inlineMatch(n);
+    this.cache.set(n, local);
+    return local;
   }
 
   private store(n: string, text: string, origin: Origin, path: string): Resolved {
@@ -105,7 +128,7 @@ export class Resolver {
   async loadTree(root: string, concurrency = 16): Promise<{ missing: Map<string, string[]> }> {
     const missing = new Map<string, string[]>();
     const seen = new Set<string>();
-    let frontier: { name: string; from: string }[] = [{ name: normalizeName(root), from: '' }];
+    let frontier: { name: string; from: string }[] = [{ name: canonicalName(root), from: '' }];
     while (frontier.length) {
       const next: { name: string; from: string }[] = [];
       const batch = frontier.filter((x) => {
@@ -124,7 +147,7 @@ export class Resolver {
             addMissing(missing, chunk[k].name, chunk[k].from);
             return;
           }
-          for (const ref of r.file.refs) next.push({ name: ref.file, from: chunk[k].name });
+          for (const ref of r.file.refs) next.push({ name: canonicalName(ref.file), from: chunk[k].name });
         });
       }
       frontier = next;
@@ -142,6 +165,7 @@ function addMissing(m: Map<string, string[]>, name: string, from: string) {
 /** In-memory source, handy for tests and the browser. */
 export class MemorySource implements FileSource {
   readonly origin: Origin;
+  readonly syncComplete = true;
   private files: Map<string, string>;
   constructor(files: Record<string, string> | Map<string, string>, origin: Origin = 'official') {
     this.origin = origin;

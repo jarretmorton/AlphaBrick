@@ -10,7 +10,7 @@ import {
   type ShadowLibrary,
 } from '@alphabrick/core';
 import { checkL1 } from './l1.ts';
-import { checkL2 } from './l2.ts';
+import { checkL2, clearanceInset } from './l2.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type PoolData, type RealWorldData } from './realworld.ts';
@@ -24,6 +24,21 @@ export const DEFAULT_INSET = 0.5;
  * part's LDraw description. Exempt parts are listed in the L2 stats.
  */
 export const FLEXIBLE_DESCRIPTION = /^~?(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Technic Flex Cable)\b/i;
+
+/**
+ * Minifig parts come assembled and their LDraw geometry overlaps at the
+ * pivots (hips/legs, torso/arms, hands): exempt from L2.
+ */
+export const MINIFIG_DESCRIPTION = /^~?Minifig\b/i;
+
+/**
+ * Parts with interference fits by design: clips spread to grip tile edges and
+ * bars, towball sockets grip the ball. Pairs with one of these are tested at
+ * COMPLIANT_INSET. Calibration (OMR 1621-1, 7140-1): these overlaps clear at
+ * 1.25–2 LDU.
+ */
+export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
+export const COMPLIANT_INSET = 2;
 
 export interface CheckOptions {
   /** Collision inset in LDU (Plan Section 8: start 0.5 LDU = 0.2 mm). */
@@ -39,6 +54,8 @@ export interface CheckOptions {
   l2Exempt?: (part: string) => boolean;
   /** Label for the report (path of the model). */
   label?: string;
+  /** Calibration: also measure the inset needed to clear each collision. */
+  clearance?: number[];
 }
 
 /** Run L1–L4, step and pool checks on a parsed model. */
@@ -67,15 +84,24 @@ export async function checkModel(
   const description = (part: string) => resolver.get(part)?.file.description ?? '';
   const l1 = checkL1(doc, resolver, parts, missing, {
     colours: opts.colours ?? new Set(),
-    mirrorOk: (part) => /^~?Sticker\b/i.test(description(part)),
+    // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
+    mirrorOk: (part) => FLEXIBLE_DESCRIPTION.test(description(part)),
   });
   // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest rotation
   const usable = parts.filter((p) => p.origin !== 'missing').map(proper);
 
-  const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part));
+  const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
   const exempt = opts.l2Exempt ?? flexible;
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
-  const l2 = checkL2(store, usable, { exempt });
+  const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
+  const l2 = checkL2(store, usable, { exempt, compliant });
+  if (opts.clearance) {
+    const stores = opts.clearance.map((i) => new MeshStore(resolver, i));
+    for (const [k, [i, j]] of l2.pairs.entries()) {
+      const need = clearanceInset(stores, usable[i], usable[j]);
+      l2.issues[k].message += ` [clears at inset ${need === Infinity ? '>' + opts.clearance.at(-1) : need}]`;
+    }
+  }
 
   // L3 on the main model and on each submodel on its own
   const l3Issues: Issue[] = [];
@@ -86,7 +112,7 @@ export async function checkModel(
   for (const f of models) {
     const own = flattenModel(doc, resolver, f.name).parts.filter((p) => p.origin !== 'missing').map(proper);
     if (!own.length) continue;
-    const r = checkL3(own, cm, store, f.name, tol);
+    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main });
     l3Issues.push(...r.issues);
     if (f.name === doc.main) Object.assign(l3Stats, r.stats);
     else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;

@@ -2,7 +2,7 @@
  * Collision meshes: part meshes shrunk by an inset, as three.js geometries
  * with a BVH (three-mesh-bvh), cached per part.
  */
-import { BufferAttribute, BufferGeometry, Matrix4 } from 'three';
+import { BufferAttribute, BufferGeometry, DoubleSide, Matrix4, Ray } from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { invert, mul, partMesh, toMatrix4Elements, type Mat, type PartMesh, type Resolver } from '@alphabrick/core';
 
@@ -12,7 +12,10 @@ import { invert, mul, partMesh, toMatrix4Elements, type Mat, type PartMesh, type
  * adjacent face plane moves by about `inset`. Winding comes from BFC where
  * certified; otherwise normals are oriented away from the part's centre.
  */
-export function shrinkPositions(mesh: PartMesh, inset: number): Float32Array {
+/** Distance from `origin` along `dir` to the part's own surface, or null. */
+export type ThicknessProbe = (origin: [number, number, number], dir: [number, number, number]) => number | null;
+
+export function shrinkPositions(mesh: PartMesh, inset: number, probe?: ThicknessProbe): Float32Array {
   const p = mesh.positions;
   const out = new Float32Array(p.length);
   if (inset <= 0) {
@@ -54,6 +57,7 @@ export function shrinkPositions(mesh: PartMesh, inset: number): Float32Array {
   const ids = new Map<string, number>();
   const vertOf = new Int32Array(triCount * 3);
   const vnormals: number[][] = [];
+  const vpos: [number, number, number][] = [];
   for (let t = 0; t < triCount; t++) {
     for (let c = 0; c < 3; c++) {
       const i = t * 9 + c * 3;
@@ -63,6 +67,7 @@ export function shrinkPositions(mesh: PartMesh, inset: number): Float32Array {
         id = vnormals.length;
         ids.set(k, id);
         vnormals.push([]);
+        vpos.push([p[i], p[i + 1], p[i + 2]]);
       }
       vertOf[t * 3 + c] = id;
       if (!valid[t]) continue;
@@ -95,7 +100,20 @@ export function shrinkPositions(mesh: PartMesh, inset: number): Float32Array {
     sz /= l;
     let minDot = 1;
     for (let j = 0; j < list.length; j += 3) minDot = Math.min(minDot, list[j] * sx + list[j + 1] * sy + list[j + 2] * sz);
-    const d = inset / Math.max(minDot, 0.3);
+    let d = inset / Math.max(minDot, 0.3);
+    if (probe) {
+      // never move a face plane past half the wall thickness behind it: thin
+      // ribs and fins would otherwise pass through themselves and end up
+      // outside the part
+      const o = vpos[v];
+      for (let j = 0; j < list.length; j += 3) {
+        const n: [number, number, number] = [list[j], list[j + 1], list[j + 2]];
+        const along = n[0] * sx + n[1] * sy + n[2] * sz;
+        if (along <= 1e-3) continue;
+        const t = probe(o, [-n[0], -n[1], -n[2]]);
+        if (t != null) d = Math.min(d, (0.45 * t) / along);
+      }
+    }
     disp[v * 3] = -sx * d;
     disp[v * 3 + 1] = -sy * d;
     disp[v * 3 + 2] = -sz * d;
@@ -157,7 +175,19 @@ export class MeshStore {
       cache.set(part, null);
       return null;
     }
-    const { geometry, bvh } = toGeometry(shrinkPositions(mesh, inset));
+    let probe: ThicknessProbe | undefined;
+    if (inset > 0) {
+      const full = this.contact(part)!;
+      const ray = new Ray();
+      probe = (o, d) => {
+        // start just inside the surface so the face itself is not hit
+        ray.origin.set(o[0] + d[0] * 1e-3, o[1] + d[1] * 1e-3, o[2] + d[2] * 1e-3);
+        ray.direction.set(d[0], d[1], d[2]);
+        const hit = full.bvh.raycastFirst(ray, DoubleSide, 0, 4 * inset);
+        return hit ? hit.distance + 1e-3 : null;
+      };
+    }
+    const { geometry, bvh } = toGeometry(shrinkPositions(mesh, inset, probe));
     const cm = { part, mesh, geometry, bvh };
     cache.set(part, cm);
     return cm;
