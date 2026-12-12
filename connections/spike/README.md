@@ -22,6 +22,15 @@ marker, is drawn with `peghole.dat` and a plain cylinder, so it inherits
 nothing. [`parts/u9363.dat`](parts/u9363.dat) adds it with the same info
 and depth as its siblings. That one patch fixes both motors.
 
+The printed hub variants `u9363p01.dat` and `u9363p02.dat` (dark and light
+bluish grey pointer) are drawn through `s\u9363s01.dat` with the same gap,
+so [`parts/u9363p01.dat`](parts/u9363p01.dat) and
+[`parts/u9363p02.dat`](parts/u9363p02.dat) add the same hole. In the
+current official library 54696 itself reaches the hub through
+`54696p01.dat` and `u9363p01.dat`, so without these the medium motor's
+fourth hole stays bare (found by lane A's golden test against the official
+library).
+
 ## Coverage after the patch
 
 Faces are in LDraw part coordinates (-Y is up). "Openings" count each end

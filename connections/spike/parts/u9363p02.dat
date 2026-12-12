@@ -1,0 +1,13 @@
+0 LDCad shadow info for "Electric Powered Up Angular Motor Drive Hub with Light Bluish Grey Pointer"
+
+0 Author: AlphaBrick (connections/spike)
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+
+0 !HISTORY 2026-12-12 {AlphaBrick} Initial info for u9363p02.dat
+
+0 //Printed variant of u9363.dat, drawn through s\u9363s01.dat with the same
+0 //four pin holes. Three use connhol3.dat; the fourth, at 0 0 -20 next to the
+0 //pointer, is drawn with peghole.dat and a cylinder, so it has no snap info.
+0 //This adds it with the same info and depth (18 LDU) as its siblings, as
+0 //u9363.dat does for the unprinted hub.
+0 !LDCAD SNAP_INCL [ref=connhol3.dat] [pos=0 10 -20]

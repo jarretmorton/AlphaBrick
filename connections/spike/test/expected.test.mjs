@@ -17,7 +17,7 @@ test("every covered part has a golden file", () => {
   }
 });
 
-for (const motor of ["54675", "54696"]) {
+for (const motor of ["54675", "54696", "54696p01", "54696p02"]) {
   test(`${motor}: drive hub has 4 pin holes and an axle hole on its face`, () => {
     const e = load(motor);
     const face = pins(e).filter((s) => s.pos[1] === -41);

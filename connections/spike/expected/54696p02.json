@@ -1,0 +1,521 @@
+{
+ "title": "Medium Angular Motor, Light Bluish Grey back and hub",
+ "note": "LDraw: gkjohnson/ldraw-parts-library@1f24cac (2024-04-17); Shadow: RolandMelkert/LDCadShadowLibrary@9b1131f (2026-09-10)",
+ "part": "54696p02.dat",
+ "bbox_ldu": {
+  "min": [
+   -30,
+   -50,
+   -29
+  ],
+  "max": [
+   30,
+   30,
+   150
+  ]
+ },
+ "openings_by_face": {
+  "+X": {
+   "pin": 6,
+   "axle": 0
+  },
+  "+Y": {
+   "pin": 4,
+   "axle": 1
+  },
+  "+Z": {
+   "pin": 2,
+   "axle": 0
+  },
+  "-X": {
+   "pin": 6,
+   "axle": 0
+  },
+  "-Y": {
+   "pin": 4,
+   "axle": 1
+  }
+ },
+ "snaps": [
+  {
+   "kind": "SNAP_CYL",
+   "id": "axleHole3",
+   "gender": "F",
+   "secs": "A 6 20",
+   "center": false,
+   "pos": [
+    0,
+    10,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat > s\\u9363s01.dat > axl3hole.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "axleHole3",
+   "gender": "F",
+   "secs": "A 6 20",
+   "center": false,
+   "pos": [
+    0,
+    -30,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat > s\\u9363s01.dat > axl3hole.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    21,
+    -20
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    21,
+    140
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    -41,
+    20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat > s\\u9363s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    -41,
+    -20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    20,
+    0,
+    141
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    20,
+    21,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    20,
+    -41,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat > s\\u9363s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    20,
+    20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    20,
+    -20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    20,
+    140
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    -20,
+    20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9364.dat > s\\u9364s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    -20,
+    -20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9364.dat > s\\u9364s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    21,
+    -20,
+    140
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -20,
+    0,
+    141
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -20,
+    21,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -20,
+    -41,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363p01.dat > s\\u9363s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    20,
+    20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    20,
+    -20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9365.dat > s\\u9365s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    20,
+    140
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    -20,
+    20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9364.dat > s\\u9364s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    -20,
+    -20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9364.dat > s\\u9364s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -21,
+    -20,
+    140
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9364c02.dat > u9366.dat > s\\u9366s01.dat > connhol3.dat"
+  }
+ ]
+}

@@ -22,6 +22,8 @@ export const PARTS = {
   "54675c01": "Large Angular Motor with cable",
   "54696": "Medium Angular Motor",
   "54696c01": "Medium Angular Motor with cable",
+  "54696p01": "Medium Angular Motor, Medium Azure back and hub",
+  "54696p02": "Medium Angular Motor, Light Bluish Grey back and hub",
   "37316": "Distance Sensor",
   "37316c01": "Distance Sensor with cable",
   "37308": "Color Sensor",
