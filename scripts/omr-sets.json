@@ -1,0 +1,9 @@
+{
+  "note": "Checker calibration sets from the LDraw Official Model Repository (Plan Section 8). OMR models are CC BY; they are fetched into the cache, never committed.",
+  "sets": [
+    { "set": "7140-1", "title": "X-wing Fighter", "file": "7140-1-X-wingFighter.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/7140-1-X-wingFighter.mpd_Packed.mpd" },
+    { "set": "889-1", "title": "Radar Truck", "file": "889-1-RadarTruck.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/889-1-RadarTruck.mpd_Packed.mpd" },
+    { "set": "1621-1", "title": "Lunar MPV Vehicle", "file": "1621-1-LunarMPVVehicle.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/1621-1-LunarMPVVehicle.mpd_Packed.mpd" },
+    { "set": "10174-1", "title": "Imperial AT-ST UCS", "file": "10174-1-ImperialAT-ST-UCS.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd" }
+  ]
+}
