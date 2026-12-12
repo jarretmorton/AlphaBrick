@@ -59,11 +59,17 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git status --short
-          git add data/part-map.json tests/calibration/omr-discover.txt tests/calibration/omr-livewire.txt 2>/dev/null || true
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "data: refresh part map and OMR discovery list [bot]"
+          # generated files only: re-apply them on top of the latest branch each try,
+          # so a concurrent bot commit can never conflict
+          stash=$(mktemp -d)
+          for f in data/part-map.json tests/calibration/omr-discover.txt tests/calibration/omr-livewire.txt; do [ -f "$f" ] && mkdir -p "$stash/$(dirname "$f")" && cp "$f" "$stash/$f"; done
           for i in 1 2 3 4; do
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            cp -r "$stash"/. .
+            git add data/part-map.json tests/calibration/omr-discover.txt tests/calibration/omr-livewire.txt 2>/dev/null || true
+            if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+            git commit -q -m "data: refresh part map and OMR discovery list [bot]"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 5))
           done
           exit 1
