@@ -1,0 +1,19 @@
+{
+  "model": "small-cart",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "date": "2026-12-12T18:00:00Z",
+  "ok": true,
+  "levels": {
+    "L1": { "status": "pass", "issues": [] },
+    "L2": { "status": "pass", "issues": [] },
+    "L3": {
+      "status": "pass",
+      "issues": [
+        { "severity": "warning", "message": "no connection data; counted as connected by contact", "part": "3024.dat", "file": "cab.ldr", "line": 9 }
+      ]
+    },
+    "L4": { "status": "warn", "issues": [{ "severity": "warning", "message": "3024 in Trans Clear: combination not produced", "part": "3024.dat" }] },
+    "step": { "status": "pass", "issues": [] },
+    "pool": { "status": "skip", "issues": [] }
+  }
+}

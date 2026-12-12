@@ -1,0 +1,79 @@
+0 !COLOUR Red                                                 CODE   4   VALUE #C91A09   EDGE #333333
+0 !COLOUR Light_Bluish_Grey                                   CODE  71   VALUE #A0A5A9   EDGE #333333
+0 !COLOUR White                                               CODE  15   VALUE #FFFFFF   EDGE #333333
+0 !COLOUR Trans_Clear                                         CODE  47   VALUE #FCFCFC   EDGE #C3C3C3   ALPHA 128
+0 FILE small-cart.ldr
+0 Small cart (test fixture)
+0 Name: small-cart.ldr
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Model
+1 71 -40 0 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 71 40 0 0 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+1 4 -40 -24 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 4 40 -24 0 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+1 16 0 -48 0 1 0 0 0 1 0 0 0 1 cab.ldr
+0 STEP
+0 NOFILE
+0 FILE cab.ldr
+0 Cab
+0 Name: cab.ldr
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Model
+1 15 -20 0 0 1 0 0 0 1 0 0 0 1 3003.dat
+1 15 20 0 0 1 0 0 0 1 0 0 0 1 3003.dat
+0 STEP
+1 47 -10 -8 0 1 0 0 0 1 0 0 0 1 3024.dat
+1 47 10 -8 0 1 0 0 0 1 0 0 0 1 3024.dat
+1 47 30 -8 0 0 0 1 0 1 0 -1 0 0 3024.dat
+0 STEP
+0 NOFILE
+0 FILE parts/3001.dat
+0 Brick  2 x  4
+0 Name: 3001.dat
+0 Author: AlphaBrick tests (hand-written box stand-in, not LDraw geometry)
+0 !LDRAW_ORG Unofficial_Part
+0 BFC CERTIFY CCW
+1 16 0 12 0 40 0 0 0 12 0 0 0 20 box.dat
+0 NOFILE
+0 FILE parts/3003.dat
+0 Brick  2 x  2
+0 Name: 3003.dat
+0 Author: AlphaBrick tests (hand-written box stand-in, not LDraw geometry)
+0 !LDRAW_ORG Unofficial_Part
+0 BFC CERTIFY CCW
+1 16 0 12 0 20 0 0 0 12 0 0 0 20 box.dat
+0 NOFILE
+0 FILE parts/3024.dat
+0 Plate  1 x  1
+0 Name: 3024.dat
+0 Author: AlphaBrick tests (hand-written box stand-in, not LDraw geometry)
+0 !LDRAW_ORG Unofficial_Part
+0 BFC CERTIFY CCW
+1 16 0 4 0 10 0 0 0 4 0 0 0 10 box.dat
+0 NOFILE
+0 FILE p/box.dat
+0 Box (unit cube -1..1) with edges
+0 Name: box.dat
+0 !LDRAW_ORG Primitive
+0 BFC CERTIFY CCW
+4 16 1 1 1 1 1 -1 -1 1 -1 -1 1 1
+4 16 -1 -1 -1 1 -1 -1 1 -1 1 -1 -1 1
+4 16 1 1 1 1 -1 1 1 -1 -1 1 1 -1
+4 16 -1 -1 -1 -1 -1 1 -1 1 1 -1 1 -1
+4 16 -1 1 1 -1 -1 1 1 -1 1 1 1 1
+4 16 1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1
+2 24 -1 -1 -1 1 -1 -1
+2 24 1 -1 -1 1 -1 1
+2 24 1 -1 1 -1 -1 1
+2 24 -1 -1 1 -1 -1 -1
+2 24 -1 1 -1 1 1 -1
+2 24 1 1 -1 1 1 1
+2 24 1 1 1 -1 1 1
+2 24 -1 1 1 -1 1 -1
+2 24 -1 -1 -1 -1 1 -1
+2 24 1 -1 -1 1 1 -1
+2 24 1 -1 1 1 1 1
+2 24 -1 -1 1 -1 1 1
+0 NOFILE
