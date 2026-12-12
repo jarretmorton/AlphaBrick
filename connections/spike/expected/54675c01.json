@@ -1,0 +1,825 @@
+{
+ "title": "Large Angular Motor with cable",
+ "note": "LDraw: gkjohnson/ldraw-parts-library@1f24cac (2024-04-17); Shadow: RolandMelkert/LDCadShadowLibrary@9b1131f (2026-09-10)",
+ "part": "54675c01.dat",
+ "bbox_ldu": {
+  "min": [
+   -50,
+   -50,
+   -30
+  ],
+  "max": [
+   50,
+   30,
+   150
+  ]
+ },
+ "openings_by_face": {
+  "+X": {
+   "pin": 8,
+   "axle": 0
+  },
+  "+Y": {
+   "pin": 6,
+   "axle": 1
+  },
+  "+Z": {
+   "pin": 2,
+   "axle": 0
+  },
+  "-X": {
+   "pin": 8,
+   "axle": 0
+  },
+  "-Y": {
+   "pin": 4,
+   "axle": 1
+  },
+  "-Z": {
+   "pin": 2,
+   "axle": 0
+  }
+ },
+ "snaps": [
+  {
+   "kind": "SNAP_CYL",
+   "id": "axleHole3",
+   "gender": "F",
+   "secs": "A 6 20",
+   "center": false,
+   "pos": [
+    0,
+    10,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat > axl3hole.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "axleHole3",
+   "gender": "F",
+   "secs": "A 6 20",
+   "center": false,
+   "pos": [
+    0,
+    -30,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat > axl3hole.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    -41,
+    20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    0,
+    -41,
+    -20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    20,
+    -41,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    0,
+    -21
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    0,
+    141
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    21,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    21,
+    80
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    21,
+    120
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    -21,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    -21,
+    80
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    40,
+    -21,
+    120
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    20,
+    20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    20,
+    -20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    20,
+    100
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    20,
+    140
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    -20,
+    20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    -20,
+    -20
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    -20,
+    100
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    41,
+    -20,
+    140
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -20,
+    -41,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9363.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    0,
+    -21
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    0,
+    141
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    21,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    21,
+    80
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    21,
+    120
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    -21,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    -21,
+    80
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -40,
+    -21,
+    120
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    20,
+    20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    20,
+    -20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9368.dat > s\\u9368s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    20,
+    100
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    20,
+    140
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    -20,
+    20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    -20,
+    -20
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9367.dat > s\\u9367s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    -20,
+    100
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -41,
+    -20,
+    140
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "u9367c01.dat > u9390.dat > s\\u9390s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_GEN",
+   "id": null,
+   "gender": "M",
+   "secs": null,
+   "center": false,
+   "pos": [
+    48,
+    14,
+    307
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "group": "pwrFnc2Plg",
+   "bounding": "box 12.5 5 7",
+   "source": "u9218c01.dat > 23816a.dat"
+  }
+ ]
+}

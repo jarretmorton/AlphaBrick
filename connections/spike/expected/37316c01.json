@@ -1,0 +1,173 @@
+{
+ "title": "Distance Sensor with cable",
+ "note": "LDraw: gkjohnson/ldraw-parts-library@1f24cac (2024-04-17); Shadow: RolandMelkert/LDCadShadowLibrary@9b1131f (2026-09-10)",
+ "part": "37316c01.dat",
+ "bbox_ldu": {
+  "min": [
+   -70,
+   -29,
+   -129
+  ],
+  "max": [
+   70,
+   29,
+   -50
+  ]
+ },
+ "openings_by_face": {
+  "+X": {
+   "pin": 2,
+   "axle": 0
+  },
+  "+Z": {
+   "pin": 2,
+   "axle": 0
+  },
+  "-X": {
+   "pin": 2,
+   "axle": 0
+  }
+ },
+ "snaps": [
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    60,
+    0,
+    -59
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    61,
+    20,
+    -60
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    61,
+    -20,
+    -60
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -60,
+    0,
+    -59
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -61,
+    20,
+    -60
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_CYL",
+   "id": "connhol3",
+   "gender": "F",
+   "secs": "R 6 16   R 8 2",
+   "center": true,
+   "pos": [
+    -61,
+    -20,
+    -60
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "caps": "none",
+   "slide": "true",
+   "source": "37316.dat > u9470c01.dat > u9470.dat > s\\u9470s01.dat > connhol3.dat"
+  },
+  {
+   "kind": "SNAP_GEN",
+   "id": null,
+   "gender": "M",
+   "secs": null,
+   "center": false,
+   "pos": [
+    48,
+    14,
+    108
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "group": "pwrFnc2Plg",
+   "bounding": "box 12.5 5 7",
+   "source": "u9218c01.dat > 23816a.dat"
+  }
+ ]
+}
