@@ -1,0 +1,72 @@
+# AlphaBrick viewer (app/)
+
+Phone-first web viewer for brick-compatible models in the private builds repo
+(plan M1). Vite + TypeScript + three.js, built on `packages/core` (parser,
+resolver, flattening, part meshes). Deployed to GitHub Pages by
+`.github/workflows/deploy.yml`.
+
+## What it does
+
+- **Open a model** from `models/<slug>/packed.mpd` in the builds repo through
+  the GitHub contents API, with a per-device read-only fine-grained token kept
+  in browser storage. Falls back to `model.mpd` (library parts then show as
+  boxes) until the Action has written `packed.mpd`. Repeat opens send the
+  cached ETag and reuse the cached text on `304`.
+- **Settings**: repo, optional branch, token, token expiry date, “Test
+  connection”, “Forget token”. GitHub does not let browser code read a token's
+  expiry (the `Github-Authentication-Token-Expiration` header is not
+  CORS-exposed), so the expiry is entered by hand and a banner warns 7 days
+  ahead. 401/403/404/rate-limit responses each get their own message (plan R6).
+- **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
+  step and source line. Renders on demand only. Shows how long the model took
+  to open, split into fetch, parse, meshes and first frame.
+- **Steps**: walk `0 STEP`s; new parts bright, earlier ones faded, later ones
+  hidden; parts list per step; submodels placed in a step get a “Build it”
+  button. The file picker shows any submodel on its own, with its own steps.
+- **Parts**: whole-build list with a checkbox per row (remembered per model),
+  BrickLink wanted-list XML (download or copy) and CSV of the checked rows.
+  IDs and colours come from `data/part-map.json` when it exists at build time;
+  otherwise they fall back to LDraw IDs and a built-in colour table, and the
+  rows say so. `~Moved to` alias parts are counted under their target.
+- **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
+- **Diff**: pick two commits of the model folder; parts are matched into
+  unchanged, added (green), removed (red, see-through), moved (orange, solid at
+  the new place and see-through at the old) and recoloured (purple).
+- **About**: credits for LDraw (CC BY 4.0), the LDCad Shadow Library (CC BY-SA
+  4.0) and Rebrickable, and the LEGO Group trademark disclaimer.
+
+Demo models (`test-fixtures/*.mpd`, hand-written with box stand-ins for parts)
+work without a token.
+
+## Commands
+
+```sh
+npm run dev -w app        # dev server
+npm test -w app           # unit tests (Vitest)
+npm run build -w app      # type-check, then build to app/dist
+npm run fixtures -w app   # pack real-part perf fixtures (needs network; see below)
+npm run perf -w app       # open-time measurement on a phone viewport
+```
+
+`fixtures` writes `test-fixtures/packed/` (gitignored: LDraw library data is
+never committed). In the cloud dev container run it as
+`NODE_USE_ENV_PROXY=1 npm run fixtures -w app`. `perf` uses the Playwright
+that is preinstalled in the dev container; it is not an app dependency.
+
+## Measuring open time on the phone
+
+Open a model, stay on the **3D** tab and read the “Opened in …” line. It
+counts from the moment the model page opens to the first frame on screen.
+Plan Section 11 target: ≤ 3 s.
+
+## Layout
+
+```
+src/lib/       GitHub client, settings, colours, model loading, parts export, diff, check.json reader
+src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
+src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)
+src/source.ts  repo source (GitHub) and demo source (bundled fixtures)
+test/          unit tests
+test-fixtures/ hand-written models; packed/ is generated and gitignored
+scripts/       make-fixtures.ts, perf.ts
+```
