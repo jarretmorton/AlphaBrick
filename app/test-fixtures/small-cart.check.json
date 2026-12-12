@@ -1,19 +1,40 @@
 {
-  "model": "small-cart",
-  "commit": "0123456789abcdef0123456789abcdef01234567",
-  "date": "2026-12-12T18:00:00Z",
-  "ok": true,
+  "version": 1,
+  "model": "models/small-cart/model.mpd",
+  "checker": { "version": "0.1.0", "inset": 0.5 },
+  "summary": { "pass": false, "blocking": 1, "warnings": 2, "parts": 9, "submodels": 1, "steps": 3, "ms": 12 },
   "levels": {
-    "L1": { "status": "pass", "issues": [] },
-    "L2": { "status": "pass", "issues": [] },
-    "L3": {
-      "status": "pass",
+    "L1": { "status": "pass", "issues": [], "stats": { "parts": 9, "unresolved": 0 } },
+    "L2": {
+      "status": "fail",
       "issues": [
-        { "severity": "warning", "message": "no connection data; counted as connected by contact", "part": "3024.dat", "file": "cab.ldr", "line": 9 }
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3024.dat \"Plate 1 x 1\" (line 28) intersects 3024.dat \"Plate 1 x 1\" (line 29)",
+          "parts": [
+            { "id": 7, "part": "3024.dat", "color": 47, "file": "cab.ldr", "line": 28 },
+            { "id": 8, "part": "3024.dat", "color": 47, "file": "cab.ldr", "line": 29 }
+          ]
+        }
+      ],
+      "stats": { "candidatePairs": 14, "testedPairs": 9, "collisions": 1, "inset": 0.5 }
+    },
+    "L3": {
+      "status": "warn",
+      "issues": [
+        { "level": "L3", "severity": "warn", "code": "no-connection-data", "model": "small-cart.ldr", "message": "9 parts have no (or only generic) connection data and count as connected by contact: 3001.dat×4, 3003.dat×2, 3024.dat×3" }
       ]
     },
-    "L4": { "status": "warn", "issues": [{ "severity": "warning", "message": "3024 in Trans Clear: combination not produced", "part": "3024.dat" }] },
-    "step": { "status": "pass", "issues": [] },
-    "pool": { "status": "skip", "issues": [] }
+    "L4": { "status": "skipped", "issues": [], "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)" },
+    "step": {
+      "status": "warn",
+      "issues": [
+        { "level": "step", "severity": "warn", "code": "floating-at-step", "model": "cab.ldr", "step": 1, "message": "cab.ldr step 1: 1 part in 1 separate group until a later step" }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": { "status": "skipped", "issues": [], "note": "no pool in build.yaml" }
   }
 }

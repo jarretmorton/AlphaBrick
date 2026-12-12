@@ -1,16 +1,32 @@
 /**
- * Reads check.json written by `brick check` (plan Section 8). The schema is
- * owned by packages/check and was not fixed when this was written, so the
- * reader is tolerant: see app/BLOCKERS.md for the shape it expects first.
+ * Reads check.json written by `brick check` (plan Section 8; schema in
+ * packages/check/src/report.ts, version 1). The reader stays tolerant of
+ * other shapes so an older or newer report still shows something useful.
  */
 
 export type LevelStatus = 'pass' | 'fail' | 'warn' | 'skip' | 'unknown';
 
+/** A part an issue points at (report.ts PartRef). */
+export interface CheckPartRef {
+  /** Index in the checker's flattening of the main model. */
+  id?: number;
+  part: string;
+  color?: number;
+  file?: string;
+  line?: number;
+}
+
 export interface CheckItem {
   severity: 'error' | 'warning' | 'info';
   message: string;
-  /** file:line, part or step, when given. */
+  /** file:line, model or step, when given. */
   where?: string;
+  code?: string;
+  /** Model file the issue was found in. */
+  model?: string;
+  /** 1-based step, when the issue is about a step. */
+  step?: number;
+  refs?: CheckPartRef[];
 }
 
 export interface CheckLevel {
@@ -19,12 +35,19 @@ export interface CheckLevel {
   gate: 'Block' | 'Warn' | 'Advisory' | 'Info';
   status: LevelStatus;
   items: CheckItem[];
+  note?: string;
+  stats?: Record<string, number | string>;
 }
 
 export interface CheckSummary {
   ok: boolean | null;
   commit?: string;
   date?: string;
+  /** e.g. "brick 0.1.0, inset 0.5 LDU" */
+  checker?: string;
+  blocking?: number;
+  warnings?: number;
+  ms?: number;
   levels: CheckLevel[];
 }
 
@@ -57,12 +80,27 @@ function whereOf(o: J): string | undefined {
   const parts: string[] = [];
   if (typeof o.file === 'string') parts.push(o.line != null ? `${o.file}:${o.line}` : o.file);
   else if (o.line != null) parts.push(`line ${o.line}`);
+  if (typeof o.model === 'string') parts.push(o.model);
   for (const k of ['part', 'parts', 'step', 'submodel']) {
     const v = o[k];
     if (v == null) continue;
+    if (Array.isArray(v) && v.some(isObj)) continue; // part refs: shown by highlighting, not as text
     parts.push(`${k} ${Array.isArray(v) ? v.join(', ') : String(v)}`);
   }
   return parts.length ? parts.join(' · ') : undefined;
+}
+
+function refsOf(o: J): CheckPartRef[] | undefined {
+  const v = o.parts;
+  if (!Array.isArray(v)) return typeof o.part === 'string' ? [{ part: o.part, file: typeof o.file === 'string' ? o.file : undefined, line: typeof o.line === 'number' ? o.line : undefined }] : undefined;
+  const refs = v.filter(isObj).filter((r) => typeof r.part === 'string').map((r) => ({
+    id: typeof r.id === 'number' ? r.id : undefined,
+    part: String(r.part),
+    color: typeof r.color === 'number' ? r.color : undefined,
+    file: typeof r.file === 'string' ? r.file : undefined,
+    line: typeof r.line === 'number' ? r.line : undefined,
+  }));
+  return refs.length ? refs : undefined;
 }
 
 function itemsOf(v: unknown, defaultSeverity: CheckItem['severity']): CheckItem[] {
@@ -73,7 +111,13 @@ function itemsOf(v: unknown, defaultSeverity: CheckItem['severity']): CheckItem[
       const sev = String(x.severity ?? x.level ?? x.type ?? '').toLowerCase();
       const severity: CheckItem['severity'] = /err|fail|block/.test(sev) ? 'error' : /warn/.test(sev) ? 'warning' : /info/.test(sev) ? 'info' : defaultSeverity;
       const message = String(x.message ?? x.msg ?? x.text ?? x.reason ?? JSON.stringify(x));
-      return { severity, message, where: whereOf(x) };
+      const item: CheckItem = { severity, message, where: whereOf(x) };
+      if (typeof x.code === 'string') item.code = x.code;
+      if (typeof x.model === 'string') item.model = x.model;
+      if (typeof x.step === 'number') item.step = x.step;
+      const refs = refsOf(x);
+      if (refs) item.refs = refs;
+      return item;
     }
     return { severity: defaultSeverity, message: String(x) };
   });
@@ -96,8 +140,13 @@ function levelFrom(def: (typeof LEVELS)[number], v: unknown): CheckLevel {
   } else if (typeof v === 'string') {
     status = statusOf({ status: v });
   }
+  const lvl: Partial<CheckLevel> = {};
+  if (isObj(v)) {
+    if (typeof v.note === 'string') lvl.note = v.note;
+    if (isObj(v.stats)) lvl.stats = v.stats as Record<string, number | string>;
+  }
   if (!status) status = items.some((i) => i.severity === 'error') ? 'fail' : items.some((i) => i.severity === 'warning') ? 'warn' : items.length ? 'pass' : 'unknown';
-  return { id: def.id, label: def.label, gate: def.gate, status, items };
+  return { id: def.id, label: def.label, gate: def.gate, status, items, ...lvl };
 }
 
 /** Normalise a parsed check.json. Unknown shapes give levels with status "unknown". */
@@ -133,15 +182,24 @@ export function readCheck(json: unknown): CheckSummary {
     }
     return lvl;
   });
-  const okRaw = root.ok ?? root.pass ?? root.passed;
+  const summary = isObj(root.summary) ? root.summary : {};
+  const okRaw = summary.pass ?? root.ok ?? root.pass ?? root.passed;
   const ok =
     typeof okRaw === 'boolean'
       ? okRaw
       : levels.some((l) => l.status !== 'unknown')
         ? !levels.some((l) => l.gate === 'Block' && l.status === 'fail')
         : null;
+  const checker = isObj(root.checker)
+    ? `brick ${root.checker.version ?? '?'}${root.checker.inset != null ? `, inset ${root.checker.inset} LDU` : ''}`
+    : undefined;
+  const num = (x: unknown) => (typeof x === 'number' ? x : undefined);
   return {
     ok,
+    checker,
+    blocking: num(summary.blocking),
+    warnings: num(summary.warnings),
+    ms: num(summary.ms),
     commit: typeof root.commit === 'string' ? root.commit : undefined,
     date: typeof (root.date ?? root.generated ?? root.checkedAt) === 'string' ? String(root.date ?? root.generated ?? root.checkedAt) : undefined,
     levels,

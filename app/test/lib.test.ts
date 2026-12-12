@@ -122,18 +122,27 @@ describe('diff', async () => {
 });
 
 describe('check.json', () => {
-  it('reads the expected shape', () => {
+  it('reads a brick check v1 report', () => {
     const c = readCheck(JSON.parse(fx('small-cart.check.json')));
-    expect(c.ok).toBe(true);
+    expect([c.ok, c.checker, c.blocking, c.warnings]).toEqual([false, 'brick 0.1.0, inset 0.5 LDU', 1, 2]);
     expect(c.levels.map((l) => [l.id, l.status, l.items.length])).toEqual([
       ['L1', 'pass', 0],
-      ['L2', 'pass', 0],
-      ['L3', 'pass', 1],
-      ['L4', 'warn', 1],
-      ['step', 'pass', 0],
+      ['L2', 'fail', 1],
+      ['L3', 'warn', 1],
+      ['L4', 'skip', 0],
+      ['step', 'warn', 1],
       ['pool', 'skip', 0],
     ]);
-    expect(c.levels[2].items[0].where).toBe('cab.ldr:9 · part 3024.dat');
+    const col = c.levels[1].items[0];
+    expect([col.severity, col.code, col.where]).toEqual(['error', 'collision', undefined]);
+    expect(col.refs).toEqual([
+      { id: 7, part: '3024.dat', color: 47, file: 'cab.ldr', line: 28 },
+      { id: 8, part: '3024.dat', color: 47, file: 'cab.ldr', line: 29 },
+    ]);
+    const st = c.levels[4].items[0];
+    expect([st.severity, st.model, st.step, st.where]).toEqual(['warning', 'cab.ldr', 1, 'cab.ldr · step 1']);
+    expect(c.levels[3].note).toMatch(/Rebrickable/);
+    expect(c.levels[1].stats?.collisions).toBe(1);
   });
   it('accepts level arrays, top-level keys and tagged warnings', () => {
     const c = readCheck({

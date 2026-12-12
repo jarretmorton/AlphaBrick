@@ -151,6 +151,11 @@ li.level { border-top: 1px solid var(--line); padding: 8px 0; }
 .status-warn .icon, .status-warn .st { color: var(--warn); }
 ul.items { margin: 4px 0 0 1.6em; padding-left: 1em; font-size: 0.9rem; }
 .sev-error { color: var(--err); }
+ul.items li { margin: 4px 0; }
+button.issue { font-weight: 400; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+button.issue[aria-pressed='true'] { background: #fee2e2; text-decoration: none; border-radius: 4px; }
+.step-link { margin-left: 6px; }
+li.level .note { margin: 4px 0 0 1.9em; font-size: 0.85rem; color: var(--muted); }
 .sev-warning { color: var(--warn); }
 
 ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }

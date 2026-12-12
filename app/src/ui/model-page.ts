@@ -3,8 +3,8 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { isSubmodel, parseLDraw, type PartInstance } from '@alphabrick/core';
-import { readCheck, type CheckSummary } from '../lib/check.ts';
+import { canonicalName, isSubmodel, normalizeName, parseLDraw, type PartInstance } from '@alphabrick/core';
+import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
@@ -96,6 +96,8 @@ export class ModelPage {
   private disposed = false;
   private picked: PartInstance | null = null;
   private highlight: Set<string> | null = null;
+  /** Parts of the check issue being shown (whole-build instance ids). */
+  private issueIds: Set<number> | null = null;
   private keyHandler = (e: KeyboardEvent) => this.onKey(e);
 
   constructor(route: ModelRoute) {
@@ -200,6 +202,7 @@ export class ModelPage {
     if (fileChanged || tabChanged) {
       this.picked = null;
       this.highlight = null;
+      this.issueIds = null;
       this.infoCard.hidden = true;
     }
     this.render(fileChanged || (tabChanged && (route.tab === 'diff' || this.current === this.diffScene)));
@@ -232,6 +235,10 @@ export class ModelPage {
     if (tab === 'steps') {
       const step = this.stepIndex();
       return (p) => (p.step > step ? { visible: false } : { visible: true, fade: p.step < step ? FADE : 0 });
+    }
+    if (this.issueIds) {
+      const sel = this.issueIds;
+      return (p) => (sel.has(p.id) ? { visible: true, tint: 0xef4444 } : { visible: true, fade: 0.85 });
     }
     if (this.highlight) {
       const hl = this.highlight;
@@ -530,8 +537,43 @@ export class ModelPage {
       return;
     }
     const icon = { pass: '✓', fail: '✗', warn: '!', skip: '–', unknown: '?' };
-    p.replaceChildren(
-      h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL', c.commit ? h('small', null, ` · ${c.commit.slice(0, 7)}`) : null, c.date ? h('small', null, ` · ${c.date}`) : null),
+    const meta = [
+      c.blocking != null ? `${c.blocking} blocking` : '',
+      c.warnings != null ? `${c.warnings} warning${c.warnings === 1 ? '' : 's'}` : '',
+      c.checker ?? '',
+      c.ms != null ? `${(c.ms / 1000).toFixed(1)} s` : '',
+      c.commit ? c.commit.slice(0, 7) : '',
+      c.date ?? '',
+    ].filter(Boolean);
+    const LIMIT = 25;
+    const itemEl = (i: CheckItem) => {
+      const li = h('li', { class: `sev-${i.severity}` });
+      const refs = i.refs?.length ? this.refIds(i.refs) : [];
+      const msg = refs.length
+        ? h('button', { class: 'link issue', title: 'Show these parts in 3D', 'aria-pressed': 'false', onclick: () => this.showIssue(refs, li) }, i.message)
+        : h('span', null, i.message);
+      replace(
+        li,
+        msg,
+        i.where ? h('small', null, ` (${i.where})`) : null,
+        i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
+      );
+      return li;
+    };
+    const itemsEl = (l: CheckLevel) => {
+      if (!l.items.length) return null;
+      const ul = h('ul', { class: 'items' }, l.items.slice(0, LIMIT).map(itemEl));
+      if (l.items.length > LIMIT) {
+        const more = h('li', null, h('button', { class: 'small', onclick: () => { more.remove(); append(ul, l.items.slice(LIMIT).map(itemEl)); } }, `Show all ${l.items.length}`));
+        ul.append(more);
+      }
+      return ul;
+    };
+    replace(
+      p,
+      h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL'),
+      meta.length ? h('p', { class: 'muted' }, meta.join(' · ')) : null,
+      h('p', { class: 'hint' }, 'Tap an issue to show its parts in 3D.'),
       h(
         'ul',
         { class: 'levels' },
@@ -539,12 +581,53 @@ export class ModelPage {
           h(
             'li',
             { class: `level status-${l.status}` },
-            h('div', { class: 'level-head' }, h('span', { class: 'icon' }, icon[l.status]), h('strong', null, `${l.id} ${l.label}`), h('span', { class: 'gate' }, l.gate), h('span', { class: 'st' }, l.status)),
-            l.items.length ? h('ul', { class: 'items' }, l.items.map((i) => h('li', { class: `sev-${i.severity}` }, i.message, i.where ? h('small', null, ` (${i.where})`) : null))) : null,
+            h('div', { class: 'level-head' }, h('span', { class: 'icon' }, icon[l.status]), h('strong', null, `${l.id} ${l.label}`), h('span', { class: 'gate' }, l.gate), h('span', { class: 'st' }, `${l.status}${l.items.length ? ` (${l.items.length})` : ''}`)),
+            l.note ? h('p', { class: 'note' }, l.note) : null,
+            itemsEl(l),
           ),
         ),
       ),
     );
+  }
+
+  /** Instance ids in the whole-build flattening for an issue's part refs. */
+  private refIds(refs: CheckPartRef[]): number[] {
+    const m = this.model!;
+    const parts = m.flatten(m.doc.main);
+    const out = new Set<number>();
+    for (const r of refs) {
+      const name = canonicalName(r.part);
+      // the checker flattens model.mpd the same way, so ids line up; verify by part name
+      const byId = r.id != null ? parts[r.id] : undefined;
+      if (byId && canonicalName(byId.part) === name && (r.color == null || byId.color === r.color)) {
+        out.add(byId.id);
+        continue;
+      }
+      // fallback: every instance of that part (and colour) placed by that file
+      for (const p of parts) if (canonicalName(p.part) === name && (r.color == null || p.color === r.color) && (!r.file || p.file === normalizeName(r.file))) out.add(p.id);
+    }
+    return [...out];
+  }
+
+  private showIssue(ids: number[], li: HTMLElement) {
+    const same = this.issueIds && ids.length === this.issueIds.size && ids.every((i) => this.issueIds!.has(i));
+    this.panel.querySelectorAll('button.issue[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    this.issueIds = same ? null : new Set(ids);
+    if (!same) li.querySelector('button.issue')?.setAttribute('aria-pressed', 'true');
+    this.picked = null;
+    this.highlight = null;
+    if (this.route.file) {
+      // issue part ids refer to the whole build
+      const keep = this.issueIds;
+      this.go({ file: undefined }, true);
+      this.issueIds = keep;
+    }
+    this.render();
+    const scene = this.current;
+    if (scene && this.issueIds) {
+      const sel = this.issueIds;
+      this.view?.fit(scene.bounds((p) => sel.has(p.id)), true);
+    } else this.view?.fit(undefined, true);
   }
 
   // ---- Diff tab -----------------------------------------------------------
