@@ -1,0 +1,112 @@
+/** A parsed packed model: document, resolver, colours, and cached flattenings. */
+import {
+  flattenModel,
+  modelFiles,
+  normalizeName,
+  parseLDraw,
+  Resolver,
+  type FileSource,
+  type LDrawDocument,
+  type PartInstance,
+} from '@alphabrick/core';
+import { ColourTable } from './colours.ts';
+
+export interface ModelFileInfo {
+  name: string;
+  /** Description line, or the raw name. */
+  title: string;
+  stepCount: number;
+  isMain: boolean;
+}
+
+export interface LoadedModel {
+  doc: LDrawDocument;
+  resolver: Resolver;
+  colours: ColourTable;
+  /** Main model first, then submodels in file order. */
+  files: ModelFileInfo[];
+  /** Part names that could not be resolved from the packed file, with who referenced them. */
+  missing: Map<string, string[]>;
+  flatten(root?: string): PartInstance[];
+  /** Human name of a part ("Brick 2 x 4"), from its file's description. */
+  partName(part: string): string;
+  /** The part a "~Moved to …" alias file points at (itself if not an alias). */
+  canonical(part: string): string;
+}
+
+const MOVED_RE = /^~?Moved to\s+(\S+)/i;
+
+/**
+ * Serves files from other parsed documents (e.g. packed.mpd at another
+ * commit), so a model.mpd can borrow part geometry it does not carry.
+ */
+export class DocumentSource implements FileSource {
+  readonly origin = 'inline' as const;
+  private files = new Map<string, string>();
+  constructor(docs: LDrawDocument[]) {
+    for (const d of docs) for (const [n, f] of d.files) if (!this.files.has(n)) this.files.set(n, f.source);
+  }
+  candidates(name: string) {
+    const n = normalizeName(name);
+    return [n, `parts/${n}`, `p/${n}`];
+  }
+  readSync(path: string) {
+    return this.files.get(normalizeName(path)) ?? null;
+  }
+  async read(path: string) {
+    return this.readSync(path);
+  }
+}
+
+export async function loadModel(text: string, name = 'model.mpd', opts: { fallback?: LDrawDocument[] } = {}): Promise<LoadedModel> {
+  const doc = parseLDraw(text, name);
+  const resolver = new Resolver(opts.fallback?.length ? [new DocumentSource(opts.fallback)] : [], doc);
+  // colours defined in a fallback (packed) document apply too
+  for (const d of opts.fallback ?? []) for (const [k, c] of d.colours) if (!doc.colours.has(k)) doc.colours.set(k, c);
+  const { missing } = await resolver.loadTree(doc.main);
+  const cache = new Map<string, PartInstance[]>();
+  const files = modelFiles(doc).map((f) => ({
+    name: f.name,
+    title: f.description || f.rawName,
+    stepCount: f.stepCount,
+    isMain: f.name === doc.main,
+  }));
+  const canonical = (part: string): string => {
+    let p = normalizeName(part);
+    for (let i = 0; i < 4; i++) {
+      const m = MOVED_RE.exec(resolver.get(p)?.file.description ?? '');
+      if (!m) break;
+      const next = normalizeName(m[1].endsWith('.dat') ? m[1] : `${m[1]}.dat`);
+      if (!resolver.get(next)) break;
+      p = next;
+    }
+    return p;
+  };
+  return {
+    doc,
+    resolver,
+    colours: new ColourTable(doc.colours),
+    files,
+    missing,
+    flatten(root = doc.main) {
+      const key = normalizeName(root);
+      let hit = cache.get(key);
+      if (!hit) cache.set(key, (hit = flattenModel(doc, resolver, key).parts));
+      return hit;
+    },
+    partName(part: string) {
+      const target = canonical(part);
+      const d = resolver.get(target)?.file.description?.trim();
+      return d ? d.replace(/^[~_=|]+/, '') : target.replace(/\.dat$/i, '');
+    },
+    canonical,
+  };
+}
+
+/** Parts placed in each step of a model file: index = step, value = part ids. */
+export function partsByStep(parts: PartInstance[], stepCount: number): PartInstance[][] {
+  const n = Math.max(stepCount, parts.reduce((m, p) => Math.max(m, p.step + 1), 0), 1);
+  const out: PartInstance[][] = Array.from({ length: n }, () => []);
+  for (const p of parts) out[p.step].push(p);
+  return out;
+}
