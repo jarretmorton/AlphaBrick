@@ -341,7 +341,7 @@
         "contactEdges": 0,
         "components": 3,
         "floating": 0,
-        "ms": 4,
+        "ms": 3,
         "submodelFloating": 0
       },
       "blockingIssues": [
