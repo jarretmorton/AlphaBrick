@@ -34,7 +34,7 @@ for (const s of omrSets()) {
     // resolve parts from the current library: packed files embed old part versions
     const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !process.argv.includes('--packed-parts') });
     const shadow = defaultShadowLibrary();
-    const colours = new Set<number>([...libColours.keys(), ...doc.colours.keys()]);
+    const colours = libColours.size ? new Set<number>([...libColours.keys(), ...doc.colours.keys()]) : new Set<number>();
     const clearance = process.argv.includes('--clearance') ? [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4] : undefined;
     const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colours, label: s.file, clearance });
     const byCode: Record<string, number> = {};

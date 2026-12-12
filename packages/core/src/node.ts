@@ -180,7 +180,8 @@ export function defaultShadowSource(opts: { cache?: string } = {}): FileSource[]
 /** LDConfig.ldr text from the fetched library, if present. */
 export function readLDConfig(opts: { cache?: string } = {}): string | null {
   const paths = cachePaths(opts.cache);
-  return readText(join(paths.ldraw, 'LDConfig.ldr')) ?? readText(join(paths.http, 'ldraw', 'ldconfig.ldr'));
+  // fetch-ldraw lower-cases names; a hand-unpacked library keeps LDConfig.ldr
+  return readText(join(paths.ldraw, 'ldconfig.ldr')) ?? readText(join(paths.ldraw, 'LDConfig.ldr')) ?? readText(join(paths.http, 'ldraw', 'ldconfig.ldr'));
 }
 
 /**

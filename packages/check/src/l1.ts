@@ -57,6 +57,8 @@ export function checkL1(
     }
     for (const [c, ps] of bad)
       issues.push({ level: 'L1', severity: 'block', code: 'colour', message: `colour ${c} is not defined in LDConfig (${ps.length} parts)`, parts: ps.map(ref) });
+  } else {
+    issues.push({ level: 'L1', severity: 'warn', code: 'no-colour-table', message: 'LDConfig.ldr not found: colours were not checked (run scripts/fetch-ldraw.ts)' });
   }
 
   // proper rotations (world matrices of placed parts)

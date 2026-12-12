@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkModel, DEFAULT_INSET, type CheckReport, type Issue } from '@alphabrick/check';
 import { str, type Args } from '../args.ts';
-import { loadModel, partMap } from '../context.ts';
+import { libraryColours, loadModel, partMap } from '../context.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
 
 export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all]
@@ -18,8 +18,9 @@ export async function run(a: Args): Promise<number> {
   const pool = ctx.build.pool?.length ? poolData(ctx.build.pool) : undefined;
   const report = await checkModel(ctx.doc, ctx.resolver, ctx.shadow, {
     inset,
-    colours: new Set(ctx.colours.keys()),
-    realWorld: haveMap ? realWorld() : undefined,
+    // without the library's LDConfig, the model's own !COLOUR lines are not a full table
+    colours: libraryColours().size ? new Set(ctx.colours.keys()) : new Set(),
+    realWorld: haveMap ? realWorld([...ctx.doc.files.values()].flatMap((f) => f.refs.map((r) => r.file))) : undefined,
     pool,
     label: relative(ctx.buildsRoot ?? process.cwd(), ctx.file).replace(/\\/g, '/'),
   });
