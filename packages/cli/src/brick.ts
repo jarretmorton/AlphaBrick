@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 /** brick: the AlphaBrick command line. */
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { CHECKER_VERSION } from '@alphabrick/check';
 import { parseArgs, type Args } from './args.ts';
 import * as check from './commands/check.ts';
 import * as diff from './commands/diff.ts';
@@ -31,6 +34,10 @@ async function main(argv: string[]): Promise<number> {
     console.log(USAGE);
     return 0;
   }
+  if (name === '--version' || name === 'version') {
+    console.log(`brick ${CHECKER_VERSION} (${commit()})`);
+    return 0;
+  }
   const cmd = commands[name];
   if (!cmd) {
     console.error(`unknown command "${name}"\n\n${USAGE}`);
@@ -42,6 +49,17 @@ async function main(argv: string[]): Promise<number> {
     return 0;
   }
   return cmd.run(a);
+}
+
+/** The AlphaBrick commit this CLI runs from (git checkout or bundle VERSION.json). */
+function commit(): string {
+  const v = new URL('./VERSION.json', import.meta.url);
+  if (existsSync(v)) return JSON.parse(readFileSync(v, 'utf8')).commit.slice(0, 12);
+  try {
+    return execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { cwd: new URL('.', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return 'unknown commit';
+  }
 }
 
 main(process.argv.slice(2)).then(

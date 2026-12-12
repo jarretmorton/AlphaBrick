@@ -159,7 +159,10 @@ export function defaultLibrarySources(opts: LibraryOptions = {}): FileSource[] {
 
 /** AlphaBrick's own supplements to the Shadow library (data/shadow-extra, CC BY-SA 4.0). */
 export function shadowExtraDir(): string {
-  return process.env.ALPHABRICK_SHADOW_EXTRA || fileURLToPath(new URL('../../../data/shadow-extra/', import.meta.url));
+  if (process.env.ALPHABRICK_SHADOW_EXTRA) return process.env.ALPHABRICK_SHADOW_EXTRA;
+  // next to the CLI bundle (dist/shadow-extra), else the repo's data/shadow-extra
+  const bundled = fileURLToPath(new URL('./shadow-extra/', import.meta.url));
+  return existsSync(bundled) ? bundled : fileURLToPath(new URL('../../../data/shadow-extra/', import.meta.url));
 }
 
 /** Shadow-library sources (same parts/ p/ layout): the library, then AlphaBrick supplements. */
