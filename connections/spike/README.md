@@ -82,6 +82,9 @@ are its test: for each part, its resolved snaps should equal
    are used; confirm against the LDCad docs.)
 7. The snap's axis is its local Y. Studs and anti-studs extend from `pos`
    towards local -Y; `center=true` shapes are centred on `pos`.
+8. Identical snaps (same kind, gender, group, shape and pose) count once.
+   In the official library `u9363.dat` includes `u9363p01.dat`, so both
+   patches reach the same hole there.
 
 [`tools/resolve-snaps.mjs`](tools/resolve-snaps.mjs) is a dependency-free
 reference implementation of these rules (MIT, like the rest of the code).

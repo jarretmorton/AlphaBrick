@@ -1,0 +1,4 @@
+0 Fixture: the same subpart reached through two paths
+0 Name: twice.dat
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 beam.dat
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 beam.dat

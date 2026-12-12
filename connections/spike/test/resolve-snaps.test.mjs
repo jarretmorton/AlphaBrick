@@ -65,3 +65,9 @@ test("a patch file replaces the shadow file of the same name", () => {
   assert.equal(withPatch.length, without.length + 1);
   assert.equal(at(withPatch, 0, -1, 60).length, 1);
 });
+
+test("identical snaps reached twice count once", () => {
+  const once = resolvePart(lib(), "beam.dat");
+  const twice = resolvePart(lib(), "twice.dat");
+  assert.equal(twice.length, once.length);
+});

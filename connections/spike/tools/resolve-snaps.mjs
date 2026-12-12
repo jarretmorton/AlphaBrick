@@ -173,7 +173,25 @@ export function resolve(lib, name, m = ident(), stack = []) {
     if (own.clear instanceof Set)
       inherited = inherited.filter((s) => !own.clear.has((s.params.id || "").toLowerCase()));
   }
-  return [...own.snaps, ...inherited].map((s) => ({ ...s, m: mul(m, s.m) }));
+  return dedupe([...own.snaps, ...inherited]).map((s) => ({ ...s, m: mul(m, s.m) }));
+}
+
+// Keep the first of snaps that are identical in kind, gender, group, shape and
+// pose (as core's dedupeSnaps does). Two patches that add the same hole, or a
+// part reaching one subpart through two paths, then count it once.
+export function dedupe(snaps) {
+  const r = (v) => (Math.round(v * 1000) / 1000 || 0).toFixed(3);
+  const seen = new Set();
+  return snaps.filter((s) => {
+    const p = s.params;
+    const key = [
+      s.kind, p.gender || "", p.group || "", p.caps || "", p.scale || "", p.secs || "",
+      p.center || "", ...s.m.t.map(r), ...col(s.m, 1).map(r),
+    ].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 // Final form: drop scaled snaps per their scale rule; report axis = local Y.
