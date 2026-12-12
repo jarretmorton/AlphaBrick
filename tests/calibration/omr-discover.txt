@@ -1,83 +1,42 @@
-# https://library.ldraw.org/omr/sets?search=technic -> HTTP 200, 222177 bytes, 150 links
-https://library.ldraw.org/omr/sets/561
-https://library.ldraw.org/omr/sets/562
-https://library.ldraw.org/omr/sets/698
-https://library.ldraw.org/omr/sets/488
-https://library.ldraw.org/omr/sets/231
-https://library.ldraw.org/omr/sets/1291
-https://library.ldraw.org/omr/sets/1021
-https://library.ldraw.org/omr/sets/1098
-https://library.ldraw.org/omr/sets/1388
-https://library.ldraw.org/omr/sets/1292
-https://library.ldraw.org/omr/sets/1293
-https://library.ldraw.org/omr/sets/900
-https://library.ldraw.org/omr/sets/1022
-https://library.ldraw.org/omr/sets/232
-https://library.ldraw.org/omr/sets/233
-https://library.ldraw.org/omr/sets/234
-https://library.ldraw.org/omr/sets/235
-https://library.ldraw.org/omr/sets/236
-https://library.ldraw.org/omr/sets/699
-https://library.ldraw.org/omr/sets/705
-https://library.ldraw.org/omr/sets/1023
-https://library.ldraw.org/omr/sets/1024
-https://library.ldraw.org/omr/sets/501
-https://library.ldraw.org/omr/sets/1025
-https://library.ldraw.org/omr/sets/706
-# https://library.ldraw.org/omr/sets?tableSearch=technic -> HTTP 200, 222177 bytes, 150 links
-https://library.ldraw.org/omr/sets/561
-https://library.ldraw.org/omr/sets/562
-https://library.ldraw.org/omr/sets/698
-https://library.ldraw.org/omr/sets/488
-https://library.ldraw.org/omr/sets/231
-https://library.ldraw.org/omr/sets/1291
-https://library.ldraw.org/omr/sets/1021
-https://library.ldraw.org/omr/sets/1098
-https://library.ldraw.org/omr/sets/1388
-https://library.ldraw.org/omr/sets/1292
-https://library.ldraw.org/omr/sets/1293
-https://library.ldraw.org/omr/sets/900
-https://library.ldraw.org/omr/sets/1022
-https://library.ldraw.org/omr/sets/232
-https://library.ldraw.org/omr/sets/233
-https://library.ldraw.org/omr/sets/234
-https://library.ldraw.org/omr/sets/235
-https://library.ldraw.org/omr/sets/236
-https://library.ldraw.org/omr/sets/699
-https://library.ldraw.org/omr/sets/705
-https://library.ldraw.org/omr/sets/1023
-https://library.ldraw.org/omr/sets/1024
-https://library.ldraw.org/omr/sets/501
-https://library.ldraw.org/omr/sets/1025
-https://library.ldraw.org/omr/sets/706
-# https://library.ldraw.org/omr/sets -> HTTP 200, 222177 bytes, 150 links
-https://library.ldraw.org/omr/sets/561
-https://library.ldraw.org/omr/sets/562
-https://library.ldraw.org/omr/sets/698
-https://library.ldraw.org/omr/sets/488
-https://library.ldraw.org/omr/sets/231
-https://library.ldraw.org/omr/sets/1291
-https://library.ldraw.org/omr/sets/1021
-https://library.ldraw.org/omr/sets/1098
-https://library.ldraw.org/omr/sets/1388
-https://library.ldraw.org/omr/sets/1292
-https://library.ldraw.org/omr/sets/1293
-https://library.ldraw.org/omr/sets/900
-https://library.ldraw.org/omr/sets/1022
-https://library.ldraw.org/omr/sets/232
-https://library.ldraw.org/omr/sets/233
-https://library.ldraw.org/omr/sets/234
-https://library.ldraw.org/omr/sets/235
-https://library.ldraw.org/omr/sets/236
-https://library.ldraw.org/omr/sets/699
-https://library.ldraw.org/omr/sets/705
-https://library.ldraw.org/omr/sets/1023
-https://library.ldraw.org/omr/sets/1024
-https://library.ldraw.org/omr/sets/501
-https://library.ldraw.org/omr/sets/1025
-https://library.ldraw.org/omr/sets/706
-# https://library.ldraw.org/omr -> HTTP 200, 43207 bytes, 5 links
-https://library.ldraw.org/omr/sets/1914
-https://library.ldraw.org/omr/sets/5777
-https://library.ldraw.org/omr/sets/5840
-https://library.ldraw.org/omr/sets/5814
+# pagination ended at page 61 (1494 sets)
+# 184 of 1494 sets match technic
+## sets/91: 850-1 Fork Lift Truck Technic &gt; Expert Builder 1977 3
+## sets/1180: 851-1 Tractor Technic &gt; Expert Builder 1977 1
+## sets/1181: 852-1 Reconnaisance Helicopter Technic &gt; Expert Builder 1977 1
+## sets/1020: 854-1 Go-Kart Technic &gt; Expert Builder 1978 1
+## sets/92: 950-1 Fork Lift Technic &gt; Expert Builder 1979 3
+## sets/1182: 952-1 Farm Tractor Technic &gt; Expert Builder 1978 1
+## sets/1004: 956-1 Auto Chassis Technic &gt; Expert Builder 1978 1
+## sets/1157: 1972-1 Go-Cart Technic 1985 1
+## sets/937: 8001-1 Battle Droid Technic &gt; Star Wars 2000 2
+## sets/939: 8002-1 Destroyer Droid Technic &gt; Star Wars 2000 1
+## sets/938: 8012-1 Super Battle Droid Technic &gt; Star Wars 2002 1
+## sets/766: 8020-1 Universal Building Set Technic &gt; Universal Building Set 1984 6
+## sets/767: 8022-1 TECHNIC Starter Set Technic &gt; Universal Building Set 1993 4
+## sets/695: 8024-1 Universal Building Set Technic &gt; Universal Building Set 1989 1
+## sets/931: 8032-1 Universal Set Technic &gt; Universal Building Set 1994 6
+## sets/334: 8049-1 Tractor with Log Loader Technic 2010 2
+## sets/950: 8054-1 Universal Building Set Technic &gt; Universal Building Set 1989 3
+## sets/943: 8062-1 Universal Set with Storage Case Technic &gt; Universal Building Set 1994 6
+## sets/768: 8063-1 Tractor with Trailer Technic 2009 2
+## sets/694: 8074-1 Universal Building Set with Flex System Technic &gt; Universal Building Set 1991 4
+## sets/1143: 8081-1 Extreme Cruiser Technic 2011 2
+## sets/1689: 8094-1 TECHNIC Control Centre Technic &gt; Universal Building Set 1990 4
+## sets/1097: 8110-1 Mercedes-Benz Unimog U400 Technic 2011 1
+## sets/338: 8202-1 Blast Off Chopper with Bungee Cord Power! Technic &gt; Competition 1998 2
+## sets/224: 8203-1 Rover Discovery Technic 1998 1
+## sets/225: 8204-1 Sky Flyer I Technic 1998 1
+## sets/226: 8208-1 Custom Cruiser Technic 1998 1
+## sets/227: 8209-1 Future F1 Technic 1998 1
+## sets/228: 8217-1 The Wasp Technic 1998 1
+## sets/229: 8218-1 Trike Tourer Technic 1998 1
+## sets/40: 8245-1 Robot's Revenge Technic &gt; Competition 1998 1
+## sets/903: 8256-1 Go-Kart Technic 2009 2
+## sets/41: 8257-1 Cyber Strikers Technic &gt; Competition 1998 1
+## sets/847: 8258-1 Crane Truck Technic 2009 1
+## sets/904: 8259-1 Mini Bulldozer Technic 2009 2
+## sets/905: 8260-1 Tractor Technic 2009 2
+## sets/906: 8261-1 Rally Truck Technic 2009 2
+## sets/1149: 8270-1 Rough Terrain Crane Technic 2007 2
+## sets/848: 8272-1 Snowmobile Technic 2007 2
+## sets/849: 8273-1 Off Road Truck Technic 2007 2
