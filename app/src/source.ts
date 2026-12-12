@@ -14,8 +14,11 @@ export interface ModelSummary {
 
 export interface ModelSource {
   readonly kind: 'repo' | 'demo';
-  /** Text of packed.mpd (model plus its parts), or model.mpd if no packed file exists yet. */
-  packed(slug: string): Promise<{ text: string; file: 'packed.mpd' | 'model.mpd' }>;
+  /**
+   * Text of packed.mpd (model plus its parts), or model.mpd if no packed file
+   * exists yet, or kind 'none' with build.yaml when the folder has no model.
+   */
+  packed(slug: string): Promise<PackedResult>;
   /** check.json next to the model, parsed, or null. */
   check(slug: string): Promise<unknown | null>;
   /** Commits that touched the model folder, newest first. */
@@ -26,15 +29,53 @@ export interface ModelSource {
 
 export class NotFoundError extends Error {}
 
-/** Minimal reader for the few build.yaml keys shown in the list. */
-export function readBuildYaml(text: string): { title?: string; status?: string; locked?: boolean } {
-  const get = (k: string) => {
-    const m = new RegExp(`^${k}:\\s*(.*?)\\s*(#.*)?$`, 'm').exec(text);
-    if (!m) return undefined;
-    return m[1].replace(/^(['"])(.*)\1$/, '$2');
-  };
-  const locked = get('locked');
-  return { title: get('title') || undefined, status: get('status') || undefined, locked: locked == null ? undefined : locked === 'true' };
+export interface BuildInfo {
+  title?: string;
+  status?: string;
+  locked?: boolean;
+  notes?: string;
+}
+
+/** A model folder's main file, or its build.yaml alone when no model.mpd exists yet. */
+export type PackedResult = { kind: 'model'; text: string; file: 'packed.mpd' | 'model.mpd' } | { kind: 'none'; build: BuildInfo };
+
+/** One top-level scalar from build.yaml: plain, quoted, or a | / > block. */
+function yamlValue(text: string, key: string): string | undefined {
+  const lines = text.split(/\r?\n/);
+  const i = lines.findIndex((l) => l.startsWith(`${key}:`));
+  if (i < 0) return undefined;
+  const rest = lines[i].slice(key.length + 1).trim();
+  const block = /^([>|])[+-]?\s*(#.*)?$/.exec(rest);
+  if (block) {
+    const body: string[] = [];
+    for (let j = i + 1; j < lines.length; j++) {
+      const l = lines[j];
+      if (l.trim() === '') body.push('');
+      else if (/^\s/.test(l)) body.push(l.trim());
+      else break;
+    }
+    while (body.length && body[body.length - 1] === '') body.pop();
+    if (block[1] === '|') return body.join('\n');
+    // folded: lines join with spaces, blank lines become line breaks
+    return body.reduce((acc, l) => (l === '' ? acc + '\n' : acc === '' || acc.endsWith('\n') ? acc + l : `${acc} ${l}`), '');
+  }
+  const q = /^(['"])(.*?)\1/.exec(rest);
+  if (q) return q[2];
+  return rest.replace(/\s+#.*$/, '').trim();
+}
+
+/** Minimal reader for the build.yaml keys the app shows (title, status, locked, notes). */
+export function readBuildYaml(text: string): BuildInfo {
+  const out: BuildInfo = {};
+  const title = yamlValue(text, 'title');
+  const status = yamlValue(text, 'status');
+  const locked = yamlValue(text, 'locked');
+  const notes = yamlValue(text, 'notes');
+  if (title) out.title = title;
+  if (status) out.status = status;
+  if (locked != null && locked !== '') out.locked = locked === 'true';
+  if (notes) out.notes = notes;
+  return out;
 }
 
 export class RepoSource implements ModelSource {
@@ -54,12 +95,14 @@ export class RepoSource implements ModelSource {
       }),
     );
   }
-  async packed(slug: string) {
+  async packed(slug: string): Promise<PackedResult> {
     const packed = await this.client.text(`models/${slug}/packed.mpd`);
-    if (packed != null) return { text: packed, file: 'packed.mpd' as const };
+    if (packed != null) return { kind: 'model', text: packed, file: 'packed.mpd' };
     const model = await this.client.text(`models/${slug}/model.mpd`);
-    if (model != null) return { text: model, file: 'model.mpd' as const };
-    throw new NotFoundError(`models/${slug} has neither packed.mpd nor model.mpd.`);
+    if (model != null) return { kind: 'model', text: model, file: 'model.mpd' };
+    const yaml = await this.client.text(`models/${slug}/build.yaml`);
+    if (yaml != null) return { kind: 'none', build: readBuildYaml(yaml) };
+    throw new NotFoundError(`models/${slug} has no model.mpd, packed.mpd or build.yaml.`);
   }
   async check(slug: string) {
     const t = await this.client.text(`models/${slug}/check.json`);
@@ -98,6 +141,17 @@ function demoVersions(slug: string): string[] {
   return keys.filter((k) => k === base || new RegExp(`^${base}-v\\d+$`).test(k)).sort();
 }
 
+/** Shown wherever bundled demo models appear: they carry box stand-ins, not LDraw parts. */
+export const DEMO_NOTE = 'Demo: parts shown as boxes. Real parts appear for models in AlphaBrick-Builds.';
+
+/**
+ * The notice for a demo model, or null. Packed fixtures with real parts exist
+ * only in local builds (`npm run fixtures`), never on the deployed site.
+ */
+export function demoNotice(slug: string): string | null {
+  return slug.startsWith('packed~') ? null : DEMO_NOTE;
+}
+
 export class DemoSource implements ModelSource {
   readonly kind = 'demo' as const;
   static list(): ModelSummary[] {
@@ -112,8 +166,8 @@ export class DemoSource implements ModelSource {
     if (!path) throw new NotFoundError(`No demo model “${key}”.`);
     return demoFiles[path]();
   }
-  async packed(slug: string) {
-    return { text: await this.file(slug), file: 'packed.mpd' as const };
+  async packed(slug: string): Promise<PackedResult> {
+    return { kind: 'model', text: await this.file(slug), file: 'packed.mpd' };
   }
   async check(slug: string) {
     const path = Object.keys(demoChecks).find((p) => p.replace(/^.*test-fixtures\//, '').replace(/\.check\.json$/, '').replace(/\//g, '~') === slug);

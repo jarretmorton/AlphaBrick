@@ -89,9 +89,13 @@ details.help summary { cursor: pointer; font-weight: 600; }
 .prose { line-height: 1.5; }
 .disclaimer { background: #f3f4f6; padding: 10px 12px; border-radius: 8px; }
 
+/* demo models carry box stand-ins, not LDraw parts */
+.demo-note { background: #eff6ff; color: #1e40af; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; margin: 6px 0; }
+.demo-note.model-note { flex-basis: 100%; margin: 0; padding: 6px 10px; }
+
 /* model page: phone first */
 .model-page { display: flex; flex-direction: column; }
-.model-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+.model-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--line); }
 .model-bar h1 { font-size: 1.05rem; margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .model-bar .back { font-size: 1.8rem; line-height: 1; text-decoration: none; color: var(--fg); padding: 0 8px; }
 .file-select { max-width: 45%; min-height: 36px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; }
@@ -165,9 +169,16 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .kind-moved { background: #d97706; }
 .kind-recoloured { background: #7c3aed; }
 
+/* model folder without a model yet */
+.no-model { margin: 16px auto; max-width: 720px; width: calc(100% - 24px); }
+.no-model h2 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.no-model .notes h3 { font-size: 0.95rem; margin: 12px 0 4px; }
+.no-model .notes p { margin: 4px 0; line-height: 1.45; }
+
 /* wide screens: 3D left, panel right */
 @media (min-width: 900px) {
   body.on-model { overflow: hidden; }
+  .model-page.empty { display: block; height: auto; }
   .model-page { display: grid; grid-template-columns: 1fr 400px; grid-template-rows: auto 1fr; height: calc(100svh - var(--top-h)); }
   .model-bar { grid-column: 1 / -1; }
   .stage { height: auto; min-height: 0; }

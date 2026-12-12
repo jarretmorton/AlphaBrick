@@ -1,6 +1,6 @@
 import { GitHubError } from '../lib/github.ts';
 import { loadSettings } from '../lib/settings.ts';
-import { DemoSource, RepoSource, type ModelSummary } from '../source.ts';
+import { DEMO_NOTE, DemoSource, RepoSource, type ModelSummary } from '../source.ts';
 import { errorBox, h } from './dom.ts';
 
 function modelLink(kind: 'repo' | 'demo', m: ModelSummary) {
@@ -49,7 +49,8 @@ export function homePage(): HTMLElement {
       'div',
       { class: 'card' },
       h('h2', null, 'Demo models'),
-      h('p', { class: 'muted' }, 'Bundled test fixtures; no token needed.'),
+      h('p', { class: 'demo-note' }, DEMO_NOTE),
+      h('p', { class: 'muted' }, 'No token needed.'),
       h('ul', { class: 'models' }, demos.map((m) => modelLink('demo', m))),
     ),
   );

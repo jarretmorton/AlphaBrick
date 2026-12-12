@@ -2,6 +2,9 @@ import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/git
 import { forgetToken, loadSettings, saveSettings, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { h } from './dom.ts';
 
+/** GitHub's API cannot tell a page what a fine-grained token may do, so say so instead of guessing. */
+export const TOKEN_SCOPE_NOTE = "GitHub doesn't report a fine-grained token's scopes; make sure it has read-only Contents only.";
+
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 
 export function expiryBadge(s: AppSettings): HTMLElement | null {
@@ -59,7 +62,7 @@ export function settingsPage(onSaved: () => void): HTMLElement {
           { class: 'ok' },
           h('strong', null, 'Token works. '),
           `${info.fullName} (${info.private ? 'private' : 'public'}), branch ${v.branch || info.defaultBranch}: ${models ? models.filter((m) => m.type === 'dir').length : 0} model folder(s).`,
-          info.canPush ? h('p', { class: 'warn' }, 'This token can push to the repo. The viewer only needs read-only Contents; a read-only token is safer on a phone.') : null,
+          h('p', { class: 'muted scope-note' }, TOKEN_SCOPE_NOTE),
           rl ? h('p', { class: 'muted' }, `API calls left this hour: ${rl.remaining} of ${rl.limit}.`) : null,
           h('p', { class: 'muted' }, tokenExpiry(v.tokenExpires).text),
         ),

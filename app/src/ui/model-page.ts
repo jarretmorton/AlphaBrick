@@ -10,7 +10,7 @@ import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { loadSettings } from '../lib/settings.ts';
-import { DemoSource, RepoSource, type ModelSource } from '../source.ts';
+import { DemoSource, demoNotice, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
@@ -56,7 +56,7 @@ export interface Timing {
 
 declare global {
   interface Window {
-    __alphabrick?: { timing: Timing; error?: string };
+    __alphabrick?: { timing: Timing; error?: string; empty?: boolean };
   }
 }
 
@@ -113,7 +113,14 @@ export class ModelPage {
     this.el = h(
       'section',
       { class: 'model-page' },
-      h('header', { class: 'model-bar' }, h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'), h('h1', null, route.slug), this.fileSelect),
+      h(
+        'header',
+        { class: 'model-bar' },
+        h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'),
+        h('h1', null, route.slug),
+        this.fileSelect,
+        route.kind === 'demo' && demoNotice(route.slug) ? h('p', { class: 'demo-note model-note', role: 'note' }, demoNotice(route.slug)) : null,
+      ),
       this.stage,
       h('div', { class: 'side' }, this.tabsEl, this.panel),
     );
@@ -125,8 +132,14 @@ export class ModelPage {
   private async load() {
     try {
       const t = this.timing;
-      const { text, file } = await this.source.packed(this.route.slug);
+      const result = await this.source.packed(this.route.slug);
       t.fetch = performance.now() - t.start;
+      if (this.disposed) return;
+      if (result.kind === 'none') {
+        this.showNoModel(result.build);
+        return;
+      }
+      const { text, file } = result;
       t.bytes = text.length;
       this.packedFile = file;
       if (this.disposed) return;
@@ -162,6 +175,27 @@ export class ModelPage {
       this.overlay.classList.add('failed');
       this.renderTabs();
     }
+  }
+
+  /** A model folder with build.yaml but no model.mpd yet (e.g. a draft awaiting photos). */
+  private showNoModel(build: BuildInfo) {
+    const title = build.title ?? this.route.slug;
+    this.el.querySelector('h1')!.textContent = title;
+    document.title = `${title} · AlphaBrick`;
+    this.el.classList.add('empty');
+    document.body.classList.remove('on-model'); // let a long notes page scroll on desktop
+    this.stage.remove();
+    this.el.querySelector('.side')?.remove();
+    this.el.append(
+      h(
+        'div',
+        { class: 'no-model card' },
+        h('h2', null, title, build.status ? h('span', { class: `badge status-${build.status}` }, build.status) : null, build.locked ? h('span', { class: 'badge locked' }, 'locked') : null),
+        h('p', { class: 'no-model-label' }, h('strong', null, 'No model yet.'), ` models/${this.route.slug}/ has a build.yaml but no model.mpd.`),
+        build.notes ? h('div', { class: 'notes' }, h('h3', null, 'Notes'), ...build.notes.split('\n').map((para) => h('p', null, para))) : null,
+      ),
+    );
+    window.__alphabrick = { timing: this.timing, empty: true };
   }
 
   private errorActions(err: unknown) {

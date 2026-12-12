@@ -177,12 +177,16 @@ export class GitHubClient {
     return new GitHubError('other', res.status, `GitHub returned ${res.status} for ${what}${detail ? `: ${detail}` : ''}.`);
   }
 
-  /** Repository metadata; the cheapest way to test a token. */
-  async repoInfo(): Promise<{ fullName: string; private: boolean; defaultBranch: string; canPush: boolean | null }> {
+  /**
+   * Repository metadata; the cheapest way to test a token. The response's
+   * `permissions` block describes the user's role on the repo, not a
+   * fine-grained token's scopes, so it is deliberately not returned.
+   */
+  async repoInfo(): Promise<{ fullName: string; private: boolean; defaultBranch: string }> {
     const res = await this.request(this.repoUrl(), 'application/vnd.github+json');
     if (!res.ok) throw await this.toError(res, `the repo ${this.settings.repo}`);
-    const j = (await res.json()) as { full_name: string; private: boolean; default_branch: string; permissions?: { push?: boolean } };
-    return { fullName: j.full_name, private: j.private, defaultBranch: j.default_branch, canPush: j.permissions?.push ?? null };
+    const j = (await res.json()) as { full_name: string; private: boolean; default_branch: string };
+    return { fullName: j.full_name, private: j.private, defaultBranch: j.default_branch };
   }
 
   /** Directory listing. Returns null if the directory does not exist. */
