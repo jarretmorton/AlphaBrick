@@ -17,12 +17,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: data-${{ github.ref }}
-  cancel-in-progress: false
+  group: data-v2-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   data:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -33,6 +34,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build part map
+        timeout-minutes: 20
+        continue-on-error: true
         env:
           REBRICKABLE_API_KEY: ${{ secrets.REBRICKABLE_API_KEY }}
         run: |
@@ -45,7 +48,7 @@ jobs:
         run: |
           mkdir -p tests/calibration
           node scripts/fetch-omr.ts --discover technic > tests/calibration/omr-discover.txt 2>&1 || true
-          head -c 20000 tests/calibration/omr-discover.txt
+          grep '^#' tests/calibration/omr-discover.txt | sed 's/^/::notice::/' || true
       - name: Commit results
         run: |
           git config user.name 'github-actions[bot]'
