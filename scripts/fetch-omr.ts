@@ -56,7 +56,7 @@ function setRows(html: string): Map<string, string> {
   for (const c of chunks) {
     for (const m of c.matchAll(/href="([^"]*omr\/sets\/(\d+))"/g)) {
       if (rows.has(m[2])) continue;
-      const text = chunks.length > 1 ? strip(c.split(/<\/tr>/i)[0]) : strip(c.slice(m.index, m.index + 1500)).slice(0, 200);
+      const text = chunks.length > 1 ? strip(c.slice(c.indexOf('>') + 1).split(/<\/tr>/i)[0]) : strip(c.slice(m.index, m.index + 1500)).slice(0, 200);
       rows.set(m[2], text.slice(0, 240));
     }
   }
