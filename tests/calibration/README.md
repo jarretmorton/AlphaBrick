@@ -31,19 +31,23 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 
 ## Result: target met (calibrate Action, official library, inset 0.5)
 
-Run 49006310802 on commit f06b4ba (2026-12-12), current LDraw official
-library and Shadow library:
+Run on commit 38f79a9 (2026-12-12): current LDraw official library (with
+LDConfig, so the L1 colour check is active), Shadow library, per-triangle
+shrink:
 
 | Set | Technic | Parts | Result | Time |
 |---|---|---|---|---|
-| 889-1 Radar Truck | | 35 | **PASS**, 0 blocking | 132 ms |
-| 1621-1 Lunar MPV | | 104 | **PASS**, 0 blocking | 288 ms |
-| 8260-1 Tractor | yes | 104 | **PASS**, 0 blocking | 463 ms |
-| 8256-1 Go-Kart | yes | 139 | **PASS**, 0 blocking | 626 ms |
-| 8259-1 Mini Bulldozer | yes | 165 | FAIL: 16 collisions | 456 ms |
-| 1972-1 Go-Cart | yes | 228 | FAIL: 128 skewed rotations, 335 floating | 375 ms |
-| 7140-1 X-wing | | 340 | FAIL: 11 collisions, 12 floating | 1.1 s |
-| 10174-1 AT-ST UCS | | 1216 | FAIL: 57 collisions, 60 floating | 2.6 s |
+| 889-1 Radar Truck | | 35 | **PASS**, 0 blocking | 87 ms |
+| 1621-1 Lunar MPV | | 104 | **PASS**, 0 blocking | 156 ms |
+| 8260-1 Tractor | yes | 104 | **PASS**, 0 blocking | 175 ms |
+| 8256-1 Go-Kart | yes | 139 | **PASS**, 0 blocking | 219 ms |
+| 8259-1 Mini Bulldozer | yes | 165 | FAIL: 13 collisions | 160 ms |
+| 1972-1 Go-Cart | yes | 228 | FAIL: 128 skewed rotations, 335 floating | 221 ms |
+| 7140-1 X-wing | | 340 | FAIL: 6 collisions, 12 floating | 0.6 s |
+| 10174-1 AT-ST UCS | | 1216 | FAIL: 36 collisions, 60 floating | 1.3 s |
+
+Before the per-triangle shrink (f06b4ba): collisions were 16 / 2 / 11 / 57
+on the four failing sets.
 
 4 sets pass L1–L3 with 0 blocking failures, 2 of them Technic (Plan
 Section 11 asks for 3, one Technic). The failing sets stay in the list as
