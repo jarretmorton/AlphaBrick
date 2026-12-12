@@ -30,6 +30,8 @@ jobs:
       contents: write
     env:
       ALPHABRICK_CACHE: ${{ github.workspace }}/.cache/alphabrick
+      # used only if the Shadow library download fails (per-file fetch)
+      ALPHABRICK_SHADOW_URL: https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,7 +46,8 @@ jobs:
           key: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-week${{ github.run_number }}
           restore-keys: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-
       - run: node scripts/fetch-ldraw.ts
-      - run: node scripts/fetch-shadow.ts
+      - name: Fetch Shadow library
+        run: node scripts/fetch-shadow.ts || echo "::warning::Shadow library download failed; falling back to per-file fetch"
       - name: Fetch OMR models
         run: node scripts/fetch-omr.ts || echo "::warning::some OMR models could not be fetched"
       - name: Calibrate
