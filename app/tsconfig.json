@@ -7,5 +7,6 @@
     "types": ["vite/client", "node"],
     "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "vite.config.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "vite.config.ts"],
+  "exclude": ["scripts/perf.ts"]
 }
