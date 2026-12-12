@@ -96,8 +96,13 @@ async function discover(query: string | undefined) {
     out.push(`## sets/${id}: ${t}`);
     try {
       const html = await get(`https://library.ldraw.org/omr/sets/${id}`);
-      const files = [...new Set([...html.matchAll(/href="([^"]+\.(?:mpd|ldr|zip))"/gi)].map((m) => m[1]))];
+      // model files: direct .mpd/.ldr links, or download routes
+      const hrefs = [...new Set([...html.matchAll(/(?:href|wire:click|x-on:click|data-url)="([^"]+)"/gi)].map((m) => m[1]))];
+      const files = hrefs.filter((h) => /\.(?:mpd|ldr|zip)\b|download|\/files?\//i.test(h));
+      if (id === hits[0][0]) out.push(...hrefs.map((h) => `   href ${h}`));
       out.push(...files.map((f) => `   ${f}`));
+      const names = [...new Set([...strip(html).matchAll(/[\w\-.() ]{3,80}\.(?:mpd|ldr)\b/gi)].map((m) => m[0].trim()))];
+      out.push(...names.map((n) => `   name ${n}`));
     } catch (e) {
       out.push(`   ${e}`);
     }
