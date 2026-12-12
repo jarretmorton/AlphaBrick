@@ -11,6 +11,8 @@ on:
       - packages/check/src/**
       - scripts/calibrate.ts
       - tests/library/**
+      - connections/*/parts/**
+      - connections/*/expected/**
       - scripts/fetch-*.ts
       - scripts/omr-sets.json
       - data/shadow-extra/**
