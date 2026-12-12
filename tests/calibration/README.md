@@ -16,7 +16,8 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 | Rule | Why | Found on |
 |---|---|---|
 | Inset 0.5 LDU kept | 889-1 and 1621-1 clean at 0.5; 1621-1 gains 2 false collisions at 1.0 | sweep 0.5 / 0.75 / 1.0 |
-| Shrink limited to 0.45 × local thickness | thin walls shrank through themselves and *raised* collisions as inset grew | 7140-1 |
+| Shrink each triangle on its own (inward by the inset, edges pulled in by the inset), not welded vertices | vertex shrinking pushed long faces at T-junctions the wrong way: 2412b's grille bar into the studs below (lane C, serpent-island) | 2412b on 3033; 7140-1, 10174-1 |
+| Own triangle test: coplanar faces facing each other are contact; facing the same way with shared area is overlap | three-mesh-bvh's test reported coplanar, non-overlapping stud sides of stacked plates as hits | 889-1, 1621-1 |
 | Rotation: ortho error ≤ 0.002 pass, ≤ 0.06 warn (`rotation-rounded`), else block; L2/L3 use the orthonormalised pose | real models carry 2–3-decimal rounded matrices (up to 0.053) | 10174-1 |
 | Mirrored matrices warn (not block) for flexible parts and stickers | hose segments are placed mirrored | 7140-1 (755/756) |
 | Flexible parts (tyre, rubber, flexible hose, string, sticker, wire, flex cable) and minifig parts exempt from L2 | they deform or interpenetrate by design | 7140-1, 10174-1 |

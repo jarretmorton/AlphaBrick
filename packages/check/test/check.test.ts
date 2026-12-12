@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, type CheckReport, type PoolData } from '../src/index.ts';
+import { checkModel, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
@@ -90,5 +90,25 @@ describe('checkModel', () => {
     const r = await check(model(['4 0 0 0', '4 0 -24 0']), { pool });
     expect(r.levels.pool.issues.length).toBeGreaterThan(0);
     expect(r.levels.pool.issues.every((i) => i.severity === 'warn')).toBe(true);
+  });
+});
+
+describe('trianglesCross', () => {
+  const v = (x: number, y: number, z: number) => ({ x, y, z });
+  const flat = [v(0, 0, 0), v(10, 0, 0), v(0, 0, 10)] as const;
+  it('detects a triangle piercing another', () => {
+    expect(trianglesCross(...flat, v(2, -1, 2), v(2, 1, 2), v(3, 1, 5))).toBe(true);
+  });
+  it('coplanar: overlap facing the same way is a collision; facing away or apart is not', () => {
+    expect(trianglesCross(...flat, v(1, 0, 1), v(5, 0, 1), v(1, 0, 5))).toBe(true); // same winding = same facing
+    expect(trianglesCross(...flat, v(1, 0, 1), v(1, 0, 5), v(5, 0, 1))).toBe(false); // facing each other: contact
+    expect(trianglesCross(...flat, v(20, 0, 0), v(30, 0, 0), v(20, 0, 10))).toBe(false); // apart
+  });
+  it('treats touching at a vertex or edge as no penetration', () => {
+    expect(trianglesCross(...flat, v(2, 0, 2), v(2, 5, 2), v(3, 5, 3))).toBe(false);
+    expect(trianglesCross(...flat, v(0, 0, 0), v(10, 0, 0), v(5, 5, 0))).toBe(false);
+  });
+  it('misses separated triangles', () => {
+    expect(trianglesCross(...flat, v(0, 1, 0), v(10, 2, 0), v(0, 3, 10))).toBe(false);
   });
 });

@@ -36,8 +36,84 @@ export function overlappingPairs(bounds: Bounds[], margin = 0): [number, number]
 function intersects(ma: CollisionMesh, mb: CollisionMesh, a: PartInstance, b: PartInstance): boolean {
   // test the smaller mesh against the larger BVH
   const [big, small, pb, ps] = ma.mesh.triangleCount >= mb.mesh.triangleCount ? [ma, mb, a, b] : [mb, ma, b, a];
-  return big.bvh.intersectsGeometry(small.geometry, relativeMatrix(pb.matrix, ps.matrix));
+  return big.bvh.bvhcast(small.bvh, relativeMatrix(pb.matrix, ps.matrix), {
+    intersectsTriangles: (t1, t2) => trianglesCross(t1.a, t1.b, t1.c, t2.a, t2.b, t2.c),
+  });
 }
+
+type V = { x: number; y: number; z: number };
+const EPS = 1e-6;
+
+/**
+ * Whether two shrunk triangles show the parts' volumes overlapping (Möller 1997
+ * for crossing triangles). Coplanar triangles: facing opposite ways is surface
+ * contact; facing the same way with overlapping area means the solids overlap
+ * (two same-height bricks pushed into each other). Triangles must be wound
+ * counter-clockwise about their outward normal.
+ */
+export function trianglesCross(a0: V, a1: V, a2: V, b0: V, b1: V, b2: V): boolean {
+  const n1 = cross(sub(a1, a0), sub(a2, a0));
+  const n2 = cross(sub(b1, b0), sub(b2, b0));
+  const da = planeDistances(b0, n2, a0, a1, a2);
+  if (da === 'coplanar') return dot(n1, n2) > 0 && coplanarOverlap(n1, [a0, a1, a2], [b0, b1, b2]);
+  if (!da) return false;
+  const db = planeDistances(a0, n1, b0, b1, b2);
+  if (!db || db === 'coplanar') return false;
+  // direction of the planes' intersection line
+  const d = cross(n1, n2);
+  const ax = Math.abs(d.x) >= Math.abs(d.y) && Math.abs(d.x) >= Math.abs(d.z) ? 'x' : Math.abs(d.y) >= Math.abs(d.z) ? 'y' : 'z';
+  const ia = interval([a0[ax], a1[ax], a2[ax]], da);
+  const ib = interval([b0[ax], b1[ax], b2[ax]], db);
+  return Math.min(ia[1], ib[1]) - Math.max(ia[0], ib[0]) > EPS;
+}
+
+/** Signed distances of q0..q2 to the plane (p0, n); null unless they straddle it. */
+function planeDistances(p0: V, n: V, q0: V, q1: V, q2: V): [number, number, number] | 'coplanar' | null {
+  const l = Math.hypot(n.x, n.y, n.z);
+  if (l < 1e-12) return null;
+  const f = (q: V) => {
+    const v = ((q.x - p0.x) * n.x + (q.y - p0.y) * n.y + (q.z - p0.z) * n.z) / l;
+    return Math.abs(v) < EPS ? 0 : v;
+  };
+  const d: [number, number, number] = [f(q0), f(q1), f(q2)];
+  if (d[0] === 0 && d[1] === 0 && d[2] === 0) return 'coplanar';
+  // penetration needs vertices strictly on both sides; one side (or touching) is contact
+  if (!(d[0] > 0 || d[1] > 0 || d[2] > 0) || !(d[0] < 0 || d[1] < 0 || d[2] < 0)) return null;
+  return d;
+}
+
+/** Whether two coplanar triangles share area (more than a sliver): separating axes in 2D. */
+function coplanarOverlap(n: V, a: V[], b: V[]): boolean {
+  const k = Math.abs(n.x) >= Math.abs(n.y) && Math.abs(n.x) >= Math.abs(n.z) ? 0 : Math.abs(n.y) >= Math.abs(n.z) ? 1 : 2;
+  const to2 = (v: V): [number, number] => (k === 0 ? [v.y, v.z] : k === 1 ? [v.z, v.x] : [v.x, v.y]);
+  const A = a.map(to2), B = b.map(to2);
+  for (const tri of [A, B])
+    for (let i = 0; i < 3; i++) {
+      const [x0, y0] = tri[i], [x1, y1] = tri[(i + 1) % 3];
+      const ex = -(y1 - y0), ey = x1 - x0;
+      const l = Math.hypot(ex, ey);
+      if (l < 1e-12) continue;
+      const proj = (pts: [number, number][]) => pts.map(([x, y]) => (x * ex + y * ey) / l);
+      const pa = proj(A), pb = proj(B);
+      if (Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb)) <= 1e-4) return false;
+    }
+  return true;
+}
+
+/** Interval along the intersection line where a triangle meets the other's plane. */
+function interval(p: number[], d: [number, number, number]): [number, number] {
+  const pts: number[] = [];
+  for (let i = 0; i < 3; i++) {
+    const j = (i + 1) % 3;
+    if (d[i] === 0) pts.push(p[i]);
+    if ((d[i] > 0 && d[j] < 0) || (d[i] < 0 && d[j] > 0)) pts.push(p[i] + ((p[j] - p[i]) * d[i]) / (d[i] - d[j]));
+  }
+  return pts.length ? [Math.min(...pts), Math.max(...pts)] : [Infinity, -Infinity];
+}
+
+const sub = (a: V, b: V): V => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+const dot = (a: V, b: V) => a.x * b.x + a.y * b.y + a.z * b.z;
+const cross = (a: V, b: V): V => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
 
 function compliantHit(store: MeshStore, a: PartInstance, b: PartInstance): boolean {
   const ma = store.collision(a.part);
