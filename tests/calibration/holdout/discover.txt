@@ -1,7 +1,7 @@
 # pagination ended at page 61 (1494 sets)
-# 819 of 1494 sets match Town|City|Castle|Space|Pirates|Train|Creator|Star Wars
-## sets/561: 106-1 UNICEF Van Town &gt; Classic Town 1985 1
-   href https://library.ldraw.org/omr/sets/561
+# 5 of 1494 sets match ^(8110-1|6285-1|6086-1|6276-1|4559-1|4558-1|7898-1|10020-1|6399-1) 
+## sets/590: 4558-1 Metroliner Train &gt; 9V 1991 2
+   href https://library.ldraw.org/omr/sets/590
    href https://library.ldraw.org/images/LDraw_Green_64x64.png
    href https://library.ldraw.org/images/LDraw_Black_64x64.png
    href https://library.ldraw.org/fonts/filament/filament/inter/index.css?v=5.12.5.0
@@ -24,9 +24,12 @@
    href https://library.ldraw.org/documentation
    href https://library.ldraw.org/omr/sets
    href https://library.ldraw.org/omr/make-compliant
-   href openModal(621)
-   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:621}'), JSON.parse('{\u0022recordKey\u0022:\u0022621\u0022}'))
-   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:621}'), JSON.parse('{\u0022recordKey\u0022:\u0022621\u0022}'))
+   href openModal(650)
+   href openModal(753)
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
    href $dispatch(&#039;close-modal&#039;, { id: &#039;ldbi&#039; })
    href $dispatch('ldbi-default-mode')
    href $dispatch('ldbi-stud-logos')
@@ -34,84 +37,13 @@
    href https://www.ldraw.org/docs-main/licenses/legal-info.html
    href https://www.lego.com
    href https://library.ldraw.org/build/assets/app-Chv5QODT.js
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:621}'), JSON.parse('{\u0022recordKey\u0022:\u0022621\u0022}'))
-## sets/562: 107-2 Canada Post Mail Truck Town &gt; Classic Town 1985 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:622}'), JSON.parse('{\u0022recordKey\u0022:\u0022622\u0022}'))
-## sets/698: 112-2 Locomotive with Motor Train &gt; 4.5V 1966 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:767}'), JSON.parse('{\u0022recordKey\u0022:\u0022767\u0022}'))
-## sets/231: 126-1 Steam Locomotive (Push) Train &gt; 4.5V 1970 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:255}'), JSON.parse('{\u0022recordKey\u0022:\u0022255\u0022}'))
-## sets/1291: 148-1 Central Station Train &gt; 4.5V 1975 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1597}'), JSON.parse('{\u0022recordKey\u0022:\u00221597\u0022}'))
-## sets/1021: 158-1 Railroad Crossing Gate Train &gt; 4.5V 1969 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1219}'), JSON.parse('{\u0022recordKey\u0022:\u00221219\u0022}'))
-## sets/1098: 164-1 Passenger Wagon Train &gt; 4.5V 1978 3
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1303}'), JSON.parse('{\u0022recordKey\u0022:\u00221303\u0022}'))
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1304}'), JSON.parse('{\u0022recordKey\u0022:\u00221304\u0022}'))
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1305}'), JSON.parse('{\u0022recordKey\u0022:\u00221305\u0022}'))
-## sets/1388: 165-1 Cargo Station Train &gt; 4.5V 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1710}'), JSON.parse('{\u0022recordKey\u0022:\u00221710\u0022}'))
-## sets/1292: 166-1 Flat Wagon Train &gt; 4.5V 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1598}'), JSON.parse('{\u0022recordKey\u0022:\u00221598\u0022}'))
-## sets/1293: 167-1 Loading Ramp and Car Transport Wagon Train &gt; 4.5V 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1599}'), JSON.parse('{\u0022recordKey\u0022:\u00221599\u0022}'))
-## sets/706: 350-3 Town Hall Fabuland 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:775}'), JSON.parse('{\u0022recordKey\u0022:\u0022775\u0022}'))
-## sets/901: 358-1 Rocket Base Legoland &gt; Space 1973 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1056}'), JSON.parse('{\u0022recordKey\u0022:\u00221056\u0022}'))
-## sets/667: 361-2 Garage Town &gt; Classic Town 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:728}'), JSON.parse('{\u0022recordKey\u0022:\u0022728\u0022}'))
-## sets/993: 367-1 Moon Landing Legoland &gt; Space 1975 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1187}'), JSON.parse('{\u0022recordKey\u0022:\u00221187\u0022}'))
-## sets/1171: 374-1 Fire Station Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1451}'), JSON.parse('{\u0022recordKey\u0022:\u00221451\u0022}'))
-## sets/563: 376-2 Town House with Garden Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:623}'), JSON.parse('{\u0022recordKey\u0022:\u0022623\u0022}'))
-## sets/1172: 377-1 Shell Service Station Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1452}'), JSON.parse('{\u0022recordKey\u0022:\u00221452\u0022}'))
-## sets/564: 560-1 Town House with Garden Town &gt; Classic Town 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:624}'), JSON.parse('{\u0022recordKey\u0022:\u0022624\u0022}'))
-## sets/1173: 601-1 Petrol Pump Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1453}'), JSON.parse('{\u0022recordKey\u0022:\u00221453\u0022}'))
-## sets/1051: 603-1 Motorbike Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1252}'), JSON.parse('{\u0022recordKey\u0022:\u00221252\u0022}'))
-## sets/1174: 604-1 Shell Service Car Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1454}'), JSON.parse('{\u0022recordKey\u0022:\u00221454\u0022}'))
-## sets/481: 605-1 Street Sweeper Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:516}'), JSON.parse('{\u0022recordKey\u0022:\u0022516\u0022}'))
-## sets/1175: 606-1 Ambulance Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1455}'), JSON.parse('{\u0022recordKey\u0022:\u00221455\u0022}'))
-## sets/1176: 620-1 Fireman's Car Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1456}'), JSON.parse('{\u0022recordKey\u0022:\u00221456\u0022}'))
-## sets/1177: 621-1 Police Car Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1457}'), JSON.parse('{\u0022recordKey\u0022:\u00221457\u0022}'))
-## sets/1178: 622-1 Tipper Truck Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1458}'), JSON.parse('{\u0022recordKey\u0022:\u00221458\u0022}'))
-## sets/1179: 623-1 Medic's Car Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1459}'), JSON.parse('{\u0022recordKey\u0022:\u00221459\u0022}'))
-## sets/668: 625-1 Tractor Town &gt; Classic Town 1978 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:729}'), JSON.parse('{\u0022recordKey\u0022:\u0022729\u0022}'))
-## sets/96: 885-1 Space Scooter Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:110}'), JSON.parse('{\u0022recordKey\u0022:\u0022110\u0022}'))
-## sets/97: 886-1 Space Buggy Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:111}'), JSON.parse('{\u0022recordKey\u0022:\u0022111\u0022}'))
-## sets/98: 889-1 Radar Truck Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:112}'), JSON.parse('{\u0022recordKey\u0022:\u0022112\u0022}'))
-## sets/99: 891-1 Two Seater Space Scooter Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:113}'), JSON.parse('{\u0022recordKey\u0022:\u0022113\u0022}'))
-## sets/100: 894-1 Mobile Ground Tracking Station Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:114}'), JSON.parse('{\u0022recordKey\u0022:\u0022114\u0022}'))
-## sets/101: 897-1 Mobile Rocket Launcher Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:115}'), JSON.parse('{\u0022recordKey\u0022:\u0022115\u0022}'))
-## sets/102: 918-1 Space Transport Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:116}'), JSON.parse('{\u0022recordKey\u0022:\u0022116\u0022}'))
-## sets/103: 920-2 Rocket Launch Pad Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:117}'), JSON.parse('{\u0022recordKey\u0022:\u0022117\u0022}'))
-## sets/104: 924-1 Space Transporter Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:118}'), JSON.parse('{\u0022recordKey\u0022:\u0022118\u0022}'))
-## sets/978: 926-1 Command Centre Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1166}'), JSON.parse('{\u0022recordKey\u0022:\u00221166\u0022}'))
-## sets/715: 928-1 Space Cruiser and Moonbase Space &gt; Classic Space 1979 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:784}'), JSON.parse('{\u0022recordKey\u0022:\u0022784\u0022}'))
-## sets/565: 1029-1 Milk Delivery Truck - Tine Town 1999 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:625}'), JSON.parse('{\u0022recordKey\u0022:\u0022625\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
+## sets/1209: 6285-1 Black Seas Barracuda Pirates &gt; Pirates I 1989 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1512}'), JSON.parse('{\u0022recordKey\u0022:\u00221512\u0022}'))
+## sets/382: 6399-1 Airport Shuttle Town &gt; Classic Town 1990 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:414}'), JSON.parse('{\u0022recordKey\u0022:\u0022414\u0022}'))
+## sets/1097: 8110-1 Mercedes-Benz Unimog U400 Technic 2011 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1464}'), JSON.parse('{\u0022recordKey\u0022:\u00221464\u0022}'))
+## sets/1419: 10020-1 Santa Fe Super Chief Train &gt; 9V 2002 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1755}'), JSON.parse('{\u0022recordKey\u0022:\u00221755\u0022}'))
