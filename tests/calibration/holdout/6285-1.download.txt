@@ -1,0 +1,10 @@
+# livewire set 1209 model 1512: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35870
+## downloadModel: HTTP 200, 1256119 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6285 - Black Seas Barracuda.mpd (930135 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6285 - Black Seas Barracuda.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"pnOprW2JynNAujtCm6Pn","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1512/6285-1.png?v=1795740577
+## viewModel: HTTP 200, 15983 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1512,"mainModelName":"6285-1.mpd"}},{"name":"sync-action-modals","params":{"id":"pnOprW2JynNAujtCm6Pn","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1512/6285-1.png?v=1795740577
