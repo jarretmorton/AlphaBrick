@@ -1,0 +1,15 @@
+# connections/spike golden files vs the current official library and Shadow library
+37308.dat: golden 6, current 6, missing 0, extra 0; origin official parts/37308.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+37308c01.dat: golden 6, current 6, missing 0, extra 0; origin official parts/37308c01.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+37312.dat: golden 15, current 15, missing 0, extra 0; origin official parts/37312.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2023-04-17 [OrionP] Official Update 2023-02
+37312c01.dat: golden 15, current 15, missing 0, extra 0; origin official parts/37312c01.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2023-04-17 [OrionP] Official Update 2023-02
+37316.dat: golden 6, current 6, missing 0, extra 0; origin official parts/37316.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+37316c01.dat: golden 6, current 6, missing 0, extra 0; origin official parts/37316c01.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+45601.dat: golden 44, current 44, missing 0, extra 0; origin official parts/45601.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+45601c01.dat: golden 44, current 44, missing 0, extra 0; origin official parts/45601c01.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+54675.dat: golden 38, current 38, missing 0, extra 0; origin official parts/54675.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+54675c01.dat: golden 38, current 38, missing 0, extra 0; origin official parts/54675c01.dat; 0 !HISTORY 2020-12-27 [PTadmin] Update description | 0 !HISTORY 2020-12-29 [PTadmin] Official Update 2020-03
+54696.dat: golden 24, current 24, missing 0, extra 0; origin official parts/54696.dat; 0 !LDRAW_ORG Part UPDATE 2024-08 | 0 !HISTORY 2024-09-30 [OrionP] Official Update 2024-08
+54696c01.dat: golden 24, current 24, missing 0, extra 0; origin official parts/54696c01.dat; 0 !LDRAW_ORG Part UPDATE 2024-05 | 0 !HISTORY 2024-06-30 [OrionP] Official Update 2024-05
+54696p01.dat: golden 24, current 24, missing 0, extra 0; origin official parts/54696p01.dat; 0 !HISTORY 2024-06-12 [Cheenzo] Updated to use u9363p01 | 0 !HISTORY 2024-09-30 [OrionP] Official Update 2024-08
+54696p02.dat: golden 24, current 24, missing 0, extra 0; origin official parts/54696p02.dat; 0 !LDRAW_ORG Shortcut UPDATE 2024-03 | 0 !HISTORY 2024-04-28 [OrionP] Official Update 2024-03

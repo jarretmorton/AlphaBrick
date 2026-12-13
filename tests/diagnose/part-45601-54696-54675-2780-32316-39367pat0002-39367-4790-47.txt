@@ -1,0 +1,156 @@
+# part 45601 54696 54675 2780 32316 39367pat0002 39367 4790 4790b
+parts: 2780,Technic Pin with Friction Ridges Lengthwise and Center Slots,53,Plastic
+parts: 32316,Technic Beam 1 x 5 Thick,51,Plastic
+parts: 39367,Wheel 57 x 14 with 4 Spokes with 2 Holes and Integral Tire [Plain],29,Plastic
+parts: 39367pat0002,Wheel 57 x 14 with 4 Spokes with 2 Holes and Black Integral Tire,29,Plastic
+parts: 45601,Hub, Programmable, SPIKE 6-Port,45,Plastic
+parts: 4790,Boat / Ship Wheel / Helm,35,Plastic
+parts: 4790b,Boat / Ship Wheel / Helm with Slotted Pin,35,Plastic
+parts: 54675,Motor, Large Angular, SPIKE, White Housing, White Wire,45,Plastic
+parts: 54696,Motor, Medium Servo SPIKE,45,Plastic
+part_relationships: A,3673,2780
+part_relationships: M,4459,2780
+part_relationships: M,4790b,4790
+part_relationships: T,39367pat0001,39367
+part_relationships: T,39367pat0002,39367
+part_relationships: M,61332,2780
+part_relationships: A,39367pat0001,39367pat0002
+part_relationships: A,69730,54675
+part_relationships: R,45601,55422
+part_relationships: P,32316pr0001,32316
+elements 32316 c272: 3 rows
+elements 32316 c0: 2 rows
+elements 32316 c10: 2 rows
+elements 32316 c3: 3 rows
+elements 32316 c14: 2 rows
+elements 32316 c72: 2 rows
+elements 54696 c71: 3 rows
+elements 45601 c14: 3 rows
+elements 54696 c322: 1 rows
+elements 54675 c322: 2 rows
+elements 32316 c29: 1 rows
+elements 32316 c191: 2 rows
+elements 32316 c27: 5 rows
+elements 32316 c7: 2 rows
+elements 32316 c73: 1 rows
+elements 32316 c25: 3 rows
+elements 32316 c4: 2 rows
+elements 32316 c15: 2 rows
+elements 2780 c0: 2 rows
+elements 32316 c2: 3 rows
+elements 4790b c70: 3 rows
+elements 4790b c92: 1 rows
+elements 39367pat0002 c0: 2 rows
+elements 32316 c8: 2 rows
+elements 32316 c1: 3 rows
+elements 32316 c6: 4 rows
+elements 32316 c70: 2 rows
+elements 32316 c19: 2 rows
+elements 32316 c135: 2 rows
+elements 32316 c137: 2 rows
+elements 32316 c71: 1 rows
+elements 39367pat0002 c4: 1 rows
+elements 32316 c321: 1 rows
+elements 4790b c71: 1 rows
+elements 32316 c26: 1 rows
+elements 39367pat0002 c15: 1 rows
+elements 32316 c326: 1 rows
+elements 4790b c2: 1 rows
+elements 32316 c212: 1 rows
+elements 32316 c1062: 1 rows
+elements 32316 c33: 1 rows
+elements 32316 c40: 1 rows
+elements 4790 c6: 1 rows
+elements 2780 c7: 1 rows
+elements 32316 c484: 1 rows
+elements 32316 c1136: 1 rows
+inventory_parts 2780 c0: 4930 rows
+inventory_parts 4790 c70: 16 rows
+inventory_parts 32316 c0: 469 rows
+inventory_parts 32316 c72: 219 rows
+inventory_parts 32316 c15: 134 rows
+inventory_parts 32316 c14: 127 rows
+inventory_parts 32316 c27: 40 rows
+inventory_parts 32316 c135: 4 rows
+inventory_parts 32316 c8: 12 rows
+inventory_parts 32316 c71: 263 rows
+inventory_parts 32316 c4: 145 rows
+inventory_parts 4790 c6: 18 rows
+inventory_parts 32316 c1: 71 rows
+inventory_parts 4790b c70: 55 rows
+inventory_parts 32316 c25: 30 rows
+inventory_parts 32316 c7: 5 rows
+inventory_parts 4790 c4: 3 rows
+inventory_parts 32316 c10: 3 rows
+inventory_parts 32316 c6: 2 rows
+inventory_parts 32316 c191: 11 rows
+inventory_parts 32316 c272: 11 rows
+inventory_parts 32316 c137: 1 rows
+inventory_parts 32316 c73: 1 rows
+inventory_parts 32316 c19: 2 rows
+inventory_parts 32316 c70: 16 rows
+inventory_parts 32316 c321: 11 rows
+inventory_parts 32316 c2: 7 rows
+inventory_parts 4790b c71: 3 rows
+inventory_parts 32316 c26: 14 rows
+inventory_parts 45601 c14: 3 rows
+inventory_parts 54675 c322: 6 rows
+inventory_parts 54696 c322: 3 rows
+inventory_parts 32316 c326: 6 rows
+inventory_parts 39367pat0002 c15: 2 rows
+inventory_parts 4790b c2: 1 rows
+inventory_parts 39367pat0002 c0: 9 rows
+inventory_parts 39367pat0002 c4: 1 rows
+inventory_parts 32316 c3: 6 rows
+inventory_parts 54696 c71: 3 rows
+inventory_parts 32316 c212: 3 rows
+inventory_parts 32316 c1062: 1 rows
+inventory_parts 32316 c1136: 4 rows
+inventory_parts 32316 c29: 1 rows
+inventory_parts 4790b c92: 1 rows
+colors: 0,Black,05131D,False,852537,235924,1957,2027
+colors: 1,Blue,0055BF,False,210484,50690,1949,2027
+colors: 2,Green,237841,False,94329,27722,1949,2026
+colors: 3,Dark Turquoise,008F9B,False,24154,6518,1990,2026
+colors: 4,Red,C91A09,False,326746,97655,1949,2027
+colors: 6,Brown,583927,False,9564,3792,1974,2006
+colors: 7,Light Gray,9BA19D,False,92890,25193,1954,2007
+colors: 8,Dark Gray,6D6E5C,False,22453,7803,1978,2006
+colors: 10,Bright Green,4B9F4A,False,28862,8750,1949,2026
+colors: 14,Yellow,F2CD37,False,220221,73559,1949,2026
+colors: 15,White,FFFFFF,False,528871,154705,1949,2027
+colors: 19,Tan,E4CD9E,False,210842,48856,1982,2027
+colors: 25,Orange,FE8A18,False,56202,18413,1998,2026
+colors: 26,Magenta,923978,False,14154,4889,2000,2026
+colors: 27,Lime,BBE90B,False,46985,15283,1998,2026
+colors: 29,Bright Pink,E4ADC8,False,19147,6199,2003,2026
+colors: 33,Trans-Dark Blue,0020A0,True,10739,3319,1965,2026
+colors: 40,Trans-Brown,635F52,True,8662,3012,1999,2025
+colors: 70,Reddish Brown,582A12,False,184823,52302,2003,2027
+colors: 71,Light Bluish Gray,A0A5A9,False,531667,138394,2002,2027
+colors: 72,Dark Bluish Gray,6C6E68,False,384400,106796,1999,2027
+colors: 73,Medium Blue,5A93DB,False,13331,3515,1997,2026
+colors: 92,Nougat,D09168,False,3212,1263,1979,2026
+colors: 135,Pearl Light Gray,9CA3A8,False,5483,2391,2000,2011
+colors: 137,Pearl Sand Blue,7988A1,False,172,78,2000,2006
+colors: 191,Bright Light Orange,F8BB3D,False,30898,10294,2003,2026
+colors: 212,Bright Light Blue,9FC3E9,False,9958,3000,2004,2026
+colors: 272,Dark Blue,0A3463,False,55469,15936,1999,2027
+colors: 321,Dark Azure,078BC9,False,18150,6034,2011,2027
+colors: 322,Medium Azure,36AEBF,False,32607,10971,2012,2027
+colors: 326,Olive Green,9B9A5A,False,12311,2680,2010,2026
+colors: 484,Dark Orange,A95500,False,30032,8712,1994,2026
+colors: 1062,Vibrant Yellow,EBD800,False,2271,702,2022,2026
+colors: 1136,Reddish Orange,CA4C0B,False,3879,924,2001,2026
+part-map: 2780 -> 2780 2780
+part-map: 4790 -> 4790 4790a
+part-map: 32316 -> 32316 32316
+part-map: 39367 -> 39367 39367
+part-map: 45601 -> 45601 53444c01
+part-map: 52395 -> 4790b 4790b
+part-map: 54675 -> 54675 54675c01
+part-map: 61332 -> 61332 2780
+part-map: 39367p02 -> 39367pat0002 39367pb02
+part-map: 54675c01 -> 54675 54675c01
+part-map: 54696p01c01 -> 54696 54696c01
+part-map: 54696p02c01 -> 54696 54696c01

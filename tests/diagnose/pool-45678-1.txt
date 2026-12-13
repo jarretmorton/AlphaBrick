@@ -1,0 +1,27 @@
+# pool 45678-1
+inventories rows for 45678-1: [{"id":"34280","version":"1","set_num":"45678-1"},{"id":"109612","version":"2","set_num":"45678-1"}]
+inventory_parts rows per inventory id: [["34280",108],["109612",108]]
+quantity by colour id: [["322",78],["71",128],["15",82],["0",426],["19",66],["14",132],["4",36],["26",56],["2",12],["1",40],["47",4],["9999",2],["179",4]]
+sample rows:
+  34280,11954,322,2,False,https://cdn.rebrickable.com/media/parts/elements/6133928.jpg
+  34280,14720,71,4,False,https://cdn.rebrickable.com/media/parts/elements/6055519.jpg
+  34280,14769pr0080,15,2,False,https://cdn.rebrickable.com/media/parts/elements/6215018.jpg
+  34280,15458,0,2,False,https://cdn.rebrickable.com/media/parts/elements/6080356.jpg
+  34280,15535,0,4,False,https://cdn.rebrickable.com/media/parts/elements/6143850.jpg
+  34280,18575,19,3,False,https://cdn.rebrickable.com/media/parts/elements/6084724.jpg
+  34280,18651,0,15,False,https://cdn.rebrickable.com/media/parts/elements/6089119.jpg
+  34280,18674,15,2,False,https://cdn.rebrickable.com/media/parts/elements/6093053.jpg
+  34280,23948,14,3,False,https://cdn.rebrickable.com/media/parts/elements/6130012.jpg
+  34280,24309,14,4,False,https://cdn.rebrickable.com/media/parts/elements/6198024.jpg
+  34280,2780,0,92,False,https://cdn.rebrickable.com/media/parts/elements/278026.jpg
+  34280,2780,0,3,True,https://cdn.rebrickable.com/media/parts/elements/278026.jpg
+inventory_sets: []
+inventory_minifigs: [{"inventory_id":"34280","fig_num":"fig-009497","quantity":"1"},{"inventory_id":"34280","fig_num":"fig-009498","quantity":"1"},{"inventory_id":"109612","fig_num":"fig-009497","quantity":"1"},{"inventory_id":"109612","fig_num":"fig-009498","quantity":"1"}]
+setInventory(): 116 rows, 541 parts; first: [{"part":"3626cpr0893","color":14,"quantity":1,"spare":false,"source":"fig-009497"},{"part":"62696","color":308,"quantity":1,"spare":false,"source":"fig-009497"},{"part":"970c38","color":191,"quantity":1,"spare":false,"source":"fig-009497"},{"part":"973c29h01pr3688","color":212,"quantity":1,"spare":false,"source":"fig-009497"},{"part":"3626cpr1966","color":14,"quantity":1,"spare":false,"source":"fig-009498"}]
+poolData(): 112 keys; first: [["3626cpr0893|14",1],["62696|308",1],["970c38|191",1],["973c29h01pr3688|212",1],["3626cpr1966|14",1],["970c03|0",1],["973c04h01pr3431|321",1],["98385|0",1]]
+mapper 2780.dat c0 -> 2780 c0; pool count 0
+mapper 32316.dat c71 -> 32316 c71; pool count 0
+mapper 54696.dat c15 -> 54696 c15; pool count 0
+mapper 45601.dat c15 -> 45601 c15; pool count 0
+mapper 39367p02.dat c71 -> 39367pat0002 c71; pool count 0
+mapper 54675.dat c71 -> 54675 c71; pool count 0
