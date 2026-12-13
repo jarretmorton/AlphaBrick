@@ -125,3 +125,26 @@ describe.skipIf(!haveLibrary || !haveShadow)('nominal fits (J4 #3)', () => {
     expect(blocking(r)).toContain('L2:collision');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('meshing drive parts (J4 #2)', () => {
+  const rz = (deg: number) => {
+    const c = Math.cos((deg * Math.PI) / 180).toFixed(4);
+    const s = Math.sin((deg * Math.PI) / 180).toFixed(4);
+    return `${c} ${-s} 0 ${s} ${c} 0 0 0 1`;
+  };
+  it('two 16-tooth gears 2 studs apart mesh, in any tooth phase', async () => {
+    for (const d of [0, 5.625]) {
+      const r = await check([`7 0 0 0 ${I} 4019.dat`, `7 40 0 0 ${rz(d)} 4019.dat`]);
+      expect(blocking(r)).not.toContain('L2:collision');
+      expect(r.levels.L2.stats?.meshingPairs).toBe(1);
+    }
+  });
+  it('an 8-tooth gear on a 16-tooth gear 1.5 studs apart meshes', async () => {
+    const r = await check([`7 0 0 0 ${I} 4019.dat`, `7 30 0 0 ${I} 3647.dat`]);
+    expect(blocking(r)).not.toContain('L2:collision');
+  });
+  it('a gear sunk into a Technic brick still collides (only drive pairs are relaxed)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3700.dat`, `7 0 10 6 ${I} 4019.dat`]);
+    expect(blocking(r)).toContain('L2:collision');
+  });
+});

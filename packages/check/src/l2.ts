@@ -124,7 +124,7 @@ function compliantHit(store: MeshStore, a: PartInstance, b: PartInstance): boole
 export interface CollisionResult {
   issues: Issue[];
   pairs: [number, number][];
-  stats: { candidatePairs: number; testedPairs: number; fitPairs: number; collisions: number; ms: number };
+  stats: { candidatePairs: number; testedPairs: number; fitPairs: number; meshingPairs: number; collisions: number; ms: number };
 }
 
 export interface L2Options {
@@ -137,6 +137,12 @@ export interface L2Options {
    * `fits.store`: these are nominal fits, not interference (J4 #3).
    */
   fits?: { pairs: Set<string>; store: MeshStore };
+  /**
+   * Drive parts (gears, racks, worms, treads, clutches, driving rings): a pair
+   * of two is tested with `meshing.store`, since LDraw draws meshing teeth
+   * interpenetrating (J4 #2).
+   */
+  meshing?: { test: (part: string) => boolean; store: MeshStore };
 }
 
 export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options = {}): CollisionResult {
@@ -148,6 +154,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
   const pairs: [number, number][] = [];
   let tested = 0;
   let fitPairs = 0;
+  let meshingPairs = 0;
   for (const [i, j] of candidates) {
     const a = parts[i];
     const b = parts[j];
@@ -159,6 +166,10 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
     if (opts.fits?.pairs.has(i < j ? `${i},${j}` : `${j},${i}`)) {
       fitPairs++;
       if (!compliantHit(opts.fits.store, a, b)) continue;
+    }
+    if (opts.meshing && opts.meshing.test(a.part) && opts.meshing.test(b.part)) {
+      meshingPairs++;
+      if (!compliantHit(opts.meshing.store, a, b)) continue;
     }
     if (intersects(ma, mb, a, b) && !(opts.compliant && (opts.compliant.test(a.part) || opts.compliant.test(b.part)) && !compliantHit(opts.compliant.store, a, b))) {
       pairs.push([i, j]);
@@ -174,7 +185,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
   return {
     issues,
     pairs,
-    stats: { candidatePairs: candidates.length, testedPairs: tested, fitPairs, collisions: pairs.length, ms: Math.round(performance.now() - t0) },
+    stats: { candidatePairs: candidates.length, testedPairs: tested, fitPairs, meshingPairs, collisions: pairs.length, ms: Math.round(performance.now() - t0) },
   };
 }
 

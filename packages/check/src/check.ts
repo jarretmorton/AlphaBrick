@@ -44,6 +44,14 @@ export const MINIFIG_DESCRIPTION = /^~?Minifig\b/i;
 export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
 export const COMPLIANT_INSET = 2;
 
+/**
+ * Drive parts whose teeth or dogs mesh with each other; a pair of two is
+ * compared at COMPLIANT_INSET (J4 #2). Known limit: gear discs are thin, so at
+ * this inset two gears overlapping in one plane are not caught either (two
+ * 16-tooth gears 6 LDU apart clear at 1.5). Only the gear spacing would tell.
+ */
+export const DRIVE_DESCRIPTION = /^~?Technic (Gear|Worm|Differential|Transmission|Chain Tread|Link Tread)\b|\b(Clutch|Sprocket)\b/i;
+
 export interface CheckOptions {
   /** Collision inset in LDU (Plan Section 8: start 0.5 LDU = 0.2 mm). */
   inset?: number;
@@ -150,7 +158,8 @@ export async function checkModel(
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
   const fitPairs = new Set((mainEdges ?? []).filter((e) => e.fit).map((e) => `${e.a},${e.b}`));
-  const l2 = checkL2(store, usable, { exempt, compliant, fits: { pairs: fitPairs, store: compliant.store } });
+  const meshing = { test: (part: string) => DRIVE_DESCRIPTION.test(description(part)), store: compliant.store };
+  const l2 = checkL2(store, usable, { exempt, compliant, fits: { pairs: fitPairs, store: compliant.store }, meshing });
   if (opts.clearance) {
     const stores = opts.clearance.map((i) => new MeshStore(resolver, i));
     for (const [k, [i, j]] of l2.pairs.entries()) {
