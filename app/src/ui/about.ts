@@ -1,4 +1,5 @@
 import { h } from './dom.ts';
+import { versionEl } from './version.ts';
 
 export function aboutPage(): HTMLElement {
   return h(
@@ -6,6 +7,7 @@ export function aboutPage(): HTMLElement {
     { class: 'page prose' },
     h('h1', null, 'About AlphaBrick'),
     h('p', null, 'AlphaBrick is a personal, brick-compatible CAD toolkit. This viewer opens models from a private builds repo: 3D view, step-by-step instructions, parts lists with BrickLink wanted-list and CSV export, check results and part-level diffs between commits.'),
+    h('p', { class: 'version-line' }, 'Version: ', versionEl()),
     h('p', null, 'Source code: ', h('a', { href: 'https://github.com/jarretmorton/AlphaBrick' }, 'github.com/jarretmorton/AlphaBrick'), ' (MIT licence).'),
     h('h2', null, 'Credits'),
     h(

@@ -44,6 +44,19 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 Demo models (`test-fixtures/*.mpd`, hand-written with box stand-ins for parts)
 work without a token.
 
+## Version
+
+Every page shows `v<version> · <commit> · <build date>` in its footer, and
+About and Settings repeat it; the commit links to GitHub. `build-info.ts`
+reads `version` from `app/package.json`, the commit from `GITHUB_SHA` (deploy
+Action) or `git rev-parse HEAD` (local), and the date in UTC; `vite.config.ts`
+injects them with `define`.
+
+Bump `version` in `app/package.json` with every user-visible change merged
+into main: patch for fixes, minor for new features. Then run
+`npm install --package-lock-only` at the root so the lockfile's `app` entry
+matches.
+
 ## Commands
 
 ```sh

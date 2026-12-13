@@ -186,8 +186,15 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .no-model .notes h3 { font-size: 0.95rem; margin: 12px 0 4px; }
 .no-model .notes p { margin: 4px 0; line-height: 1.45; }
 
+/* app version: small and muted; over the 3D view's corner on desktop model pages */
+#app { display: flex; flex-direction: column; min-height: 100svh; }
+#app > main { flex: 1 0 auto; }
+.app-footer { padding: 10px 12px 14px; font-size: 0.75rem; color: var(--muted); text-align: center; }
+.app-footer a, .version-line a { color: inherit; }
+
 /* wide screens: 3D left, panel right */
 @media (min-width: 900px) {
+  body.on-model .app-footer { position: fixed; right: 408px; bottom: 4px; padding: 2px 6px; background: rgba(255, 255, 255, 0.7); border-radius: 6px; z-index: 4; }
   body.on-model { overflow: hidden; }
   .model-page.empty { display: block; height: auto; }
   .model-page { display: grid; grid-template-columns: 1fr 400px; grid-template-rows: auto 1fr; height: calc(100svh - var(--top-h)); }

@@ -5,6 +5,7 @@ import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
 import { ModelPage, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
+import { versionEl } from './ui/version.ts';
 
 type Route = { page: 'home' } | { page: 'settings' } | { page: 'about' } | ({ page: 'model' } & ModelRoute);
 
@@ -34,6 +35,7 @@ root.append(
   h('header', { class: 'top' }, h('a', { class: 'brand', href: '#/' }, 'AlphaBrick', h('small', null, ' brick-compatible viewer')), h('nav', null, navLinks.home, navLinks.settings, navLinks.about)),
   banner,
   main,
+  h('footer', { class: 'app-footer' }, versionEl()),
 );
 
 function updateBanner() {
