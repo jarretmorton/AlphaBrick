@@ -146,6 +146,7 @@ export function partGroups(): Map<string, string[]> {
 /** Test hook: forget cached relationship groups. */
 export const resetPartGroups = () => {
   groupCache = null;
+  accentCache = null;
   tableCache.clear();
 };
 const variantsOf = (p: string) => {
@@ -153,6 +154,21 @@ const variantsOf = (p: string) => {
   return g ? [p, ...g.filter((x) => x !== p)] : [p];
 };
 const canonicalOf = (p: string) => partGroups().get(p)?.[0] ?? p;
+
+/**
+ * Parts in Rebrickable's Electronics categories: filed under an accent colour
+ * (hub 45601 in 14, motors in 322), see FixedColours in the checker.
+ */
+let accentCache: Set<string> | null = null;
+export function accentParts(): Set<string> {
+  if (accentCache) return accentCache;
+  const cats = new Set((table('part_categories') ?? []).filter((r) => /electronic/i.test(r.name)).map((r) => r.id));
+  if (!cats.size) cats.add('45');
+  accentCache = new Set();
+  scanTable('parts', (r, col) => cats.has(r[col('part_cat_id')]) && accentCache!.add(r[col('part_num')]));
+  return accentCache;
+}
+const isAccent = (p: string) => accentParts().has(p);
 
 /**
  * L4 data. With onlyParts (LDraw names used by the model), only those parts'
@@ -170,7 +186,7 @@ export function realWorld(onlyParts?: Iterable<string>): RealWorldData | undefin
   scanTable('elements', add);
   const known = new Set<string>();
   if (!scanTable('parts', (r, col) => (!keep || keep.has(r[col('part_num')])) && known.add(r[col('part_num')]))) return undefined;
-  return { mapper: m, produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p), variants: variantsOf };
+  return { mapper: m, produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p), variants: variantsOf, accent: isAccent };
 }
 
 export const normaliseSet = (s: string) => (/-\d+$/.test(s) ? s : `${s}-1`);
@@ -228,5 +244,5 @@ export function poolData(sets: string[]): PoolData | undefined {
       counts.set(k, (counts.get(k) ?? 0) + r.quantity);
     }
   }
-  return { sets: sets.map(normaliseSet), counts, mapper: mapper(), canonical: canonicalOf };
+  return { sets: sets.map(normaliseSet), counts, mapper: mapper(), canonical: canonicalOf, accent: isAccent };
 }
