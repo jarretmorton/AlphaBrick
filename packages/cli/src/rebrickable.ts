@@ -110,12 +110,57 @@ export function reverseMapper() {
 }
 
 /**
+ * Parts Rebrickable relates as the same part: mould variants (M in
+ * part_relationships). Alternates (A) are left out: Rebrickable lists the
+ * frictionless pin 3673 as an alternate of 2780. Each group's canonical name is its
+ * smallest part number, so pools and models meet on one key.
+ */
+let groupCache: Map<string, string[]> | null = null;
+export function partGroups(): Map<string, string[]> {
+  if (groupCache) return groupCache;
+  const parent = new Map<string, string>();
+  const find = (x: string): string => {
+    let r = x;
+    while (parent.has(r) && parent.get(r) !== r) r = parent.get(r)!;
+    parent.set(x, r);
+    return r;
+  };
+  scanTable('part_relationships', (r, col) => {
+    if (r[col('rel_type')] !== 'M') return;
+    const a = find(r[col('child_part_num')]);
+    const b = find(r[col('parent_part_num')]);
+    if (a !== b) a < b ? parent.set(b, a) : parent.set(a, b);
+  });
+  const groups = new Map<string, string[]>();
+  for (const x of parent.keys()) {
+    const root = find(x);
+    groups.set(root, [...(groups.get(root) ?? []), x]);
+  }
+  groupCache = new Map();
+  for (const members of groups.values()) {
+    const sorted = [...new Set(members)].sort();
+    for (const m of sorted) groupCache.set(m, sorted);
+  }
+  return groupCache;
+}
+/** Test hook: forget cached relationship groups. */
+export const resetPartGroups = () => {
+  groupCache = null;
+  tableCache.clear();
+};
+const variantsOf = (p: string) => {
+  const g = partGroups().get(p);
+  return g ? [p, ...g.filter((x) => x !== p)] : [p];
+};
+const canonicalOf = (p: string) => partGroups().get(p)?.[0] ?? p;
+
+/**
  * L4 data. With onlyParts (LDraw names used by the model), only those parts'
  * rows are kept, which keeps memory small on the full dumps.
  */
 export function realWorld(onlyParts?: Iterable<string>): RealWorldData | undefined {
   const m = mapper();
-  const keep = onlyParts ? new Set([...onlyParts].map((p) => m.part(p))) : null;
+  const keep = onlyParts ? new Set([...onlyParts].flatMap((p) => variantsOf(m.part(p)!))) : null;
   const produced = new Set<string>();
   const add = (r: string[], col: (c: string) => number) => {
     const part = r[col('part_num')];
@@ -125,7 +170,7 @@ export function realWorld(onlyParts?: Iterable<string>): RealWorldData | undefin
   scanTable('elements', add);
   const known = new Set<string>();
   if (!scanTable('parts', (r, col) => (!keep || keep.has(r[col('part_num')])) && known.add(r[col('part_num')]))) return undefined;
-  return { mapper: m, produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p) };
+  return { mapper: m, produced: (p, c) => produced.has(`${p}|${c}`), knownPart: (p) => known.has(p), variants: variantsOf };
 }
 
 export const normaliseSet = (s: string) => (/-\d+$/.test(s) ? s : `${s}-1`);
@@ -178,7 +223,10 @@ export function poolData(sets: string[]): PoolData | undefined {
   for (const s of sets) {
     const inv = setInventory(s);
     if (inv == null) return undefined;
-    for (const r of inv) counts.set(`${r.part}|${r.color}`, (counts.get(`${r.part}|${r.color}`) ?? 0) + r.quantity);
+    for (const r of inv) {
+      const k = `${canonicalOf(r.part)}|${r.color}`;
+      counts.set(k, (counts.get(k) ?? 0) + r.quantity);
+    }
   }
-  return { sets: sets.map(normaliseSet), counts, mapper: mapper() };
+  return { sets: sets.map(normaliseSet), counts, mapper: mapper(), canonical: canonicalOf };
 }
