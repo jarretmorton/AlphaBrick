@@ -10,12 +10,13 @@ import {
   type Resolver,
   type ShadowLibrary,
 } from '@alphabrick/core';
-import { checkL1 } from './l1.ts';
+import { checkL1, ref } from './l1.ts';
 import { checkL2, clearanceInset } from './l2.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
 import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
+import { studioBrickLinkColour, studioPartCandidates } from './studio.ts';
 
 export const DEFAULT_INSET = 0.5;
 
@@ -59,6 +60,11 @@ export interface CheckOptions {
   label?: string;
   /** Calibration: also measure the inset needed to clear each collision. */
   clearance?: number[];
+  /**
+   * LDraw colour code for a BrickLink colour id (from the part map), so a
+   * Studio colour (100000 + BrickLink id) is checked as its LDraw colour (J2).
+   */
+  brickLinkColour?: (bl: number) => number | null;
 }
 
 /** Run L1–L4, step and pool checks on a parsed model. */
@@ -79,7 +85,11 @@ export async function checkModel(
     const r = await resolver.loadTree(f.name);
     for (const [k, v] of r.missing) missing.set(k, [...(missing.get(k) ?? []), ...v]);
   }
-  const { parts } = flattenModel(doc, resolver);
+  // Studio-only part names and colours (J2, J4 #10): checked as the plain LDraw
+  // part or colour, with a warning; the file itself is untouched
+  const studio = await studioSubstitutes(doc, resolver, missing, opts);
+  const flat = (root?: string) => studio.apply(flattenModel(doc, resolver, root).parts);
+  const parts = flat();
   const cm = new ConnectionModel(resolver, shadow);
   await Promise.all([...new Set(parts.map((p) => p.part))].map((p) => cm.preload(p)));
   const store = new MeshStore(resolver, inset);
@@ -90,6 +100,7 @@ export async function checkModel(
     // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
     mirrorOk: (part) => FLEXIBLE_DESCRIPTION.test(description(part)),
   });
+  l1.push(...studio.issues(description));
   // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest rotation
   const usable = parts.filter((p) => p.origin !== 'missing').map(proper);
 
@@ -118,7 +129,7 @@ export async function checkModel(
   const reported = new Set<string>();
   let repeats = 0;
   for (const f of models) {
-    const own = flattenModel(doc, resolver, f.name).parts.filter((p) => p.origin !== 'missing').map(proper);
+    const own = flat(f.name).filter((p) => p.origin !== 'missing').map(proper);
     if (!own.length) continue;
     const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main });
     for (const i of r.issues) {
@@ -179,6 +190,69 @@ export async function checkModel(
       ms: Math.round(performance.now() - t0),
     },
     levels,
+  };
+}
+
+/**
+ * Find stand-ins for Studio-only names placed in the model (bl_2431pb848 →
+ * 2431, 4790b → 52395) and Studio colour codes (100167 → BrickLink 167 →
+ * LDraw 402). Stand-ins are aliased in the resolver and removed from missing.
+ */
+async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing: Map<string, string[]>, opts: CheckOptions) {
+  const placed = flattenModel(doc, resolver).parts;
+  const partSubs = new Map<string, string>();
+  for (const name of new Set(placed.filter((p) => p.origin === 'missing').map((p) => p.part))) {
+    for (const cand of studioPartCandidates(name)) {
+      const r = await resolver.loadTree(cand);
+      if (!r.missing.size && resolver.alias(name, cand)) {
+        partSubs.set(name, cand);
+        missing.delete(name);
+        break;
+      }
+    }
+  }
+  const colourSubs = new Map<number, number>();
+  const known = opts.colours ?? new Set<number>();
+  if (known.size && opts.brickLinkColour) {
+    for (const c of new Set(placed.map((p) => p.color))) {
+      if (known.has(c) || c === 16 || c === 24) continue;
+      const bl = studioBrickLinkColour(c);
+      const ld = bl == null ? null : opts.brickLinkColour(bl);
+      if (ld != null && known.has(ld)) colourSubs.set(c, ld);
+    }
+  }
+  return {
+    apply(ps: PartInstance[]): PartInstance[] {
+      if (!partSubs.size && !colourSubs.size) return ps;
+      return ps.map((p) => {
+        if (!partSubs.has(p.part) && !colourSubs.has(p.color)) return p;
+        return { ...p, part: partSubs.get(p.part) ?? p.part, color: colourSubs.get(p.color) ?? p.color };
+      });
+    },
+    issues(description: (part: string) => string): Issue[] {
+      const out: Issue[] = [];
+      for (const [name, sub] of partSubs) {
+        const at = placed.filter((p) => p.part === name);
+        out.push({
+          level: 'L1',
+          severity: 'warn',
+          code: 'studio-part',
+          message: `${name} is not an LDraw part (a Studio/BrickLink name); checked as ${sub} (${description(sub)}) ×${at.length}`,
+          parts: at.map(ref),
+        });
+      }
+      for (const [code, sub] of colourSubs) {
+        const at = placed.filter((p) => p.color === code);
+        out.push({
+          level: 'L1',
+          severity: 'warn',
+          code: 'studio-colour',
+          message: `colour ${code} is a Studio code (BrickLink colour ${studioBrickLinkColour(code)}); checked as LDraw colour ${sub} ×${at.length}`,
+          parts: at.map(ref),
+        });
+      }
+      return out;
+    },
   };
 }
 

@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkModel, DEFAULT_INSET, type CheckReport, type Issue } from '@alphabrick/check';
 import { str, type Args } from '../args.ts';
-import { libraryColours, loadModel, partMap } from '../context.ts';
+import { brickLinkColour, libraryColours, loadModel, partMap } from '../context.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
 
 export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all]
@@ -22,6 +22,7 @@ export async function run(a: Args): Promise<number> {
     colours: libraryColours().size ? new Set(ctx.colours.keys()) : new Set(),
     realWorld: haveMap ? realWorld([...ctx.doc.files.values()].flatMap((f) => f.refs.map((r) => r.file))) : undefined,
     pool,
+    brickLinkColour: brickLinkColour(),
     label: relative(ctx.buildsRoot ?? process.cwd(), ctx.file).replace(/\\/g, '/'),
   });
   if (!haveMap) report.levels.L4.note = 'data/part-map.json not built yet';

@@ -91,6 +91,17 @@ export class Resolver {
     return null;
   }
 
+  /**
+   * Resolve `name` as the already-loaded `target` from now on: a stand-in for
+   * a part the library lacks (a Studio-only name). False if target is not loaded.
+   */
+  alias(name: string, target: string): boolean {
+    const r = this.get(target);
+    if (!r) return false;
+    this.cache.set(canonicalName(name), r);
+    return true;
+  }
+
   isLoaded(name: string): boolean {
     return this.cache.has(canonicalName(name));
   }

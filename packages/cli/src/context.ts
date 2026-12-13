@@ -119,4 +119,14 @@ export function partMap(): PartMap {
 }
 
 /** LDraw part name ("3001.dat", "3001") to its map key. */
+/** LDraw colour code for a BrickLink colour id, from the part map (lowest code wins). */
+export function brickLinkColour(): (bl: number) => number | null {
+  const byBl = new Map<number, number>();
+  for (const [code, v] of Object.entries(partMap().colors)) {
+    const bl = (v as unknown[])[1];
+    if (typeof bl === 'number' && (!byBl.has(bl) || Number(code) < byBl.get(bl)!)) byBl.set(bl, Number(code));
+  }
+  return (bl) => byBl.get(bl) ?? null;
+}
+
 export const mapKey = (part: string) => part.toLowerCase().replace(/\.dat$/, '').split('/').pop()!;

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, fixedColours, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
+import { checkModel, fixedColours, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
@@ -137,6 +137,28 @@ describe('L3 square sockets (J4 #5)', () => {
   it('but not a larger one', async () => {
     const r = await check(model(['4 0 0 0', '1 0 -24 0']).replace('[secs=R 6 4]', '[secs=R 20 4]').replace('[secs=R 6 20] [pos=0 24 0]', '[secs=S 16 4] [pos=0 24 0]'));
     expect(codes(r, 'L3')).toContain('block:floating');
+  });
+});
+
+describe('Studio names and colours (J2, J4 #10)', () => {
+  it('lists LDraw candidates for Studio and BrickLink names', () => {
+    expect(studioPartCandidates('bl_2431pb848.dat')).toEqual(['2431pb848.dat', '2431.dat']);
+    expect(studioPartCandidates('3626cpb2145.dat')).toEqual(['3626c.dat']);
+    expect(studioPartCandidates('4790b.dat')).toEqual(['52395.dat']);
+    expect(studioPartCandidates('3001.dat')).toEqual([]);
+  });
+  it('checks a Studio-only part and colour as the plain LDraw ones, with warnings', async () => {
+    const text = model(['4 0 0 0', '100005 0 -24 0']).replace(/(1 100005 .*)testbrick\.dat/, '$1bl_testbrickpb12.dat');
+    const r = await check(text, { brickLinkColour: (bl: number) => (bl === 5 ? 4 : null) });
+    expect(codes(r, 'L1')).toEqual(['warn:studio-part', 'warn:studio-colour']);
+    expect(r.levels.L1.issues[0].message).toContain('bl_testbrickpb12.dat is not an LDraw part');
+    expect(r.levels.L1.issues[0].message).toContain('checked as testbrick.dat');
+    expect(r.levels.L1.issues[1].message).toContain('checked as LDraw colour 4');
+    expect(r.summary.blocking).toBe(0);
+  });
+  it('an unknown Studio colour without a BrickLink match still blocks', async () => {
+    const r = await check(model(['4 0 0 0', '100099 0 -24 0']), { brickLinkColour: () => null });
+    expect(codes(r, 'L1')).toEqual(['block:colour']);
   });
 });
 
