@@ -87,4 +87,16 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
     const r = await check([`4 0 0 0 ${I} 3034.dat`, `1 20 8 5 ${I} 3024.dat`]);
     expect(blocking(r)).toContain('L3:floating');
   });
+  it('a round 1 x 1 plate between four studs connects (gaps)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 0 -8 0 ${I} 6141.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a round 1 x 1 brick between four studs connects (gaps)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 0 -24 0 ${I} 3062b.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a round 1 x 1 plate 5 LDU off the gap still floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 5 -8 0 ${I} 6141.dat`]);
+    expect(r.summary.pass).toBe(false);
+  });
 });
