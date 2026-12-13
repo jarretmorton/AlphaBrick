@@ -35,6 +35,11 @@ function ldrawIndex(): FindRow[] {
   return rows;
 }
 
+/** LDraw library parts as {part, name}, for the checker's replacement suggestions (J2). */
+export function ldrawCatalog(): { part: string; name: string }[] {
+  return ldrawIndex().map((r) => ({ part: r.ldraw!, name: r.name }));
+}
+
 export function catalog(): FindRow[] {
   const map = partMap();
   const rows = ldrawIndex();

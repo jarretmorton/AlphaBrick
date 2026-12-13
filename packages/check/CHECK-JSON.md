@@ -1,0 +1,132 @@
+# check.json (schema version 1)
+
+`brick check` writes `check.json` next to `model.mpd` in a build folder. The
+types are in [`src/report.ts`](src/report.ts); this page lists the fields and
+what each issue code means. New fields are optional, so older readers keep
+working, and `version` stays 1.
+
+```jsonc
+{
+  "version": 1,
+  "model": "models/serpent-island/model.mpd",
+  "checker": { "version": "0.1.0", "inset": 0.5 },
+  "summary": { "pass": false, "blocking": 3, "warnings": 12, "parts": 1293, "submodels": 66, "steps": 500, "ms": 5447 },
+  "levels": {
+    "L1": { "status": "warn", "issues": [ /* Issue */ ], "stats": { /* numbers */ } },
+    "L2": { ... }, "L3": { ... }, "L4": { ... }, "step": { ... }, "pool": { ... }
+  }
+}
+```
+
+`summary.pass` is true when L1–L3 have no `block` issue. A level's `status` is
+`fail` (a block), `warn`, `pass` or `skipped`.
+
+## Issue
+
+| Field | Type | When |
+|---|---|---|
+| `level` | `L1` `L2` `L3` `L4` `step` `pool` | always |
+| `severity` | `block` `warn` `info` | always |
+| `code` | string, below | always |
+| `message` | string | always |
+| `parts` | PartRef[] | the parts the issue is about |
+| `model` | string | the model file it was found in (L3, step) |
+| `step` | number, 1-based | step issues |
+| `subject` | string | L1 `unresolved`, `studio-part`: the part name |
+| `replacements` | Replacement[] | L1 `unresolved`, `studio-part` (J2) |
+| `group` | string | L3 `floating`, `submodel-floating`, `loose-ok` (J3) |
+| `recommendation` | `{ verdict, reason }` | the same L3 issues (J3) |
+
+PartRef: `{ id, part, color, file, line }`. `id` is the part's index in the
+checker's flattening of the model it was found in; `file` and `line` are the
+type 1 line that placed it.
+
+### replacements (DECISIONS J2)
+
+On each unresolved or Studio-only part, 2–3 LDraw parts to use instead, best
+first (fewer when the library has no more):
+
+```json
+"replacements": [
+  { "part": "2431.dat", "name": "Tile 1 x 4", "reason": "same part without the print (checked as this)" },
+  { "part": "2431p01.dat", "name": "Tile 1 x 4 with ...", "reason": "a printed version in LDraw" }
+]
+```
+
+Order: for a Studio-only part, the part the check used in its place; then the
+other names the Studio or BrickLink number points at; then library parts of
+the same number (printed versions first when the original was printed, else
+mould variants and assemblies first). `reason` is one of "same part without
+the print (checked as this)", "LDraw number for this Studio part (checked as
+this)", "same number in LDraw", "same part without the print", "a printed
+version in LDraw", "a mould variant of the same part", "an assembled version
+of the same part".
+
+### group, recommendation and `loose_ok:` (DECISIONS J3)
+
+Each floating group carries:
+
+```json
+"group": "rock door: 10 parts #7b58179f",
+"recommendation": { "verdict": "mistake", "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 2, Plate 2 x 4)" }
+```
+
+- `group` is `<file of its first part>: <n> part(s) #<hash>`, the hash being
+  over the group's file, parts and colours. It does not change when lines
+  move or other parts change. It changes when the group's own parts change,
+  so a changed group is reviewed again.
+- `verdict` is `loose` (likely loose by design: coins, food, tools, cargo,
+  animals, plants, a whole minifig) or `mistake` (structural parts, minifig
+  parts off their figure, a group touching the model with no connection, or
+  more than 20 parts). `reason` is one line.
+
+To approve a group, add it to `build.yaml`:
+
+```yaml
+loose_ok:
+  - group: "rock door: 10 parts #7b58179f"
+    reason: "a door that opens"
+    date: 2026-12-13
+```
+
+On the next check that group reports as `severity: "info"`, code `loose-ok`,
+with the same `group`, and its reason appended to the message. It no longer
+blocks. An entry may also name a group by the app's fallback id
+`<file>:<line> +<n-1>` (first part's line). `L3.stats.looseApproved` counts
+approved groups.
+
+## Issue codes
+
+| Level | Code | Severity | Meaning |
+|---|---|---|---|
+| L1 | `parse` | block | line that does not parse |
+| L1 | `empty` | block | no model in the file |
+| L1 | `unresolved` | block | a file that resolves nowhere (has `subject`, `replacements` for parts) |
+| L1 | `studio-part` | warn | Studio/BrickLink part name, checked as an LDraw part (J2) |
+| L1 | `studio-colour` | warn | Studio colour code, checked as an LDraw colour (J2) |
+| L1 | `cycle` | block | a submodel that references itself |
+| L1 | `colour` | block | colour not in LDConfig |
+| L1 | `no-colour-table` | warn | LDConfig not found; colours not checked |
+| L1 | `mirrored` | block (warn for flat stickers and flexible parts) | negative determinant |
+| L1 | `rotation` | block | scaled or skewed matrix |
+| L1 | `rotation-rounded` | warn | rotation written imprecisely; checked as the nearest rotation |
+| L1 | `duplicate` | block | same part at the same place twice |
+| L2 | `collision` | block | parts intersect at the inset |
+| L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`) |
+| L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
+| L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
+| L3 | `separate-model` | info | a separate model placed in the same file |
+| L3 | `flexible-run` | warn | a run of hose or tube segments checked as one body (J4 #1) |
+| L3 | `no-connection-data` | warn | parts connected by contact only |
+| L4 | `not-produced` | warn | part/colour combination never produced (Rebrickable) |
+| L4 | `unknown-colour` | warn | colour with no Rebrickable equivalent |
+| L4 | `unmapped` | warn | part with no Rebrickable number |
+| step | `floating-at-step` | warn | parts held only by a later step |
+| pool | `overage` | warn | more parts than the pool's sets hold |
+
+## Stats worth reading
+
+- `L2.stats`: `fitPairs` (axle, pin and bar fits at 2 LDU, J4 #3),
+  `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
+- `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,
+  `flexibleRuns`, `studioSubmodelWarnings`, `looseApproved`.

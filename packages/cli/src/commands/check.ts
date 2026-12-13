@@ -4,6 +4,7 @@ import { checkModel, DEFAULT_INSET, type CheckReport, type Issue } from '@alphab
 import { str, type Args } from '../args.ts';
 import { brickLinkColour, libraryColours, loadModel, partMap } from '../context.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
+import { ldrawCatalog } from './find.ts';
 
 export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all]
   Runs L1–L4, step and pool checks. Writes check.json next to model.mpd in a
@@ -23,6 +24,8 @@ export async function run(a: Args): Promise<number> {
     realWorld: haveMap ? realWorld([...ctx.doc.files.values()].flatMap((f) => f.refs.map((r) => r.file))) : undefined,
     pool,
     brickLinkColour: brickLinkColour(),
+    catalog: ldrawCatalog,
+    looseOk: ctx.build.loose_ok,
     label: relative(ctx.buildsRoot ?? process.cwd(), ctx.file).replace(/\\/g, '/'),
   });
   if (!haveMap) report.levels.L4.note = 'data/part-map.json not built yet';

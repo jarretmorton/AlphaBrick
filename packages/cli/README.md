@@ -4,7 +4,7 @@ The AlphaBrick command line (Plan Section 7).
 
 | Command | Does |
 |---|---|
-| `brick check <model>` | L1–L4, step and pool checks; exit 1 on an L1–L3 failure; writes `check.json` in a build folder |
+| `brick check <model>` | L1–L4, step and pool checks; exit 1 on an L1–L3 failure; writes `check.json` in a build folder (schema: [packages/check/CHECK-JSON.md](../check/CHECK-JSON.md)) |
 | `brick render <model>` | 4 PNG views in `renders/` (software rasteriser: no browser or GPU needed) |
 | `brick pack <model>` | `packed.mpd`: the model plus every library file it uses, and the colours it uses |
 | `brick find <query>` | search the LDraw library and the Rebrickable catalog by name, number or category |
