@@ -1,0 +1,43 @@
+brick 0.1.0 (62606dcaa1e7)
+brick check .cache/alphabrick/omr/928---space-cruiser-and-moonbase.mpd
+  L1 file          warn     1 issue
+  L2 collisions    FAIL     2 issues
+  L3 connectivity  FAIL     15 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     13 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 16 blocking, 15 warnings; 368 parts, 11 submodels, 67 steps, 0.5 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 47 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat "Moved to 3940b" (line 225 of 928 - space ship.ldr, instance at root line 13)
+  ✗ L2 collision: 3034.dat "Plate 2 x 8" (line 45 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat "Moved to 3940b" (line 225 of 928 - space ship.ldr, instance at root line 13)
+  ✗ L3 floating: 88 parts not connected to the main body in 928 - main model.ldr: 3947.dat (line 381), 3040b.dat (line 382), 3040b.dat (line 383), 3040b.dat (line 384), 3660.dat (line 385), 3660.dat (line 386), …
+  ✗ L3 floating: 12 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 547), 3626bp01.dat (line 548), 3838.dat (line 549), 973p90.dat (line 550), 3815.dat (line 551), 3818.dat (line 552), …
+  ✗ L3 floating: 11 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 523), 3626bp01.dat (line 524), 3838.dat (line 525), 973p90.dat (line 526), 3815.dat (line 527), 3818.dat (line 528), …
+  ✗ L3 floating: 1 part not connected to the main body in 928 - main model.ldr: 3062b.dat (line 429)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - main model.ldr: 3940.dat (line 225)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - main model.ldr: 3959.dat (line 581)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - main model.ldr: 3962a.dat (line 532)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - main model.ldr: 3962a.dat (line 556)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - space ship.ldr: 3940.dat (line 225)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - base.ldr: 3062b.dat (line 429)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - space buggy.ldr: 3959.dat (line 581)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - white minifig1.ldr: 3962a.dat (line 532)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - red minifig2.ldr: 3962a.dat (line 556)
+  ✗ L3 floating: 1 part not connected to the main body in 928 - white minifig2.ldr: 3959.dat (line 581)
+  ! L1 rotation-rounded: 4006.dat rotation is imprecise (error 0.0021); checked as the nearest rotation
+  ! L3 no-connection-data: 5 parts have no (or only generic) connection data and count as connected by contact: 313.dat×1, 3641.dat×4
+  ! step floating-at-step: 928 - space ship.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - space ship.ldr step 3: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 928 - space ship.ldr step 4: 4 parts in 4 separate groups until a later step
+  ! step floating-at-step: 928 - space ship.ldr step 5: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 928 - space ship.ldr step 21: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - space ship - hatch left.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 928 - space ship - hatch right.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 928 - space ship - cockpit hatch.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - base.ldr step 8: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - base.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - base.ldr step 10: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - base.ldr step 11: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 928 - base.ldr step 12: 1 part in 1 separate group until a later step
+wrote tests/calibration/holdout/928-1.json
+exit 1

@@ -1,0 +1,10 @@
+# livewire set 1171 model 1451: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35845
+## downloadModel: HTTP 200, 42985 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 374 - Fire Station.mpd (20303 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"374 - Fire Station.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"8jqmdBjF2kLAPylrJCgm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1451/374-1.png?v=1795740193
+## viewModel: HTTP 200, 15964 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1451,"mainModelName":"374-1.mpd"}},{"name":"sync-action-modals","params":{"id":"8jqmdBjF2kLAPylrJCgm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1451/374-1.png?v=1795740193
