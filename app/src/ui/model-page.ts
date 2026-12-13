@@ -105,6 +105,9 @@ export class ModelPage {
   private keyHandler = (e: KeyboardEvent) => this.onKey(e);
   /** State and check badges in the header; the failing-check line under them. */
   private badgesEl: HTMLElement;
+  /** build.yaml's title wins over the model file's own (Studio exports say "Untitled Model"). */
+  private buildTitle?: string;
+  private modelTitle?: string;
   private checkLineEl: HTMLElement;
 
   constructor(route: ModelRoute) {
@@ -141,6 +144,12 @@ export class ModelPage {
     void this.loadBadges();
   }
 
+  private showTitle() {
+    const title = this.buildTitle ?? this.modelTitle ?? this.route.slug;
+    this.el.querySelector('h1')!.textContent = title;
+    document.title = `${title} · AlphaBrick`;
+  }
+
   private checkSummary(): Promise<CheckSummary | null> {
     if (!this.check) {
       this.check = this.source.check(this.route.slug).then((j) => (j == null ? null : readCheck(j)));
@@ -153,6 +162,10 @@ export class ModelPage {
   private async loadBadges() {
     const [build, check] = await Promise.allSettled([this.source.build(this.route.slug), this.checkSummary()]);
     if (this.disposed) return;
+    if (build.status === 'fulfilled' && build.value?.title) {
+      this.buildTitle = build.value.title;
+      this.showTitle();
+    }
     const state = this.route.kind === 'repo' ? stateBadge(build.status === 'fulfilled' ? build.value : null) : null;
     if (check.status === 'rejected') {
       replace(this.badgesEl, state, h('span', { class: 'badge check check-unreadable', title: String(check.reason) }, 'check not loaded'));
@@ -184,8 +197,8 @@ export class ModelPage {
       this.model = await loadModel(text, file);
       t.parse = performance.now() - t.start - t.fetch;
       if (this.disposed) return;
-      this.el.querySelector('h1')!.textContent = this.model.files[0]?.title ?? this.route.slug;
-      document.title = `${this.el.querySelector('h1')!.textContent} · AlphaBrick`;
+      this.modelTitle = this.model.files[0]?.title;
+      this.showTitle();
       if (this.model.files.length > 1) {
         this.fileSelect.replaceChildren(...this.model.files.map((f) => h('option', { value: f.isMain ? '' : f.name }, f.isMain ? `Whole build` : `Submodel: ${f.title}`)));
         this.fileSelect.hidden = false;

@@ -151,6 +151,9 @@ describe('D7 model states and check results', () => {
     line.querySelector('button')!.click();
     expect(location.hash).toBe('#/repo/island/check');
     await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
+    // build.yaml's title wins over the model file's own ("Small cart (test fixture)"), whichever arrives last
+    expect(page.el.querySelector('h1')?.textContent).toBe('Serpent Island');
+    expect(document.title).toBe('Serpent Island · AlphaBrick');
     page.dispose();
   });
 
@@ -166,6 +169,7 @@ describe('D7 model states and check results', () => {
       expect(badges(page.el.querySelector('.model-bar')!)).toEqual([label, 'passing']);
       expect((page.el.querySelector('.check-line') as HTMLElement).hidden).toBe(true);
       await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
+      expect(page.el.querySelector('h1')?.textContent).toBe('Small cart (test fixture)'); // no title in build.yaml: the model's own
       page.dispose();
       vi.unstubAllGlobals();
     }
