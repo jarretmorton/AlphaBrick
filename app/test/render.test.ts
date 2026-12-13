@@ -10,6 +10,10 @@ import {
 } from '../src/lib/render-settings.ts';
 import { SCENE_COLOURS } from '../src/lib/theme.ts';
 import { renderPanel } from '../src/ui/render-panel.ts';
+import { ModelPage } from '../src/ui/model-page.ts';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ModelScene } from '../src/viewer/scene.ts';
 
 beforeEach(() => {
@@ -161,5 +165,61 @@ describe('render panel', () => {
     expect(t.p.el.querySelector('.rp-legend')?.textContent).toMatch(/repeat every 12 steps/);
     (t.p.el.querySelector('.rp-close') as HTMLButtonElement).click();
     expect(t.close).toHaveBeenCalled();
+  });
+});
+
+describe('settings panel placement on the model page', () => {
+  /** Stub the desktop-width media query; returns a function that crosses the breakpoint. */
+  function width(wide: boolean) {
+    const listeners: (() => void)[] = [];
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      get matches() { return q.includes('min-width: 900px') ? wide : false; },
+      media: q,
+      addEventListener: (_: string, f: () => void) => listeners.push(f),
+      removeEventListener() {},
+    }));
+    return (w: boolean) => {
+      wide = w;
+      listeners.forEach((f) => f());
+    };
+  }
+  async function page() {
+    const p = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'view' });
+    document.body.append(p.el);
+    // the 3D view can't start without WebGL here; the stage and gear exist regardless
+    await new Promise((r) => setTimeout(r, 50));
+    return p;
+  }
+  const stage = (p: ModelPage) => p.el.querySelector('.stage')!;
+
+  it('desktop: the panel floats in the 3D view, which keeps its full size (no rp-open)', async () => {
+    width(true);
+    const p = await page();
+    (p.el.querySelector('.render-toggle') as HTMLButtonElement).click();
+    expect(stage(p).querySelector('.render-panel')).not.toBeNull();
+    expect(p.el.classList.contains('rp-open')).toBe(false);
+    p.dispose();
+    vi.unstubAllGlobals();
+  });
+  it('phone: the panel opens under the view, which is pinned; crossing the width while open moves it', async () => {
+    const cross = width(false);
+    const p = await page();
+    (p.el.querySelector('.render-toggle') as HTMLButtonElement).click();
+    expect(stage(p).nextElementSibling?.classList.contains('render-panel')).toBe(true);
+    expect(p.el.classList.contains('rp-open')).toBe(true);
+    cross(true);
+    expect(stage(p).querySelector('.render-panel')).not.toBeNull();
+    expect(p.el.querySelectorAll('.render-panel')).toHaveLength(1);
+    expect(p.el.classList.contains('rp-open')).toBe(false);
+    (p.el.querySelector('.render-toggle') as HTMLButtonElement).click();
+    expect(p.el.querySelector('.render-panel')).toBeNull();
+    p.dispose();
+    vi.unstubAllGlobals();
+  });
+  it('the pinned, shorter view is a phone-only style', () => {
+    const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../src/styles.css'), 'utf8');
+    const rule = css.indexOf('.model-page.rp-open .stage');
+    const media = css.lastIndexOf('@media', rule);
+    expect(css.slice(media, rule)).toMatch(/^@media \(max-width: 899px\) \{\s*$/);
   });
 });

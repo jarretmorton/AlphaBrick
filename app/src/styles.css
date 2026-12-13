@@ -255,7 +255,9 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 /* phone: the panel sits under the view; the view stays pinned (a bit shorter) while the settings scroll */
 .render-panel.inline { position: static; max-height: none; margin: 8px; box-shadow: none; overflow: visible; }
 .render-panel.inline .rp-head { position: static; }
-.model-page.rp-open .stage { position: sticky; top: var(--top-h); z-index: 6; height: 42svh; }
+@media (max-width: 899px) {
+  .model-page.rp-open .stage { position: sticky; top: var(--top-h); z-index: 6; height: 42svh; }
+}
 .render-panel .rp-head { display: flex; align-items: center; gap: 8px; position: sticky; top: -6px; background: inherit; padding: 4px 0; z-index: 1; }
 .render-panel .rp-head strong { flex: 1; }
 .render-panel .rp-close { width: 32px; padding: 0; font-size: 1.2rem; }

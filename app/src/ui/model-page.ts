@@ -110,6 +110,12 @@ export class ModelPage {
   /** Parts of the check issue being shown (whole-build instance ids). */
   private issueIds: Set<number> | null = null;
   private keyHandler = (e: KeyboardEvent) => this.onKey(e);
+  /** Desktop layout (3D view beside the side panel); matches the CSS breakpoint. */
+  private wide = matchMedia('(min-width: 900px)');
+  /** Re-place an open settings panel when the window crosses the phone/desktop width. */
+  private wideHandler = () => {
+    if (this.renderPanelEl) this.toggleRenderPanel(true);
+  };
   /** State and check badges in the header; the failing-check line under them. */
   private badgesEl: HTMLElement;
   /** build.yaml's title wins over the model file's own (Studio exports say "Untitled Model"). */
@@ -148,6 +154,7 @@ export class ModelPage {
     );
     window.__alphabrick = { timing: this.timing };
     document.addEventListener('keydown', this.keyHandler);
+    this.wide.addEventListener?.('change', this.wideHandler);
     void this.load();
     void this.loadBadges();
   }
@@ -315,14 +322,17 @@ export class ModelPage {
         legend: () => (this.current ? this.current.submodelLegend() : null),
         close: () => this.toggleRenderPanel(false),
       });
-      // desktop: over the view's corner. Phone: under the view, which stays pinned while the settings scroll.
-      if (matchMedia('(min-width: 900px)').matches) this.stage.append(this.renderPanelEl.el);
-      else {
+      // desktop: over the view's corner. Phone: under the view, which stays pinned (rp-open) while the settings scroll.
+      if (this.wide.matches) {
+        this.stage.append(this.renderPanelEl.el);
+        this.view?.setInsetRight(this.renderPanelEl.el.offsetWidth + 16);
+      } else {
         this.renderPanelEl.el.classList.add('inline');
         this.stage.after(this.renderPanelEl.el);
       }
     }
-    this.el.classList.toggle('rp-open', open);
+    if (!open || !this.wide.matches) this.view?.setInsetRight(0);
+    this.el.classList.toggle('rp-open', open && !this.wide.matches);
     this.renderBtn.setAttribute('aria-expanded', String(open));
   }
 
@@ -922,6 +932,7 @@ export class ModelPage {
   dispose() {
     this.disposed = true;
     document.removeEventListener('keydown', this.keyHandler);
+    this.wide.removeEventListener?.('change', this.wideHandler);
     for (const s of this.scenes.values()) s.dispose();
     this.diffScene?.dispose();
     this.view?.setModel(null);

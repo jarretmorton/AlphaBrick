@@ -36,7 +36,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   contact shadow, redrawn only when the shown parts change), smooth shading,
   see-through opacity, fade strength, quality (auto / high / saver: saver
   renders at 1× and drops edges above 100k triangles). On desktop the panel
-  floats over the view's corner; on a phone it opens under the view, which
+  floats over the view's corner (the model shifts left into the free space); on a phone it opens under the view, which
   stays pinned while the settings scroll.
 - **Steps**: walk `0 STEP`s; new parts bright, earlier ones faded, later ones
   hidden; parts list per step; submodels placed in a step get a “Build it”

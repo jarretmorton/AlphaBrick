@@ -22,6 +22,9 @@ export class View3D {
   /** Orthographic frustum half-height at zoom 1. */
   private orthoHalf = 100;
   private aspect = 1;
+  private size = { w: 1, h: 1 };
+  /** Pixels covered on the right (the settings panel on desktop): the model is centred in the rest. */
+  private insetRight = 0;
   private settings: RenderSettings = { ...DEFAULT_RENDER };
   private coarse = false;
   private hemi = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, LIGHTING.studio.hemi);
@@ -94,10 +97,28 @@ export class View3D {
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
     this.aspect = w / h;
+    this.size = { w, h };
     this.persp.aspect = this.aspect;
-    this.persp.updateProjectionMatrix();
+    this.applyViewOffset();
     this.updateOrtho();
     this.requestRender();
+  }
+
+  /** Keep the model centred in the part of the view the right-hand panel leaves free. */
+  setInsetRight(px: number) {
+    this.insetRight = Math.max(0, px);
+    this.applyViewOffset();
+    this.updateOrtho();
+    this.requestRender();
+  }
+
+  private applyViewOffset() {
+    const { w, h } = this.size;
+    for (const cam of [this.persp, this.ortho]) {
+      if (this.insetRight > 0 && this.insetRight < w) cam.setViewOffset(w, h, this.insetRight / 2, 0, w, h);
+      else cam.clearViewOffset();
+    }
+    this.persp.updateProjectionMatrix();
   }
 
   private updateOrtho() {
