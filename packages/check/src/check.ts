@@ -12,7 +12,7 @@ import {
 } from '@alphabrick/core';
 import { checkL1, ref } from './l1.ts';
 import { checkL2, clearanceInset } from './l2.ts';
-import { checkL3, DEFAULT_L3, UnionFind, type L3Result, type L3Tolerances } from './l3.ts';
+import { checkL3, DEFAULT_L3, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
 import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
@@ -107,15 +107,6 @@ export async function checkModel(
   const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
   const exempt = opts.l2Exempt ?? flexible;
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
-  const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
-  const l2 = checkL2(store, usable, { exempt, compliant });
-  if (opts.clearance) {
-    const stores = opts.clearance.map((i) => new MeshStore(resolver, i));
-    for (const [k, [i, j]] of l2.pairs.entries()) {
-      const need = clearanceInset(stores, usable[i], usable[j]);
-      l2.issues[k].message += ` [clears at inset ${need === Infinity ? '>' + opts.clearance.at(-1) : need}]`;
-    }
-  }
 
   // L3 on the main model and on each submodel on its own
   const l3Issues: Issue[] = [];
@@ -128,6 +119,8 @@ export async function checkModel(
   // reported already is a repeat of the same cause.
   const reported = new Set<string>();
   let repeats = 0;
+  // the main model's parts are `usable`, in the same order: its edges index `usable`
+  let mainEdges: Edge[] | undefined;
   for (const f of models) {
     const own = flat(f.name).filter((p) => p.origin !== 'missing').map(proper);
     if (!own.length) continue;
@@ -145,12 +138,26 @@ export async function checkModel(
       }
       l3Issues.push(i);
     }
-    if (f.name === doc.main) Object.assign(l3Stats, r.stats);
-    else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;
+    if (f.name === doc.main) {
+      Object.assign(l3Stats, r.stats);
+      if (own.length === usable.length) mainEdges = r.edges;
+    } else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;
     totalSteps += f.stepCount;
     if (!opts.noSteps) stepIssues.push(...stepCheck(own, r, f.name));
   }
   l3Stats.repeatsDropped = repeats;
+
+  const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
+  // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
+  const fitPairs = new Set((mainEdges ?? []).filter((e) => e.fit).map((e) => `${e.a},${e.b}`));
+  const l2 = checkL2(store, usable, { exempt, compliant, fits: { pairs: fitPairs, store: compliant.store } });
+  if (opts.clearance) {
+    const stores = opts.clearance.map((i) => new MeshStore(resolver, i));
+    for (const [k, [i, j]] of l2.pairs.entries()) {
+      const need = clearanceInset(stores, usable[i], usable[j]);
+      l2.issues[k].message += ` [clears at inset ${need === Infinity ? '>' + opts.clearance.at(-1) : need}]`;
+    }
+  }
 
   const fixed = fixedColours(resolver);
   const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld, fixed) : [];

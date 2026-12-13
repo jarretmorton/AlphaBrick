@@ -104,3 +104,24 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
     expect(blocking(r).filter((c) => c.startsWith('L3'))).toEqual([]);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('nominal fits (J4 #3)', () => {
+  // placements from OMR 10174-1, which collide at the 0.5 LDU inset
+  it('an axle in a round brick axle hole is a fit, not a collision', async () => {
+    const r = await check([`71 0 0 0 ${I} 3941.dat`, `0 0 78 0 0 0.866 0.5 1 0 0 0 0.5 -0.866 3707.dat`]);
+    expect(blocking(r)).toEqual([]);
+    expect(r.levels.L2.stats?.fitPairs).toBe(1);
+  });
+  it('a bar through a cone is a fit', async () => {
+    const r = await check([`71 0 0 0 0 0 -1 -1 0 0 0 1 0 4095.dat`, `72 0 0 16 0 0 1 -1 0 0 0 -1 0 4589.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('an axle through a liftarm hole is a fit', async () => {
+    const r = await check([`72 -20 0 -20 0 -1 0 -1 0 0 0 0 -1 32271.dat`, `71 0 -32 -164 1 0 0 0 0.111 0.994 0 -0.994 0.111 32073.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('the same axle 2 LDU off the hole axis still collides', async () => {
+    const r = await check([`71 0 0 0 ${I} 3941.dat`, `0 2 78 0 0 0.866 0.5 1 0 0 0 0.5 -0.866 3707.dat`]);
+    expect(blocking(r)).toContain('L2:collision');
+  });
+});
