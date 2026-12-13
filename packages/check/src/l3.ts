@@ -46,12 +46,13 @@ const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2
 function compatible(male: { shape: string; radius: number }, female: { shape: string; radius: number }, tol: number): boolean {
   // a bar (R 4) is held by the inner corners of an axle hole
   if (female.shape === 'A' && (male.shape === 'R' || male.shape === 'L') && Math.abs(male.radius - 4) <= tol) return true;
+  // a square socket takes any male that fits inside it (a stud in a 2 x 2 plate's centre socket, S16)
+  if (female.shape === 'S') return male.radius <= female.radius + tol;
   if (Math.abs(male.radius - female.radius) > tol) return false;
   const round = (s: string) => s === 'R' || s === 'L';
   // round holes take round pegs and axles; axle holes take axles; square holes take anything that fits
   if (round(female.shape)) return round(male.shape) || male.shape === 'A';
   if (female.shape === 'A') return male.shape === 'A';
-  if (female.shape === 'S') return true;
   return false;
 }
 

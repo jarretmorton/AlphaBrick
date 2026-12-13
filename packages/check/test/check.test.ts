@@ -126,6 +126,20 @@ describe('trianglesCross', () => {
   });
 });
 
+describe('L3 square sockets (J4 #5)', () => {
+  it('a square female takes a smaller round male', async () => {
+    const square = model(['4 0 0 0', '1 0 -24 0']).replace('[secs=R 6 20] [pos=0 24 0]', '[secs=S 16 4] [pos=0 24 0]');
+    expect(square).toContain('S 16 4');
+    const r = await check(square);
+    expect(r.levels.L3.issues).toEqual([]);
+    expect(r.summary.blocking).toBe(0);
+  });
+  it('but not a larger one', async () => {
+    const r = await check(model(['4 0 0 0', '1 0 -24 0']).replace('[secs=R 6 4]', '[secs=R 20 4]').replace('[secs=R 6 20] [pos=0 24 0]', '[secs=S 16 4] [pos=0 24 0]'));
+    expect(codes(r, 'L3')).toContain('block:floating');
+  });
+});
+
 describe('fixedColours', () => {
   it('lists colours a part hard-codes, through its subparts, without 16 and 24', () => {
     const doc = parseLDraw(
