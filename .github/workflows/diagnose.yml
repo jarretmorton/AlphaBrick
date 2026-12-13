@@ -45,6 +45,7 @@ jobs:
           node scripts/fetch-ldraw.ts
           node scripts/fetch-shadow.ts || echo "::warning::Shadow download failed; per-file fetch"
           node scripts/fetch-rebrickable.ts || echo "::warning::Rebrickable download failed"
+          node scripts/fetch-omr.ts || echo "::warning::some OMR models could not be fetched"
       - name: Run
         run: |
           mkdir -p tests/diagnose

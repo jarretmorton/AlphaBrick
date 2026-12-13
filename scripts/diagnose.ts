@@ -5,10 +5,13 @@
  *   node scripts/diagnose.ts part <num>...     Rebrickable rows for parts (parts, elements, inventories, colours)
  *   node scripts/diagnose.ts ldraw <regex>     official library files whose name or description matches
  *   node scripts/diagnose.ts spike             connections/spike golden files vs the current libraries
+ *   node scripts/diagnose.ts grip <set>        OMR set: where held parts sit relative to each 3820 hand clip
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ConnectionModel, parseLDraw, Resolver } from '@alphabrick/core';
+import { apply, applyDir, ConnectionModel, dot, flattenModel, invert, len, parseLDraw, placeSnaps, Resolver, sub } from '@alphabrick/core';
+import { partDescription } from '@alphabrick/check';
+import { omrPath, omrSets } from './fetch-omr.ts';
 import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
 import { mapper, poolData, scanTable, setInventory, table } from '../packages/cli/src/rebrickable.ts';
 
@@ -113,7 +116,44 @@ if (mode === 'pool') {
     for (const m of miss) p(`  missing ${m}`);
     for (const h of left) p(`  extra ${h.gender} at ${h.origin.map((v) => +v.toFixed(2)).join(' ')} (${h.source})`);
   }
+} else if (mode === 'grip') {
+  const set = omrSets().find((s) => s.set === rest[0]);
+  if (!set || !existsSync(omrPath(set))) throw new Error(`OMR set ${rest[0]} not fetched`);
+  const doc = parseLDraw(readFileSync(omrPath(set), 'utf8'), set.file);
+  const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: true });
+  for (const f of doc.files.keys()) await resolver.loadTree(f);
+  const cm = new ConnectionModel(resolver, defaultShadowLibrary());
+  const parts = flattenModel(doc, resolver).parts;
+  await Promise.all([...new Set(parts.map((x) => x.part))].map((x) => cm.preload(x)));
+  p(`# grip ${set.set}: parts held in 3820 hand clips (lateral = distance of the held snap's axis from the clip axis)`);
+  const r3 = (v: number[]) => v.map((x) => x.toFixed(3)).join(' ');
+  for (const h of parts.filter((x) => x.part === '3820.dat')) {
+    const clip = placeSnaps(cm.snaps('3820.dat'), h.matrix).find((s) => s.kind === 'clp');
+    if (!clip) continue;
+    const inv = invert(h.matrix);
+    let best: { part: string; line: number; lat: number; cos: number; local: number[]; perp: number[] } | null = null;
+    for (const q of parts) {
+      if (q.id === h.id || len(sub(apply(q.matrix, 0, 0, 0), clip.origin)) > 60) continue;
+      for (const s of placeSnaps(cm.snaps(q.part), q.matrix)) {
+        if (s.kind !== 'cyl' || s.gender !== 'M') continue;
+        const c = dot(s.axis, clip.axis);
+        if (Math.abs(c) < 0.95) continue;
+        // closest point of the held snap's axis line to the clip centre
+        const d = sub(clip.origin, s.origin);
+        const t = dot(d, s.axis);
+        const pt = [s.origin[0] + s.axis[0] * t, s.origin[1] + s.axis[1] * t, s.origin[2] + s.axis[2] * t] as [number, number, number];
+        const off = sub(pt, clip.origin);
+        const along = dot(off, clip.axis);
+        const perp = sub(off, [clip.axis[0] * along, clip.axis[1] * along, clip.axis[2] * along]);
+        const lat = len(perp);
+        if (lat > 3 || (best && lat >= best.lat)) continue;
+        best = { part: q.part, line: q.line, lat, cos: c, local: [...apply(inv, ...pt)], perp: [...applyDir(inv, ...perp)] };
+      }
+    }
+    if (best) p(`3820 line ${h.line} (${h.file}): ${best.part} line ${best.line} "${partDescription(resolver, best.part)}" lateral ${best.lat.toFixed(3)} |cos| ${Math.abs(best.cos).toFixed(4)}; held axis point in hand coords ${r3(best.local)}; offset in hand coords ${r3(best.perp)}`);
+    else p(`3820 line ${h.line} (${h.file}): nothing held within 3 LDU`);
+  }
 } else {
-  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike');
+  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike | grip <set>');
 }
 console.log(out.join('\n'));
