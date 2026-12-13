@@ -3,22 +3,25 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { canonicalName, isSubmodel, normalizeName, parseLDraw, type PartInstance, type RefLine } from '@alphabrick/core';
+import { canonicalName, isSubmodel, normalizeName, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { LibrarySource } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { loadPartIndex } from '../lib/part-index.ts';
-import { saveSwaps } from '../lib/save.ts';
-import { readAlternates, readSources, saveMode, type Swap } from '../lib/swap.ts';
+import type { Collider } from '../lib/collide.ts';
+import type { ConnectCandidate } from '../lib/connect.ts';
+import { boxCentre, turn, type TurnAxis } from '../lib/edit.ts';
+import { saveEdits } from '../lib/save.ts';
+import { editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
-import { ModelScene, type InstanceState } from '../viewer/scene.ts';
+import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
@@ -113,11 +116,12 @@ export class ModelPage {
   private picked: PartInstance | null = null;
   /** Library geometry for swapped-in parts; fetches nothing until a swap. */
   private library = new LibrarySource();
-  /** Lines changed by part swaps and not saved yet: model file and the part model.mpd has. */
-  private edits = new Map<RefLine, { file: string; orig: string }>();
-  /** The picker's last preview, so it can be undone. */
-  private lastPreview: { refs: RefLine[]; before: string[] } | null = null;
-  private pickerEl: HTMLElement | null = null;
+  /** Lines changed and not saved yet: their model file, and the part and matrix model.mpd has. */
+  private edits = new Map<RefLine, { file: string; part: string; matrix: Mat }>();
+  /** Each step's lines as they were before it, for Undo. */
+  private undoStack: { ref: RefLine; part: string; matrix: Mat; hidden: string | null }[][] = [];
+  /** The open tool panel (Alternates, Turn or Connect). */
+  private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
   private saving = false;
   private unloadGuard = (e: BeforeUnloadEvent) => {
@@ -332,7 +336,7 @@ export class ModelPage {
   }
 
   private toggleRenderPanel(open = !this.renderPanelEl) {
-    if (open) this.closePicker();
+    if (open) this.closeTool();
     this.renderPanelEl?.el.remove();
     this.renderPanelEl = null;
     if (open) {
@@ -442,6 +446,10 @@ export class ModelPage {
 
   private onPick(p: PartInstance | null) {
     if (this.route.tab === 'diff' || !this.model) return;
+    if (this.connecting) {
+      if (p) void this.connectTo(p);
+      return;
+    }
     this.picked = p;
     this.highlight = null;
     if (!p) {
@@ -454,7 +462,16 @@ export class ModelPage {
         h('div', { class: 'name' }, this.model.partName(p.part)),
         h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
         h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
-        this.refOf(p) ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…')) : null,
+        this.refOf(p)
+          ? h(
+              'div',
+              { class: 'actions' },
+              h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…'),
+              h('button', { type: 'button', class: 'small', onclick: () => this.openTurn(p) }, 'Turn…'),
+              h('button', { type: 'button', class: 'small', onclick: () => this.openConnect(p) }, 'Connect…'),
+              h('button', { type: 'button', class: 'small danger', onclick: () => this.deletePart(p) }, 'Delete'),
+            )
+          : null,
       );
       this.infoCard.hidden = false;
     }
@@ -462,8 +479,8 @@ export class ModelPage {
   }
 
   private onKey(e: KeyboardEvent) {
-    if (e.key === 'Escape' && this.pickerEl) {
-      this.closePicker();
+    if (e.key === 'Escape' && this.toolEl) {
+      this.closeTool();
       return;
     }
     if (e.key === 'Escape' && this.renderPanelEl) {
@@ -955,7 +972,7 @@ export class ModelPage {
     }
   }
 
-  // ---- part swaps ----------------------------------------------------------
+  // ---- editing: swap, turn, connect, delete ----------------------------------
 
   /** The type 1 line that placed an instance, in a model file of the shown document. */
   private refOf(p: PartInstance): RefLine | null {
@@ -969,53 +986,87 @@ export class ModelPage {
     return m.files.flatMap((f) => (m.doc.files.get(f.name)?.refs ?? []).map((ref) => ({ file: f.name, ref })));
   }
 
+  private fileOfRef(ref: RefLine): string {
+    return this.modelRefs().find((x) => x.ref === ref)!.file;
+  }
+
   private yamlText: Promise<string | null> | null = null;
   private buildYaml(): Promise<string | null> {
     if (!this.yamlText) this.yamlText = this.source instanceof RepoSource ? this.source.buildText(this.route.slug).catch(() => null) : Promise.resolve(null);
     return this.yamlText;
   }
 
-  private async openPicker(p: PartInstance) {
-    const m = this.model;
-    const ref0 = this.refOf(p);
-    if (!m || !ref0) return;
-    this.closePicker();
+  /**
+   * Change some lines as one undoable step. The lines' state before is kept
+   * for Undo, and the first time a line changes its original state is kept
+   * for Save (what model.mpd holds).
+   */
+  private async act(refs: RefLine[], change: () => void | Promise<unknown>) {
+    const m = this.model!;
+    const snap = refs.map((ref) => ({ ref, part: ref.file, matrix: ref.matrix, hidden: m.hidden.get(ref) ?? null }));
+    for (const ref of refs) if (!this.edits.has(ref)) this.edits.set(ref, { file: this.fileOfRef(ref), part: ref.file, matrix: ref.matrix });
+    this.undoStack.push(snap);
+    const r = await change();
+    m.invalidate();
+    this.afterEdit();
+    return r;
+  }
+
+  /** Undo the last step. */
+  private undo() {
+    const snap = this.undoStack.pop();
+    if (!snap || !this.model) return;
+    for (const s of snap) {
+      s.ref.file = s.ref.rawFile = s.part;
+      s.ref.matrix = s.matrix;
+      if (s.hidden) this.model.hidden.set(s.ref, s.hidden);
+      else this.model.hidden.delete(s.ref);
+    }
+    this.model.invalidate();
+    this.afterEdit();
+  }
+
+  private undoAll() {
+    while (this.undoStack.length) this.undo();
+    this.edits.clear();
+    this.closeTool();
+    this.afterEdit();
+  }
+
+  /** Rebuild the scenes after lines changed, keeping the picked part and the camera. */
+  private afterEdit() {
+    const m = this.model!;
+    for (const [r, e] of this.edits) if (r.file === e.part && r.matrix.every((v, i) => Math.abs(v - e.matrix[i]) < 1e-6) && !m.hidden.has(r)) this.edits.delete(r);
+    for (const s of this.scenes.values()) s.dispose();
+    this.scenes.clear();
+    const old = this.picked;
+    const scene = this.sceneFor(this.fileName());
+    this.current = scene;
+    this.view?.setModel(scene, false);
+    this.picked = old ? (scene.parts.find((q) => q.file === old.file && q.line === old.line) ?? null) : null;
+    if (!this.picked) this.infoCard.hidden = true;
+    this.render();
+    this.drawSaveBar();
+    if (this.route.tab === 'parts') this.renderPanel();
+  }
+
+  /** Unsaved changes as line edits against model.mpd. */
+  private pendingEdits(): LineEdit[] {
+    const m = this.model!;
+    return [...this.edits].map(([ref, e]) => ({
+      target: { file: e.file, main: e.file === m.doc.main, ordinal: m.doc.files.get(e.file)!.refs.indexOf(ref), color: ref.color, matrix: e.matrix, from: e.part },
+      part: ref.file,
+      matrix: ref.matrix,
+      deleted: m.hidden.has(ref),
+    }));
+  }
+
+  // ---- tool panel (Alternates, Turn, Connect): one at a time ----
+
+  private showTool(el: HTMLElement) {
+    this.closeTool();
     this.toggleRenderPanel(false);
-    const all = this.modelRefs();
-    const fileOf = new Map(all.map((x) => [x.ref, x.file]));
-    const same = all.filter((x) => canonicalName(x.ref.file) === canonicalName(ref0.file) && x.ref.color === ref0.color).map((x) => x.ref);
-    const [yaml, map] = await Promise.all([this.buildYaml(), loadPartMap()]);
-    const id = canonicalName(ref0.file).replace(/\.dat$/, '');
-    const rb = map?.colors?.[String(p.color)]?.[0];
-    const { el } = partPicker({
-      part: ref0.file,
-      partName: m.partName(ref0.file),
-      colourName: m.colours.get(p.color).name,
-      rbColour: typeof rb === 'number' ? rb : null,
-      sameCount: same.length,
-      picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
-      index: loadPartIndex(),
-      preview: async (part: string, scope: SwapScope) => {
-        const refs = scope === 'all' ? same : [ref0];
-        for (const r of refs) if (!this.edits.has(r)) this.edits.set(r, { file: fileOf.get(r)!, orig: r.file });
-        this.lastPreview = { refs, before: refs.map((r) => r.file) };
-        const ok = await m.setPart(refs, part);
-        this.afterSwap();
-        return ok;
-      },
-      revert: () => {
-        const lp = this.lastPreview;
-        if (!lp) return;
-        lp.refs.forEach((r, i) => {
-          r.file = r.rawFile = lp.before[i];
-        });
-        this.lastPreview = null;
-        m.invalidate();
-        this.afterSwap();
-      },
-      close: () => this.closePicker(),
-    });
-    this.pickerEl = el;
+    this.toolEl = el;
     if (this.wide.matches) {
       this.stage.append(el);
       this.view?.setInsetRight(el.offsetWidth + 16);
@@ -1027,50 +1078,216 @@ export class ModelPage {
     this.infoCard.hidden = true;
   }
 
-  private closePicker() {
-    if (!this.pickerEl) return;
-    this.pickerEl.remove();
-    this.pickerEl = null;
-    this.lastPreview = null;
+  private closeTool() {
+    this.connecting = null;
+    this.stage.classList.remove('connecting');
+    if (!this.toolEl) return;
+    this.toolEl.remove();
+    this.toolEl = null;
     this.el.classList.remove('rp-open');
     this.view?.setInsetRight(0);
   }
 
-  /** Rebuild the scenes after lines changed part, keeping the picked part and the camera. */
-  private afterSwap() {
-    for (const [r, e] of this.edits) if (r.file === e.orig) this.edits.delete(r);
-    for (const s of this.scenes.values()) s.dispose();
-    this.scenes.clear();
-    const old = this.picked;
-    const scene = this.sceneFor(this.fileName());
-    this.current = scene;
-    this.view?.setModel(scene, false);
-    this.picked = old ? (scene.parts.find((q) => q.file === old.file && q.line === old.line) ?? null) : null;
-    this.render();
-    this.drawSaveBar();
-    if (this.route.tab === 'parts') this.renderPanel();
+  private toolPanel(title: string, label: string, ...body: (Node | null)[]) {
+    return h(
+      'div',
+      { class: 'render-panel picker', role: 'dialog', 'aria-label': label },
+      h('div', { class: 'rp-head' }, h('strong', null, title), h('button', { type: 'button', class: 'small', onclick: () => this.closeTool() }, 'Done')),
+      ...body,
+    );
   }
 
-  /** Pending swaps as commit-ready changes, grouped by new part. */
-  private pendingSwaps(): Swap[] {
-    const doc = this.model!.doc;
-    const byPart = new Map<string, Swap>();
-    for (const [ref, e] of this.edits) {
-      const f = doc.files.get(e.file)!;
-      let s = byPart.get(ref.file);
-      if (!s) byPart.set(ref.file, (s = { to: ref.file, targets: [] }));
-      s.targets.push({ file: e.file, main: e.file === doc.main, ordinal: f.refs.indexOf(ref), color: ref.color, matrix: ref.matrix, from: e.orig });
+  private async openPicker(p: PartInstance) {
+    const m = this.model;
+    const ref0 = this.refOf(p);
+    if (!m || !ref0) return;
+    const same = this.modelRefs()
+      .filter((x) => canonicalName(x.ref.file) === canonicalName(ref0.file) && x.ref.color === ref0.color && !m.hidden.has(x.ref))
+      .map((x) => x.ref);
+    const [yaml, map] = await Promise.all([this.buildYaml(), loadPartMap()]);
+    const id = canonicalName(ref0.file).replace(/\.dat$/, '');
+    const rb = map?.colors?.[String(p.color)]?.[0];
+    const { el } = partPicker({
+      part: ref0.file,
+      partName: m.partName(ref0.file),
+      colourName: m.colours.get(p.color).name,
+      rbColour: typeof rb === 'number' ? rb : null,
+      sameCount: same.length,
+      picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
+      index: loadPartIndex(),
+      preview: (part: string, scope: SwapScope) => this.act(scope === 'all' ? same : [ref0], () => m.setPart(scope === 'all' ? same : [ref0], part)) as Promise<boolean>,
+      revert: () => this.undo(),
+      close: () => this.closeTool(),
+    });
+    this.showTool(el);
+  }
+
+  private deletePart(p: PartInstance) {
+    const ref = this.refOf(p);
+    if (!ref || !this.model) return;
+    this.closeTool();
+    this.picked = null;
+    this.infoCard.hidden = true;
+    void this.act([ref], () => void this.model!.hidden.set(ref, this.fileOfRef(ref)));
+  }
+
+  private openTurn(p: PartInstance) {
+    const m = this.model;
+    const ref = this.refOf(p);
+    if (!m || !ref) return;
+    const status = h('p', { class: 'muted hint', 'aria-live': 'polite' }, 'Quarter turns about the part’s centre. Turning can leave it unconnected: use Connect after.');
+    const doTurn = (axis: TurnAxis, q: number) => {
+      const inst = this.picked;
+      if (!inst) return;
+      const g = partGeometry(m, ref.file);
+      void this.act([ref], () => {
+        ref.matrix = turn(inst.matrix, ref.matrix, boxCentre({ min: g.min, max: g.max }), axis, q);
+      });
+    };
+    const row = (label: string, axis: TurnAxis) =>
+      h(
+        'div',
+        { class: 'rp-row' },
+        h('span', { class: 'rp-label' }, label),
+        h(
+          'span',
+          { class: 'actions' },
+          h('button', { type: 'button', class: 'small', 'aria-label': `${label} back a quarter`, onclick: () => doTurn(axis, -1) }, '↶ 90°'),
+          h('button', { type: 'button', class: 'small', 'aria-label': `${label} on a quarter`, onclick: () => doTurn(axis, 1) }, '↷ 90°'),
+        ),
+      );
+    this.showTool(
+      this.toolPanel(
+        'Turn',
+        `Turn ${m.partName(ref.file)}`,
+        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
+        row('Spin (up axis)', 'y'),
+        row('Tip (side axis)', 'x'),
+        row('Roll (front axis)', 'z'),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.undo() }, 'Undo')),
+        status,
+      ),
+    );
+  }
+
+  /** Connect mode: the next tap names the part (and the spot) to connect the picked part to. */
+  private connecting: { ref: RefLine; part: string; tap: [number, number, number] | null; list: ConnectCandidate[]; at: number; applied: boolean } | null = null;
+  private connectStatus: HTMLElement | null = null;
+  private connectButtons: HTMLElement | null = null;
+  private collider: Collider | null = null;
+  /** Connect code (with the checker's), loaded on first use. */
+  private connectLib: typeof import('../lib/connect.ts') | null = null;
+
+  private openConnect(p: PartInstance) {
+    const m = this.model;
+    const ref = this.refOf(p);
+    if (!m || !ref) return;
+    const tap = this.current?.lastPoint ?? null;
+    this.connectStatus = h('p', { 'aria-live': 'polite' }, `Tap the part to connect ${m.partName(ref.file)} to, at the spot where it should go.`);
+    this.connectButtons = h('div', { class: 'actions' });
+    this.showTool(
+      this.toolPanel(
+        'Connect',
+        `Connect ${m.partName(ref.file)}`,
+        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
+        this.connectStatus,
+        this.connectButtons,
+        h('p', { class: 'muted hint' }, 'Fits use the same connection data and collision test as brick check. The part moves on its own: parts attached to it stay where they are.'),
+      ),
+    );
+    this.connecting = { ref, part: ref.file, tap, list: [], at: -1, applied: false };
+    this.stage.classList.add('connecting');
+  }
+
+  /** Second tap of Connect: find fits between the moving part and the tapped one, and show the best. */
+  private async connectTo(target: PartInstance) {
+    const c = this.connecting;
+    const m = this.model;
+    const point = this.current?.lastPoint;
+    if (!c || !m || !point) return;
+    const moving = this.current!.parts.find((q) => this.refOf(q) === c.ref);
+    if (!moving || target === moving || this.refOf(target) === c.ref) {
+      replace(this.connectStatus!, 'Tap a different part: the one to connect to.');
+      return;
     }
-    return [...byPart.values()];
+    replace(this.connectStatus!, 'Finding fits…');
+    try {
+      const [lib, { connectionModel }, { makeCollider }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts'), import('../lib/collide.ts')]);
+      this.connectLib = lib;
+      const cm = await connectionModel(m.resolver);
+      await Promise.all([cm.preload(moving.part), cm.preload(target.part)]);
+      this.collider ??= makeCollider(m.resolver);
+      const col = this.collider;
+      const others = this.current!.parts.filter((q) => q !== moving);
+      const list = lib.connectCandidates({
+        world: moving.matrix,
+        local: c.ref.matrix,
+        snaps: cm.snaps(moving.part),
+        tap: c.tap,
+        target: { world: target.matrix, snaps: cm.snaps(target.part), tap: point },
+        collides: (w: Mat) => col({ part: moving.part, matrix: w }, others),
+      });
+      if (!list.length) {
+        const none = !cm.snaps(moving.part).length || !cm.snaps(target.part).length;
+        replace(
+          this.connectStatus!,
+          none
+            ? `No connection data for ${!cm.snaps(moving.part).length ? m.partName(moving.part) : m.partName(target.part)}, so it cannot be snapped. Tap another part, or Done.`
+            : `${m.partName(moving.part)} has no point that fits ${m.partName(target.part)} near there. Tap another spot or part, or Done.`,
+        );
+        return;
+      }
+      if (c.applied) this.undo();
+      c.list = list;
+      c.at = -1;
+      c.applied = false;
+      await this.applyFit(0);
+    } catch (e) {
+      replace(this.connectStatus!, `Could not load connection data: ${(e as Error).message}`);
+    }
   }
 
-  private undoAll() {
-    for (const [r, e] of this.edits) r.file = r.rawFile = e.orig;
-    this.edits.clear();
-    this.lastPreview = null;
-    this.closePicker();
-    this.model?.invalidate();
-    this.afterSwap();
+  private async applyFit(i: number) {
+    const c = this.connecting;
+    if (!c || !c.list[i]) return;
+    if (c.applied) this.undo();
+    const cand = c.list[i];
+    await this.act([c.ref], () => {
+      c.ref.matrix = cand.local;
+    });
+    c.at = i;
+    c.applied = true;
+    const n = c.list.length;
+    replace(
+      this.connectStatus!,
+      h('strong', null, `Fit ${i + 1} of ${n}: `),
+      `${cand.links} connection${cand.links === 1 ? '' : 's'}`,
+      cand.collides ? ', but it collides with another part' : '',
+      '. Tap another spot to try there.',
+    );
+    replace(
+      this.connectButtons!,
+      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => void this.applyFit((c.at + 1) % n) }, 'Other fit'),
+      h('button', {
+        type: 'button',
+        class: 'small',
+        disabled: !this.connectLib?.nextTurn(c.list, cand),
+        onclick: () => {
+          const t = this.connectLib?.nextTurn(c.list, c.list[c.at]);
+          if (t) void this.applyFit(c.list.indexOf(t));
+        },
+      }, 'Turn 90°'),
+      h('button', {
+        type: 'button',
+        class: 'small',
+        onclick: () => {
+          this.undo();
+          c.applied = false;
+          replace(this.connectStatus!, 'Back where it was. Tap a part to connect to, or Done.');
+          replace(this.connectButtons!);
+        },
+      }, 'Undo'),
+    );
   }
 
   private drawSaveBar(note?: Node) {
@@ -1079,10 +1296,8 @@ export class ModelPage {
       this.saveBar.hidden = true;
       return;
     }
-    const summary = this.pendingSwaps()
-      .map((s) => `${s.targets.length > 1 ? `${s.targets.length}x ` : ''}${[...new Set(s.targets.map((t) => t.from.replace(/\.dat$/, '')))].join('/')} → ${s.to.replace(/\.dat$/, '')}`)
-      .join('; ');
     const canSave = this.source instanceof RepoSource;
+    const summary = n ? editSummary(this.pendingEdits(), (c) => this.model!.colours.get(c).name).replace(/ -> /g, ' → ') : '';
     replace(
       this.saveBar,
       n ? h('span', null, h('strong', null, `${n} unsaved ${n === 1 ? 'change' : 'changes'}: `), summary) : null,
@@ -1091,6 +1306,7 @@ export class ModelPage {
             'span',
             { class: 'actions' },
             h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Demo models cannot be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
+            h('button', { type: 'button', class: 'small', disabled: this.saving || !this.undoStack.length, onclick: () => this.undo() }, 'Undo'),
             h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => this.undoAll() }, 'Undo all'),
           )
         : null,
@@ -1101,7 +1317,7 @@ export class ModelPage {
 
   private async save() {
     if (!(this.source instanceof RepoSource) || !this.model || this.saving) return;
-    const swaps = this.pendingSwaps();
+    const edits = this.pendingEdits();
     const yaml = await this.buildYaml();
     const mode = saveMode({ locked: yaml ? readBuildYaml(yaml).locked : false, sources: yaml ? readSources(yaml) : [] });
     const ask =
@@ -1112,9 +1328,10 @@ export class ModelPage {
     this.saving = true;
     this.drawSaveBar();
     try {
-      const r = await saveSwaps(this.source.client, this.route.slug, swaps, (c) => this.model!.colours.get(c).name);
+      const r = await saveEdits(this.source.client, this.route.slug, edits, (c) => this.model!.colours.get(c).name);
       this.edits.clear();
-      this.lastPreview = null;
+      this.undoStack = [];
+      this.closeTool();
       this.saving = false;
       const short = r.commit.slice(0, 7);
       this.drawSaveBar(
@@ -1125,6 +1342,7 @@ export class ModelPage {
           r.mode === 'in-place'
             ? `Commit ${short} changed models/${r.slug}/model.mpd. The check runs now; reload in a minute or two for its result. `
             : `Commit ${short} made the new draft models/${r.slug}. `,
+          r.removed.length ? 'Reload before editing again (lines were removed). ' : null,
           r.mode === 'new-version' ? h('a', { class: 'button small', href: routeHash({ kind: 'repo', slug: r.slug, tab: 'view' }) }, `Open ${r.slug}`) : null,
           h('button', { type: 'button', class: 'small', onclick: () => (this.saveBar.hidden = true) }, 'OK'),
         ),

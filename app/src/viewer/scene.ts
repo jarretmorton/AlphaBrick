@@ -285,12 +285,20 @@ export class ModelScene {
     return box;
   }
 
+  /** Where the last pick() hit, in model (LDraw) coordinates; null if it hit nothing. */
+  lastPoint: [number, number, number] | null = null;
+
   /** The part under a ray, if any. */
   pick(ray: THREE.Raycaster): PartInstance | null {
+    // a scene shown since the last frame has not had its transforms updated yet
+    this.root.updateMatrixWorld(true);
     const meshes: THREE.Object3D[] = [];
     for (const set of this.sets) for (const cat of ['opaque', 'trans'] as const) for (const s of set.meshes[cat] ?? []) if (s.mesh.visible) meshes.push(s.mesh);
     const hit = ray.intersectObjects(meshes, false)[0];
+    this.lastPoint = null;
     if (!hit || hit.instanceId == null) return null;
+    const lp = this.root.worldToLocal(hit.point.clone());
+    this.lastPoint = [lp.x, lp.y, lp.z];
     const id = ((hit.object as THREE.InstancedMesh).userData.ids as Int32Array)[hit.instanceId];
     return this.parts.find((p) => p.id === id) ?? null;
   }

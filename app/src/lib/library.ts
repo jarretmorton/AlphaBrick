@@ -32,7 +32,7 @@ export class LibrarySource implements FileSource {
     return [`parts/${n}`, `p/${n}`];
   }
   async read(path: string): Promise<string | null> {
-    if (!this.enabled) return null;
+    if (!this.enabled || path.startsWith('models/')) return null;
     let res: Response;
     try {
       res = await this.fetchImpl(this.base + path.split('/').map(encodeURIComponent).join('/'));

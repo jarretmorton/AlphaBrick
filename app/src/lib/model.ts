@@ -42,6 +42,11 @@ export interface LoadedModel {
   setPart(refs: RefLine[], part: string): Promise<boolean>;
   /** Drop cached flattenings after lines were changed in place. */
   invalidate(): void;
+  /**
+   * Lines left out of every flattening (deleted in the app, not saved yet),
+   * with the model file each is in. Call invalidate() after changing it.
+   */
+  hidden: Map<RefLine, string>;
 }
 
 const MOVED_RE = /^~?Moved to\s+(\S+)/i;
@@ -78,6 +83,7 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
   for (const d of opts.fallback ?? []) for (const [k, c] of d.colours) if (!doc.colours.has(k)) doc.colours.set(k, c);
   const { missing } = await resolver.loadTree(doc.main);
   const cache = new Map<string, PartInstance[]>();
+  const hidden = new Map<RefLine, string>();
   const files = modelFiles(doc).map((f) => ({
     name: f.name,
     title: f.description || f.rawName,
@@ -104,7 +110,14 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
     flatten(root = doc.main) {
       const key = normalizeName(root);
       let hit = cache.get(key);
-      if (!hit) cache.set(key, (hit = flattenModel(doc, resolver, key).parts));
+      if (!hit) {
+        hit = flattenModel(doc, resolver, key).parts;
+        if (hidden.size) {
+          const gone = new Set([...hidden].map(([r, f]) => `${f}|${r.line}`));
+          hit = hit.filter((p) => !gone.has(`${p.file}|${p.line}`)).map((p, i) => ({ ...p, id: i }));
+        }
+        cache.set(key, hit);
+      }
       return hit;
     },
     partName(part: string) {
@@ -127,6 +140,7 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
     invalidate() {
       cache.clear();
     },
+    hidden,
   };
 }
 
