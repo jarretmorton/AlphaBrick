@@ -1,0 +1,840 @@
+brick 0.1.0 (62606dcaa1e7)
+brick check .cache/alphabrick/omr/8258---crane-truck.mpd
+  L1 file          FAIL     534 issues
+  L2 collisions    FAIL     85 issues
+  L3 connectivity  FAIL     36 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     173 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 654 blocking, 174 warnings; 2196 parts, 268 submodels, 949 steps, 5.7 s (inset 0.5 LDU)
+
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.998)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.955)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.874)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.826)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.778)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.750)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.732)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.693)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.689)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.713)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.712)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.713)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.731)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.757)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.817)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.844)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.885)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.975)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.042)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.127)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.260)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.434)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.614)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.912)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.222)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.709)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.424)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.476)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.170)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -10.891)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -49.538)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.850)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.789)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.233)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.758)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.141)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.525)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.022)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.698)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.678)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.133)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -10.025)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -17.002)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -36.083)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -14.055)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -9.499)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.159)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.796)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.931)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.236)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.769)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.390)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.916)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -6.184)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -50.000)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.252)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.827)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.296)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.943)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.694)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.495)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.357)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.272)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.150)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.051)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.988)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.982)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.939)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.926)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.903)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.877)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.849)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.951)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.957)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.935)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.960)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.983)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.144)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.190)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.420)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.546)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.727)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.981)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.931)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -6.597)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.549)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.718)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -6.041)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -6.596)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.791)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -10.342)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -34.690)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.782)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.514)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -15.534)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -11.896)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.121)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.711)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.859)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.544)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.293)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.117)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.895)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.878)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.826)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.783)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.661)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.638)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.621)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.646)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.632)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.556)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.529)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.643)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.719)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.713)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.693)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.739)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.841)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.894)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.927)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.049)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.377)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.765)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.354)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.072)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.853)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.655)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.510)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.423)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.342)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.251)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.262)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.230)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.185)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.157)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.142)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.126)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.104)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.079)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.079)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.085)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.075)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.065)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.087)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.071)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.073)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.094)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.088)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.102)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.113)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.112)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.125)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.145)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.167)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.201)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.238)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.293)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.359)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.463)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.597)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.823)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.190)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.704)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -15.985)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.556)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.079)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.738)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.515)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.360)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.317)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.973)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.239)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.211)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.179)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.152)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.126)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.104)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.081)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.054)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.039)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.018)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.000)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.988)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.974)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.952)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.946)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.929)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.913)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.904)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.887)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.877)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.867)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.856)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.843)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.830)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.817)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.804)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.796)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.782)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.773)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.757)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.748)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.730)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.718)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.699)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.688)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.675)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.662)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.642)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.627)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.615)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.600)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.585)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.571)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.556)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.545)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.559)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.573)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.590)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.603)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.617)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.631)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.645)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.657)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.678)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.689)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.702)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.720)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.730)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.740)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.757)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.766)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.782)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.789)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.804)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.817)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.822)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.835)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.845)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.857)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.868)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.879)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.896)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.905)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.920)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.928)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.943)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.958)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.971)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.983)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.005)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.024)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.041)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.060)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.083)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.106)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.126)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.315)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.998)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.068)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.015)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.957)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.908)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.859)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.817)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.759)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.714)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.667)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.631)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.582)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.542)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.492)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.454)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.413)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.376)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.347)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.310)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.281)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.243)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.216)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.178)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.152)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.129)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.104)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.080)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.055)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.030)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.008)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.985)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.974)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.950)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.930)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.919)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.897)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.888)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.879)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.858)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.847)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.837)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.818)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.809)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.800)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.791)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.783)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.794)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.801)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.810)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.819)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.828)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.850)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.859)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.868)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.889)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.901)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.921)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.933)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.954)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.965)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -0.988)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.010)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.022)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.047)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.070)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.095)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.121)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.145)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.171)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.210)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.236)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.263)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.301)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.328)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.368)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.407)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.447)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.485)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.524)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.563)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.613)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.648)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.696)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.742)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.784)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.827)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.879)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.408)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.643)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.371)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.234)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.041)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.869)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.714)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.607)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.487)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.395)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.307)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.224)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.163)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.103)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.045)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.990)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.935)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.884)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.854)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.803)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.773)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.744)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.697)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.669)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.642)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.617)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.591)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.565)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.562)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.537)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.512)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.490)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.484)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.462)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.458)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.436)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.432)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.412)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.409)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.408)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.385)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.383)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.373)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.372)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.372)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.371)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.371)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.377)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.371)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.378)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.381)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.383)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.387)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.387)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.408)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.406)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.413)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.435)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.439)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.460)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.465)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.487)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.492)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.515)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.541)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.565)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.588)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.597)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.621)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.649)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.676)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.723)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.753)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.781)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.831)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.863)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.916)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.949)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.005)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.063)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.122)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.185)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.269)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.339)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.435)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.555)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.667)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.811)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.972)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.535)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.638)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.491)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.629)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -5.866)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -6.337)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.186)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -9.045)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -36.604)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.271)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -7.269)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -15.203)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -8.056)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.593)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.037)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.774)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.605)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.522)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.475)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.350)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.305)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.355)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.335)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.321)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.286)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.213)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.215)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.252)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.221)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.145)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.236)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.354)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.340)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.260)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.272)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.383)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.571)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.588)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.711)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -3.270)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.586)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -4.748)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.393)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.308)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.276)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.240)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.220)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.180)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.176)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.206)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.205)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.282)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.291)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.369)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -2.148)
+  ✗ L1 mirrored: 8258 - ls70.dat is mirrored (det -1.619)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.349)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.178)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.052)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.975)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.917)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.862)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.822)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.806)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.792)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.803)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.810)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.814)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.851)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.885)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.954)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.039)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.144)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.736)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -16.595)
+  ✗ L1 mirrored: 8258 - ls40.dat is mirrored (det -1.001)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.349)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.178)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.052)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.975)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.917)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.862)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.822)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.806)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.792)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.803)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.810)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.814)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.851)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.885)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -7.954)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.039)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.144)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -8.736)
+  ✗ L1 mirrored: 8258 - ls41.dat is mirrored (det -16.595)
+  ✗ L1 mirrored: 8258 - ls40.dat is mirrored (det -1.001)
+  ✗ L1 mirrored: 3713.dat is mirrored (det -1.000)
+  ✗ L1 rotation: 32062.dat matrix is not a rotation (scaled or skewed; error 0.1218)
+  ✗ L1 rotation: 2853.dat matrix is not a rotation (scaled or skewed; error 0.1218)
+  ✗ L2 collision: 55013.dat "Technic Axle 8 with Stop" (line 7628 of 8258 - m-1h''''b.ldr, instance at root line 16) intersects 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (line 7570 of 8258 - m-1h''''.ldr, instance at root line 16)
+  ✗ L2 collision: 55013.dat "Technic Axle 8 with Stop" (line 7628 of 8258 - m-1h''''b.ldr, instance at root line 16) intersects 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (line 7653 of 8258 - m-1h''''c.ldr, instance at root line 16)
+  ✗ L2 collision: 3647.dat "Technic Gear 8 Tooth" (line 7579 of 8258 - m-1h''''.ldr, instance at root line 16) intersects 76019.dat "Technic Gear 24 Tooth Clutch with Dark Grey Centre" (line 526 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 7629 of 8258 - m-1h''''b.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 7736 of 8258 - m-1h''''e.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 7859 of 8258 - m-1i''''a.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 7838 of 8258 - m-1i''''.ldr, instance at root line 16)
+  ✗ L2 collision: 64781.dat "Technic Gear Rack 1 x 13 with Pegholes and Axleholes" (line 2411 of 8258 - m-1k'da.ldr, instance at root line 16) intersects 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 2254 of 8258 - m-1k'.ldr, instance at root line 16)
+  ✗ L2 collision: 64781.dat "Technic Gear Rack 1 x 13 with Pegholes and Axleholes" (line 4359 of 8258 - m-1s'da.ldr, instance at root line 16) intersects 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 4209 of 8258 - m-1s'.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 7560 of 8258 - m-1h''''.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 7629 of 8258 - m-1h''''b.ldr, instance at root line 16)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 6492 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 4519.dat "Technic Axle 3" (line 6743 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 6496 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 33299.dat "Moved to 33299a" (line 6746 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 64681.dat "Technic Panel Fairing Smooth #5 (Long)" (line 6661 of 8258 - m-1t'''.ldr, instance at root line 16) intersects 3957a.dat "Antenna 4H with Rounded Top" (line 6747 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 44294.dat "Technic Axle 7" (line 6490 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 33299.dat "Moved to 33299a" (line 6746 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 44294.dat "Technic Axle 7" (line 6490 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 4519.dat "Technic Axle 3" (line 6743 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 55013.dat "Technic Axle 8 with Stop" (line 7628 of 8258 - m-1h''''b.ldr, instance at root line 16) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 7707 of 8258 - m-1h''''d.ldr, instance at root line 16)
+  ✗ L2 collision: 55013.dat "Technic Axle 8 with Stop" (line 7628 of 8258 - m-1h''''b.ldr, instance at root line 16) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 7708 of 8258 - m-1h''''d.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 7548 of 8258 - m-1h''''.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 7551 of 8258 - m-1h''''.ldr, instance at root line 16)
+  ✗ L2 collision: 2817.dat "Plate 2 x 2 with Holes" (line 1522 of 8258 - m-1z.ldr, instance at root line 16) intersects 6558.dat "Technic Pin Long with Friction and Slot" (line 1524 of 8258 - m-1z.ldr, instance at root line 16)
+  ✗ L2 collision: 2817.dat "Plate 2 x 2 with Holes" (line 1521 of 8258 - m-1z.ldr, instance at root line 16) intersects 6558.dat "Technic Pin Long with Friction and Slot" (line 1525 of 8258 - m-1z.ldr, instance at root line 16)
+  ✗ L2 collision: 32278.dat "Technic Beam 15" (line 87 of 8258 - m-1.ldr, instance at root line 16) intersects 41239.dat "Technic Beam 13" (line 1133 of 8258 - m-1n.ldr, instance at root line 16)
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 3009 of 8258 - m-1q'.ldr, instance at root line 16) intersects 32278.dat "Technic Beam 15" (line 4192 of 8258 - m-1s'.ldr, instance at root line 16)
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 3009 of 8258 - m-1q'.ldr, instance at root line 16) intersects 32278.dat "Technic Beam 15" (line 4213 of 8258 - m-1s'.ldr, instance at root line 16)
+  ✗ L2 collision: 76019.dat "Technic Gear 24 Tooth Clutch with Dark Grey Centre" (line 947 of 8258 - m-1jb.ldr, instance at root line 16) intersects 3647.dat "Technic Gear 8 Tooth" (line 1327 of 8258 - m-1r.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 1436 of 8258 - m-1v.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 1456 of 8258 - m-1w.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 4156 of 8258 - m-1r'.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 4549 of 8258 - m-1s'k.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 7325 of 8258 - m-1f''''c.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 7350 of 8258 - m-1f''''d.ldr, instance at root line 16)
+  ✗ L2 collision: 2850a.dat "Technic Engine Cylinder Head with Side Slots" (line 4792 of 8258 - m-1z'.ldr, instance at root line 16) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 5747 of 8258 - m-1t''b.ldr, instance at root line 16)
+  ✗ L2 collision: 2850a.dat "Technic Engine Cylinder Head with Side Slots" (line 4792 of 8258 - m-1z'.ldr, instance at root line 16) intersects 32073.dat "Technic Axle 5" (line 5745 of 8258 - m-1t''b.ldr, instance at root line 16)
+  ✗ L2 collision: 48168.dat "Technic Turntable Type 2 Top" (line 7163 of 8258 - m-1d''''.ldr, instance at root line 16) intersects 3705.dat "Technic Axle 4" (line 7322 of 8258 - m-1f''''c.ldr, instance at root line 16)
+  ✗ L2 collision: 48168.dat "Technic Turntable Type 2 Top" (line 7163 of 8258 - m-1d''''.ldr, instance at root line 16) intersects 3648b.dat "Technic Gear 24 Tooth with Single Axle Hole" (line 7192 of 8258 - m-1e''''.ldr, instance at root line 16)
+  ✗ L2 collision: 76019.dat "Technic Gear 24 Tooth Clutch with Dark Grey Centre" (line 852 of 8258 - m-1i.ldr, instance at root line 16) intersects 3647.dat "Technic Gear 8 Tooth" (line 983 of 8258 - m-1k.ldr, instance at root line 16)
+  ✗ L2 collision: 48452.dat "Technic Turntable Type 2 Base" (line 7162 of 8258 - m-1d''''.ldr, instance at root line 16) intersects 3705.dat "Technic Axle 4" (line 7322 of 8258 - m-1f''''c.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 1456 of 8258 - m-1w.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 2296 of 8258 - m-1k'.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 4412 of 8258 - m-1s'f.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 4549 of 8258 - m-1s'k.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 501 of 8258 - m-1.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 7321 of 8258 - m-1f''''c.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 2254 of 8258 - m-1k'.ldr, instance at root line 16) intersects 64781.dat "Technic Gear Rack 1 x 13 with Pegholes and Axleholes" (line 2490 of 8258 - m-1k'fa.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 4209 of 8258 - m-1s'.ldr, instance at root line 16) intersects 64781.dat "Technic Gear Rack 1 x 13 with Pegholes and Axleholes" (line 4463 of 8258 - m-1s'ga.ldr, instance at root line 16)
+  ✗ L2 collision: 64179.dat "Technic Beam 7 x 5 with Open Center 5 x 3" (line 2867 of 8258 - m-1p'.ldr, instance at root line 16) intersects 32524.dat "Technic Beam 7" (line 2884 of 8258 - m-1p'.ldr, instance at root line 16)
+  ✗ L2 collision: 2850a.dat "Technic Engine Cylinder Head with Side Slots" (line 4901 of 8258 - m-1z'b.ldr, instance at root line 16) intersects 32073.dat "Technic Axle 5" (line 5745 of 8258 - m-1t''b.ldr, instance at root line 16)
+  ✗ L2 collision: 32073.dat "Technic Axle 5" (line 2294 of 8258 - m-1k'.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 2296 of 8258 - m-1k'.ldr, instance at root line 16)
+  ✗ L2 collision: 62821.dat "Technic Differential with One Gear 28 Tooth Bevel" (line 2937 of 8258 - m-1q'.ldr, instance at root line 16) intersects 32269.dat "Technic Gear 20 Tooth Double Bevel" (line 2948 of 8258 - m-1q'.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 1479 of 8258 - m-1x.ldr, instance at root line 16) intersects 32269.dat "Technic Gear 20 Tooth Double Bevel" (line 1500 of 8258 - m-1y.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 488 of 8258 - m-1.ldr, instance at root line 16) intersects 32187.dat "Technic Transmission Driving Ring Extension" (line 489 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 249 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 488 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 32187.dat "Technic Transmission Driving Ring Extension" (line 500 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 501 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 2601 of 8258 - m-1k'k.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 2623 of 8258 - m-1k'ka.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 4021 of 8258 - m-1q'hb.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 4046 of 8258 - m-1q'i.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 4832 of 8258 - m-1z'.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 5020 of 8258 - m-1a''.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 5020 of 8258 - m-1a''.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 5041 of 8258 - m-1b''.ldr, instance at root line 16)
+  ✗ L2 collision: 6589.dat "Technic Gear 12 Tooth Bevel" (line 2936 of 8258 - m-1q'.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 2940 of 8258 - m-1q'.ldr, instance at root line 16)
+  ✗ L2 collision: 32187.dat "Technic Transmission Driving Ring Extension" (line 489 of 8258 - m-1.ldr, instance at root line 16) intersects 6539.dat "Technic Transmission Driving Ring" (line 491 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6539.dat "Technic Transmission Driving Ring" (line 491 of 8258 - m-1.ldr, instance at root line 16) intersects 32187.dat "Technic Transmission Driving Ring Extension" (line 500 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 32269.dat "Technic Gear 20 Tooth Double Bevel" (line 1967 of 8258 - m-1f'.ldr, instance at root line 16) intersects 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 2137 of 8258 - m-1j'.ldr, instance at root line 16)
+  ✗ L2 collision: 6589.dat "Technic Gear 12 Tooth Bevel" (line 2936 of 8258 - m-1q'.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 2939 of 8258 - m-1q'.ldr, instance at root line 16)
+  ✗ L2 collision: 59443.dat "Technic Axle Joiner Inline Smooth" (line 2754 of 8258 - m-1k'ld.ldr, instance at root line 16) intersects 3708.dat "Technic Axle 12" (line 5062 of 8258 - m-1c''.ldr, instance at root line 16)
+  ✗ L2 collision: 3737.dat "Technic Axle 10" (line 1499 of 8258 - m-1y.ldr, instance at root line 16) intersects 62520.dat "Technic Universal Joint 3L End" (line 7496 of 8258 - m-1g''''.ldr, instance at root line 16)
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 2599 of 8258 - m-1k'k.ldr, instance at root line 16) intersects 3749.dat "Technic Axle Pin" (line 2624 of 8258 - m-1k'ka.ldr, instance at root line 16)
+  ✗ L2 collision: 2850a.dat "Technic Engine Cylinder Head with Side Slots" (line 4901 of 8258 - m-1z'b.ldr, instance at root line 16) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 5746 of 8258 - m-1t''b.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 799 of 8258 - m-1h.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 801 of 8258 - m-1h.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 1012 of 8258 - m-1ka.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 985 of 8258 - m-1k.ldr, instance at root line 16)
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 89 of 8258 - m-1.ldr, instance at root line 16) intersects 41239.dat "Technic Beam 13" (line 1133 of 8258 - m-1n.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 94 of 8258 - m-1.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 989 of 8258 - m-1k.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 94 of 8258 - m-1.ldr, instance at root line 16) intersects 32187.dat "Technic Transmission Driving Ring Extension" (line 96 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 1061 of 8258 - m-1l.ldr, instance at root line 16) intersects 4019.dat "Technic Gear 16 Tooth" (line 1478 of 8258 - m-1x.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 806 of 8258 - m-1h.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 247 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 248 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 249 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 259 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 262 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 260 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 262 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 258 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 263 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 259 of 8258 - m-1.ldr, instance at root line 16) intersects 6542a.dat "Technic Gear 16 Tooth with Clutch" (line 263 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 6539.dat "Technic Transmission Driving Ring" (line 771 of 8258 - m-1g.ldr, instance at root line 16) intersects 6641.dat "Technic Transmission Changeover Catch Type 1" (line 1204 of 8258 - m-1nb.ldr, instance at root line 16)
+  ✗ L2 collision: 6539.dat "Technic Transmission Driving Ring" (line 1063 of 8258 - m-1l.ldr, instance at root line 16) intersects 6641.dat "Technic Transmission Changeover Catch Type 1" (line 1204 of 8258 - m-1nb.ldr, instance at root line 16)
+  ✗ L2 collision: 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 735 of 8258 - m-1f.ldr, instance at root line 16) intersects 6589.dat "Technic Gear 12 Tooth Bevel" (line 745 of 8258 - m-1f.ldr, instance at root line 16)
+  ✗ L2 collision: 6558.dat "Technic Pin Long with Friction and Slot" (line 2871 of 8258 - m-1p'.ldr, instance at root line 16) intersects 32524.dat "Technic Beam 7" (line 2884 of 8258 - m-1p'.ldr, instance at root line 16)
+  ✗ L2 collision: 6558.dat "Technic Pin Long with Friction and Slot" (line 2873 of 8258 - m-1p'.ldr, instance at root line 16) intersects 32524.dat "Technic Beam 7" (line 2884 of 8258 - m-1p'.ldr, instance at root line 16)
+  ✗ L2 collision: 41239.dat "Technic Beam 13" (line 2150 of 8258 - m-1j'.ldr, instance at root line 16) intersects 2780.dat "Technic Pin with Friction and Slots" (line 5918 of 8258 - m-1y''.ldr, instance at root line 16)
+  ✗ L2 collision: 32184.dat "Technic Cross Block 1 x 3 (Axle/Pin/Axle)" (line 1179 of 8258 - m-1na.ldr, instance at root line 16) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 120 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 32184.dat "Technic Cross Block 1 x 3 (Axle/Pin/Axle)" (line 1179 of 8258 - m-1na.ldr, instance at root line 16) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 121 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 32184.dat "Technic Cross Block 1 x 3 (Axle/Pin/Axle)" (line 1159 of 8258 - m-1n.ldr, instance at root line 16) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 253 of 8258 - m-1.ldr, instance at root line 16)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 5836 of 8258 - m-1w''.ldr, instance at root line 16) intersects 32524.dat "Technic Beam 7" (line 5920 of 8258 - m-1y''.ldr, instance at root line 16)
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 3009 of 8258 - m-1q'.ldr, instance at root line 16) intersects 62462.dat "Technic Pin Joiner Round with Slot" (line 4388 of 8258 - m-1s'e.ldr, instance at root line 16)
+  ✗ L2 collision: 64393.dat "Technic Panel Fairing Smooth #6 (Long)" (line 6662 of 8258 - m-1t'''.ldr, instance at root line 16) intersects 3957a.dat "Antenna 4H with Rounded Top" (line 6747 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 6492 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 4519.dat "Technic Axle 3" (line 6743 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 6496 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 33299.dat "Moved to 33299a" (line 6746 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 44294.dat "Technic Axle 7" (line 6490 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 33299.dat "Moved to 33299a" (line 6746 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L2 collision: 44294.dat "Technic Axle 7" (line 6490 of 8258 - m-1l'''.ldr, instance at root line 16) intersects 4519.dat "Technic Axle 3" (line 6743 of 8258 - m-1u'''.ldr, instance at root line 16)
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - main.ldr: 32524.dat (line 2382), 2780.dat (line 2383), 2780.dat (line 2384), 2780.dat (line 2385), 2780.dat (line 2386), 41239.dat (line 2388), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - main.ldr: 32524.dat (line 2461), 2780.dat (line 2462), 2780.dat (line 2463), 2780.dat (line 2464), 2780.dat (line 2465), 41239.dat (line 2467), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - main.ldr: 32524.dat (line 4330), 2780.dat (line 4331), 2780.dat (line 4332), 2780.dat (line 4333), 2780.dat (line 4334), 41239.dat (line 4336), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - main.ldr: 32524.dat (line 4434), 2780.dat (line 4435), 2780.dat (line 4436), 2780.dat (line 4437), 2780.dat (line 4438), 41239.dat (line 4440), …
+  ✗ L3 floating: 5 parts not connected to the main body in 8258 - main.ldr: 4519.dat (line 6743), 32039.dat (line 6744), 33299.dat (line 6746), 3957a.dat (line 6747), 4740.dat (line 6749)
+  ✗ L3 floating: 5 parts not connected to the main body in 8258 - main.ldr: 4519.dat (line 6743), 32039.dat (line 6744), 33299.dat (line 6746), 3957a.dat (line 6747), 4740.dat (line 6749)
+  ✗ L3 floating: 4 parts not connected to the main body in 8258 - main.ldr: 32524.dat (line 5916), 2780.dat (line 5917), 2780.dat (line 5918), 32524.dat (line 5920)
+  ✗ L3 floating: 3 parts not connected to the main body in 8258 - main.ldr: 4519.dat (line 1818), 32039.dat (line 1819), 2736.dat (line 1820)
+  ✗ L3 floating: 2 parts not connected to the main body in 8258 - main.ldr: 4019.dat (line 2623), 3749.dat (line 2624)
+  ✗ L3 floating: 1 part not connected to the main body in 8258 - main.ldr: 32524.dat (line 3009)
+  ✗ L3 floating: 1 part not connected to the main body in 8258 - main.ldr: 6539.dat (line 491)
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 2382), 2780.dat (line 2383), 2780.dat (line 2384), 2780.dat (line 2385), 2780.dat (line 2386), 41239.dat (line 2388), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 2461), 2780.dat (line 2462), 2780.dat (line 2463), 2780.dat (line 2464), 2780.dat (line 2465), 41239.dat (line 2467), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 4330), 2780.dat (line 4331), 2780.dat (line 4332), 2780.dat (line 4333), 2780.dat (line 4334), 41239.dat (line 4336), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 4434), 2780.dat (line 4435), 2780.dat (line 4436), 2780.dat (line 4437), 2780.dat (line 4438), 41239.dat (line 4440), …
+  ✗ L3 floating: 5 parts not connected to the main body in 8258 - m-1.ldr: 4519.dat (line 6743), 32039.dat (line 6744), 33299.dat (line 6746), 3957a.dat (line 6747), 4740.dat (line 6749)
+  ✗ L3 floating: 5 parts not connected to the main body in 8258 - m-1.ldr: 4519.dat (line 6743), 32039.dat (line 6744), 33299.dat (line 6746), 3957a.dat (line 6747), 4740.dat (line 6749)
+  ✗ L3 floating: 4 parts not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 5916), 2780.dat (line 5917), 2780.dat (line 5918), 32524.dat (line 5920)
+  ✗ L3 floating: 3 parts not connected to the main body in 8258 - m-1.ldr: 4519.dat (line 1818), 32039.dat (line 1819), 2736.dat (line 1820)
+  ✗ L3 floating: 2 parts not connected to the main body in 8258 - m-1.ldr: 4019.dat (line 2623), 3749.dat (line 2624)
+  ✗ L3 floating: 1 part not connected to the main body in 8258 - m-1.ldr: 32524.dat (line 3009)
+  ✗ L3 floating: 1 part not connected to the main body in 8258 - m-1.ldr: 6539.dat (line 491)
+  ✗ L3 floating: 6 parts not connected to the main body in 8258 - m-1f.ldr: 32002.dat (line 741), 32002.dat (line 742), 60485.dat (line 744), 6589.dat (line 745), 43857.dat (line 747), 43857.dat (line 748)
+  ✗ L3 floating: 4 parts not connected to the main body in 8258 - m-1h.ldr: 6589.dat (line 801), 60485.dat (line 802), 3713.dat (line 805), 4019.dat (line 806)
+  ✗ L3 floating: 4 parts not connected to the main body in 8258 - m-1k.ldr: 6589.dat (line 985), 60485.dat (line 986), 3713.dat (line 988), 4019.dat (line 989)
+  ✗ L3 floating: 3 parts not connected to the main body in 8258 - m-1z.ldr: 6558.dat (line 1524), 6558.dat (line 1525), 63869.dat (line 1527)
+  ✗ L3 floating: 3 parts not connected to the main body in 8258 - m-1z.ldr: 4519.dat (line 1818), 32039.dat (line 1819), 2736.dat (line 1820)
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1k'.ldr: 32524.dat (line 2382), 2780.dat (line 2383), 2780.dat (line 2384), 2780.dat (line 2385), 2780.dat (line 2386), 41239.dat (line 2388), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1k'.ldr: 32524.dat (line 2461), 2780.dat (line 2462), 2780.dat (line 2463), 2780.dat (line 2464), 2780.dat (line 2465), 41239.dat (line 2467), …
+  ✗ L3 floating: 2 parts not connected to the main body in 8258 - m-1k'.ldr: 4019.dat (line 2623), 3749.dat (line 2624)
+  ✗ L3 floating: 2 parts not connected to the main body in 8258 - m-1k'k.ldr: 4019.dat (line 2623), 3749.dat (line 2624)
+  ✗ L3 floating: 1 part not connected to the main body in 8258 - m-1q'.ldr: 32524.dat (line 3009)
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1s'.ldr: 32524.dat (line 4330), 2780.dat (line 4331), 2780.dat (line 4332), 2780.dat (line 4333), 2780.dat (line 4334), 41239.dat (line 4336), …
+  ✗ L3 floating: 9 parts not connected to the main body in 8258 - m-1s'.ldr: 32524.dat (line 4434), 2780.dat (line 4435), 2780.dat (line 4436), 2780.dat (line 4437), 2780.dat (line 4438), 41239.dat (line 4440), …
+  ✗ L3 floating: 2 parts not connected to the main body in 8258 - m-1i''''.ldr: 3707.dat (line 7837), 6589.dat (line 7838)
+  ! L3 no-connection-data: 533 parts have no (or only generic) connection data and count as connected by contact: 8258 - ls70.dat×491, 8258 - ls40.dat×4, 8258 - ls41.dat×38
+  ! step floating-at-step: 8258 - m-1.ldr step 44: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 45: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 46: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 47: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 49: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 50: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 51: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 52: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 53: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 54: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 55: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 56: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 57: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 58: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 59: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 61: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 63: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 64: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 65: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 66: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 67: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 68: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 69: 132 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 70: 152 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 71: 152 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 72: 152 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 73: 152 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 74: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 76: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 77: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 78: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 80: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 81: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 82: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 84: 23 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 85: 24 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 86: 24 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 88: 24 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 89: 24 parts in 5 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 90: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 91: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 92: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 96: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 97: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 98: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 99: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 100: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 102: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 103: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 104: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 105: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 106: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 107: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 108: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 109: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 110: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 111: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 112: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 113: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 114: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 115: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 119: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 120: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 121: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 122: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 123: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 124: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 125: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 126: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 127: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 128: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 130: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 132: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 133: 42 parts in 7 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 134: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 135: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 136: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 137: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 138: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 139: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 140: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 141: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 142: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 143: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 144: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 145: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 146: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 147: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 148: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 149: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 150: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 151: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 153: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 155: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 156: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 157: 46 parts in 8 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 158: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 159: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 160: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 161: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 162: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 163: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 164: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 166: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 167: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 168: 56 parts in 10 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 169: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 170: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 171: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 172: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 173: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 174: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 176: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 177: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 178: 57 parts in 11 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 181: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 182: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 183: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 184: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1.ldr step 185: 65 parts in 12 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1f.ldr step 4: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1f.ldr step 5: 4 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1h.ldr step 4: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k.ldr step 8: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1z.ldr step 2: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 8: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 9: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 10: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 11: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 12: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 13: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 14: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 15: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 16: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 17: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 19: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 20: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 21: 20 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 22: 20 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 23: 20 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1k'.ldr step 24: 20 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1q'.ldr step 3: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1q'.ldr step 5: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 9: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 10: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 11: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 12: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 13: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 14: 9 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 15: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 16: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 17: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 18: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 19: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 20: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 21: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1s'.ldr step 22: 18 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 4: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 5: 4 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 6: 4 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 7: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 8: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 10: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 11: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 12: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1h''''.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1i''''.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1i''''.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1o''''.ldr step 8: 16 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1o''''.ldr step 9: 16 parts in 1 separate group until a later step
+  ! step floating-at-step: 8258 - m-1o''''.ldr step 19: 1 part in 1 separate group until a later step
+wrote tests/calibration/holdout/8258-1.json
+exit 1

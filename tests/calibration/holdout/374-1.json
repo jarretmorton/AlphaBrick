@@ -1,0 +1,1034 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/374---fire-station.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 29,
+    "warnings": 17,
+    "parts": 363,
+    "submodels": 7,
+    "steps": 31,
+    "ms": 469
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 363,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "candidatePairs": 587,
+        "testedPairs": 469,
+        "collisions": 0,
+        "ms": 181,
+        "inset": 0.5,
+        "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "374 - main.ldr",
+          "message": "21 parts have no (or only generic) connection data and count as connected by contact: 3641.dat×12, 420.dat×2, 421.dat×2, 004659a.dat×4, 3596d21.dat×1",
+          "parts": [
+            {
+              "id": 24,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 66
+            },
+            {
+              "id": 25,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 67
+            },
+            {
+              "id": 26,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 68
+            },
+            {
+              "id": 27,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 69
+            },
+            {
+              "id": 28,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 70
+            },
+            {
+              "id": 29,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - ladder truck.ldr",
+              "line": 71
+            },
+            {
+              "id": 46,
+              "part": "420.dat",
+              "color": 7,
+              "file": "374 - ladder truck.ldr",
+              "line": 90
+            },
+            {
+              "id": 47,
+              "part": "421.dat",
+              "color": 7,
+              "file": "374 - ladder truck.ldr",
+              "line": 91
+            },
+            {
+              "id": 48,
+              "part": "004659a.dat",
+              "color": 7,
+              "file": "374 - ladder truck.ldr",
+              "line": 92
+            },
+            {
+              "id": 49,
+              "part": "004659a.dat",
+              "color": 7,
+              "file": "374 - ladder truck.ldr",
+              "line": 93
+            },
+            {
+              "id": 65,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 127
+            },
+            {
+              "id": 66,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 128
+            },
+            {
+              "id": 67,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 129
+            },
+            {
+              "id": 68,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 130
+            },
+            {
+              "id": 69,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 131
+            },
+            {
+              "id": 70,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 132
+            },
+            {
+              "id": 90,
+              "part": "004659a.dat",
+              "color": 47,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 155
+            },
+            {
+              "id": 91,
+              "part": "004659a.dat",
+              "color": 47,
+              "file": "374 - chief car with trailer.ldr",
+              "line": 156
+            },
+            {
+              "id": 314,
+              "part": "3596d21.dat",
+              "color": 15,
+              "file": "374 - building.ldr",
+              "line": 407
+            },
+            {
+              "id": 317,
+              "part": "420.dat",
+              "color": 7,
+              "file": "374 - building.ldr",
+              "line": 410
+            },
+            {
+              "id": 318,
+              "part": "421.dat",
+              "color": 7,
+              "file": "374 - building.ldr",
+              "line": 411
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "374 - main.ldr",
+          "message": "374 - ladder truck.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "374 - main.ldr",
+          "message": "374 - chief car with trailer.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "11 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 455), 3626bp01.dat (line 456), 3838.dat (line 457), 973d02.dat (line 458), 3815.dat (line 459), 3818.dat (line 460), …",
+          "parts": [
+            {
+              "id": 330,
+              "part": "3834.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 455
+            },
+            {
+              "id": 331,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 456
+            },
+            {
+              "id": 332,
+              "part": "3838.dat",
+              "color": 7,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 457
+            },
+            {
+              "id": 333,
+              "part": "973d02.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 458
+            },
+            {
+              "id": 334,
+              "part": "3815.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 459
+            },
+            {
+              "id": 335,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 460
+            },
+            {
+              "id": 336,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 461
+            },
+            {
+              "id": 337,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 462
+            },
+            {
+              "id": 338,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 463
+            },
+            {
+              "id": 340,
+              "part": "3816.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 465
+            },
+            {
+              "id": 341,
+              "part": "3817.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 466
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "10 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 428), 3626bp01.dat (line 429), 973d02.dat (line 430), 3815.dat (line 431), 3818.dat (line 432), 3819.dat (line 433), …",
+          "parts": [
+            {
+              "id": 319,
+              "part": "3834.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 428
+            },
+            {
+              "id": 320,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 429
+            },
+            {
+              "id": 321,
+              "part": "973d02.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 430
+            },
+            {
+              "id": 322,
+              "part": "3815.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 431
+            },
+            {
+              "id": 323,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 432
+            },
+            {
+              "id": 324,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 433
+            },
+            {
+              "id": 325,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 434
+            },
+            {
+              "id": 326,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 435
+            },
+            {
+              "id": 328,
+              "part": "3816.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 437
+            },
+            {
+              "id": 329,
+              "part": "3817.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 438
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "10 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 483), 3626bp01.dat (line 484), 973d02.dat (line 485), 3815.dat (line 486), 3818.dat (line 487), 3819.dat (line 488), …",
+          "parts": [
+            {
+              "id": 342,
+              "part": "3834.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 483
+            },
+            {
+              "id": 343,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 484
+            },
+            {
+              "id": 344,
+              "part": "973d02.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 485
+            },
+            {
+              "id": 345,
+              "part": "3815.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 486
+            },
+            {
+              "id": 346,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 487
+            },
+            {
+              "id": 347,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 488
+            },
+            {
+              "id": 348,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 489
+            },
+            {
+              "id": 349,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 490
+            },
+            {
+              "id": 351,
+              "part": "3816.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 492
+            },
+            {
+              "id": 352,
+              "part": "3817.dat",
+              "color": 0,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 493
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "374 - main.ldr",
+          "message": "374 - minifig firefighter 4.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3022.dat (line 254)",
+          "parts": [
+            {
+              "id": 170,
+              "part": "3022.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 254
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 301)",
+          "parts": [
+            {
+              "id": 215,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 301
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 302)",
+          "parts": [
+            {
+              "id": 216,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 302
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 303)",
+          "parts": [
+            {
+              "id": 217,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 303
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 304)",
+          "parts": [
+            {
+              "id": 218,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 304
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3144.dat (line 402)",
+          "parts": [
+            {
+              "id": 309,
+              "part": "3144.dat",
+              "color": 79,
+              "file": "374 - building.ldr",
+              "line": 402
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3644.dat (line 403)",
+          "parts": [
+            {
+              "id": 310,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 403
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3644.dat (line 404)",
+          "parts": [
+            {
+              "id": 311,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 404
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3644.dat (line 405)",
+          "parts": [
+            {
+              "id": 312,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 405
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3644.dat (line 406)",
+          "parts": [
+            {
+              "id": 313,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 406
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3837.dat (line 436)",
+          "parts": [
+            {
+              "id": 327,
+              "part": "3837.dat",
+              "color": 8,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 436
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3835.dat (line 464)",
+          "parts": [
+            {
+              "id": 339,
+              "part": "3835.dat",
+              "color": 7,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 464
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - main.ldr",
+          "message": "1 part not connected to the main body in 374 - main.ldr: 3841.dat (line 491)",
+          "parts": [
+            {
+              "id": 350,
+              "part": "3841.dat",
+              "color": 8,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 491
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3022.dat (line 254)",
+          "parts": [
+            {
+              "id": 78,
+              "part": "3022.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 254
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3854.dat (line 301)",
+          "parts": [
+            {
+              "id": 123,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 301
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3854.dat (line 302)",
+          "parts": [
+            {
+              "id": 124,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 302
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3854.dat (line 303)",
+          "parts": [
+            {
+              "id": 125,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 303
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3854.dat (line 304)",
+          "parts": [
+            {
+              "id": 126,
+              "part": "3854.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 304
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3144.dat (line 402)",
+          "parts": [
+            {
+              "id": 217,
+              "part": "3144.dat",
+              "color": 79,
+              "file": "374 - building.ldr",
+              "line": 402
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3644.dat (line 403)",
+          "parts": [
+            {
+              "id": 218,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 403
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3644.dat (line 404)",
+          "parts": [
+            {
+              "id": 219,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 404
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3644.dat (line 405)",
+          "parts": [
+            {
+              "id": 220,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 405
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - building.ldr",
+          "message": "1 part not connected to the main body in 374 - building.ldr: 3644.dat (line 406)",
+          "parts": [
+            {
+              "id": 221,
+              "part": "3644.dat",
+              "color": 4,
+              "file": "374 - building.ldr",
+              "line": 406
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - minifig firefighter 1.ldr",
+          "message": "1 part not connected to the main body in 374 - minifig firefighter 1.ldr: 3837.dat (line 436)",
+          "parts": [
+            {
+              "id": 8,
+              "part": "3837.dat",
+              "color": 8,
+              "file": "374 - minifig firefighter 1.ldr",
+              "line": 436
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - minifig firefighter 2.ldr",
+          "message": "1 part not connected to the main body in 374 - minifig firefighter 2.ldr: 3835.dat (line 464)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3835.dat",
+              "color": 7,
+              "file": "374 - minifig firefighter 2.ldr",
+              "line": 464
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "374 - minifig firefighter 3.ldr",
+          "message": "1 part not connected to the main body in 374 - minifig firefighter 3.ldr: 3841.dat (line 491)",
+          "parts": [
+            {
+              "id": 8,
+              "part": "3841.dat",
+              "color": 8,
+              "file": "374 - minifig firefighter 3.ldr",
+              "line": 491
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 4706,
+        "snapEdges": 436,
+        "contactEdges": 54,
+        "components": 20,
+        "floating": 44,
+        "ms": 111,
+        "submodelFloating": 13
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - ladder truck.ldr",
+          "step": 1,
+          "message": "374 - ladder truck.ldr step 1: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - chief car with trailer.ldr",
+          "step": 1,
+          "message": "374 - chief car with trailer.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - chief car with trailer.ldr",
+          "step": 2,
+          "message": "374 - chief car with trailer.ldr step 2: 4 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - chief car with trailer.ldr",
+          "step": 3,
+          "message": "374 - chief car with trailer.ldr step 3: 10 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - chief car with trailer.ldr",
+          "step": 4,
+          "message": "374 - chief car with trailer.ldr step 4: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - chief car with trailer.ldr",
+          "step": 5,
+          "message": "374 - chief car with trailer.ldr step 5: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 1,
+          "message": "374 - building.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 4,
+          "message": "374 - building.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 5,
+          "message": "374 - building.ldr step 5: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 6,
+          "message": "374 - building.ldr step 6: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 7,
+          "message": "374 - building.ldr step 7: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 8,
+          "message": "374 - building.ldr step 8: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 9,
+          "message": "374 - building.ldr step 9: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 10,
+          "message": "374 - building.ldr step 10: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 11,
+          "message": "374 - building.ldr step 11: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "374 - building.ldr",
+          "step": 12,
+          "message": "374 - building.ldr step 12: 5 parts in 5 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

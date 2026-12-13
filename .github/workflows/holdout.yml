@@ -1,0 +1,90 @@
+# Held-out checker test (manual): lists OMR sets for choosing, or downloads the
+# chosen OMR models and runs `brick check` once on each against the current
+# official library and Shadow library. Results go to tests/calibration/holdout/
+# unchanged, committed as github-actions[bot]. Not part of calibration: nothing
+# here feeds back into checker settings.
+name: holdout
+
+on:
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: 'regex over OMR set rows to list (with model ids); empty to skip'
+        required: false
+        default: ''
+      pairs:
+        description: 'models to check: set=setId:modelId, space separated (e.g. 8110-1=1097:1464); empty to skip'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: holdout-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ALPHABRICK_CACHE: ${{ github.workspace }}/.cache/alphabrick
+      ALPHABRICK_SHADOW_URL: https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/
+      DISCOVER: ${{ inputs.discover }}
+      PAIRS: ${{ inputs.pairs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: OMR discovery
+        if: inputs.discover != ''
+        run: |
+          mkdir -p tests/calibration/holdout
+          node scripts/fetch-omr.ts --discover "$DISCOVER" > tests/calibration/holdout/discover.txt 2>&1 || true
+          grep -E '^#|^## ' tests/calibration/holdout/discover.txt | sed 's/^/::notice::/' || true
+      - name: Fetch library
+        if: inputs.pairs != ''
+        run: |
+          node scripts/fetch-ldraw.ts
+          node scripts/fetch-shadow.ts || echo "::warning::Shadow library download failed; falling back to per-file fetch"
+      - name: Check held-out models (once each)
+        if: inputs.pairs != ''
+        run: |
+          mkdir -p tests/calibration/holdout "$ALPHABRICK_CACHE/omr"
+          for p in $PAIRS; do
+            set="${p%%=*}"; ids="${p#*=}"
+            before=$(ls "$ALPHABRICK_CACHE/omr")
+            node scripts/fetch-omr.ts --livewire "$ids" > "tests/calibration/holdout/$set.download.txt" 2>&1 || true
+            f=$(comm -13 <(echo "$before" | sort) <(ls "$ALPHABRICK_CACHE/omr" | sort) | head -1)
+            if [ -z "$f" ]; then echo "::error::$set: download failed"; continue; fi
+            sha256sum "$ALPHABRICK_CACHE/omr/$f" | sed "s|  .*|  $f|" > "tests/calibration/holdout/$set.sha256"
+            node packages/cli/src/brick.ts --version > "tests/calibration/holdout/$set.txt"
+            rc=0
+            node packages/cli/src/brick.ts check "$ALPHABRICK_CACHE/omr/$f" --all --out "tests/calibration/holdout/$set.json" >> "tests/calibration/holdout/$set.txt" 2>&1 || rc=$?
+            echo "exit $rc" >> "tests/calibration/holdout/$set.txt"
+            grep -E 'PASS|FAIL|^exit' "tests/calibration/holdout/$set.txt" | sed "s/^/::notice::$set /"
+          done
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          [ -d tests/calibration/holdout ] || { echo "nothing to commit"; exit 0; }
+          stash=$(mktemp -d)
+          cp -r tests/calibration/holdout "$stash/"
+          for i in 1 2 3 4; do
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            mkdir -p tests/calibration && cp -r "$stash/holdout" tests/calibration/
+            git add tests/calibration/holdout
+            if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+            git commit -q -m "held-out results for ${GITHUB_SHA::7} [bot]"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

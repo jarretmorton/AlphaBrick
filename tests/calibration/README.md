@@ -53,3 +53,26 @@ on the four failing sets.
 Section 11 asks for 3, one Technic). The failing sets stay in the list as
 the tuning backlog (Plan Section 10, days 6–7); each failure still needs to
 be sorted into model error or checker error before any rule changes.
+
+Re-run on the current checker (5a94cc4, calibrate Action dispatched
+2026-12-12, report.json from commit 3591c61): identical to the table above
+for all 8 sets (same blocking counts, same issue codes).
+
+## Held-out result (Dec 12)
+
+The checker changed after calibration (per-triangle shrink, own triangle
+test), so it is tested once on OMR sets never used before. Chosen before any
+of them was checked, from the OMR set list (`holdout` Action, discovery run),
+and not used for tuning:
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 8258-1 Crane Truck | 847:964 | Technic, large (well over 300 parts) |
+| 374-1 Fire Station | 1171:1451 | System, Classic Town (a theme not in calibration) |
+| 928-1 Space Cruiser and Moonbase | 715:784 | System, Classic Space, a large base set |
+
+Method: the `holdout` Action downloads each model, records its sha256, and
+runs `brick check <file> --all` once on the current official library and
+Shadow library. Note: `brick check` resolves parts embedded in the file first
+(as for any user model), whereas `calibrate.ts` resolves from the library
+first. Raw outputs: `tests/calibration/holdout/<set>.txt` and `.json`.
