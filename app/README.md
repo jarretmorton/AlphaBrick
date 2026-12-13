@@ -88,21 +88,23 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   “Likely a mistake”) with the checker's reason and **Approve** / **Leave**.
   Approve asks first, then adds the group to `build.yaml` as one commit under
   the token owner's name (read fresh at the branch head, retried if the branch
-  moves; a locked model is not changed):
+  moves; a locked model is not changed), in the builds repo's format
+  (`templates/build.yaml` there):
 
   ```yaml
   loose_ok:
-    - group: "rock door:1981 +9"
-      reason: "a door that opens"
-      date: 2026-12-13
+    - group: ["cargo:1593", "cargo:1595"]
+      reason: "fish lying in the cargo hold"
+      approved: 2026-12-13
   ```
 
-  The checker then reports the group as info. Leave keeps it as it is and is
-  remembered on this device, with Undo. Fields read per floating issue:
-  `recommendation` (`loose` / `mistake`, or `{verdict, reason}`), `reason`,
-  `group` (written verbatim; without it the app uses `<file>:<line> +<n>`).
-  Built against a fixture (`test/loose.test.ts`) until the checker writes
-  them.
+  `group` is every part of the group as `"<file>:<line>"`, as `check.json`
+  names them. The checker then reports the group as info. Leave keeps it as it
+  is and is remembered on this device, with Undo. Fields read per floating
+  issue: `recommendation` (`loose` / `mistake`, or `{verdict, reason}`) and
+  `reason`; the group is `group` when the checker gives a list, else the
+  issue's part refs. Built against a fixture (`test/loose.test.ts`) until the
+  checker writes them.
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recoloured (purple).

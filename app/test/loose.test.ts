@@ -40,7 +40,6 @@ export const LOOSE_REPORT = {
             { id: 7, part: '3024.dat', color: 47, file: 'cab.ldr', line: 28 },
             { id: 8, part: '3024.dat', color: 47, file: 'cab.ldr', line: 29 },
           ],
-          group: 'cab.ldr:28',
           recommendation: 'loose',
           reason: 'cargo: two loose tiles in the bed, like crates',
         },
@@ -51,7 +50,7 @@ export const LOOSE_REPORT = {
           model: 'small-cart.ldr',
           message: '1 part not connected to the main body in small-cart.ldr: 3003.dat (line 12)',
           parts: [{ id: 3, part: '3003.dat', color: 4, file: 'small-cart.ldr', line: 12 }],
-          group: 'small-cart.ldr:12',
+          group: ['small-cart.ldr:12'],
           recommendation: { verdict: 'mistake', reason: 'a structural brick 1 LDU above its neighbours: likely misplaced' },
         },
         {
@@ -69,7 +68,6 @@ export const LOOSE_REPORT = {
           model: 'small-cart.ldr',
           message: '1 part approved as loose (loose_ok): 3001.dat (line 10)',
           parts: [{ id: 1, part: '3001.dat', color: 4, file: 'small-cart.ldr', line: 10 }],
-          group: 'small-cart.ldr:10',
           recommendation: 'loose-ok',
           reason: 'a coin',
         },
@@ -78,45 +76,54 @@ export const LOOSE_REPORT = {
   },
 };
 
-const YAML = 'title: Cart\nstatus: draft\nlocked: false\nloose_ok:\n  - group: "small-cart.ldr:10"\n    reason: "a coin"\n    date: 2026-12-12\nnotes: |\n  A cart.\n';
+/** loose_ok: as templates/build.yaml in AlphaBrick-Builds writes it. */
+const YAML = 'title: Cart\nstatus: draft\nlocked: false\nloose_ok:\n  - group: ["small-cart.ldr:10"]\n    reason: a coin\n    approved: 2026-12-12\nnotes: |\n  A cart.\n';
+const COIN = { group: ['small-cart.ldr:10'], reason: 'a coin', approved: '2026-12-12' };
 
 describe('reading the recommendation', () => {
   it('words, objects and a fallback group id', () => {
     const items = readCheck(LOOSE_REPORT).levels.find((l) => l.id === 'L3')!.items;
     expect(items.map((i) => [i.group, i.recommendation?.kind, i.recommendation?.reason])).toEqual([
-      ['cab.ldr:28', 'loose', 'cargo: two loose tiles in the bed, like crates'],
-      ['small-cart.ldr:12', 'mistake', 'a structural brick 1 LDU above its neighbours: likely misplaced'],
+      [['cab.ldr:28', 'cab.ldr:29'], 'loose', 'cargo: two loose tiles in the bed, like crates'],
+      [['small-cart.ldr:12'], 'mistake', 'a structural brick 1 LDU above its neighbours: likely misplaced'],
       [undefined, undefined, undefined],
-      ['small-cart.ldr:10', 'loose', 'a coin'],
+      [['small-cart.ldr:10'], 'loose', 'a coin'],
     ]);
     const noGroup = readCheck({ levels: { L3: { issues: [{ severity: 'block', code: 'floating', message: 'm', recommendation: 'likely a mistake', parts: [{ part: 'a.dat', file: 'x.ldr', line: 4 }, { part: 'b.dat', file: 'x.ldr', line: 5 }] }] } } });
-    expect(noGroup.levels[2].items[0]).toMatchObject({ group: 'x.ldr:4 +1', recommendation: { kind: 'mistake', reason: '' } });
+    expect(noGroup.levels[2].items[0]).toMatchObject({ group: ['x.ldr:4', 'x.ldr:5'], recommendation: { kind: 'mistake', reason: '' } });
   });
 });
 
 describe('build.yaml loose_ok:', () => {
-  const e = { group: 'rock door:1981 +9', reason: 'a door: "opens" by design', date: '2026-12-13' };
-  it('reads entries', () => {
-    expect(readLooseOk(YAML)).toEqual([{ group: 'small-cart.ldr:10', reason: 'a coin', date: '2026-12-12' }]);
+  const e = { group: ['rock door:1981', 'rock door:1983'], reason: 'a door: "opens" by design', approved: '2026-12-13' };
+  it('reads entries: flow and block group lists, a single part, and date: for approved:', () => {
+    expect(readLooseOk(YAML)).toEqual([COIN]);
     expect(readLooseOk('title: x\n')).toEqual([]);
+    const other = "loose_ok:\n- group:\n    - axe:404\n    - 'axe:406'\n  reason: axe held in a minifig hand\n  approved: 2026-12-13\n- group: \"cargo:1593\"   # one fish\n  reason: \"fish\"\n  date: 2026-12-14\n";
+    expect(readLooseOk(other)).toEqual([
+      { group: ['axe:404', 'axe:406'], reason: 'axe held in a minifig hand', approved: '2026-12-13' },
+      { group: ['cargo:1593'], reason: 'fish', approved: '2026-12-14' },
+    ]);
+    // the builds repo's own template example
+    expect(readLooseOk('loose_ok:\n  - group: ["axe:404", "axe:406"]\n    reason: axe held in a minifig hand\n    approved: 2026-12-13\n')[0].group).toEqual(['axe:404', 'axe:406']);
   });
   it('adds a block at the end when there is none', () => {
     const out = addLooseOk('title: Cart\nstatus: draft\n\n', e);
-    expect(out).toBe('title: Cart\nstatus: draft\nloose_ok:            # floating groups approved as loose by design (DECISIONS J3)\n  - group: "rock door:1981 +9"\n    reason: "a door: \\"opens\\" by design"\n    date: 2026-12-13\n');
+    expect(out).toBe('title: Cart\nstatus: draft\nloose_ok:            # floating groups approved as loose by design (DECISIONS J3)\n  - group: ["rock door:1981", "rock door:1983"]\n    reason: "a door: \\"opens\\" by design"\n    approved: 2026-12-13\n');
     expect(readLooseOk(out)).toEqual([e]);
   });
   it('appends to an existing block, keeping what follows', () => {
     const out = addLooseOk(YAML, e);
-    expect(readLooseOk(out)).toEqual([{ group: 'small-cart.ldr:10', reason: 'a coin', date: '2026-12-12' }, e]);
-    expect(out.endsWith('    date: 2026-12-13\nnotes: |\n  A cart.\n')).toBe(true);
+    expect(readLooseOk(out)).toEqual([COIN, e]);
+    expect(out.endsWith('    approved: 2026-12-13\nnotes: |\n  A cart.\n')).toBe(true);
   });
-  it('turns loose_ok: [] into a list, keeps CRLF, and never adds a group twice', () => {
+  it('turns loose_ok: [] into a list, keeps CRLF, and never adds a group twice (in any order)', () => {
     const out = addLooseOk('title: x\r\nloose_ok: []\r\npool: []\r\n', e);
-    expect(out).toBe('title: x\r\nloose_ok:\r\n  - group: "rock door:1981 +9"\r\n    reason: "a door: \\"opens\\" by design"\r\n    date: 2026-12-13\r\npool: []\r\n');
-    expect(addLooseOk(out, { ...e, reason: 'other' })).toBe(out);
+    expect(out).toBe('title: x\r\nloose_ok:\r\n  - group: ["rock door:1981", "rock door:1983"]\r\n    reason: "a door: \\"opens\\" by design"\r\n    approved: 2026-12-13\r\npool: []\r\n');
+    expect(addLooseOk(out, { ...e, group: ['rock door:1983', 'rock door:1981'], reason: 'other' })).toBe(out);
   });
   it('commit message in parts terms', () => {
-    expect(looseMessage('serpent-island', 'rock door:1981 +9', ['3023.dat', '3020.dat', '3684c.dat', '3678b.dat', '3040b.dat', '3023.dat'], 'rock door', 'a door').split('\n')[0]).toBe(
+    expect(looseMessage('serpent-island', ['3023.dat', '3020.dat', '3684c.dat', '3678b.dat', '3040b.dat', '3023.dat'], 'rock door', 'a door').split('\n')[0]).toBe(
       'serpent-island: loose_ok for 6 parts in rock door (3023, 3020, 3684c, 3678b, …): a door',
     );
   });
@@ -152,20 +159,20 @@ function server(opts: { yaml: string; conflicts?: number; readOnly?: boolean }) 
 const committedYaml = (calls: { path: string; body?: any }[]) => new TextDecoder().decode(fromBase64(calls.find((c) => c.path === '/git/blobs')!.body.content));
 
 describe('saveLooseOk', () => {
-  const entry = { group: 'cab.ldr:28', reason: 'cargo', date: '2026-12-13' };
+  const entry = { group: ['cab.ldr:28', 'cab.ldr:29'], reason: 'cargo', approved: '2026-12-13' };
   const client = (s: ReturnType<typeof server>) => new GitHubClient({ repo: 'me/builds', token: 'tok', branch: 'main' }, { fetch: s.fetch });
 
   it('commits build.yaml with the new entry, under the given message', async () => {
     const s = server({ yaml: YAML });
     const r = await saveLooseOk(client(s), 'cart', entry, 'cart: loose_ok for 2 parts');
     expect(r).toEqual({ commit: 'c0ffee123456', message: 'cart: loose_ok for 2 parts', changed: true });
-    expect(readLooseOk(committedYaml(s.calls)).map((x) => x.group)).toEqual(['small-cart.ldr:10', 'cab.ldr:28']);
+    expect(readLooseOk(committedYaml(s.calls)).map((x) => x.group)).toEqual([['small-cart.ldr:10'], ['cab.ldr:28', 'cab.ldr:29']]);
     expect(s.calls.find((c) => c.path === '/git/trees')!.body.tree.map((t: any) => t.path)).toEqual(['models/cart/build.yaml']);
     expect(s.calls.find((c) => c.path === '/git/commits')!.body.message).toBe('cart: loose_ok for 2 parts');
   });
   it('commits nothing for a group already approved, and never changes a locked model', async () => {
     const s = server({ yaml: YAML });
-    expect((await saveLooseOk(client(s), 'cart', { ...entry, group: 'small-cart.ldr:10' }, 'm')).changed).toBe(false);
+    expect((await saveLooseOk(client(s), 'cart', { ...entry, group: ['small-cart.ldr:10'] }, 'm')).changed).toBe(false);
     expect(s.calls.some((c) => c.method !== 'GET')).toBe(false);
     const locked = server({ yaml: 'title: Cart\nlocked: true\n' });
     await expect(saveLooseOk(client(locked), 'cart', entry, 'm')).rejects.toThrow(/locked/);
@@ -230,7 +237,7 @@ describe('Check tab: Approve / Leave', () => {
     again.page.dispose();
   });
 
-  it('Approve asks, then commits a loose_ok: entry (group, reason, date) to build.yaml', async () => {
+  it('Approve asks, then commits a loose_ok: entry (group, reason, approved date) to build.yaml', async () => {
     const { page, rows } = await open();
     const ask = vi.fn(() => true);
     vi.stubGlobal('confirm', ask);
@@ -238,7 +245,8 @@ describe('Check tab: Approve / Leave', () => {
     await until(() => !!rows[0].querySelector('.rec-saved'));
     expect(ask.mock.calls[0]).toEqual([expect.stringMatching(/^Approve these 2 parts as loose by design\? .*models\/cart\/build\.yaml loose_ok:/)]);
     const today = new Date().toISOString().slice(0, 10);
-    expect(readLooseOk(committedYaml(s.calls)).at(-1)).toEqual({ group: 'cab.ldr:28', reason: 'cargo: two loose tiles in the bed, like crates', date: today });
+    expect(readLooseOk(committedYaml(s.calls)).at(-1)).toEqual({ group: ['cab.ldr:28', 'cab.ldr:29'], reason: 'cargo: two loose tiles in the bed, like crates', approved: today });
+    expect(committedYaml(s.calls)).toContain('  - group: ["cab.ldr:28", "cab.ldr:29"]\n    reason: "cargo: two loose tiles in the bed, like crates"\n    approved: ' + today + '\nnotes: |');
     expect(s.calls.find((c) => c.path === '/git/commits')!.body.message.split('\n')[0]).toBe('cart: loose_ok for 2 parts in cab.ldr (3024): cargo: two loose tiles in the bed, like crates');
     expect(rows[0].querySelector('.rec-state')!.textContent).toBe(`Approved as loose (${today}).`);
     expect(rows[0].querySelector('.rec-saved')!.textContent).toMatch(/^Commit c0ffee1 added it to build\.yaml/);
