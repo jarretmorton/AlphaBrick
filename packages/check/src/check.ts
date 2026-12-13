@@ -138,7 +138,12 @@ export async function checkModel(
   // floating (the main model first). A submodel group whose parts were all
   // reported already is a repeat of the same cause.
   const reported = new Set<string>();
+  const mainReported = new Set<string>();
   let repeats = 0;
+  // Studio files use submodels as areas, not sub-assemblies (J4 #7): a group
+  // that floats only inside its submodel but is connected in the full model warns
+  const studioFile = isStudioFile(doc);
+  let studioWarned = 0;
   // the main model's parts are `usable`, in the same order: its edges index `usable`
   let mainEdges: Edge[] | undefined;
   for (const f of models) {
@@ -155,6 +160,13 @@ export async function checkModel(
           continue;
         }
         for (const k of keys) reported.add(k);
+        if (f.name === doc.main) for (const k of keys) mainReported.add(k);
+        else if (studioFile && keys.length && !keys.some((k) => mainReported.has(k))) {
+          i.severity = 'warn';
+          i.code = 'submodel-floating';
+          i.message += ' (connected in the full model; Studio submodels are areas, not sub-assemblies)';
+          studioWarned++;
+        }
       }
       l3Issues.push(i);
     }
@@ -166,6 +178,7 @@ export async function checkModel(
     if (!opts.noSteps) stepIssues.push(...stepCheck(own, r, f.name));
   }
   l3Stats.repeatsDropped = repeats;
+  if (studioFile) l3Stats.studioSubmodelWarnings = studioWarned;
 
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
@@ -299,6 +312,11 @@ function byDepth(doc: LDrawDocument, models: LDrawFile[]): LDrawFile[] {
     }
   }
   return models.map((m, i) => ({ m, i })).sort((a, b) => (depth.get(a.m.name) ?? 99) - (depth.get(b.m.name) ?? 99) || a.i - b.i).map((x) => x.m);
+}
+
+/** A file saved by BrickLink Studio: it carries Studio's own header metas. */
+export function isStudioFile(doc: LDrawDocument): boolean {
+  return [...doc.files.values()].some((f) => f.lines.some((l) => l.kind === 0 && /^\s*(CustomBrick|FlexibleBrickControlPointUnitLength|NumOfBricks)\b/.test(l.text)));
 }
 
 function proper(p: PartInstance): PartInstance {

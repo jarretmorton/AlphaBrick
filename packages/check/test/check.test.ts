@@ -162,6 +162,29 @@ describe('Studio names and colours (J2, J4 #10)', () => {
   });
 });
 
+describe('Studio submodels (J4 #7)', () => {
+  // sub.ldr holds two bricks a brick apart; main.ldr puts the brick between them
+  const text = (header: string) => {
+    const sub = `0 FILE sub.ldr\n0 Area\n0 Name: sub.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 4 0 -48 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    return `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n${header}0 !LDRAW_ORG Model\n1 16 0 0 0 ${I} sub.ldr\n1 14 0 -24 0 ${I} testbrick.dat\n0 NOFILE\n${sub}${library}`;
+  };
+  it('a group floating only in its submodel blocks in an LDraw file', async () => {
+    const r = await check(text(''));
+    expect(codes(r, 'L3')).toContain('block:floating');
+    expect(r.summary.pass).toBe(false);
+  });
+  it('warns in a Studio file, where submodels are areas', async () => {
+    const r = await check(text('0 NumOfBricks 3\n'));
+    expect(codes(r, 'L3')).toEqual(['warn:submodel-floating']);
+    expect(r.summary.pass).toBe(true);
+    expect(r.levels.L3.stats?.studioSubmodelWarnings).toBe(1);
+  });
+  it('a part floating in the full model still blocks in a Studio file', async () => {
+    const r = await check(text('0 NumOfBricks 3\n').replace(`1 14 0 -24 0 ${I} testbrick.dat\n`, `1 14 0 -24 0 ${I} testbrick.dat\n1 1 200 0 0 ${I} testbrick.dat\n`));
+    expect(codes(r, 'L3')).toContain('block:floating');
+  });
+});
+
 describe('fixedColours', () => {
   it('lists colours a part hard-codes, through its subparts, without 16 and 24', () => {
     const doc = parseLDraw(
