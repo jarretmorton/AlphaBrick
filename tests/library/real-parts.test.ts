@@ -148,3 +148,29 @@ describe.skipIf(!haveLibrary || !haveShadow)('meshing drive parts (J4 #2)', () =
     expect(blocking(r)).toContain('L2:collision');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('flexible segment runs (J4 #1)', () => {
+  // a pneumatic tube drawn as 1-LDU segments stretched 4x along x, lying on two bricks 20 LDU apart
+  const X4 = '0 4 0 -1 0 0 0 0 1'; // local y (segment length) -> world x, scaled 4
+  const hose = (skip = -1) =>
+    Array.from({ length: 25 }, (_, k) => k)
+      .filter((k) => k !== skip)
+      .map((k) => `0 ${k * 4} -5 0 ${X4} 71533k03.dat`);
+  it('a hose run joins two bricks: one warning, nothing blocks', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 100 0 0 ${I} 3001.dat`, ...hose()]);
+    expect(blocking(r)).toEqual([]);
+    const runs = r.levels.L3.issues.filter((i) => i.code === 'flexible-run');
+    expect(runs).toHaveLength(1);
+    expect(runs[0].severity).toBe('warn');
+    expect(runs[0].message).toContain('25 segments');
+  });
+  it('a hose with a segment missing leaves the bricks apart', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 100 0 0 ${I} 3001.dat`, ...hose(14)]);
+    expect(blocking(r)).toContain('L3:floating');
+    expect(r.levels.L3.issues.filter((i) => i.code === 'flexible-run')).toHaveLength(2);
+  });
+  it('a stretched part that is not a segment still blocks', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 0 -24 0 1 0 0 0 1.2 0 0 0 1 3001.dat`]);
+    expect(blocking(r)).toContain('L1:rotation');
+  });
+});

@@ -45,6 +45,14 @@ export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
 export const COMPLIANT_INSET = 2;
 
 /**
+ * Flexible segments (J4 #1): pieces of hose or tubing placed scaled or
+ * mirrored to draw a bent hose. LSynth-generated segment files that a model
+ * defines for itself (e.g. `8258 - ls70.dat`) count too.
+ */
+export const SEGMENT_DESCRIPTION = /\b(Tube|Tubing|Hose|Cable)\b.*\bSegment\b|^~?Rubber Band\b|\bLSynth\b/i;
+const LSYNTH_NAME = /(^|[\s-])ls\d+\.dat$/i;
+
+/**
  * Drive parts whose teeth or dogs mesh with each other; a pair of two is
  * compared at COMPLIANT_INSET (J4 #2). Known limit: gear discs are thin, so at
  * this inset two gears overlapping in one plane are not caught either (two
@@ -103,17 +111,21 @@ export async function checkModel(
   const store = new MeshStore(resolver, inset);
 
   const description = (part: string) => partDescription(resolver, part);
+  const segment = (part: string) => SEGMENT_DESCRIPTION.test(description(part)) || (resolver.get(part)?.origin === 'inline' && LSYNTH_NAME.test(part));
+  // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest
+  // rotation; flexible segments keep their scale (it is their length)
+  const pose = (p: PartInstance) => (segment(p.part) ? p : proper(p));
   const l1 = checkL1(doc, resolver, parts, missing, {
     colours: opts.colours ?? new Set(),
     // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
     mirrorOk: (part) => FLEXIBLE_DESCRIPTION.test(description(part)),
+    scaleOk: segment,
   });
   l1.push(...studio.issues(description));
-  // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest rotation
-  const usable = parts.filter((p) => p.origin !== 'missing').map(proper);
+  const usable = parts.filter((p) => p.origin !== 'missing').map(pose);
 
   const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
-  const exempt = opts.l2Exempt ?? flexible;
+  const exempt = opts.l2Exempt ?? ((part: string) => flexible(part) || segment(part));
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
 
   // L3 on the main model and on each submodel on its own
@@ -130,12 +142,12 @@ export async function checkModel(
   // the main model's parts are `usable`, in the same order: its edges index `usable`
   let mainEdges: Edge[] | undefined;
   for (const f of models) {
-    const own = flat(f.name).filter((p) => p.origin !== 'missing').map(proper);
+    const own = flat(f.name).filter((p) => p.origin !== 'missing').map(pose);
     if (!own.length) continue;
-    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main });
+    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment });
     for (const i of r.issues) {
-      // the main model covers every part: report missing connection data once, from it
-      if (f.name !== doc.main && i.code === 'no-connection-data') continue;
+      // the main model covers every part: report missing connection data and flexible runs once, from it
+      if (f.name !== doc.main && (i.code === 'no-connection-data' || i.code === 'flexible-run')) continue;
       if (i.code === 'floating') {
         const keys = (i.parts ?? []).map((p) => `${p.file}:${p.line}`);
         if (f.name !== doc.main && keys.length && keys.every((k) => reported.has(k))) {
