@@ -27,6 +27,40 @@ export interface CheckItem {
   /** 1-based step, when the issue is about a step. */
   step?: number;
   refs?: CheckPartRef[];
+  /** A floating group's id, as `loose_ok:` in build.yaml names it (DECISIONS J3). */
+  group?: string;
+  /** The checker's view of a floating group: loose by design, or a mistake, and why (J3). */
+  recommendation?: LooseRecommendation;
+}
+
+export interface LooseRecommendation {
+  kind: 'loose' | 'mistake' | 'unknown';
+  reason: string;
+}
+
+/**
+ * The J3 fields on a floating issue, read tolerantly until lane A's schema is
+ * final: `recommendation` as a word ("loose", "loose-ok", "mistake", "fix") or
+ * an object {verdict|kind|value, reason}; `reason` beside it; `group` as a
+ * string id, else one made from the first part ("hut roof:2219 +61").
+ */
+export function readLoose(x: Record<string, unknown>, refs: CheckPartRef[] | undefined): Pick<CheckItem, 'group' | 'recommendation'> {
+  const out: Pick<CheckItem, 'group' | 'recommendation'> = {};
+  const r = x.recommendation ?? x.recommend ?? x.suggestion;
+  let word = '';
+  let reason = typeof x.reason === 'string' ? x.reason : '';
+  if (typeof r === 'string') word = r;
+  else if (isObj(r)) {
+    word = String(r.verdict ?? r.kind ?? r.value ?? r.type ?? '');
+    if (typeof r.reason === 'string') reason = r.reason;
+  } else if (r == null) return out;
+  const w = word.toLowerCase();
+  const kind: LooseRecommendation['kind'] = /mistake|fix|error|connect|bug/.test(w) ? 'mistake' : /loose|ok|approve|design|accessor|cargo/.test(w) ? 'loose' : 'unknown';
+  out.recommendation = { kind, reason };
+  if (typeof x.group === 'string' && x.group) out.group = x.group;
+  else if (typeof x.group === 'number') out.group = String(x.group);
+  else if (refs?.length) out.group = `${refs[0].file ?? ''}:${refs[0].line ?? refs[0].id ?? ''}${refs.length > 1 ? ` +${refs.length - 1}` : ''}`;
+  return out;
 }
 
 export interface CheckLevel {
@@ -117,6 +151,7 @@ function itemsOf(v: unknown, defaultSeverity: CheckItem['severity']): CheckItem[
       if (typeof x.step === 'number') item.step = x.step;
       const refs = refsOf(x);
       if (refs) item.refs = refs;
+      Object.assign(item, readLoose(x, refs));
       return item;
     }
     return { severity: defaultSeverity, message: String(x) };

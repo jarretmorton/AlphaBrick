@@ -8,6 +8,7 @@
 import { decodeText, encodeText, GitHubError, type GitHubClient } from './github.ts';
 import { applySwaps, nextVersionSlug, readSources, saveMode, swapMessage, versionBuildYaml, type Swap } from './swap.ts';
 import { readBuildYaml } from '../source.ts';
+import { addLooseOk, type LooseOk } from './loose.ts';
 
 export interface SaveResult {
   commit: string;
@@ -58,6 +59,44 @@ export async function saveSwaps(
     try {
       const commit = await client.commitFiles(branch, head, files, message);
       return { commit, slug: target, mode: mode.mode, lines: edited.lines, message };
+    } catch (e) {
+      if (e instanceof GitHubError && e.kind === 'conflict' && attempt < (opts.attempts ?? 3) - 1) continue;
+      throw e;
+    }
+  }
+}
+
+export interface LooseSaveResult {
+  commit: string;
+  message: string;
+  /** false when the group was already in loose_ok: (nothing committed). */
+  changed: boolean;
+}
+
+/**
+ * Approve a floating group (DECISIONS J3): add it to build.yaml `loose_ok:`
+ * as one commit under the token owner's name, read fresh at the branch head
+ * and retried if the branch moves. Locked models are not changed.
+ */
+export async function saveLooseOk(
+  client: GitHubClient,
+  slug: string,
+  entry: LooseOk,
+  message: string,
+  opts: { attempts?: number } = {},
+): Promise<LooseSaveResult> {
+  const branch = await client.branch();
+  for (let attempt = 0; ; attempt++) {
+    const head = await client.head(branch);
+    const path = `models/${slug}/build.yaml`;
+    const yaml = await client.file(path, head);
+    const { text, encoding } = yaml ? decodeText(yaml.bytes) : { text: '', encoding: 'utf-8' as const };
+    if (yaml && readBuildYaml(text).locked) throw new Error(`models/${slug} is locked, so its build.yaml is not changed. Unlock it first (locked: false) to approve loose parts.`);
+    const next = addLooseOk(text, entry);
+    if (next === text) return { commit: head, message, changed: false };
+    try {
+      const commit = await client.commitFiles(branch, head, [{ path, bytes: encodeText(next, encoding) }], message);
+      return { commit, message, changed: true };
     } catch (e) {
       if (e instanceof GitHubError && e.kind === 'conflict' && attempt < (opts.attempts ?? 3) - 1) continue;
       throw e;
