@@ -135,6 +135,17 @@ function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<num
   return true;
 }
 
+/** Parts of the submodel instances (by root line) that a group touches. */
+function instanceParts(comp: number[], parts: PartInstance[], perTop: Map<number, number>): number {
+  return [...new Set(comp.map((i) => parts[i].topLine))].reduce((n, t) => n + (perTop.get(t) ?? 0), 0);
+}
+
+/** A group of submodel parts that holds more than half of the parts of the instances it touches. */
+function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
+  if (comp.some((i) => parts[i].path.length < 2)) return false;
+  return comp.length * 2 > instanceParts(comp, parts, perTop);
+}
+
 export class UnionFind {
   parent: Int32Array;
   constructor(n: number) {
@@ -266,13 +277,17 @@ export function checkL3(
   for (const comp of components.slice(1)) {
     // A set's main file often places several separate models (vehicle, robot,
     // minifig). A group made only of whole submodel instances is one of those.
-    if (opts.separateModels && isWholeSubmodels(comp, parts, perTop)) {
+    // A group holding most of the parts of the submodel instances it belongs to
+    // is that separate model, even when some of its parts float: those are
+    // reported on their own, not as the whole model.
+    if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
+      const missing = instanceParts(comp, parts, perTop) - comp.length;
       issues.push({
         level: 'L3',
         severity: 'info',
         code: 'separate-model',
         model,
-        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)`,
+        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)${missing ? `; ${missing} of its parts are reported on their own` : ''}`,
       });
       continue;
     }

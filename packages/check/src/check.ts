@@ -5,6 +5,7 @@ import {
   orthonormalize,
   rotationError,
   type LDrawDocument,
+  type LDrawFile,
   type PartInstance,
   type Resolver,
   type ShadowLibrary,
@@ -109,19 +110,36 @@ export async function checkModel(
   const l3Issues: Issue[] = [];
   const stepIssues: Issue[] = [];
   const l3Stats: Record<string, number | string> = {};
-  const models = modelFiles(doc, resolver);
+  const models = byDepth(doc, modelFiles(doc, resolver));
   let totalSteps = 0;
+  // Each floating part is reported once: from the outermost model that finds it
+  // floating (the main model first). A submodel group whose parts were all
+  // reported already is a repeat of the same cause.
+  const reported = new Set<string>();
+  let repeats = 0;
   for (const f of models) {
     const own = flattenModel(doc, resolver, f.name).parts.filter((p) => p.origin !== 'missing').map(proper);
     if (!own.length) continue;
     const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main });
-    // the main model covers every part: report missing connection data once, from it
-    l3Issues.push(...r.issues.filter((i) => f.name === doc.main || i.code !== 'no-connection-data'));
+    for (const i of r.issues) {
+      // the main model covers every part: report missing connection data once, from it
+      if (f.name !== doc.main && i.code === 'no-connection-data') continue;
+      if (i.code === 'floating') {
+        const keys = (i.parts ?? []).map((p) => `${p.file}:${p.line}`);
+        if (f.name !== doc.main && keys.length && keys.every((k) => reported.has(k))) {
+          repeats++;
+          continue;
+        }
+        for (const k of keys) reported.add(k);
+      }
+      l3Issues.push(i);
+    }
     if (f.name === doc.main) Object.assign(l3Stats, r.stats);
     else l3Stats.submodelFloating = Number(l3Stats.submodelFloating ?? 0) + r.stats.floating;
     totalSteps += f.stepCount;
     if (!opts.noSteps) stepIssues.push(...stepCheck(own, r, f.name));
   }
+  l3Stats.repeatsDropped = repeats;
 
   const fixed = fixedColours(resolver);
   const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld, fixed) : [];
@@ -162,6 +180,23 @@ export async function checkModel(
     },
     levels,
   };
+}
+
+/** Model files ordered by nesting depth from the main model (main first), then file order. */
+function byDepth(doc: LDrawDocument, models: LDrawFile[]): LDrawFile[] {
+  const names = new Set(models.map((m) => m.name));
+  const depth = new Map<string, number>([[doc.main, 0]]);
+  const queue = [doc.main];
+  while (queue.length) {
+    const n = queue.shift()!;
+    for (const r of doc.files.get(n)?.refs ?? []) {
+      if (names.has(r.file) && !depth.has(r.file)) {
+        depth.set(r.file, depth.get(n)! + 1);
+        queue.push(r.file);
+      }
+    }
+  }
+  return models.map((m, i) => ({ m, i })).sort((a, b) => (depth.get(a.m.name) ?? 99) - (depth.get(b.m.name) ?? 99) || a.i - b.i).map((x) => x.m);
 }
 
 function proper(p: PartInstance): PartInstance {
