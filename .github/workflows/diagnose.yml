@@ -1,0 +1,76 @@
+# Read-only diagnostics on the real data (manual): runs scripts/diagnose.ts
+# once per ';'-separated command against the current LDraw library, Shadow
+# library and Rebrickable dumps, and commits the output to tests/diagnose/.
+name: diagnose
+
+on:
+  workflow_dispatch:
+    inputs:
+      commands:
+        description: "';'-separated diagnose.ts commands, e.g. 'pool 45678-1; ldraw 4790; spike'"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnose-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ALPHABRICK_CACHE: ${{ github.workspace }}/.cache/alphabrick
+      ALPHABRICK_SHADOW_URL: https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/
+      COMMANDS: ${{ inputs.commands }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Cache downloads
+        uses: actions/cache@v4
+        with:
+          path: .cache/alphabrick/downloads
+          key: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-week${{ github.run_number }}
+          restore-keys: downloads-${{ hashFiles('scripts/fetch-*.ts') }}-
+      - name: Fetch data
+        run: |
+          node scripts/fetch-ldraw.ts
+          node scripts/fetch-shadow.ts || echo "::warning::Shadow download failed; per-file fetch"
+          node scripts/fetch-rebrickable.ts || echo "::warning::Rebrickable download failed"
+      - name: Run
+        run: |
+          mkdir -p tests/diagnose
+          IFS=';' read -ra cmds <<< "$COMMANDS"
+          for c in "${cmds[@]}"; do
+            c="$(echo "$c" | xargs)"
+            [ -z "$c" ] && continue
+            name=$(echo "$c" | tr -c 'A-Za-z0-9._-' '-' | sed 's/-*$//' | cut -c1-60)
+            read -ra argv <<< "$c"
+            node scripts/diagnose.ts "${argv[@]}" > "tests/diagnose/$name.txt" 2>&1 || echo "exit $?" >> "tests/diagnose/$name.txt"
+            head -5 "tests/diagnose/$name.txt" | sed 's/^/::notice::/'
+          done
+      - name: Commit output
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          [ -d tests/diagnose ] || exit 0
+          stash=$(mktemp -d); cp -r tests/diagnose "$stash/"
+          for i in 1 2 3 4; do
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
+            mkdir -p tests && cp -r "$stash/diagnose" tests/
+            git add tests/diagnose
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "diagnose output for ${GITHUB_SHA::7} [bot]"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

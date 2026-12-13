@@ -1,0 +1,113 @@
+/**
+ * Read-only diagnostics that need the real data (run by the diagnose Action).
+ *
+ *   node scripts/diagnose.ts pool <set>        Rebrickable inventory of a set, step by step
+ *   node scripts/diagnose.ts part <num>...     Rebrickable rows for parts (parts, elements, inventories, colours)
+ *   node scripts/diagnose.ts ldraw <regex>     official library files whose name or description matches
+ *   node scripts/diagnose.ts spike             connections/spike golden files vs the current libraries
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ConnectionModel, parseLDraw, Resolver } from '@alphabrick/core';
+import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
+import { mapper, poolData, scanTable, setInventory, table } from '../packages/cli/src/rebrickable.ts';
+
+const [mode, ...rest] = process.argv.slice(2);
+const out: string[] = [];
+const p = (s = '') => out.push(s);
+
+if (mode === 'pool') {
+  const set = rest[0];
+  const inv = table('inventories') ?? [];
+  const mine = inv.filter((r) => r.set_num === set);
+  p(`# pool ${set}`);
+  p(`inventories rows for ${set}: ${JSON.stringify(mine)}`);
+  const ids = new Set(mine.map((r) => r.id));
+  const perInv = new Map<string, number>();
+  const colours = new Map<string, number>();
+  let sample: string[] = [];
+  scanTable('inventory_parts', (r, col) => {
+    const id = r[col('inventory_id')];
+    if (!ids.has(id)) return;
+    perInv.set(id, (perInv.get(id) ?? 0) + 1);
+    colours.set(r[col('color_id')], (colours.get(r[col('color_id')]) ?? 0) + Number(r[col('quantity')]));
+    if (sample.length < 12) sample.push(r.join(','));
+  });
+  p(`inventory_parts rows per inventory id: ${JSON.stringify([...perInv])}`);
+  p(`quantity by colour id: ${JSON.stringify([...colours])}`);
+  p(`sample rows:\n  ${sample.join('\n  ')}`);
+  const subs = (table('inventory_sets') ?? []).filter((r) => ids.has(r.inventory_id));
+  const figs = (table('inventory_minifigs') ?? []).filter((r) => ids.has(r.inventory_id));
+  p(`inventory_sets: ${JSON.stringify(subs)}`);
+  p(`inventory_minifigs: ${JSON.stringify(figs)}`);
+  const rows = setInventory(set) ?? [];
+  p(`setInventory(): ${rows.length} rows, ${rows.reduce((n, r) => n + r.quantity, 0)} parts; first: ${JSON.stringify(rows.slice(0, 5))}`);
+  const pool = poolData([set]);
+  p(`poolData(): ${pool ? pool.counts.size : 'undefined'} keys; first: ${JSON.stringify([...(pool?.counts ?? [])].slice(0, 8))}`);
+  const m = mapper();
+  for (const [ld, c] of [['2780.dat', 0], ['32316.dat', 71], ['54696.dat', 15], ['45601.dat', 15], ['39367p02.dat', 71], ['54675.dat', 71]] as const) {
+    p(`mapper ${ld} c${c} -> ${m.part(ld)} c${m.colour(c)}; pool count ${pool?.counts.get(`${m.part(ld)}|${m.colour(c)}`) ?? 0}`);
+  }
+} else if (mode === 'part') {
+  const want = new Set(rest);
+  p(`# part ${rest.join(' ')}`);
+  scanTable('parts', (r, col) => want.has(r[col('part_num')]) && p(`parts: ${r.join(',')}`));
+  scanTable('part_relationships', (r, col) => (want.has(r[col('child_part_num')]) || want.has(r[col('parent_part_num')])) && p(`part_relationships: ${r.join(',')}`));
+  const byColour = new Map<string, number>();
+  scanTable('elements', (r, col) => {
+    if (!want.has(r[col('part_num')])) return;
+    const k = `${r[col('part_num')]} c${r[col('color_id')]}`;
+    byColour.set(`elements ${k}`, (byColour.get(`elements ${k}`) ?? 0) + 1);
+  });
+  scanTable('inventory_parts', (r, col) => {
+    if (!want.has(r[col('part_num')])) return;
+    const k = `inventory_parts ${r[col('part_num')]} c${r[col('color_id')]}`;
+    byColour.set(k, (byColour.get(k) ?? 0) + 1);
+  });
+  for (const [k, n] of byColour) p(`${k}: ${n} rows`);
+  const colours = new Set([...byColour.keys()].map((k) => k.split(' c')[1]));
+  scanTable('colors', (r, col) => colours.has(r[col('id')]) && p(`colors: ${r.join(',')}`));
+  const map = JSON.parse(readFileSync(new URL('../data/part-map.json', import.meta.url), 'utf8'));
+  for (const [ld, rb] of Object.entries(map.parts as Record<string, string[]>)) if (rb.some((x) => want.has(x)) || want.has(ld.replace(/\.dat$/, ''))) p(`part-map: ${ld} -> ${rb.join(' ')}`);
+} else if (mode === 'ldraw') {
+  const re = new RegExp(rest.join(' '), 'i');
+  const dir = join(cachePaths().ldraw, 'parts');
+  p(`# ldraw /${re.source}/ in ${dir}`);
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.dat')) : [];
+  for (const f of files) {
+    const head = readFileSync(join(dir, f), 'utf8').split(/\r?\n/, 12);
+    const desc = head[0]?.replace(/^0\s+/, '') ?? '';
+    if (!re.test(f) && !re.test(desc)) continue;
+    const moved = head.find((l) => /^1 /.test(l)) && /Moved to/i.test(desc) ? ` -> ${head.find((l) => /^1 /.test(l))!.split(/\s+/).pop()}` : '';
+    const upd = head.find((l) => /!LDRAW_ORG/.test(l)) ?? '';
+    p(`${f}: ${desc}${moved} [${upd.replace(/^0 !LDRAW_ORG /, '')}]`);
+  }
+} else if (mode === 'spike') {
+  const dir = new URL('../connections/spike/expected/', import.meta.url);
+  const resolver = new Resolver(defaultLibrarySources(), parseLDraw('0 x\n', 'x.ldr'), { libraryFirst: true });
+  const cm = new ConnectionModel(resolver, defaultShadowLibrary());
+  p('# connections/spike golden files vs the current official library and Shadow library');
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const g = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
+    await resolver.loadTree(g.part);
+    await cm.preload(g.part);
+    const r = resolver.get(g.part);
+    const hist = (r?.file.source ?? '').split(/\r?\n/).filter((l) => /^0 (!LDRAW_ORG|!HISTORY)/.test(l)).slice(-2).join(' | ');
+    const want = g.snaps.filter((s: { kind: string }) => s.kind === 'SNAP_CYL');
+    const have = cm.snaps(g.part).filter((s) => s.kind === 'cyl');
+    const left = [...have];
+    const miss: string[] = [];
+    for (const w of want) {
+      const n = Math.hypot(...(w.axis as [number, number, number])) || 1;
+      const i = left.findIndex((h) => Math.hypot(h.origin[0] - w.pos[0], h.origin[1] - w.pos[1], h.origin[2] - w.pos[2]) < 0.01 && Math.abs(h.axis[0] * w.axis[0] + h.axis[1] * w.axis[1] + h.axis[2] * w.axis[2]) / n > 0.999 && (!w.gender || h.gender === String(w.gender).toUpperCase()));
+      if (i < 0) miss.push(`${w.gender} ${w.id ?? ''} at ${w.pos.join(' ')}`);
+      else left.splice(i, 1);
+    }
+    p(`${g.part}: golden ${want.length}, current ${have.length}, missing ${miss.length}, extra ${left.length}; origin ${r?.origin ?? 'missing'} ${r?.path ?? ''}; ${hist}`);
+    for (const m of miss) p(`  missing ${m}`);
+    for (const h of left) p(`  extra ${h.gender} at ${h.origin.map((v) => +v.toFixed(2)).join(' ')} (${h.source})`);
+  }
+} else {
+  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike');
+}
+console.log(out.join('\n'));
