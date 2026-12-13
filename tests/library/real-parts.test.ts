@@ -6,9 +6,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseLDraw, Resolver } from '@alphabrick/core';
+import { ConnectionModel, parseLDraw, Resolver, type Snap } from '@alphabrick/core';
 import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
-import { checkModel, type CheckReport } from '@alphabrick/check';
+import { checkModel, DEFAULT_L3, snapsConnect, type CheckReport } from '@alphabrick/check';
 
 const haveLibrary = existsSync(join(cachePaths().ldraw, 'parts')) || !!process.env.ALPHABRICK_LIBRARY_URL;
 const haveShadow = existsSync(join(cachePaths().shadow, 'parts')) || !!process.env.ALPHABRICK_SHADOW_URL;
@@ -50,5 +50,29 @@ describe.skipIf(!haveLibrary || !haveShadow)('real parts', () => {
   it('two Technic bricks without the pin are not connected', async () => {
     const r = await check([`4 0 0 0 ${I} 3700.dat`, `1 0 0 20 ${I} 3700.dat`]);
     expect(blocking(r)).toContain('L3:floating');
+  });
+});
+
+describe.skipIf(!haveLibrary || !haveShadow)('minifig hand clip 3820 (J4 #6)', () => {
+  // a bar (R4) along the clip axis, through a point given in hand coordinates
+  async function heldAt(point: [number, number, number]) {
+    const resolver = new Resolver(defaultLibrarySources(), undefined, { libraryFirst: true });
+    await resolver.loadTree('3820.dat');
+    const cm = new ConnectionModel(resolver, defaultShadowLibrary());
+    await cm.preload('3820.dat');
+    const clips = cm.snaps('3820.dat').filter((s) => s.kind === 'clp');
+    const axis = clips[0].axis;
+    const bar: Snap = { kind: 'cyl', gender: 'M', origin: [point[0] - axis[0] * 10, point[1] - axis[1] * 10, point[2] - axis[2] * 10], axis, t0: 0, secs: [{ shape: 'R', radius: 4, length: 20 }], caps: 'one', source: 'test' };
+    const world = (s: Snap, part: number) => ({ part, snap: s, total: s.secs.reduce((t, x) => t + x.length, 0), start: [s.origin[0] + s.axis[0] * s.t0, s.origin[1] + s.axis[1] * s.t0, s.origin[2] + s.axis[2] * s.t0] as [number, number, number] });
+    return { clips: clips.length, held: clips.some((c) => snapsConnect(world(c, 0), world(bar, 1), DEFAULT_L3)) };
+  }
+  it('holds a tool on the current grip axis', async () => {
+    expect(await heldAt([0, -0.823, -9.895])).toEqual({ clips: 2, held: true });
+  });
+  it('holds a tool where OMR models put it (0.669 LDU off, pre-2018 hand)', async () => {
+    expect((await heldAt([0, -0.991, -9.247])).held).toBe(true);
+  });
+  it('does not hold a bar 1.5 LDU off both', async () => {
+    expect((await heldAt([0, -0.823 + 1.5 * 0.2504, -9.895 - 1.5 * 0.9681])).held).toBe(false);
   });
 });

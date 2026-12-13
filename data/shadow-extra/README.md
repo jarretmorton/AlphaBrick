@@ -13,5 +13,6 @@ and is meant to be offered upstream.
 |---|---|---|
 | parts/3023.dat | underside holes of Plate 1 x 2 | OMR 1621-1, 7140-1, 889-1, 10174-1 |
 | parts/4871.dat | stud in the centre tube of Slope 45 4 x 2 Double Inverted | OMR 1621-1 |
+| parts/3820.dat | second hand clip at the pre-2018 grip position, where OMR models hold tools (0.669 LDU from the current one) | OMR 374-1, 928-1 |
 
 Licence: CC BY-SA 4.0 (see LICENSE), the same as the Shadow library.

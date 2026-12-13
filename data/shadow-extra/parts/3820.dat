@@ -1,0 +1,10 @@
+0 AlphaBrick shadow supplement for "Minifig Hand"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Legacy grip position. The Shadow clip matches the current hand (grip
+0 // cylinder centre 0 -0.823 -9.895, axis 0 -0.9681 -0.2504; the hand was
+0 // reshaped in 2018: "reduced height by 1 LDU"). LDraw OMR models place held
+0 // tools on a parallel axis 0.669 LDU away, offset 0 -0.168 0.648 in hand
+0 // coordinates: shovel, handaxe, pickaxe (374-1), torch, radio (928-1), all
+0 // alike. This second clip accepts that position; the current one stays.
+0 !LDCAD SNAP_CLP [radius=4] [length=11] [center=true] [pos=0 -0.99075 -9.2471] [ori=1 0 0 0 0.9681 -0.2504 0 0.2504 0.9681]
