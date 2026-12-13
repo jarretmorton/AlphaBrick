@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T14:59:02.088Z",
+  "generated": "2026-12-13T15:00:28.906Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 10,
       "parts": 340,
-      "ms": 610,
+      "ms": 942,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -30,7 +30,7 @@
         "candidatePairs": 701,
         "testedPairs": 376,
         "collisions": 6,
-        "ms": 182,
+        "ms": 272,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -40,7 +40,7 @@
         "contactEdges": 179,
         "components": 9,
         "floating": 9,
-        "ms": 118,
+        "ms": 179,
         "submodelFloating": 13,
         "repeatsDropped": 7
       },
@@ -87,7 +87,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 89,
+      "ms": 140,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -104,7 +104,7 @@
         "candidatePairs": 72,
         "testedPairs": 28,
         "collisions": 0,
-        "ms": 21,
+        "ms": 26,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -114,7 +114,7 @@
         "contactEdges": 8,
         "components": 1,
         "floating": 0,
-        "ms": 12,
+        "ms": 20,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -132,7 +132,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 156,
+      "ms": 248,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -149,7 +149,7 @@
         "candidatePairs": 255,
         "testedPairs": 181,
         "collisions": 0,
-        "ms": 44,
+        "ms": 64,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -159,7 +159,7 @@
         "contactEdges": 24,
         "components": 2,
         "floating": 0,
-        "ms": 20,
+        "ms": 29,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -176,7 +176,7 @@
       "pass": false,
       "blocking": 58,
       "parts": 1216,
-      "ms": 1279,
+      "ms": 1999,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -197,7 +197,7 @@
         "candidatePairs": 5018,
         "testedPairs": 4442,
         "collisions": 36,
-        "ms": 629,
+        "ms": 1000,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -207,7 +207,7 @@
         "contactEdges": 290,
         "components": 25,
         "floating": 49,
-        "ms": 175,
+        "ms": 260,
         "submodelFloating": 99,
         "repeatsDropped": 36
       },
@@ -302,7 +302,7 @@
       "pass": false,
       "blocking": 13,
       "parts": 165,
-      "ms": 154,
+      "ms": 229,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -320,7 +320,7 @@
         "candidatePairs": 292,
         "testedPairs": 292,
         "collisions": 13,
-        "ms": 88,
+        "ms": 123,
         "inset": 0.5,
         "exempt": ""
       },
@@ -330,7 +330,7 @@
         "contactEdges": 0,
         "components": 3,
         "floating": 0,
-        "ms": 4,
+        "ms": 6,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -364,7 +364,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 175,
+      "ms": 266,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -380,7 +380,7 @@
         "candidatePairs": 201,
         "testedPairs": 193,
         "collisions": 0,
-        "ms": 74,
+        "ms": 111,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -390,7 +390,7 @@
         "contactEdges": 5,
         "components": 1,
         "floating": 0,
-        "ms": 18,
+        "ms": 27,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -407,7 +407,7 @@
       "pass": false,
       "blocking": 237,
       "parts": 228,
-      "ms": 220,
+      "ms": 334,
       "levels": {
         "L1": "fail",
         "L2": "pass",
@@ -426,7 +426,7 @@
         "candidatePairs": 403,
         "testedPairs": 383,
         "collisions": 0,
-        "ms": 43,
+        "ms": 65,
         "inset": 0.5,
         "exempt": "3959.dat 3483.dat"
       },
@@ -436,7 +436,7 @@
         "contactEdges": 38,
         "components": 107,
         "floating": 122,
-        "ms": 57,
+        "ms": 84,
         "submodelFloating": 246,
         "repeatsDropped": 226
       },
@@ -521,7 +521,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 207,
+      "ms": 323,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -537,7 +537,7 @@
         "candidatePairs": 292,
         "testedPairs": 284,
         "collisions": 0,
-        "ms": 106,
+        "ms": 163,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -547,7 +547,7 @@
         "contactEdges": 4,
         "components": 1,
         "floating": 0,
-        "ms": 14,
+        "ms": 20,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -564,7 +564,7 @@
       "pass": false,
       "blocking": 635,
       "parts": 2196,
-      "ms": 6607,
+      "ms": 9910,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -585,7 +585,7 @@
         "candidatePairs": 4440,
         "testedPairs": 4440,
         "collisions": 85,
-        "ms": 1192,
+        "ms": 1836,
         "inset": 0.5,
         "exempt": ""
       },
@@ -595,7 +595,7 @@
         "contactEdges": 1280,
         "components": 12,
         "floating": 57,
-        "ms": 455,
+        "ms": 676,
         "submodelFloating": 120,
         "repeatsDropped": 19
       },
@@ -692,7 +692,7 @@
       "pass": false,
       "blocking": 12,
       "parts": 363,
-      "ms": 373,
+      "ms": 586,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -711,7 +711,7 @@
         "candidatePairs": 587,
         "testedPairs": 469,
         "collisions": 0,
-        "ms": 167,
+        "ms": 244,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -721,7 +721,7 @@
         "contactEdges": 54,
         "components": 19,
         "floating": 12,
-        "ms": 72,
+        "ms": 124,
         "submodelFloating": 12,
         "repeatsDropped": 12
       },
@@ -765,7 +765,7 @@
       "pass": false,
       "blocking": 7,
       "parts": 368,
-      "ms": 442,
+      "ms": 606,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -786,7 +786,7 @@
         "candidatePairs": 1573,
         "testedPairs": 1324,
         "collisions": 2,
-        "ms": 254,
+        "ms": 365,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -796,7 +796,7 @@
         "contactEdges": 8,
         "components": 9,
         "floating": 5,
-        "ms": 44,
+        "ms": 42,
         "submodelFloating": 6,
         "repeatsDropped": 6
       },
