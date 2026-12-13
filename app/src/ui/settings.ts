@@ -8,7 +8,7 @@ import { h } from './dom.ts';
 export const TOKEN_SCOPE_NOTE = "GitHub doesn't report a fine-grained token's scopes; make sure it has Contents read and write on the builds repo only, and nothing else.";
 /** What the token needs and why (plan D16, amended). */
 export const TOKEN_SCOPE_HINT =
-  'A fine-grained token with Contents read and write on the builds repo only. The app saves part picks, loose-part approvals and new model versions as commits under your name. An older read-only token still shows models; saving then says it is read-only.';
+  'A fine-grained token with Contents read and write on the builds repo only. The app saves part edits, loose-part approvals and new model versions as commits under your name. An older read-only token still shows models; saving then says it is read-only.';
 
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 

@@ -114,3 +114,39 @@ export function looseMessage(slug: string, parts: string[], where: string | unde
   const n = parts.length;
   return `${slug}: loose_ok for ${n} part${n === 1 ? '' : 's'}${where ? ` in ${where}` : ''}${list ? ` (${list})` : ''}${reason ? `: ${reason}` : ''}\n\nApproved in the AlphaBrick app as loose by design (DECISIONS J3); added to build.yaml loose_ok:.`;
 }
+
+/** An approval waiting to be saved, with what its commit message names. */
+export interface LooseApproval {
+  entry: LooseOk;
+  /** Part names of the group, for the message. */
+  parts: string[];
+  /** The file the group is in, for the message. */
+  where?: string;
+}
+
+/** "slug: loose_ok for 2 parts in cab.ldr (3024): reason" without the "slug: ". */
+export function looseSummary(a: LooseApproval): string {
+  return looseMessage('', a.parts, a.where, a.entry.reason).split('\n')[0].replace(/^: /, '');
+}
+
+/**
+ * A group's "<file>:<line>" items after lines were removed from model.mpd in
+ * the same save. check.json counts lines through the whole model.mpd (as the
+ * parser does), so each removed line above an item moves it up one. Items
+ * whose own line was removed are dropped.
+ */
+export function renumberGroup(group: string[], removed: number[]): string[] {
+  if (!removed.length) return group;
+  const out: string[] = [];
+  for (const item of group) {
+    const m = /^(.*):(\d+)$/.exec(item);
+    if (!m) {
+      out.push(item);
+      continue;
+    }
+    const n = Number(m[2]);
+    if (removed.includes(n)) continue;
+    out.push(`${m[1]}:${n - removed.filter((r) => r < n).length}`);
+  }
+  return out;
+}

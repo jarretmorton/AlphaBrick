@@ -1,11 +1,12 @@
 /**
- * Part swaps: change the part on one or more type 1 lines, keeping colour,
- * position and rotation. The app shows models from packed.mpd, but saves to
- * model.mpd, so a swap remembers each line by file and ordinal (packing keeps
- * a model file's lines in order) and is checked against model.mpd's own line
- * before anything is written.
+ * Line edits made in the app: swap a part (keeping colour, position and
+ * rotation), turn or move it (a new matrix), or delete it. The app shows
+ * models from packed.mpd, but saves to model.mpd, so an edit remembers each
+ * line by file and ordinal (packing keeps a model file's lines in order) and
+ * is checked against model.mpd's own line before anything is written.
  */
 import { normalizeName, parseLDraw, type LDrawDocument, type Mat, type RefLine } from '@alphabrick/core';
+import { matrixText } from './edit.ts';
 import { partId } from './part-index.ts';
 
 /** One type 1 line to change, as it was in the model when the swap was made. */
@@ -57,44 +58,109 @@ export function targetsFor(doc: LDrawDocument, refs: { file: string; ref: RefLin
 const sameMatrix = (a: Mat, b: Mat) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
 const sameRef = (r: RefLine, t: SwapTarget) => normalizeName(r.file) === normalizeName(t.from) && r.color === t.color && sameMatrix(r.matrix, t.matrix);
 
+/** One line as it should end up: a part and matrix, or gone. Colour is kept. */
+export interface LineEdit {
+  target: SwapTarget;
+  part: string;
+  matrix: Mat;
+  deleted: boolean;
+}
+
+/** A type 1 line rewritten with a new matrix and part; colour, leading space and line ending kept. */
+export function setLine(line: string, part: string, matrix: Mat): string {
+  const m = /^(\s*)1\s+(\S+)(?:\s+\S+){12}\s+.*?(\s*)$/.exec(line);
+  if (!m) throw new SwapError(`not a type 1 line: ${line.slice(0, 60)}`);
+  return `${m[1]}1 ${m[2]} ${matrixText(matrix)} ${part}${m[3]}`;
+}
+
 /**
- * Model.mpd text with the swaps applied. Each target is found by file and
+ * Model.mpd text with the edits applied. Each target is found by file and
  * ordinal and must still hold the same part, colour and placement; if the
  * line moved (model.mpd edited since packed.mpd was made) the one line that
  * matches exactly is used, and if none or several do, nothing is changed.
+ * A line whose matrix is unchanged keeps its exact text except the part.
  */
-export function applySwaps(modelText: string, swaps: Swap[], name = 'model.mpd'): { text: string; lines: number[] } {
+export function applyEdits(modelText: string, edits: LineEdit[], name = 'model.mpd'): { text: string; lines: number[]; removed: number[] } {
   const doc = parseLDraw(modelText, name);
   const lines = modelText.split('\n');
   const changed: number[] = [];
-  for (const s of swaps) {
-    for (const t of s.targets) {
-      const f = doc.files.get(t.main ? doc.main : t.file);
-      if (!f) throw new SwapError(`model.mpd has no ${t.file}: it changed since this view was loaded. Reload and try again.`);
-      let ref: RefLine | undefined = f.refs[t.ordinal];
-      if (!ref || !sameRef(ref, t)) {
-        const hits = f.refs.filter((r) => sameRef(r, t));
-        if (hits.length !== 1)
-          throw new SwapError(`${t.from.replace(/\.dat$/, '')} in ${t.file} is not where it was in model.mpd (it changed since this view was loaded). Reload and try again.`);
-        ref = hits[0];
-      }
-      const i = ref.line - 1;
-      if (changed.includes(ref.line)) continue;
-      lines[i] = setLinePart(lines[i], s.to);
+  const removed = new Set<number>();
+  for (const e of edits) {
+    const t = e.target;
+    const f = doc.files.get(t.main ? doc.main : t.file);
+    if (!f) throw new SwapError(`model.mpd has no ${t.file}: it changed since this view was loaded. Reload and try again.`);
+    let ref: RefLine | undefined = f.refs[t.ordinal];
+    if (!ref || !sameRef(ref, t)) {
+      const hits = f.refs.filter((r) => sameRef(r, t));
+      if (hits.length !== 1)
+        throw new SwapError(`${t.from.replace(/\.dat$/, '')} in ${t.file} is not where it was in model.mpd (it changed since this view was loaded). Reload and try again.`);
+      ref = hits[0];
+    }
+    if (changed.includes(ref.line) || removed.has(ref.line)) continue;
+    const i = ref.line - 1;
+    if (e.deleted) removed.add(ref.line);
+    else {
+      lines[i] = sameMatrix(e.matrix, t.matrix) ? setLinePart(lines[i], e.part) : setLine(lines[i], e.part, e.matrix);
       changed.push(ref.line);
     }
   }
-  return { text: lines.join('\n'), lines: changed.sort((a, b) => a - b) };
+  const text = lines.filter((_, i) => !removed.has(i + 1)).join('\n');
+  return { text, lines: changed.sort((a, b) => a - b), removed: [...removed].sort((a, b) => a - b) };
 }
 
-/** "rover: swap 2x 3023 -> 3623 (white)". Colour names come from the caller. */
+const swapEdits = (swaps: Swap[]): LineEdit[] => swaps.flatMap((s) => s.targets.map((t) => ({ target: t, part: s.to, matrix: t.matrix, deleted: false })));
+
+/** Model.mpd text with part swaps applied (part changes only). */
+export function applySwaps(modelText: string, swaps: Swap[], name = 'model.mpd'): { text: string; lines: number[] } {
+  const r = applyEdits(modelText, swapEdits(swaps), name);
+  return { text: r.text, lines: r.lines };
+}
+
+export type EditKind = 'delete' | 'swap' | 'move' | 'turn' | 'move+turn' | 'swap+move' | 'none';
+
+/** What an edit does, for the commit message and the save bar. */
+export function editKind(e: LineEdit): EditKind {
+  if (e.deleted) return 'delete';
+  const swapped = normalizeName(e.part) !== normalizeName(e.target.from);
+  const moved = !sameMatrix(e.matrix, e.target.matrix);
+  if (swapped && moved) return 'swap+move';
+  if (swapped) return 'swap';
+  if (!moved) return 'none';
+  const shifted = [0, 1, 2].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
+  const rotated = [3, 4, 5, 6, 7, 8, 9, 10, 11].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
+  return rotated ? (shifted ? 'move+turn' : 'turn') : 'move';
+}
+
+/**
+ * "alphy: swap 2x 3023 -> 3004 (white); delete 4593 (black); move 15573 (light bluish grey)":
+ * edits grouped by kind, part and new part. Colour names come from the caller.
+ */
+export function editMessage(slug: string, edits: LineEdit[], colourName: (code: number) => string, prefix = ''): string {
+  return `${slug}: ${prefix}${editSummary(edits, colourName)}`;
+}
+
+export function editSummary(edits: LineEdit[], colourName: (code: number) => string): string {
+  const groups = new Map<string, LineEdit[]>();
+  for (const e of edits) {
+    const k = editKind(e);
+    if (k === 'none') continue;
+    const key = `${k}|${e.target.from}|${k.startsWith('swap') ? e.part : ''}`;
+    groups.set(key, [...(groups.get(key) ?? []), e]);
+  }
+  const id = (p: string) => p.replace(/\.dat$/, '');
+  return [...groups.entries()]
+    .map(([key, list]) => {
+      const [k, from, to] = key.split('|');
+      const n = list.length > 1 ? `${list.length}x ` : '';
+      const cols = [...new Set(list.map((e) => colourName(e.target.color).toLowerCase()))].join(', ');
+      return `${k === 'swap+move' ? 'swap and move' : k === 'move+turn' ? 'move and turn' : k} ${n}${id(from)}${to ? ` -> ${id(to)}` : ''} (${cols})`;
+    })
+    .join('; ');
+}
+
+/** "rover: swap 2x 3023 -> 3623 (white)". */
 export function swapMessage(slug: string, swaps: Swap[], colourName: (code: number) => string, prefix = ''): string {
-  const parts = swaps.map((s) => {
-    const from = [...new Set(s.targets.map((t) => t.from))].map((p) => p.replace(/\.dat$/, '')).join('/');
-    const cols = [...new Set(s.targets.map((t) => colourName(t.color).toLowerCase()))].join(', ');
-    return `swap ${s.targets.length > 1 ? `${s.targets.length}x ` : ''}${from} -> ${s.to.replace(/\.dat$/, '')} (${cols})`;
-  });
-  return `${slug}: ${prefix}${parts.join('; ')}`;
+  return editMessage(slug, swapEdits(swaps), colourName, prefix);
 }
 
 // ---- where to save -----------------------------------------------------------

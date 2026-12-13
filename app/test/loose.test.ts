@@ -6,8 +6,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readCheck } from '../src/lib/check.ts';
 import { fromBase64, GitHubClient, GitHubError, toBase64 } from '../src/lib/github.ts';
-import { addLooseOk, looseMessage, readLooseOk } from '../src/lib/loose.ts';
-import { saveLooseOk } from '../src/lib/save.ts';
+import { addLooseOk, looseMessage, readLooseOk, renumberGroup } from '../src/lib/loose.ts';
+import { saveEdits, saveLooseOk } from '../src/lib/save.ts';
+import { targetsFor } from '../src/lib/swap.ts';
+import { parseLDraw } from '@alphabrick/core';
 import { saveSettings } from '../src/lib/settings.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
@@ -145,6 +147,7 @@ function server(opts: { yaml: string; conflicts?: number; readOnly?: boolean }) 
     if (p === '/contents/models/cart/build.yaml')
       return accept.includes('raw') ? new Response(opts.yaml) : json({ type: 'file', sha: 'y1', encoding: 'base64', content: b64(opts.yaml) });
     if (p === '/contents/models/cart/packed.mpd') return new Response(CART);
+    if (p === '/contents/models/cart/model.mpd') return accept.includes('raw') ? new Response(CART) : json({ type: 'file', sha: 'm1', encoding: 'base64', content: b64(CART) });
     if (p === '/contents/models/cart/check.json') return json(LOOSE_REPORT);
     if (p.startsWith('/git/commits/')) return json({ tree: { sha: 'tree0' } });
     if (method === 'POST' && opts.readOnly) return json({ message: 'Resource not accessible by personal access token' }, 403);
@@ -237,29 +240,46 @@ describe('Check tab: Approve / Leave', () => {
     again.page.dispose();
   });
 
-  it('Approve asks, then commits a loose_ok: entry (group, reason, approved date) to build.yaml', async () => {
+  const bar = (page: ModelPage) => page.el.querySelector('.save-bar') as HTMLElement;
+  const barButton = (page: ModelPage, name: string) => [...bar(page).querySelectorAll('button')].find((b) => b.textContent === name) as HTMLButtonElement;
+
+  it('Approve is an unsaved change with Undo; Save asks, then commits a loose_ok: entry (group, reason, approved date)', async () => {
     const { page, rows } = await open();
     const ask = vi.fn(() => true);
     vi.stubGlobal('confirm', ask);
     (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
+    expect(rows[0].querySelector('.rec-state')!.textContent).toBe('Approved, not saved yet. ');
+    expect(buttons(rows[0])).toEqual(['Undo']);
+    expect(bar(page).hidden).toBe(false);
+    expect(bar(page).textContent).toMatch(/^1 unsaved change: approve loose 2 parts in cab\.ldr/);
+    expect(s.calls.some((c) => c.method !== 'GET')).toBe(false);
+    // the save bar's Undo takes it back like any other edit
+    barButton(page, 'Undo').click();
+    expect(buttons(rows[0])).toEqual(['Approve', 'Leave']);
+    expect(bar(page).hidden).toBe(true);
+    (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
+    barButton(page, 'Save').click();
     await until(() => !!rows[0].querySelector('.rec-saved'));
-    expect(ask.mock.calls[0]).toEqual([expect.stringMatching(/^Approve these 2 parts as loose by design\? .*models\/cart\/build\.yaml loose_ok:/)]);
+    expect(ask.mock.calls[0]).toEqual([expect.stringMatching(/^Save 1 floating group approved as loose .*to models\/cart\/build\.yaml as a commit under your name\?$/)]);
     const today = new Date().toISOString().slice(0, 10);
     expect(readLooseOk(committedYaml(s.calls)).at(-1)).toEqual({ group: ['cab.ldr:28', 'cab.ldr:29'], reason: 'cargo: two loose tiles in the bed, like crates', approved: today });
     expect(committedYaml(s.calls)).toContain('  - group: ["cab.ldr:28", "cab.ldr:29"]\n    reason: "cargo: two loose tiles in the bed, like crates"\n    approved: ' + today + '\nnotes: |');
+    expect(s.calls.find((c) => c.path === '/git/trees')!.body.tree.map((t: any) => t.path)).toEqual(['models/cart/build.yaml']);
     expect(s.calls.find((c) => c.path === '/git/commits')!.body.message.split('\n')[0]).toBe('cart: loose_ok for 2 parts in cab.ldr (3024): cargo: two loose tiles in the bed, like crates');
     expect(rows[0].querySelector('.rec-state')!.textContent).toBe(`Approved as loose (${today}).`);
     expect(rows[0].querySelector('.rec-saved')!.textContent).toMatch(/^Commit c0ffee1 added it to build\.yaml/);
+    expect(bar(page).textContent).toMatch(/^Saved\. Commit c0ffee1 added 1 group to build\.yaml loose_ok:/);
     page.dispose();
   });
 
-  it('a cancelled Approve changes nothing; a failed one says why', async () => {
+  it('a cancelled Save changes nothing; a failed one says why and keeps the approval', async () => {
     const { page, rows } = await open();
     vi.stubGlobal('confirm', () => false);
     (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
+    barButton(page, 'Save').click();
     await new Promise((r) => setTimeout(r, 50));
     expect(s.calls.some((c) => c.method !== 'GET')).toBe(false);
-    expect(buttons(rows[0])).toEqual(['Approve', 'Leave']);
+    expect(buttons(rows[0])).toEqual(['Undo']);
     page.dispose();
 
     s = server({ yaml: YAML, readOnly: true });
@@ -267,9 +287,49 @@ describe('Check tab: Approve / Leave', () => {
     vi.stubGlobal('confirm', () => true);
     const ro = await open();
     (ro.rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
-    await until(() => !!ro.rows[0].querySelector('.loose-review .error'));
-    expect(ro.rows[0].querySelector('.loose-review .error')!.textContent).toMatch(/^Not saved\. This token is read-only/);
-    expect(buttons(ro.rows[0])).toEqual(['Approve', 'Leave']);
+    barButton(ro.page, 'Save').click();
+    await until(() => !!bar(ro.page).querySelector('.error'));
+    expect(bar(ro.page).querySelector('.error')!.textContent).toMatch(/^Not saved\. This token is read-only/);
+    expect(buttons(ro.rows[0])).toEqual(['Undo']);
     ro.page.dispose();
+  });
+});
+
+describe('one save for line edits and loose approvals', () => {
+  const doc = parseLDraw(CART, 'model.mpd');
+  const main = doc.files.get(doc.main)!;
+  const client = (srv: ReturnType<typeof server>) => new GitHubClient({ repo: 'me/builds', token: 'tok', branch: 'main' }, { fetch: srv.fetch });
+  const del = { target: targetsFor(doc, [{ file: doc.main, ref: main.refs[0] }])[0], part: '3001.dat', matrix: main.refs[0].matrix, deleted: true };
+  const approval = { entry: { group: ['cab.ldr:28', 'cab.ldr:29'], reason: 'cargo', approved: '2026-12-13' }, parts: ['3024.dat', '3024.dat'], where: 'cab.ldr' };
+
+  it('renumbers groups past removed lines and drops removed members', () => {
+    expect(renumberGroup(['cab.ldr:28', 'cab.ldr:29'], [10])).toEqual(['cab.ldr:27', 'cab.ldr:28']);
+    expect(renumberGroup(['cab.ldr:28', 'cab.ldr:29'], [28, 40])).toEqual(['cab.ldr:28']);
+    expect(renumberGroup(['x'], [1])).toEqual(['x']);
+  });
+
+  it('commits model.mpd and build.yaml together, with both in the message', async () => {
+    const srv = server({ yaml: YAML });
+    const r = await saveEdits(client(srv), 'cart', [del], () => 'Light_Bluish_Grey', { loose: [approval] });
+    expect(r).toMatchObject({ mode: 'in-place', removed: [10], loose: 1, changed: true });
+    expect(srv.calls.filter((c) => c.path === '/git/commits' && c.method === 'POST')).toHaveLength(1);
+    expect(srv.calls.find((c) => c.path === '/git/trees')!.body.tree.map((t: any) => t.path)).toEqual(['models/cart/model.mpd', 'models/cart/build.yaml']);
+    const blobs = srv.calls.filter((c) => c.path === '/git/blobs').map((c) => new TextDecoder().decode(fromBase64(c.body.content)));
+    expect(blobs[0].split('\n')).toHaveLength(CART.split('\n').length - 1);
+    expect(readLooseOk(blobs[1]).at(-1)!.group).toEqual(['cab.ldr:27', 'cab.ldr:28']);
+    expect(r.message.split('\n')[0]).toBe('cart: delete 3001 (light_bluish_grey); loose_ok for 2 parts in cab.ldr (3024): cargo');
+    expect(r.message).toContain('Saved from the AlphaBrick app (model.mpd line 10 removed). Loose groups approved');
+  });
+
+  it('a locked model: approvals alone are refused; with line edits they go to the new version', async () => {
+    const locked = server({ yaml: 'title: Cart\nlocked: true\n' });
+    await expect(saveEdits(client(locked), 'cart', [], () => 'x', { loose: [approval] })).rejects.toThrow(/locked/);
+    expect(locked.calls.some((c) => c.method !== 'GET')).toBe(false);
+    const r = await saveEdits(client(locked), 'cart', [del], () => 'x', { loose: [approval], today: '2026-12-13' });
+    expect(r).toMatchObject({ slug: 'cart-v2', mode: 'new-version', loose: 1 });
+    expect(locked.calls.find((c) => c.path === '/git/trees')!.body.tree.map((t: any) => t.path)).toEqual(['models/cart-v2/model.mpd', 'models/cart-v2/build.yaml']);
+    const yaml = new TextDecoder().decode(fromBase64(locked.calls.filter((c) => c.path === '/git/blobs')[1].body.content));
+    expect(readLooseOk(yaml)[0].group).toEqual(['cab.ldr:27', 'cab.ldr:28']);
+    expect(r.message).toContain('added to cart-v2/build.yaml loose_ok:');
   });
 });

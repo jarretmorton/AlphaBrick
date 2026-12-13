@@ -10,7 +10,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Open a model** from `models/<slug>/packed.mpd` in the builds repo through
   the GitHub contents API, with a per-device fine-grained token kept in
   browser storage: Contents read and write on the builds repo only (plan D16,
-  amended), so the app can save part picks, loose-part approvals and new
+  amended), so the app can save part edits, loose-part approvals and new
   versions as commits; an older read-only token still views, and saving
   says it is read-only). Falls back to `model.mpd` (library parts then show as
   boxes) until the Action has written `packed.mpd`. Repeat opens send the
@@ -41,15 +41,38 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   colour, position and rotation, for this part or all parts of that part and
   colour in the model; its geometry comes from a GitHub copy of the LDraw
   library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
-  Swaps stay unsaved (a bar over the view, with Undo all) until **Save**, which
-  makes one commit under the token owner's name: `model.mpd` changed in place,
-  or, for a locked or imported model (a URL or a Studio/LDraw file in
-  `sources:`), a new draft folder `<slug>-v2` (next free number) with
+  Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
+  below).
+- **Delete, Turn and Connect**: the card also has **Turn…** (quarter turns
+  about the part's centre: spin about the up axis, tip about the side axis,
+  roll about the front axis), **Connect…** and **Delete**. Connect: tap the
+  part to connect to, at the spot where it should go. The app lines up a
+  connection point of the moving part with one near the tap, using the LDCad
+  Shadow library's connection data (fetched from its GitHub copy, plus the
+  repo's `data/shadow-extra/` and `connections/` files) and the checker's own
+  connection test (`snapsConnect`). Fits are ranked by connections made, then
+  by nearness to the tap, and each is tested for collisions against every
+  other part with the checker's L2 test; a fit that collides says so. **Other
+  fit** and **Turn 90°** step through the rest. Only the tapped part moves:
+  parts attached to it stay put. The connect code, connection data and
+  collision test are a separate chunk, loaded the first time Connect is used.
+  Every edit is one Undo step.
+- **Save** makes one commit under the token owner's name for all unsaved
+  changes: swaps, turns, connects and deletes, and loose approvals from the
+  Check tab. There is one undo stack for all of them. `model.mpd` is changed
+  in place (a deleted part's line removed; reload before editing again) and
+  approvals are added to `build.yaml` `loose_ok:`, renumbered past any lines
+  the same save removes. For a locked or imported model (a URL or a
+  Studio/LDraw file in `sources:`) with line edits, the save makes a new draft
+  folder `<slug>-v2` (next free number) with
   `sources:` pointing at the original (DECISIONS J2). Each line is re-found in
   `model.mpd` at the branch head and must still hold the same part, colour
   and placement, or nothing is saved. Saving needs a token with Contents read
   and write; a read-only token gets a message saying so. Commit messages read
-  like `alphy: swap 2x 3023 -> 3004 (white)`.
+  like `alphy: swap 2x 3023 -> 3004 (white)` or
+  `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`,
+  and approvals go to that folder's `build.yaml`. Approvals alone on a locked
+  model are refused.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), colour by (colour / top-level submodel / step,
@@ -86,9 +109,11 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Loose review** (DECISIONS J3), on the Check tab: a floating group that
   `check.json` gives a recommendation shows it (“Likely loose by design” or
   “Likely a mistake”) with the checker's reason and **Approve** / **Leave**.
-  Approve asks first, then adds the group to `build.yaml` as one commit under
-  the token owner's name (read fresh at the branch head, retried if the branch
-  moves; a locked model is not changed), in the builds repo's format
+  Approve is an unsaved change like any edit (the save bar lists it; Undo
+  there or beside it takes it back); **Save** adds the group to `build.yaml`
+  in the same commit as any other changes (read fresh at the branch head,
+  retried if the branch moves; a locked model is not changed), in the builds
+  repo's format
   (`templates/build.yaml` there):
 
   ```yaml
@@ -152,7 +177,8 @@ Plan Section 11 target: ≤ 3 s.
 
 ```
 src/lib/       GitHub client, settings, colours, model loading, parts export, diff, check.json reader,
-               part index and suggestions, part swaps and saving, library geometry
+               part index and suggestions, part edits (swap, turn, connect, delete) and
+               saving, library geometry, connection data, collision test
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
 src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)
 src/source.ts  repo source (GitHub) and demo source (bundled fixtures)
