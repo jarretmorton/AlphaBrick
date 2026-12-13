@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
+import { checkModel, groupId, legacyGroupId, recommendLoose, suggestReplacements, type PartRef } from '../src/index.ts';
+
+describe('replacement suggestions (J2)', () => {
+  const lib: Record<string, string> = {
+    '2431.dat': 'Tile 1 x 4',
+    '2431p01.dat': 'Tile 1 x 4 with Black Stripe Pattern',
+    '2431pt0.dat': 'Tile 1 x 4 with Train Pattern',
+    '24310.dat': 'Technic Something Else',
+    '973.dat': 'Minifig Torso',
+    '973c01.dat': 'Minifig Torso with Arms',
+  };
+  const known = (p: string) => lib[p.toLowerCase()] ?? null;
+  const catalog = Object.entries(lib).map(([part, name]) => ({ part, name }));
+
+  it('puts the stand-in first, then printed versions; never another number', () => {
+    const r = suggestReplacements('bl_2431pb848.dat', '2431.dat', known, catalog);
+    expect(r.map((x) => x.part)).toEqual(['2431.dat', '2431p01.dat', '2431pt0.dat']);
+    expect(r[0].reason).toContain('without the print');
+    expect(r[1]).toEqual({ part: '2431p01.dat', name: 'Tile 1 x 4 with Black Stripe Pattern', reason: 'a printed version in LDraw' });
+  });
+  it('suggests for a part with no stand-in from its family', () => {
+    const r = suggestReplacements('973pb9999.dat', null, known, catalog);
+    expect(r[0].part).toBe('973.dat');
+    expect(r.length).toBeGreaterThanOrEqual(2);
+    expect(r.length).toBeLessThanOrEqual(3);
+  });
+  it('returns nothing it cannot find', () => {
+    expect(suggestReplacements('zz9999.dat', null, known, catalog)).toEqual([]);
+  });
+});
+
+describe('floating groups (J3)', () => {
+  const refs = (line: number): PartRef[] => [
+    { id: 1, part: '3005.dat', color: 4, file: 'hut.ldr', line },
+    { id: 2, part: '3023.dat', color: 1, file: 'hut.ldr', line: line + 1 },
+  ];
+  it('group id survives moved lines, changes with the parts', () => {
+    expect(groupId(refs(10))).toBe(groupId(refs(40)));
+    expect(groupId(refs(10))).toMatch(/^hut\.ldr: 2 parts #[0-9a-f]{8}$/);
+    expect(groupId(refs(10))).not.toBe(groupId([...refs(10), { id: 3, part: '3024.dat', color: 1, file: 'hut.ldr', line: 50 }]));
+    expect(legacyGroupId(refs(10))).toBe('hut.ldr:10 +1');
+  });
+  it('recommends loose for coins and figures, a mistake for bricks', () => {
+    expect(recommendLoose(['Minifig Coin with 10 Mark', 'Minifig Coin with 10 Mark'], 12).verdict).toBe('loose');
+    expect(recommendLoose(['Minifig Torso with Arms', 'Minifig Hips and Legs', 'Minifig Head'], 3).verdict).toBe('loose');
+    expect(recommendLoose(['Minifig Head', 'Minifig Helmet Viking'], 0).verdict).toBe('mistake');
+    expect(recommendLoose(['Minifig Tool Spanner'], 0).verdict).toBe('loose');
+    const brick = recommendLoose(['Brick 1 x 2'], 0);
+    expect(brick.verdict).toBe('mistake');
+    expect(brick.reason).toContain('touches the model');
+    expect(recommendLoose(['Brick 1 x 2'], 30).verdict).toBe('mistake');
+  });
+});
+
+describe('check.json advice', () => {
+  const I = '1 0 0 0 1 0 0 0 1';
+  const box = '0 FILE parts/testbrick.dat\n0 Brick Test\n0 Name: testbrick.dat\n0 !LDRAW_ORG Part\n0 BFC CERTIFY CCW\n1 16 0 12 0 20 0 0 0 12 0 0 0 10 box.dat\n0 NOFILE\n'
+    + '0 FILE p/box.dat\n0 Box\n0 Name: box.dat\n0 !LDRAW_ORG Primitive\n0 BFC CERTIFY CCW\n'
+    + '4 16 1 1 1 -1 1 1 -1 1 -1 1 1 -1\n4 16 1 -1 -1 -1 -1 -1 -1 -1 1 1 -1 1\n4 16 1 1 1 1 -1 1 -1 -1 1 -1 1 1\n'
+    + '4 16 1 1 -1 -1 1 -1 -1 -1 -1 1 -1 -1\n4 16 1 1 1 1 1 -1 1 -1 -1 1 -1 1\n4 16 -1 1 1 -1 -1 1 -1 -1 -1 -1 1 -1\n0 NOFILE\n';
+  const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 200 0 0 ${I} testbrick.dat\n0 NOFILE\n${box}`;
+  const run = (looseOk?: { group: string; reason?: string }[]) => {
+    const doc = parseLDraw(text);
+    return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colours: new Set([1, 4, 16]), looseOk });
+  };
+  it('a floating group carries a group id and a recommendation', async () => {
+    const r = await run();
+    const f = r.levels.L3.issues.find((i) => i.code === 'floating')!;
+    expect(f.severity).toBe('block');
+    expect(f.group).toMatch(/^main\.ldr: 1 part #/);
+    expect(f.recommendation?.verdict).toBe('mistake');
+    expect(f.recommendation?.reason).toContain('LDU from the nearest part');
+  });
+  it('a group in loose_ok reports as info, by id or by the app fallback id', async () => {
+    const f = (await run()).levels.L3.issues.find((i) => i.code === 'floating')!;
+    for (const g of [f.group!, 'main.ldr:6']) {
+      const r = await run([{ group: g, reason: 'a crate on the dock' }]);
+      const i = r.levels.L3.issues.find((x) => x.group === f.group)!;
+      expect(i.severity).toBe('info');
+      expect(i.code).toBe('loose-ok');
+      expect(i.message).toContain('a crate on the dock');
+      expect(r.summary.pass).toBe(true);
+    }
+  });
+});

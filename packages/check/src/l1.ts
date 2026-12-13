@@ -46,6 +46,7 @@ export function checkL1(
       level: 'L1',
       severity: 'block',
       code: 'unresolved',
+      subject: name,
       message: `unresolved file ${name}${from.length ? ` (referenced by ${from.slice(0, 3).join(', ')}${from.length > 3 ? ', …' : ''})` : ''}`,
     });
   }

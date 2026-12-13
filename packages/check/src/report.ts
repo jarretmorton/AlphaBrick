@@ -19,6 +19,22 @@ export interface Issue {
   /** Model file the issue was found in (main model or a submodel). */
   model?: string;
   step?: number;
+  /** L1 unresolved and studio-part: the part name the issue is about. */
+  subject?: string;
+  /**
+   * L1 unresolved and studio-part (DECISIONS J2): 2–3 LDraw parts to use
+   * instead, best first. For a Studio-only part the first is the part the
+   * check used in its place.
+   */
+  replacements?: { part: string; name: string; reason: string }[];
+  /**
+   * L3 floating, submodel-floating and loose-ok (DECISIONS J3): stable id of
+   * the group, "<file>: <n> parts #<hash>". It survives moved lines and edits
+   * to other parts; build.yaml `loose_ok:` names groups by it.
+   */
+  group?: string;
+  /** L3 floating groups (J3): loose by design, or likely a mistake, with a one-line reason. */
+  recommendation?: { verdict: 'loose' | 'mistake'; reason: string };
 }
 
 export interface LevelResult {

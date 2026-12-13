@@ -11,7 +11,8 @@ import {
   type ShadowLibrary,
 } from '@alphabrick/core';
 import { checkL1, ref } from './l1.ts';
-import { checkL2, clearanceInset } from './l2.ts';
+import { checkL2, clearanceInset, partBounds } from './l2.ts';
+import { groupId, legacyGroupId, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
@@ -81,6 +82,10 @@ export interface CheckOptions {
    * Studio colour (100000 + BrickLink id) is checked as its LDraw colour (J2).
    */
   brickLinkColour?: (bl: number) => number | null;
+  /** Library parts (file, description) for replacement suggestions (J2); read only when needed. */
+  catalog?: () => CatalogPart[];
+  /** build.yaml `loose_ok:`: floating groups approved as loose by design; reported as info (J3). */
+  looseOk?: LooseOk[];
 }
 
 /** Run L1–L4, step and pool checks on a parsed model. */
@@ -122,6 +127,7 @@ export async function checkModel(
     scaleOk: segment,
   });
   l1.push(...studio.issues(description));
+  await addReplacements(l1, resolver, description, studio.standIn, opts.catalog);
   const usable = parts.filter((p) => p.origin !== 'missing').map(pose);
 
   const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
@@ -144,12 +150,15 @@ export async function checkModel(
   // that floats only inside its submodel but is connected in the full model warns
   const studioFile = isStudioFile(doc);
   let studioWarned = 0;
+  const looseOk = new Map((opts.looseOk ?? []).filter((g) => g?.group).map((g) => [String(g.group), g]));
+  let looseApproved = 0;
   // the main model's parts are `usable`, in the same order: its edges index `usable`
   let mainEdges: Edge[] | undefined;
   for (const f of models) {
     const own = flat(f.name).filter((p) => p.origin !== 'missing').map(pose);
     if (!own.length) continue;
     const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment });
+    const advise = floatingAdvisor(own, store, description);
     for (const i of r.issues) {
       // the main model covers every part: report missing connection data and flexible runs once, from it
       if (f.name !== doc.main && (i.code === 'no-connection-data' || i.code === 'flexible-run')) continue;
@@ -167,6 +176,15 @@ export async function checkModel(
           i.message += ' (connected in the full model; Studio submodels are areas, not sub-assemblies)';
           studioWarned++;
         }
+        // J3: group id, recommendation, and build.yaml loose_ok approvals
+        advise(i);
+        const ok = looseOk.get(i.group!) ?? looseOk.get(legacyGroupId(i.parts ?? []));
+        if (ok) {
+          i.severity = 'info';
+          i.code = 'loose-ok';
+          i.message += ` (approved as loose in build.yaml loose_ok${ok.reason ? `: ${ok.reason}` : ''})`;
+          looseApproved++;
+        }
       }
       l3Issues.push(i);
     }
@@ -179,6 +197,7 @@ export async function checkModel(
   }
   l3Stats.repeatsDropped = repeats;
   if (studioFile) l3Stats.studioSubmodelWarnings = studioWarned;
+  if (looseOk.size) l3Stats.looseApproved = looseApproved;
 
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
@@ -270,6 +289,8 @@ async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing
         return { ...p, part: partSubs.get(p.part) ?? p.part, color: colourSubs.get(p.color) ?? p.color };
       });
     },
+    /** The LDraw part a Studio-only name was checked as. */
+    standIn: (name: string) => partSubs.get(name) ?? null,
     issues(description: (part: string) => string): Issue[] {
       const out: Issue[] = [];
       for (const [name, sub] of partSubs) {
@@ -278,6 +299,7 @@ async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing
           level: 'L1',
           severity: 'warn',
           code: 'studio-part',
+          subject: name,
           message: `${name} is not an LDraw part (a Studio/BrickLink name); checked as ${sub} (${description(sub)}) ×${at.length}`,
           parts: at.map(ref),
         });
@@ -312,6 +334,68 @@ function byDepth(doc: LDrawDocument, models: LDrawFile[]): LDrawFile[] {
     }
   }
   return models.map((m, i) => ({ m, i })).sort((a, b) => (depth.get(a.m.name) ?? 99) - (depth.get(b.m.name) ?? 99) || a.i - b.i).map((x) => x.m);
+}
+
+/**
+ * J2: attach 2–3 LDraw replacements to unresolved and Studio-only part issues.
+ * Candidate names are loaded first, so `known` can tell which exist.
+ */
+async function addReplacements(
+  issues: Issue[],
+  resolver: Resolver,
+  description: (part: string) => string,
+  standIn: (name: string) => string | null,
+  catalogFn?: () => CatalogPart[],
+): Promise<void> {
+  let catalog: CatalogPart[] | undefined;
+  let byName = new Map<string, string>();
+  for (const i of issues) {
+    if ((i.code !== 'unresolved' && i.code !== 'studio-part') || !i.subject) continue;
+    // parts only: not submodels, subparts or primitives
+    if (!/\.dat$/i.test(i.subject) || /^(s|48|8)[\\/]/i.test(i.subject)) continue;
+    if (!catalog) {
+      catalog = catalogFn?.() ?? [];
+      byName = new Map(catalog.map((c) => [c.part.toLowerCase(), c.name]));
+    }
+    const sub = standIn(i.subject);
+    for (const c of [...(sub ? [sub] : []), ...studioPartCandidates(i.subject)]) await resolver.loadTree(c).catch(() => undefined);
+    const known = (part: string) => (resolver.get(part) ? description(part) : (byName.get(part.toLowerCase()) ?? null));
+    const r = suggestReplacements(i.subject, sub, known, catalog);
+    if (r.length) i.replacements = r;
+  }
+}
+
+/**
+ * J3: for a floating issue of one model, set its group id and the checker's
+ * recommendation. The gap is the box distance to the nearest other part.
+ */
+function floatingAdvisor(own: PartInstance[], store: MeshStore, description: (part: string) => string): (i: Issue) => void {
+  let bounds: ReturnType<typeof partBounds> | undefined;
+  const index = new Map(own.map((p, k) => [p.id, k]));
+  return (i) => {
+    const refs = i.parts ?? [];
+    if (!refs.length) return;
+    i.group = groupId(refs);
+    bounds ??= partBounds(store, own);
+    const members = new Set(refs.map((r) => index.get(r.id)).filter((k): k is number => k !== undefined));
+    let gap = Infinity;
+    if (members.size * own.length <= 4e6) {
+      for (const a of members) {
+        const ba = bounds[a];
+        for (let b = 0; b < own.length; b++) {
+          if (members.has(b)) continue;
+          const bb = bounds[b];
+          let d2 = 0;
+          for (let k = 0; k < 3; k++) {
+            const d = Math.max(bb.min[k] - ba.max[k], ba.min[k] - bb.max[k], 0);
+            d2 += d * d;
+          }
+          gap = Math.min(gap, Math.sqrt(d2));
+        }
+      }
+    }
+    i.recommendation = recommendLoose(refs.map((r) => description(r.part)), gap);
+  };
 }
 
 /** A file saved by BrickLink Studio: it carries Studio's own header metas. */
