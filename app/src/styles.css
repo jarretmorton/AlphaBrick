@@ -292,3 +292,23 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .segmented button { border: 0; border-radius: 0; min-width: 76px; }
 .segmented button + button { border-left: 1px solid var(--input-line); }
 .segmented button[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+
+/* part alternates picker (same placement as the 3D settings panel) and unsaved-swaps bar */
+.picker { font-size: 0.9rem; }
+.picker h4 { margin: 10px 0 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.picker .pk-current { margin: 2px 0; font-weight: 600; }
+.picker .pk-scope { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; }
+.picker input[type='search'] { width: 100%; padding: 8px 10px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--fg); }
+.pk-list { list-style: none; margin: 0; padding: 0; }
+.pk-row { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 48px; padding: 3px 6px; text-align: left; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--fg); }
+.pk-row:hover { border-color: var(--line); }
+.pk-row.on { border-color: var(--accent); background: var(--accent-soft, transparent); }
+.pk-thumb { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 6px; background: #fff; }
+.pk-thumb.none { display: inline-block; background: var(--line); opacity: 0.4; }
+.pk-text { display: flex; flex-direction: column; min-width: 0; }
+.pk-name { font-weight: 600; overflow-wrap: anywhere; }
+.pk-text small { color: var(--muted); }
+.pk-results > button { margin: 6px 0; }
+.save-bar { position: absolute; top: 8px; left: 8px; right: 56px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--float); border: 1px solid var(--accent); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.save-bar .actions { margin: 0; }
+.save-bar .error { margin: 0; flex: 1 1 100%; }

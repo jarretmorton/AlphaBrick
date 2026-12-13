@@ -21,7 +21,8 @@
     "fetch:shadow": "node scripts/fetch-shadow.ts",
     "fetch:rebrickable": "node scripts/fetch-rebrickable.ts",
     "fetch:omr": "node scripts/fetch-omr.ts",
-    "build:part-map": "node scripts/build-part-map.ts"
+    "build:part-map": "node scripts/build-part-map.ts",
+    "build:part-index": "node scripts/build-part-index.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
