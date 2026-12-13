@@ -14,6 +14,7 @@ on:
       - package-lock.json
       - tsconfig.base.json
       - data/part-map.json
+      - data/part-index.json
       - .github/workflows/deploy.yml
   pull_request:
     paths:
@@ -23,6 +24,7 @@ on:
       - package-lock.json
       - tsconfig.base.json
       - data/part-map.json
+      - data/part-index.json
       - .github/workflows/deploy.yml
   workflow_dispatch:
 

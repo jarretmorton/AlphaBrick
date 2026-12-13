@@ -3,20 +3,25 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { canonicalName, isSubmodel, normalizeName, parseLDraw, type PartInstance } from '@alphabrick/core';
+import { canonicalName, isSubmodel, normalizeName, parseLDraw, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
+import { LibrarySource } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
+import { loadPartIndex } from '../lib/part-index.ts';
+import { saveSwaps } from '../lib/save.ts';
+import { readAlternates, readSources, saveMode, type Swap } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
-import { DemoSource, demoNotice, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
+import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
+import { partPicker, type SwapScope } from './part-picker.ts';
 import { renderPanel } from './render-panel.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
@@ -106,6 +111,18 @@ export class ModelPage {
   private check: Promise<CheckSummary | null> | null = null;
   private disposed = false;
   private picked: PartInstance | null = null;
+  /** Library geometry for swapped-in parts; fetches nothing until a swap. */
+  private library = new LibrarySource();
+  /** Lines changed by part swaps and not saved yet: model file and the part model.mpd has. */
+  private edits = new Map<RefLine, { file: string; orig: string }>();
+  /** The picker's last preview, so it can be undone. */
+  private lastPreview: { refs: RefLine[]; before: string[] } | null = null;
+  private pickerEl: HTMLElement | null = null;
+  private saveBar: HTMLElement;
+  private saving = false;
+  private unloadGuard = (e: BeforeUnloadEvent) => {
+    if (this.edits.size) e.preventDefault();
+  };
   private highlight: Set<string> | null = null;
   /** Parts of the check issue being shown (whole-build instance ids). */
   private issueIds: Set<number> | null = null;
@@ -131,7 +148,8 @@ export class ModelPage {
     this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
     this.infoCard = h('div', { class: 'info-card', hidden: true });
     this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, '⚙');
-    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.renderBtn);
+    this.saveBar = h('div', { class: 'save-bar', hidden: true, role: 'status' });
+    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.saveBar, this.renderBtn);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
     this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
@@ -154,6 +172,7 @@ export class ModelPage {
     );
     window.__alphabrick = { timing: this.timing };
     document.addEventListener('keydown', this.keyHandler);
+    window.addEventListener('beforeunload', this.unloadGuard);
     this.wide.addEventListener?.('change', this.wideHandler);
     void this.load();
     void this.loadBadges();
@@ -209,7 +228,7 @@ export class ModelPage {
       t.bytes = text.length;
       this.packedFile = file;
       if (this.disposed) return;
-      this.model = await loadModel(text, file);
+      this.model = await loadModel(text, file, { library: this.library });
       t.parse = performance.now() - t.start - t.fetch;
       if (this.disposed) return;
       this.modelTitle = this.model.files[0]?.title;
@@ -313,6 +332,7 @@ export class ModelPage {
   }
 
   private toggleRenderPanel(open = !this.renderPanelEl) {
+    if (open) this.closePicker();
     this.renderPanelEl?.el.remove();
     this.renderPanelEl = null;
     if (open) {
@@ -428,11 +448,13 @@ export class ModelPage {
       this.infoCard.hidden = true;
     } else {
       const c = this.model.colours.get(p.color);
-      this.infoCard.replaceChildren(
+      replace(
+        this.infoCard,
         h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
         h('div', { class: 'name' }, this.model.partName(p.part)),
         h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
         h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
+        this.refOf(p) ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…')) : null,
       );
       this.infoCard.hidden = false;
     }
@@ -440,6 +462,10 @@ export class ModelPage {
   }
 
   private onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' && this.pickerEl) {
+      this.closePicker();
+      return;
+    }
     if (e.key === 'Escape' && this.renderPanelEl) {
       this.toggleRenderPanel(false);
       return;
@@ -929,8 +955,189 @@ export class ModelPage {
     }
   }
 
+  // ---- part swaps ----------------------------------------------------------
+
+  /** The type 1 line that placed an instance, in a model file of the shown document. */
+  private refOf(p: PartInstance): RefLine | null {
+    if (!this.model || !this.model.files.some((f) => f.name === p.file)) return null;
+    return this.model.doc.files.get(p.file)?.refs.find((r) => r.line === p.line) ?? null;
+  }
+
+  /** Every model-file line, with the file it is in. */
+  private modelRefs(): { file: string; ref: RefLine }[] {
+    const m = this.model!;
+    return m.files.flatMap((f) => (m.doc.files.get(f.name)?.refs ?? []).map((ref) => ({ file: f.name, ref })));
+  }
+
+  private yamlText: Promise<string | null> | null = null;
+  private buildYaml(): Promise<string | null> {
+    if (!this.yamlText) this.yamlText = this.source instanceof RepoSource ? this.source.buildText(this.route.slug).catch(() => null) : Promise.resolve(null);
+    return this.yamlText;
+  }
+
+  private async openPicker(p: PartInstance) {
+    const m = this.model;
+    const ref0 = this.refOf(p);
+    if (!m || !ref0) return;
+    this.closePicker();
+    this.toggleRenderPanel(false);
+    const all = this.modelRefs();
+    const fileOf = new Map(all.map((x) => [x.ref, x.file]));
+    const same = all.filter((x) => canonicalName(x.ref.file) === canonicalName(ref0.file) && x.ref.color === ref0.color).map((x) => x.ref);
+    const [yaml, map] = await Promise.all([this.buildYaml(), loadPartMap()]);
+    const id = canonicalName(ref0.file).replace(/\.dat$/, '');
+    const rb = map?.colors?.[String(p.color)]?.[0];
+    const { el } = partPicker({
+      part: ref0.file,
+      partName: m.partName(ref0.file),
+      colourName: m.colours.get(p.color).name,
+      rbColour: typeof rb === 'number' ? rb : null,
+      sameCount: same.length,
+      picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
+      index: loadPartIndex(),
+      preview: async (part: string, scope: SwapScope) => {
+        const refs = scope === 'all' ? same : [ref0];
+        for (const r of refs) if (!this.edits.has(r)) this.edits.set(r, { file: fileOf.get(r)!, orig: r.file });
+        this.lastPreview = { refs, before: refs.map((r) => r.file) };
+        const ok = await m.setPart(refs, part);
+        this.afterSwap();
+        return ok;
+      },
+      revert: () => {
+        const lp = this.lastPreview;
+        if (!lp) return;
+        lp.refs.forEach((r, i) => {
+          r.file = r.rawFile = lp.before[i];
+        });
+        this.lastPreview = null;
+        m.invalidate();
+        this.afterSwap();
+      },
+      close: () => this.closePicker(),
+    });
+    this.pickerEl = el;
+    if (this.wide.matches) {
+      this.stage.append(el);
+      this.view?.setInsetRight(el.offsetWidth + 16);
+    } else {
+      el.classList.add('inline');
+      this.stage.after(el);
+      this.el.classList.add('rp-open');
+    }
+    this.infoCard.hidden = true;
+  }
+
+  private closePicker() {
+    if (!this.pickerEl) return;
+    this.pickerEl.remove();
+    this.pickerEl = null;
+    this.lastPreview = null;
+    this.el.classList.remove('rp-open');
+    this.view?.setInsetRight(0);
+  }
+
+  /** Rebuild the scenes after lines changed part, keeping the picked part and the camera. */
+  private afterSwap() {
+    for (const [r, e] of this.edits) if (r.file === e.orig) this.edits.delete(r);
+    for (const s of this.scenes.values()) s.dispose();
+    this.scenes.clear();
+    const old = this.picked;
+    const scene = this.sceneFor(this.fileName());
+    this.current = scene;
+    this.view?.setModel(scene, false);
+    this.picked = old ? (scene.parts.find((q) => q.file === old.file && q.line === old.line) ?? null) : null;
+    this.render();
+    this.drawSaveBar();
+    if (this.route.tab === 'parts') this.renderPanel();
+  }
+
+  /** Pending swaps as commit-ready changes, grouped by new part. */
+  private pendingSwaps(): Swap[] {
+    const doc = this.model!.doc;
+    const byPart = new Map<string, Swap>();
+    for (const [ref, e] of this.edits) {
+      const f = doc.files.get(e.file)!;
+      let s = byPart.get(ref.file);
+      if (!s) byPart.set(ref.file, (s = { to: ref.file, targets: [] }));
+      s.targets.push({ file: e.file, main: e.file === doc.main, ordinal: f.refs.indexOf(ref), color: ref.color, matrix: ref.matrix, from: e.orig });
+    }
+    return [...byPart.values()];
+  }
+
+  private undoAll() {
+    for (const [r, e] of this.edits) r.file = r.rawFile = e.orig;
+    this.edits.clear();
+    this.lastPreview = null;
+    this.closePicker();
+    this.model?.invalidate();
+    this.afterSwap();
+  }
+
+  private drawSaveBar(note?: Node) {
+    const n = this.edits.size;
+    if (!n && !note) {
+      this.saveBar.hidden = true;
+      return;
+    }
+    const summary = this.pendingSwaps()
+      .map((s) => `${s.targets.length > 1 ? `${s.targets.length}x ` : ''}${[...new Set(s.targets.map((t) => t.from.replace(/\.dat$/, '')))].join('/')} → ${s.to.replace(/\.dat$/, '')}`)
+      .join('; ');
+    const canSave = this.source instanceof RepoSource;
+    replace(
+      this.saveBar,
+      n ? h('span', null, h('strong', null, `${n} unsaved ${n === 1 ? 'change' : 'changes'}: `), summary) : null,
+      n
+        ? h(
+            'span',
+            { class: 'actions' },
+            h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Demo models cannot be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
+            h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => this.undoAll() }, 'Undo all'),
+          )
+        : null,
+      note ?? null,
+    );
+    this.saveBar.hidden = false;
+  }
+
+  private async save() {
+    if (!(this.source instanceof RepoSource) || !this.model || this.saving) return;
+    const swaps = this.pendingSwaps();
+    const yaml = await this.buildYaml();
+    const mode = saveMode({ locked: yaml ? readBuildYaml(yaml).locked : false, sources: yaml ? readSources(yaml) : [] });
+    const ask =
+      mode.mode === 'in-place'
+        ? `Save to models/${this.route.slug}/model.mpd as a commit under your name? The check runs on it after.`
+        : `${mode.reason}. Save the changed model as a new draft model folder (${this.route.slug}-v2 or the next free number), with sources pointing at this one?`;
+    if (!confirm(ask)) return;
+    this.saving = true;
+    this.drawSaveBar();
+    try {
+      const r = await saveSwaps(this.source.client, this.route.slug, swaps, (c) => this.model!.colours.get(c).name);
+      this.edits.clear();
+      this.lastPreview = null;
+      this.saving = false;
+      const short = r.commit.slice(0, 7);
+      this.drawSaveBar(
+        h(
+          'span',
+          null,
+          h('strong', null, 'Saved. '),
+          r.mode === 'in-place'
+            ? `Commit ${short} changed models/${r.slug}/model.mpd. The check runs now; reload in a minute or two for its result. `
+            : `Commit ${short} made the new draft models/${r.slug}. `,
+          r.mode === 'new-version' ? h('a', { class: 'button small', href: routeHash({ kind: 'repo', slug: r.slug, tab: 'view' }) }, `Open ${r.slug}`) : null,
+          h('button', { type: 'button', class: 'small', onclick: () => (this.saveBar.hidden = true) }, 'OK'),
+        ),
+      );
+    } catch (e) {
+      this.saving = false;
+      this.drawSaveBar(h('div', { class: 'error', role: 'alert' }, h('strong', null, 'Not saved. '), (e as Error).message, ' ', e instanceof GitHubError && e.kind === 'read-only' ? h('a', { href: '#/settings' }, 'Open settings') : null));
+    }
+  }
+
   dispose() {
     this.disposed = true;
+    window.removeEventListener('beforeunload', this.unloadGuard);
     document.removeEventListener('keydown', this.keyHandler);
     this.wide.removeEventListener?.('change', this.wideHandler);
     for (const s of this.scenes.values()) s.dispose();

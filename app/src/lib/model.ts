@@ -8,8 +8,10 @@ import {
   type FileSource,
   type LDrawDocument,
   type PartInstance,
+  type RefLine,
 } from '@alphabrick/core';
 import { ColourTable } from './colours.ts';
+import type { LibrarySource } from './library.ts';
 
 export interface ModelFileInfo {
   name: string;
@@ -32,6 +34,14 @@ export interface LoadedModel {
   partName(part: string): string;
   /** The part a "~Moved to …" alias file points at (itself if not an alias). */
   canonical(part: string): string;
+  /**
+   * Put `part` on these lines in memory (a part swap preview), fetching its
+   * geometry from the library when the model does not carry it. Returns
+   * false if the part could not be found (it shows as a box).
+   */
+  setPart(refs: RefLine[], part: string): Promise<boolean>;
+  /** Drop cached flattenings after lines were changed in place. */
+  invalidate(): void;
 }
 
 const MOVED_RE = /^~?Moved to\s+(\S+)/i;
@@ -58,9 +68,12 @@ export class DocumentSource implements FileSource {
   }
 }
 
-export async function loadModel(text: string, name = 'model.mpd', opts: { fallback?: LDrawDocument[] } = {}): Promise<LoadedModel> {
+export async function loadModel(text: string, name = 'model.mpd', opts: { fallback?: LDrawDocument[]; library?: LibrarySource } = {}): Promise<LoadedModel> {
   const doc = parseLDraw(text, name);
-  const resolver = new Resolver(opts.fallback?.length ? [new DocumentSource(opts.fallback)] : [], doc);
+  const sources: FileSource[] = opts.fallback?.length ? [new DocumentSource(opts.fallback)] : [];
+  // searched last, and only once a swap enables it
+  if (opts.library) sources.push(opts.library);
+  const resolver = new Resolver(sources, doc);
   // colours defined in a fallback (packed) document apply too
   for (const d of opts.fallback ?? []) for (const [k, c] of d.colours) if (!doc.colours.has(k)) doc.colours.set(k, c);
   const { missing } = await resolver.loadTree(doc.main);
@@ -100,6 +113,20 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
       return d ? d.replace(/^[~_=|]+/, '') : target.replace(/\.dat$/i, '');
     },
     canonical,
+    async setPart(refs: RefLine[], part: string) {
+      const n = normalizeName(part);
+      if (opts.library) opts.library.enabled = true;
+      await resolver.loadTree(n);
+      for (const r of refs) {
+        r.file = n;
+        r.rawFile = n;
+      }
+      cache.clear();
+      return !!resolver.get(n);
+    },
+    invalidate() {
+      cache.clear();
+    },
   };
 }
 
