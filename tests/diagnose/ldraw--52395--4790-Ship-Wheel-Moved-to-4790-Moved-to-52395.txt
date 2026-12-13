@@ -1,0 +1,9 @@
+# ldraw /^52395|^4790|Ship Wheel|Moved to 4790|Moved to 52395/ in /home/runner/work/AlphaBrick/AlphaBrick/.cache/alphabrick/ldraw/parts
+4790.dat: Boat Ship Wheel with Unslotted Pin [Part UPDATE 2026-11]
+47904.dat: =Slope Brick Curved Top  2 x  2 x  1 [Part Alias UPDATE 2013-02]
+47905.dat: Brick  1 x  1 with Studs on Two Opposite Sides [Part UPDATE 2025-09]
+4790c01.dat: Boat Ship Wheel with Unslotted Pin and Technic Brick  1 x  2 [Shortcut UPDATE 2025-07]
+4790c02.dat: Technic Brick  1 x  2 with Brown Boat Ship Wheel with Unslotted Pin [Shortcut UPDATE 2025-07]
+4790c03.dat: Technic Brick  1 x  4 with Brown Boat Ship Wheel with Unslotted Pin [Shortcut UPDATE 2025-07]
+4790c04.dat: Technic Brick  1 x  2 with Reddish Brown Boat Ship Wheel with Unslotted Pin [Shortcut UPDATE 2025-07]
+52395.dat: Boat Ship Wheel with Pin [Part UPDATE 2023-07]
