@@ -1,0 +1,10 @@
+# livewire set 1097 model 1464: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35892
+## downloadModel: HTTP 200, 2318949 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8110 - Mercedes-Benz Unimog U400.mpd (1727241 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8110 - Mercedes-Benz Unimog U400.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"MHUQpeDUomKfMUEAYMuU","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1464/8110-1.png?v=1795740256
+## viewModel: HTTP 200, 16000 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1464,"mainModelName":"8110-1.mpd"}},{"name":"sync-action-modals","params":{"id":"MHUQpeDUomKfMUEAYMuU","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1464/8110-1.png?v=1795740256

@@ -1,0 +1,1485 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/10020---santa-fe-super-chief.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 28,
+    "warnings": 9,
+    "parts": 444,
+    "submodels": 3,
+    "steps": 4,
+    "ms": 1583
+  },
+  "levels": {
+    "L1": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 426,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "10020 - minifig 1.ldr",
+              "line": 29
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 427,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "10020 - minifig 1.ldr",
+              "line": 30
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 428,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 1.ldr",
+              "line": 31
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 429,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 1.ldr",
+              "line": 32
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 437,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "10020 - minifig 2.ldr",
+              "line": 51
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 438,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "10020 - minifig 2.ldr",
+              "line": 52
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 439,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 2.ldr",
+              "line": 53
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 440,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 2.ldr",
+              "line": 54
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 444,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2412a.dat \"Tile 1 x 2 Grille without Groove\" (line 81 of 10020 - train.ldr, instance at root line 11) intersects 4093c.dat \"Train Base 6 x 28 with 8 Holes\" (line 309 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 12,
+              "part": "2412a.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 81
+            },
+            {
+              "id": 240,
+              "part": "4093c.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 309
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2434.dat \"Brick 2 x 4 x 2 with Studs on Sides\" (line 71 of 10020 - train.ldr, instance at root line 11) intersects 2412a.dat \"Tile 1 x 2 Grille without Groove\" (line 81 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 2,
+              "part": "2434.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 71
+            },
+            {
+              "id": 12,
+              "part": "2412a.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 81
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 360 of 10020 - train.ldr, instance at root line 11) intersects 3023.dat \"Moved to 3023b\" (line 361 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 291,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 360
+            },
+            {
+              "id": 292,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 361
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 360 of 10020 - train.ldr, instance at root line 11) intersects 3023.dat \"Moved to 3023b\" (line 362 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 291,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 360
+            },
+            {
+              "id": 293,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 362
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 361 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 370 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 292,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 361
+            },
+            {
+              "id": 301,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 370
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 362 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 367 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 293,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 362
+            },
+            {
+              "id": 298,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 367
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 367 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 368 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 298,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 367
+            },
+            {
+              "id": 299,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 368
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 364 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 367 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 295,
+              "part": "3023.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 364
+            },
+            {
+              "id": 298,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 367
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 369 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 370 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 300,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 369
+            },
+            {
+              "id": 301,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 370
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 364 of 10020 - train.ldr, instance at root line 11) intersects 6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 370 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 295,
+              "part": "3023.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 364
+            },
+            {
+              "id": 301,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 370
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 368 of 10020 - train.ldr, instance at root line 11) intersects 3068b.dat \"Tile 2 x 2 with Groove\" (line 374 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 299,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 368
+            },
+            {
+              "id": 305,
+              "part": "3068b.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 374
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6005.dat \"Arch 1 x 3 x 2 with Curved Top\" (line 369 of 10020 - train.ldr, instance at root line 11) intersects 3068b.dat \"Tile 2 x 2 with Groove\" (line 374 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 300,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 369
+            },
+            {
+              "id": 305,
+              "part": "3068b.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 374
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3021.dat \"Plate 2 x 3\" (line 363 of 10020 - train.ldr, instance at root line 11) intersects 3023.dat \"Moved to 3023b\" (line 364 of 10020 - train.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 294,
+              "part": "3021.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 363
+            },
+            {
+              "id": 295,
+              "part": "3023.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 364
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 716,
+        "testedPairs": 671,
+        "fitPairs": 8,
+        "meshingPairs": 0,
+        "collisions": 13,
+        "ms": 246,
+        "inset": 0.5,
+        "exempt": "4174735a.dat 4006.dat 4328.dat 4079.dat 4188571b.dat 3624.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3626bp04.dat 973p82.dat 3626bp03.dat 3833.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "10020 - main.ldr",
+          "message": "7 parts have no (or only generic) connection data and count as connected by contact: 4174735a.dat×4, 4862.dat×1, 4188571b.dat×2",
+          "parts": [
+            {
+              "id": 0,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 69
+            },
+            {
+              "id": 45,
+              "part": "4862.dat",
+              "color": 41,
+              "file": "10020 - train.ldr",
+              "line": 114
+            },
+            {
+              "id": 416,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 485
+            },
+            {
+              "id": 418,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 487
+            },
+            {
+              "id": 420,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 489
+            },
+            {
+              "id": 422,
+              "part": "4188571b.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 491
+            },
+            {
+              "id": 423,
+              "part": "4188571b.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 492
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "59 parts not connected to the main body in 10020 - main.ldr: 4174735a.dat (line 69), 2723.dat (line 70), 2555.dat (line 73), 3710.dat (line 74), 6636.dat (line 75), 6636.dat (line 76), …",
+          "parts": [
+            {
+              "id": 0,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 69
+            },
+            {
+              "id": 1,
+              "part": "2723.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 70
+            },
+            {
+              "id": 4,
+              "part": "2555.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 73
+            },
+            {
+              "id": 5,
+              "part": "3710.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 74
+            },
+            {
+              "id": 6,
+              "part": "6636.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 75
+            },
+            {
+              "id": 7,
+              "part": "6636.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 76
+            },
+            {
+              "id": 8,
+              "part": "3069b.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 77
+            },
+            {
+              "id": 9,
+              "part": "3069b.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 78
+            },
+            {
+              "id": 10,
+              "part": "2412a.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 79
+            },
+            {
+              "id": 11,
+              "part": "2412a.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 80
+            },
+            {
+              "id": 355,
+              "part": "3030.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 424
+            },
+            {
+              "id": 356,
+              "part": "3035.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 425
+            },
+            {
+              "id": 357,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 426
+            },
+            {
+              "id": 358,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 427
+            },
+            {
+              "id": 359,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 428
+            },
+            {
+              "id": 360,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 429
+            },
+            {
+              "id": 361,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 430
+            },
+            {
+              "id": 362,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 431
+            },
+            {
+              "id": 363,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 432
+            },
+            {
+              "id": 364,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 433
+            },
+            {
+              "id": 365,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 434
+            },
+            {
+              "id": 366,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 435
+            },
+            {
+              "id": 367,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 436
+            },
+            {
+              "id": 368,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 437
+            },
+            {
+              "id": 369,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 438
+            },
+            {
+              "id": 370,
+              "part": "6215.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 439
+            },
+            {
+              "id": 371,
+              "part": "6215.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 440
+            },
+            {
+              "id": 372,
+              "part": "6215.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 441
+            },
+            {
+              "id": 373,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 442
+            },
+            {
+              "id": 374,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 443
+            },
+            {
+              "id": 375,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 444
+            },
+            {
+              "id": 376,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 445
+            },
+            {
+              "id": 377,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 446
+            },
+            {
+              "id": 378,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 447
+            },
+            {
+              "id": 379,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 448
+            },
+            {
+              "id": 380,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 449
+            },
+            {
+              "id": 381,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 450
+            },
+            {
+              "id": 382,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 451
+            },
+            {
+              "id": 383,
+              "part": "6215.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 452
+            },
+            {
+              "id": 384,
+              "part": "3068b.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 453
+            },
+            {
+              "id": 385,
+              "part": "2431.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 454
+            },
+            {
+              "id": 386,
+              "part": "2431.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 455
+            },
+            {
+              "id": 387,
+              "part": "3460.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 456
+            },
+            {
+              "id": 388,
+              "part": "3460.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 457
+            },
+            {
+              "id": 389,
+              "part": "3623.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 458
+            },
+            {
+              "id": 390,
+              "part": "3623.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 459
+            },
+            {
+              "id": 391,
+              "part": "3068b.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 460
+            },
+            {
+              "id": 392,
+              "part": "3068b.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 461
+            },
+            {
+              "id": 410,
+              "part": "4623.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 479
+            },
+            {
+              "id": 411,
+              "part": "4623.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 480
+            },
+            {
+              "id": 412,
+              "part": "4623.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 481
+            },
+            {
+              "id": 413,
+              "part": "4623.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 482
+            },
+            {
+              "id": 415,
+              "part": "2555.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 484
+            },
+            {
+              "id": 416,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 485
+            },
+            {
+              "id": 417,
+              "part": "2723.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 486
+            },
+            {
+              "id": 418,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 487
+            },
+            {
+              "id": 419,
+              "part": "2723.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 488
+            },
+            {
+              "id": 420,
+              "part": "4174735a.dat",
+              "color": 32,
+              "file": "10020 - train.ldr",
+              "line": 489
+            },
+            {
+              "id": 421,
+              "part": "2723.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 490
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "22 parts not connected to the main body in 10020 - main.ldr: 3004.dat (line 82), 3004.dat (line 83), 3063b.dat (line 84), 3063b.dat (line 85), 3176.dat (line 86), 30357.dat (line 87), …",
+          "parts": [
+            {
+              "id": 13,
+              "part": "3004.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 82
+            },
+            {
+              "id": 14,
+              "part": "3004.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 83
+            },
+            {
+              "id": 15,
+              "part": "3063b.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 84
+            },
+            {
+              "id": 16,
+              "part": "3063b.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 85
+            },
+            {
+              "id": 17,
+              "part": "3176.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 86
+            },
+            {
+              "id": 18,
+              "part": "30357.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 87
+            },
+            {
+              "id": 19,
+              "part": "30357.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 88
+            },
+            {
+              "id": 20,
+              "part": "3666.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 89
+            },
+            {
+              "id": 21,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 90
+            },
+            {
+              "id": 22,
+              "part": "3832.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 91
+            },
+            {
+              "id": 34,
+              "part": "2920.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 103
+            },
+            {
+              "id": 341,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 410
+            },
+            {
+              "id": 342,
+              "part": "2878c01.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 411
+            },
+            {
+              "id": 343,
+              "part": "2878c01.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 412
+            },
+            {
+              "id": 344,
+              "part": "3023.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 413
+            },
+            {
+              "id": 345,
+              "part": "3023.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 414
+            },
+            {
+              "id": 346,
+              "part": "3795.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 415
+            },
+            {
+              "id": 347,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 416
+            },
+            {
+              "id": 348,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 417
+            },
+            {
+              "id": 349,
+              "part": "3795.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 418
+            },
+            {
+              "id": 350,
+              "part": "2431.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 419
+            },
+            {
+              "id": 351,
+              "part": "6636.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 420
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "12 parts not connected to the main body in 10020 - main.ldr: 3034.dat (line 92), 3020.dat (line 93), 2878c01.dat (line 94), 2878c01.dat (line 95), 3023.dat (line 96), 3023.dat (line 97), …",
+          "parts": [
+            {
+              "id": 23,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 92
+            },
+            {
+              "id": 24,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 93
+            },
+            {
+              "id": 25,
+              "part": "2878c01.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 94
+            },
+            {
+              "id": 26,
+              "part": "2878c01.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 95
+            },
+            {
+              "id": 27,
+              "part": "3023.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 96
+            },
+            {
+              "id": 28,
+              "part": "3023.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 97
+            },
+            {
+              "id": 29,
+              "part": "3795.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 98
+            },
+            {
+              "id": 30,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 99
+            },
+            {
+              "id": 31,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 100
+            },
+            {
+              "id": 32,
+              "part": "3795.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 101
+            },
+            {
+              "id": 33,
+              "part": "4022.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 102
+            },
+            {
+              "id": 353,
+              "part": "2920.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 422
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "6 parts not connected to the main body in 10020 - main.ldr: 3023.dat (line 361), 3023.dat (line 362), 3023.dat (line 364), 6005.dat (line 368), 6005.dat (line 369), 2412a.dat (line 375)",
+          "parts": [
+            {
+              "id": 292,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 361
+            },
+            {
+              "id": 293,
+              "part": "3023.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 362
+            },
+            {
+              "id": 295,
+              "part": "3023.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 364
+            },
+            {
+              "id": 299,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 368
+            },
+            {
+              "id": 300,
+              "part": "6005.dat",
+              "color": 4,
+              "file": "10020 - train.ldr",
+              "line": 369
+            },
+            {
+              "id": 306,
+              "part": "2412a.dat",
+              "color": 14,
+              "file": "10020 - train.ldr",
+              "line": 375
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10020 - main.ldr",
+          "message": "10020 - minifig 1.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10020 - main.ldr",
+          "message": "10020 - minifig 2.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "2 parts not connected to the main body in 10020 - main.ldr: 3819.dat (line 29), 3820.dat (line 31)",
+          "parts": [
+            {
+              "id": 426,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "10020 - minifig 1.ldr",
+              "line": 29
+            },
+            {
+              "id": 428,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 1.ldr",
+              "line": 31
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "2 parts not connected to the main body in 10020 - main.ldr: 3818.dat (line 30), 3820.dat (line 32)",
+          "parts": [
+            {
+              "id": 427,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "10020 - minifig 1.ldr",
+              "line": 30
+            },
+            {
+              "id": 429,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 1.ldr",
+              "line": 32
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "2 parts not connected to the main body in 10020 - main.ldr: 3819.dat (line 51), 3820.dat (line 53)",
+          "parts": [
+            {
+              "id": 437,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "10020 - minifig 2.ldr",
+              "line": 51
+            },
+            {
+              "id": 439,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 2.ldr",
+              "line": 53
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "2 parts not connected to the main body in 10020 - main.ldr: 3818.dat (line 52), 3820.dat (line 54)",
+          "parts": [
+            {
+              "id": 438,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "10020 - minifig 2.ldr",
+              "line": 52
+            },
+            {
+              "id": 440,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10020 - minifig 2.ldr",
+              "line": 54
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 112.dat (line 72)",
+          "parts": [
+            {
+              "id": 3,
+              "part": "112.dat",
+              "color": 383,
+              "file": "10020 - train.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 2412a.dat (line 81)",
+          "parts": [
+            {
+              "id": 12,
+              "part": "2412a.dat",
+              "color": 7,
+              "file": "10020 - train.ldr",
+              "line": 81
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 73092.dat (line 104)",
+          "parts": [
+            {
+              "id": 35,
+              "part": "73092.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 104
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 4092a.dat (line 409)",
+          "parts": [
+            {
+              "id": 340,
+              "part": "4092a.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 409
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 4092a.dat (line 421)",
+          "parts": [
+            {
+              "id": 352,
+              "part": "4092a.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 421
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 73092.dat (line 423)",
+          "parts": [
+            {
+              "id": 354,
+              "part": "73092.dat",
+              "color": 0,
+              "file": "10020 - train.ldr",
+              "line": 423
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10020 - main.ldr",
+          "message": "1 part not connected to the main body in 10020 - main.ldr: 112.dat (line 483)",
+          "parts": [
+            {
+              "id": 414,
+              "part": "112.dat",
+              "color": 383,
+              "file": "10020 - train.ldr",
+              "line": 483
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 3833,
+        "snapEdges": 609,
+        "contactEdges": 11,
+        "components": 18,
+        "floating": 114,
+        "flexibleRuns": 0,
+        "ms": 627,
+        "submodelFloating": 114,
+        "repeatsDropped": 15
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "pass",
+      "issues": [],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}
