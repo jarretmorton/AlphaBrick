@@ -3,7 +3,9 @@
  * the demo fixtures bundled with the app (no token needed).
  */
 import { GitHubClient, BrowserTextCache, type CommitInfo } from './lib/github.ts';
+import { orderPhotos, type Photo } from './lib/photos.ts';
 import type { AppSettings } from './lib/settings.ts';
+import { readSources } from './lib/swap.ts';
 
 export interface ModelSummary {
   slug: string;
@@ -27,6 +29,10 @@ export interface ModelSource {
   commits(slug: string): Promise<CommitInfo[]>;
   /** model.mpd and packed.mpd at a commit (either may be null). */
   at(slug: string, ref: string): Promise<{ model: string | null; packed: string | null }>;
+  /** Images in the model's refs/ folder, in build.yaml `sources:` order. */
+  photos(slug: string): Promise<Photo[]>;
+  /** One photo's bytes. */
+  photo(p: Photo): Promise<Blob>;
 }
 
 export class NotFoundError extends Error {}
@@ -137,6 +143,15 @@ export class RepoSource implements ModelSource {
   commits(slug: string) {
     return this.client.commits(`models/${slug}`);
   }
+  async photos(slug: string): Promise<Photo[]> {
+    const [entries, yaml] = await Promise.all([this.client.list(`models/${slug}/refs`), this.yamlText(slug).catch(() => null)]);
+    return orderPhotos(entries ?? [], yaml ? readSources(yaml) : []).map(({ name, path, size }) => ({ name, path, size }));
+  }
+  async photo(p: Photo): Promise<Blob> {
+    const b = await this.client.blob(p.path);
+    if (!b) throw new NotFoundError(`${p.path} is no longer in the repo. Reload to see the current photos.`);
+    return b;
+  }
   async at(slug: string, ref: string) {
     const [model, packed] = await Promise.all([
       this.client.text(`models/${slug}/model.mpd`, ref),
@@ -205,5 +220,11 @@ export class DemoSource implements ModelSource {
   async at(_slug: string, ref: string) {
     const t = await this.file(ref);
     return { model: t, packed: t };
+  }
+  async photos(): Promise<Photo[]> {
+    return [];
+  }
+  async photo(p: Photo): Promise<Blob> {
+    throw new NotFoundError(`Demo models have no photos (${p.name}).`);
   }
 }

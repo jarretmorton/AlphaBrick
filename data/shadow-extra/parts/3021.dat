@@ -1,0 +1,7 @@
+0 AlphaBrick shadow supplement for "Plate  2 x  3"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // generated tubes (scripts/shadow-extra.ts): A stud fits inside each open stud tube (inner radius 6), positions from the p/stud4.dat placements.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=10 8 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=-10 8 0]
+0 // end tubes

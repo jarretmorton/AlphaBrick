@@ -76,3 +76,31 @@ describe.skipIf(!haveLibrary || !haveShadow)('minifig hand clip 3820 (J4 #6)', (
     expect((await heldAt([0, -0.823 + 1.5 * 0.2504, -9.895 - 1.5 * 0.9681])).held).toBe(false);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9)', () => {
+  it('a stud in the centre tube of a 2 x 8 plate connects (tubes)', async () => {
+    // 1 x 1 plate under 3034, its stud in the tube at x = 20 (half a stud off the anti-studs)
+    const r = await check([`4 0 0 0 ${I} 3034.dat`, `1 20 8 0 ${I} 3024.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a 1 x 1 plate half a stud off the tube line still floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3034.dat`, `1 20 8 5 ${I} 3024.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+  it('a round 1 x 1 plate between four studs connects (gaps)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 0 -8 0 ${I} 6141.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a round 1 x 1 brick between four studs connects (gaps)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 0 -24 0 ${I} 3062b.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a round 1 x 1 plate 5 LDU off the gap still floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 5 -8 0 ${I} 6141.dat`]);
+    expect(r.summary.pass).toBe(false);
+  });
+  it('a pin through a wall hole of 61904 connects (three-axis Shadow grid)', async () => {
+    const r = await check([`4 0 0 0 ${I} 61904.dat`, `1 25 0 -30 ${I} 2780.dat`]);
+    expect(blocking(r).filter((c) => c.startsWith('L3'))).toEqual([]);
+  });
+});

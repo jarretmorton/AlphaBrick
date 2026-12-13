@@ -15,4 +15,11 @@ and is meant to be offered upstream.
 | parts/4871.dat | stud in the centre tube of Slope 45 4 x 2 Double Inverted | OMR 1621-1 |
 | parts/3820.dat | second hand clip at the pre-2018 grip position, where OMR models hold tools (0.669 LDU from the current one) | OMR 374-1, 928-1 |
 
+| parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
+| parts/44728, 3032, 3030 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032) |
+
+Generated blocks come from `node scripts/shadow-extra.ts <mode> <part>...`,
+which reads the part's own geometry and Shadow data and writes only what is
+missing; rerun it after a library update.
+
 Licence: CC BY-SA 4.0 (see LICENSE), the same as the Shadow library.

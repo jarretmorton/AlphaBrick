@@ -132,6 +132,8 @@ describe('connections', () => {
     expect(gridOffsets('C 4 C 2 20 20')).toHaveLength(8);
     expect(gridOffsets('C 2 C 1 20 20')).toEqual([[-10, 0, 0], [10, 0, 0]]);
     expect(gridOffsets('2 1 20 20')).toEqual([[0, 0, 0], [20, 0, 0]]);
+    // three-axis form (Shadow 61904): x 2, y centred 2, z 1
+    expect(gridOffsets('2 C 2 1 20 50 0')).toEqual([[0, -25, 0], [0, 25, 0], [20, -25, 0], [20, 25, 0]]);
   });
   it('reads inline snaps; studs point up (-Y) from their base', () => {
     const doc = parseLDraw(fixture);

@@ -69,10 +69,16 @@ function metaMatrix(params: Record<string, string>): Mat {
   return r;
 }
 
-/** Expand grid=[C] nx [C] nz sx sz into offsets in the snap's local X/Z plane. */
+/**
+ * Expand an LDCad grid into offsets in the snap's local frame:
+ * grid=[C] nx [C] nz sx sz (X/Z plane), or the three-axis form
+ * grid=[C] nx [C] ny [C] nz sx sy sz (e.g. 61904's pin holes in two walls).
+ */
 export function gridOffsets(spec: string | undefined): Vec3[] {
   if (!spec) return [[0, 0, 0]];
   const t = spec.trim().split(/\s+/);
+  const numbers = t.filter((x) => x.toUpperCase() !== 'C').length;
+  const dims = numbers === 6 ? 3 : 2;
   let i = 0;
   const axis = () => {
     let centred = false;
@@ -82,15 +88,17 @@ export function gridOffsets(spec: string | undefined): Vec3[] {
     }
     return { centred, n: Number(t[i++]) };
   };
-  const x = axis();
-  const z = axis();
-  const sx = Number(t[i++]);
-  const sz = Number(t[i++]);
-  if (![x.n, z.n, sx, sz].every(Number.isFinite)) return [[0, 0, 0]];
+  const counts = Array.from({ length: dims }, axis);
+  const steps = Array.from({ length: dims }, () => Number(t[i++]));
+  if (![...counts.map((c) => c.n), ...steps].every(Number.isFinite)) return [[0, 0, 0]];
+  // the two-axis form spans X and Z
+  const [ax, ay, az] = dims === 3 ? counts : [counts[0], { centred: false, n: 1 }, counts[1]];
+  const [sx, sy, sz] = dims === 3 ? steps : [steps[0], 0, steps[1]];
+  const at = (c: { centred: boolean; n: number }, k: number) => (c.centred ? k - (c.n - 1) / 2 : k);
   const out: Vec3[] = [];
-  for (let a = 0; a < x.n; a++)
-    for (let b = 0; b < z.n; b++)
-      out.push([(x.centred ? a - (x.n - 1) / 2 : a) * sx, 0, (z.centred ? b - (z.n - 1) / 2 : b) * sz]);
+  for (let a = 0; a < ax.n; a++)
+    for (let b = 0; b < ay.n; b++)
+      for (let c = 0; c < az.n; c++) out.push([at(ax, a) * sx, at(ay, b) * sy, at(az, c) * sz]);
   return out;
 }
 
