@@ -25,12 +25,16 @@ export interface RealWorldData {
    * part_relationships M), the part itself first.
    */
   variants?(rbPart: string): string[];
+  /** Is the part filed under an accent colour (Rebrickable's Electronics category)? */
+  accent?(rbPart: string): boolean;
 }
 
 /**
  * Colours an LDraw part hard-codes in its own geometry (not 16/24). Rebrickable
- * files a multi-colour part (SPIKE hub 45601, motors 54675/54696) under one of
- * these, not under the main colour the model gives it.
+ * files electronics (SPIKE hub 45601, motors 54675/54696) under one of these
+ * accent colours, not under the main colour the model gives them. Only used
+ * for parts accent() marks: a wheel's hard-coded black tyre says nothing
+ * about its hub colour.
  */
 export type FixedColours = (ldrawPart: string) => number[];
 
@@ -41,12 +45,14 @@ export interface PoolData {
   mapper: PartMapper;
   /** One name for a part and its mould variants (default: itself). */
   canonical?(rbPart: string): string;
+  /** As RealWorldData.accent. */
+  accent?(rbPart: string): boolean;
 }
 
-/** Rebrickable colours a part instance may be filed under: its own, then hard-coded ones. */
-function rbColours(mapper: PartMapper, part: string, color: number, fixed?: FixedColours): number[] {
+/** Rebrickable colours a part instance may be filed under: its own, then (accent parts) hard-coded ones. */
+function rbColours(mapper: PartMapper, part: string, color: number, fixed: FixedColours | undefined, accent: boolean): number[] {
   const out: number[] = [];
-  for (const c of [color, ...(fixed?.(part) ?? [])]) {
+  for (const c of [color, ...((accent && fixed?.(part)) || [])]) {
     const rc = mapper.colour(c);
     if (rc != null && !out.includes(rc)) out.push(rc);
   }
@@ -66,7 +72,7 @@ export function checkL4(parts: PartInstance[], data: RealWorldData, fixed?: Fixe
     }
     if (rc == null) {
       issues.push({ level: 'L4', severity: 'warn', code: 'unknown-colour', message: `colour ${color} has no Rebrickable equivalent (${part} ×${count})`, parts: instances });
-    } else if (!(data.variants?.(rb) ?? [rb]).some((v) => rbColours(data.mapper, part, color, fixed).some((c) => data.produced(v, c)))) {
+    } else if (!(data.variants?.(rb) ?? [rb]).some((v) => rbColours(data.mapper, part, color, fixed, !!data.accent?.(rb)).some((c) => data.produced(v, c)))) {
       issues.push({
         level: 'L4',
         severity: 'warn',
@@ -95,7 +101,7 @@ export interface PoolResult {
 
 /**
  * Compare a model's parts with a pool of set inventories; overage warns.
- * Mould variants count as the same part (pool.canonical). A multi-colour part
+ * Mould variants count as the same part (pool.canonical). An accent part
  * takes from its own colour first, then from colours it hard-codes.
  */
 export function checkPool(parts: PartInstance[], pool: PoolData, fixed?: FixedColours): PoolResult {
@@ -109,7 +115,7 @@ export function checkPool(parts: PartInstance[], pool: PoolData, fixed?: FixedCo
     const k = rbPart != null && rbColour != null ? `${canon(rbPart)}|${rbColour}` : `ldraw:${part}|${color}`;
     const e = need.get(k);
     if (e) e.need += count;
-    else need.set(k, { part, color, rbPart, rbColour, need: count, also: rbColours(pool.mapper, part, color, fixed).slice(1) });
+    else need.set(k, { part, color, rbPart, rbColour, need: count, also: rbPart == null ? [] : rbColours(pool.mapper, part, color, fixed, !!pool.accent?.(rbPart)).slice(1) });
   }
   const left = new Map(pool.counts);
   const take = (k: string, n: number) => {
