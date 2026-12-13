@@ -20,16 +20,40 @@ export interface RealWorldData {
   produced(rbPart: string, rbColour: number): boolean;
   /** Is the part known to Rebrickable at all? */
   knownPart(rbPart: string): boolean;
+  /**
+   * Rebrickable parts that count as the same part (mould variants,
+   * part_relationships M), the part itself first.
+   */
+  variants?(rbPart: string): string[];
 }
+
+/**
+ * Colours an LDraw part hard-codes in its own geometry (not 16/24). Rebrickable
+ * files a multi-colour part (SPIKE hub 45601, motors 54675/54696) under one of
+ * these, not under the main colour the model gives it.
+ */
+export type FixedColours = (ldrawPart: string) => number[];
 
 export interface PoolData {
   sets: string[];
-  /** Quantity per `${rbPart}|${rbColour}`, spares included. */
+  /** Quantity per `${canonical rbPart}|${rbColour}`, spares included. */
   counts: Map<string, number>;
   mapper: PartMapper;
+  /** One name for a part and its mould variants (default: itself). */
+  canonical?(rbPart: string): string;
 }
 
-export function checkL4(parts: PartInstance[], data: RealWorldData): Issue[] {
+/** Rebrickable colours a part instance may be filed under: its own, then hard-coded ones. */
+function rbColours(mapper: PartMapper, part: string, color: number, fixed?: FixedColours): number[] {
+  const out: number[] = [];
+  for (const c of [color, ...(fixed?.(part) ?? [])]) {
+    const rc = mapper.colour(c);
+    if (rc != null && !out.includes(rc)) out.push(rc);
+  }
+  return out;
+}
+
+export function checkL4(parts: PartInstance[], data: RealWorldData, fixed?: FixedColours): Issue[] {
   const issues: Issue[] = [];
   const unmapped: string[] = [];
   for (const { part, color, count } of partCounts(parts)) {
@@ -42,7 +66,7 @@ export function checkL4(parts: PartInstance[], data: RealWorldData): Issue[] {
     }
     if (rc == null) {
       issues.push({ level: 'L4', severity: 'warn', code: 'unknown-colour', message: `colour ${color} has no Rebrickable equivalent (${part} ×${count})`, parts: instances });
-    } else if (!data.produced(rb, rc)) {
+    } else if (!(data.variants?.(rb) ?? [rb]).some((v) => rbColours(data.mapper, part, color, fixed).some((c) => data.produced(v, c)))) {
       issues.push({
         level: 'L4',
         severity: 'warn',
@@ -69,25 +93,40 @@ export interface PoolResult {
   rows: { part: string; color: number; rbPart: string | null; rbColour: number | null; need: number; have: number; over: number }[];
 }
 
-/** Compare a model's parts with a pool of set inventories; overage warns. */
-export function checkPool(parts: PartInstance[], pool: PoolData): PoolResult {
+/**
+ * Compare a model's parts with a pool of set inventories; overage warns.
+ * Mould variants count as the same part (pool.canonical). A multi-colour part
+ * takes from its own colour first, then from colours it hard-codes.
+ */
+export function checkPool(parts: PartInstance[], pool: PoolData, fixed?: FixedColours): PoolResult {
   const rows: PoolResult['rows'] = [];
+  const canon = (p: string) => pool.canonical?.(p) ?? p;
   // aggregate in Rebrickable space: several LDraw IDs can map to one part
-  const need = new Map<string, { part: string; color: number; rbPart: string | null; rbColour: number | null; need: number }>();
+  const need = new Map<string, { part: string; color: number; rbPart: string | null; rbColour: number | null; need: number; also: number[] }>();
   for (const { part, color, count } of partCounts(parts)) {
     const rbPart = pool.mapper.part(part);
     const rbColour = pool.mapper.colour(color);
-    const k = rbPart != null && rbColour != null ? `${rbPart}|${rbColour}` : `ldraw:${part}|${color}`;
+    const k = rbPart != null && rbColour != null ? `${canon(rbPart)}|${rbColour}` : `ldraw:${part}|${color}`;
     const e = need.get(k);
     if (e) e.need += count;
-    else need.set(k, { part, color, rbPart, rbColour, need: count });
+    else need.set(k, { part, color, rbPart, rbColour, need: count, also: rbColours(pool.mapper, part, color, fixed).slice(1) });
   }
+  const left = new Map(pool.counts);
+  const take = (k: string, n: number) => {
+    const got = Math.min(n, left.get(k) ?? 0);
+    if (got) left.set(k, (left.get(k) ?? 0) - got);
+    return got;
+  };
+  // exact colours first, so a hard-coded colour never takes another part's share
+  const have = new Map<string, number>();
+  for (const [k, e] of need) have.set(k, take(k, e.need));
   let overage = 0;
-  for (const [k, e] of need) {
-    const have = pool.counts.get(k) ?? 0;
-    const over = Math.max(0, e.need - have);
+  for (const [k, { also, ...e }] of need) {
+    let h = have.get(k)!;
+    for (const c of also) if (h < e.need && e.rbPart != null) h += take(`${canon(e.rbPart)}|${c}`, e.need - h);
+    const over = Math.max(0, e.need - h);
     overage += over;
-    rows.push({ ...e, have, over });
+    rows.push({ ...e, have: h, over });
   }
   rows.sort((a, b) => b.over - a.over || a.part.localeCompare(b.part));
   const issues: Issue[] = rows

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
+import { checkModel, fixedColours, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
@@ -110,5 +110,20 @@ describe('trianglesCross', () => {
   });
   it('misses separated triangles', () => {
     expect(trianglesCross(...flat, v(0, 1, 0), v(10, 2, 0), v(0, 3, 10))).toBe(false);
+  });
+});
+
+describe('fixedColours', () => {
+  it('lists colours a part hard-codes, through its subparts, without 16 and 24', () => {
+    const doc = parseLDraw(
+      [
+        '0 FILE hub.dat', '0 Hub', '0 !LDRAW_ORG Part', '1 16 0 0 0 1 0 0 0 1 0 0 0 1 body.dat', '1 14 0 10 0 1 0 0 0 1 0 0 0 1 bottom.dat', '2 24 0 0 0 1 1 1',
+        '0 FILE body.dat', '0 ~Body', '0 !LDRAW_ORG Subpart', '3 16 0 0 0 1 0 0 0 0 1', '3 71 0 0 0 1 0 0 0 0 1',
+        '0 FILE bottom.dat', '0 ~Bottom', '0 !LDRAW_ORG Subpart', '3 16 0 0 0 1 0 0 0 0 1',
+      ].join('\n'),
+    );
+    const resolver = new Resolver([], doc);
+    expect(fixedColours(resolver)('hub.dat')).toEqual([71, 14]);
+    expect(fixedColours(resolver)('body.dat')).toEqual([71]);
   });
 });

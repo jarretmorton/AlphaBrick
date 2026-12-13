@@ -13,7 +13,7 @@ import { checkL1 } from './l1.ts';
 import { checkL2, clearanceInset } from './l2.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
-import { checkL4, checkPool, type PoolData, type RealWorldData } from './realworld.ts';
+import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
 import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
 
 export const DEFAULT_INSET = 0.5;
@@ -123,8 +123,9 @@ export async function checkModel(
     if (!opts.noSteps) stepIssues.push(...stepCheck(own, r, f.name));
   }
 
-  const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld) : [];
-  const pool = opts.pool ? checkPool(usable, opts.pool) : null;
+  const fixed = fixedColours(resolver);
+  const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld, fixed) : [];
+  const pool = opts.pool ? checkPool(usable, opts.pool, fixed) : null;
 
   const levels: CheckReport['levels'] = {
     L1: { status: levelStatus(l1), issues: l1, stats: { parts: parts.length, unresolved: missing.size } },
@@ -197,6 +198,29 @@ export function stepCheck(parts: PartInstance[], l3: L3Result, model: string): I
  * A part's LDraw description, following "~Moved to X" aliases (the alias file
  * holds one reference to its new name) so rules match the part it became.
  */
+/** Colours a part hard-codes anywhere in its geometry (16 and 24 excluded), first seen first. */
+export function fixedColours(resolver: Resolver): FixedColours {
+  const memo = new Map<string, number[]>();
+  return (part) => {
+    if (memo.has(part)) return memo.get(part)!;
+    const out: number[] = [];
+    const seen = new Set<string>();
+    const walk = (name: string, depth: number) => {
+      const f = resolver.get(name)?.file;
+      if (!f || seen.has(name) || depth > 8) return;
+      seen.add(name);
+      for (const l of f.lines) {
+        if (l.kind === 0) continue;
+        if (l.color !== 16 && l.color !== 24 && !out.includes(l.color)) out.push(l.color);
+        if (l.kind === 1) walk(l.file, depth + 1);
+      }
+    };
+    walk(part, 0);
+    memo.set(part, out);
+    return out;
+  };
+}
+
 export function partDescription(resolver: Resolver, part: string, depth = 0): string {
   const f = resolver.get(part)?.file;
   const d = f?.description ?? '';
