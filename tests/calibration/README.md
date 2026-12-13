@@ -76,3 +76,19 @@ runs `brick check <file> --all` once on the current official library and
 Shadow library. Note: `brick check` resolves parts embedded in the file first
 (as for any user model), whereas `calibrate.ts` resolves from the library
 first. Raw outputs: `tests/calibration/holdout/<set>.txt` and `.json`.
+
+Result, recorded unchanged (holdout Action on main 62606dc, checker 0.1.0
+from 5a94cc4 + workflow only; raw output in `tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 8258-1 Crane Truck | yes | 2196 | FAIL: 654 blocking | L1 mirrored 532, L1 rotation 2, L2 collision 85, L3 floating 35 | 5.7 s |
+| 374-1 Fire Station | | 363 | FAIL: 29 blocking | L3 floating 29 | 0.5 s |
+| 928-1 Space Cruiser and Moonbase | | 368 | FAIL: 16 blocking | L2 collision 2, L3 floating 14 | 0.5 s |
+
+0 of 3 held-out sets pass L1–L3. On 374-1 and 928-1, L1 and (for 374-1)
+L2 are clean; every block there is L3 floating. 8258-1's L1 count is 531
+mirrored references to three files embedded in the model (`8258 - ls70.dat`
+×491, `ls41.dat` ×38, `ls40.dat` ×2: the flexible-hose segments the file
+defines itself) plus 3713 ×1, and 2 skewed matrices (32062, 2853). Sorting
+these into model error, checker error and missing data: `triage.md`.
