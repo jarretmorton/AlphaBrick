@@ -82,6 +82,13 @@ describe('check.json advice', () => {
       expect(i.code).toBe('loose-ok');
       expect(i.message).toContain('a crate on the dock');
       expect(r.summary.pass).toBe(true);
+      expect(r.levels.L3.issues.some((x) => x.code === 'loose-ok-unmatched')).toBe(false);
     }
+  });
+  it('an approval that matches no floating group warns', async () => {
+    const r = await run([{ group: 'main.ldr: 3 parts #00000000' }]);
+    const w = r.levels.L3.issues.find((x) => x.code === 'loose-ok-unmatched')!;
+    expect(w.severity).toBe('warn');
+    expect(w.group).toBe('main.ldr: 3 parts #00000000');
   });
 });

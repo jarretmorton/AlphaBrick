@@ -93,7 +93,8 @@ On the next check that group reports as `severity: "info"`, code `loose-ok`,
 with the same `group`, and its reason appended to the message. It no longer
 blocks. An entry may also name a group by the app's fallback id
 `<file>:<line> +<n-1>` (first part's line). `L3.stats.looseApproved` counts
-approved groups.
+approved groups. An entry that matches no floating group warns
+(`loose-ok-unmatched`), so it can be reviewed again.
 
 ## Issue codes
 
@@ -115,6 +116,7 @@ approved groups.
 | L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`) |
 | L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
 | L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
+| L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |
 | L3 | `separate-model` | info | a separate model placed in the same file |
 | L3 | `flexible-run` | warn | a run of hose or tube segments checked as one body (J4 #1) |
 | L3 | `no-connection-data` | warn | parts connected by contact only |

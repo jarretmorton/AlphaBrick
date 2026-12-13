@@ -152,6 +152,7 @@ export async function checkModel(
   let studioWarned = 0;
   const looseOk = new Map((opts.looseOk ?? []).filter((g) => g?.group).map((g) => [String(g.group), g]));
   let looseApproved = 0;
+  const usedLooseOk = new Set<string>();
   // the main model's parts are `usable`, in the same order: its edges index `usable`
   let mainEdges: Edge[] | undefined;
   for (const f of models) {
@@ -178,8 +179,10 @@ export async function checkModel(
         }
         // J3: group id, recommendation, and build.yaml loose_ok approvals
         advise(i);
-        const ok = looseOk.get(i.group!) ?? looseOk.get(legacyGroupId(i.parts ?? []));
+        const legacy = legacyGroupId(i.parts ?? []);
+        const ok = looseOk.get(i.group!) ?? looseOk.get(legacy);
         if (ok) {
+          usedLooseOk.add(ok.group);
           i.severity = 'info';
           i.code = 'loose-ok';
           i.message += ` (approved as loose in build.yaml loose_ok${ok.reason ? `: ${ok.reason}` : ''})`;
@@ -198,6 +201,17 @@ export async function checkModel(
   l3Stats.repeatsDropped = repeats;
   if (studioFile) l3Stats.studioSubmodelWarnings = studioWarned;
   if (looseOk.size) l3Stats.looseApproved = looseApproved;
+  // an approval whose group no longer floats, or changed, is reported so it can be reviewed again
+  for (const g of looseOk.values()) {
+    if (usedLooseOk.has(g.group)) continue;
+    l3Issues.push({
+      level: 'L3',
+      severity: 'warn',
+      code: 'loose-ok-unmatched',
+      group: g.group,
+      message: `build.yaml loose_ok group "${g.group}" matches no floating group: it is connected now, or its parts changed (review it again)`,
+    });
+  }
 
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
