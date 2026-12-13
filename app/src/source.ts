@@ -21,6 +21,8 @@ export interface ModelSource {
   packed(slug: string): Promise<PackedResult>;
   /** check.json next to the model, parsed, or null. */
   check(slug: string): Promise<unknown | null>;
+  /** build.yaml, read, or null when there is none (demo models have none). */
+  build(slug: string): Promise<BuildInfo | null>;
   /** Commits that touched the model folder, newest first. */
   commits(slug: string): Promise<CommitInfo[]>;
   /** model.mpd and packed.mpd at a commit (either may be null). */
@@ -73,7 +75,8 @@ export function readBuildYaml(text: string): BuildInfo {
   const notes = yamlValue(text, 'notes');
   if (title) out.title = title;
   if (status) out.status = status;
-  if (locked != null && locked !== '') out.locked = locked === 'true';
+  // YAML 1.1 spellings too; anything else (or a missing key) is unlocked
+  if (locked != null && locked !== '') out.locked = /^(true|yes|on)$/i.test(locked);
   if (notes) out.notes = notes;
   return out;
 }
@@ -84,23 +87,37 @@ export class RepoSource implements ModelSource {
   constructor(settings: AppSettings, client?: GitHubClient) {
     this.client = client ?? new GitHubClient(settings, { cache: new BrowserTextCache() });
   }
+  private yaml = new Map<string, Promise<string | null>>();
+  /** build.yaml text, fetched once per page (the header and the no-model page both use it). */
+  private yamlText(slug: string) {
+    let p = this.yaml.get(slug);
+    if (!p) {
+      this.yaml.set(slug, (p = this.client.text(`models/${slug}/build.yaml`)));
+      p.catch(() => this.yaml.delete(slug));
+    }
+    return p;
+  }
   async list(): Promise<ModelSummary[]> {
     const entries = await this.client.list('models');
     if (!entries) return [];
     const dirs = entries.filter((e) => e.type === 'dir');
     return Promise.all(
       dirs.map(async (d) => {
-        const y = await this.client.text(`models/${d.name}/build.yaml`).catch(() => null);
+        const y = await this.yamlText(d.name).catch(() => null);
         return { slug: d.name, title: d.name, ...(y ? readBuildYaml(y) : {}) };
       }),
     );
+  }
+  async build(slug: string): Promise<BuildInfo | null> {
+    const y = await this.yamlText(slug);
+    return y == null ? null : readBuildYaml(y);
   }
   async packed(slug: string): Promise<PackedResult> {
     const packed = await this.client.text(`models/${slug}/packed.mpd`);
     if (packed != null) return { kind: 'model', text: packed, file: 'packed.mpd' };
     const model = await this.client.text(`models/${slug}/model.mpd`);
     if (model != null) return { kind: 'model', text: model, file: 'model.mpd' };
-    const yaml = await this.client.text(`models/${slug}/build.yaml`);
+    const yaml = await this.yamlText(slug);
     if (yaml != null) return { kind: 'none', build: readBuildYaml(yaml) };
     throw new NotFoundError(`models/${slug} has no model.mpd, packed.mpd or build.yaml.`);
   }
@@ -172,6 +189,9 @@ export class DemoSource implements ModelSource {
   async check(slug: string) {
     const path = Object.keys(demoChecks).find((p) => p.replace(/^.*test-fixtures\//, '').replace(/\.check\.json$/, '').replace(/\//g, '~') === slug);
     return path ? demoChecks[path]() : null;
+  }
+  async build(): Promise<BuildInfo | null> {
+    return null;
   }
   async commits(slug: string): Promise<CommitInfo[]> {
     return demoVersions(slug)

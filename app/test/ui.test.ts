@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-/** UI tests for fixes from the first look at the live app (settings note, demo label, no-model page). */
+/** UI tests: fixes from the first look at the live app (settings note, demo label, no-model page); D7 state badges. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { saveSettings } from '../src/lib/settings.ts';
 import { DEMO_NOTE, demoNotice } from '../src/source.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import { settingsPage, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
+import CART from '../test-fixtures/small-cart.mpd?raw';
+import { failingReport, passingReport } from './check-reports.ts';
 import { SPIKE_NOTES, SPIKE_YAML } from './spike-rover-yaml.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -80,16 +82,102 @@ describe('a model folder with build.yaml but no model.mpd', () => {
     document.body.append(page.el);
     await until(() => !!window.__alphabrick?.empty || !!window.__alphabrick?.error);
     expect(window.__alphabrick?.error).toBeUndefined();
-    expect(seen).toEqual(['models/spike-rover/packed.mpd', 'models/spike-rover/model.mpd', 'models/spike-rover/build.yaml']);
+    expect(seen.filter((p) => p.endsWith('.mpd'))).toEqual(['models/spike-rover/packed.mpd', 'models/spike-rover/model.mpd']);
+    expect(seen.filter((p) => p.endsWith('build.yaml'))).toHaveLength(1); // shared by the header and the page
     const text = page.el.textContent ?? '';
     expect(page.el.querySelector('h1')?.textContent).toBe('SPIKE rover (as built)');
-    expect(page.el.querySelector('.no-model .badge.status-draft')?.textContent).toBe('draft');
+    await until(() => !page.el.querySelector('.check-pending'));
+    expect(badges(page.el)).toEqual(['Draft', 'not checked yet']);
     expect(page.el.querySelector('.no-model-label')?.textContent).toMatch(/^No model yet\./);
     expect(page.el.querySelector('.notes')?.textContent).toContain(SPIKE_NOTES);
     expect(page.el.querySelector('.error')).toBeNull();
     expect(page.el.querySelector('.stage')).toBeNull();
     expect(page.el.querySelector('.tabs')).toBeNull();
     expect(text).not.toMatch(/Could not load/);
+    page.dispose();
+  });
+});
+
+const badges = (el: Element) => [...el.querySelectorAll('.badge')].map((b) => b.textContent);
+
+/** A builds repo behind a stubbed fetch: path -> body (string, or JSON for objects). */
+function stubRepo(files: Record<string, unknown>) {
+  saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: '', tokenExpires: '' });
+  vi.stubGlobal('fetch', async (url: string) => {
+    const path = decodeURIComponent(new URL(url).pathname).replace('/repos/me/builds/contents/', '');
+    const body = files[path];
+    if (body == null) return json({ message: 'Not Found' }, 404);
+    return typeof body === 'string' ? new Response(body, { status: 200 }) : json(body);
+  });
+}
+
+describe('D7 model states and check results', () => {
+  const dir = (name: string) => ({ name, path: `models/${name}`, type: 'dir', sha: name, size: 0 });
+
+  it('model list: a state badge and a check badge per model; missing fields count as draft', async () => {
+    stubRepo({
+      models: [dir('island'), dir('rover'), dir('verified'), dir('bare'), dir('noyaml')],
+      'models/island/build.yaml': 'title: Serpent Island\nstatus: draft\nlocked: false\n',
+      'models/island/check.json': failingReport,
+      'models/rover/build.yaml': 'title: Rover\nstatus: ready\n',
+      'models/rover/check.json': passingReport,
+      'models/verified/build.yaml': 'title: Verified rover\nstatus: ready\nlocked: true\n',
+      'models/verified/check.json': passingReport,
+      'models/bare/build.yaml': 'title: Bare\n',
+    });
+    const page = homePage();
+    document.body.append(page);
+    await until(() => page.querySelectorAll('li[data-slug]').length > 5 && !page.querySelector('.check-pending'));
+    const row = (slug: string) => badges(page.querySelector(`li[data-slug="${slug}"]`)!);
+    expect(row('island')).toEqual(['Draft', 'failing (6 blocking)']);
+    expect(row('rover')).toEqual(['Ready', 'passing']);
+    expect(row('verified')).toEqual(['Locked', 'passing']);
+    expect(row('bare')).toEqual(['Draft', 'not checked yet']);
+    expect(row('noyaml')).toEqual(['Draft', 'not checked yet']);
+    expect(page.querySelector('li[data-slug="island"] .badge.check-failing')).not.toBeNull();
+    // demo rows keep their demo badge and get a check badge from their fixture
+    expect(row('small-cart')).toEqual(['demo', 'failing (1 blocking)']);
+  });
+
+  it('model page: a failing draft shows the badges and a blocking summary that opens the Check tab', async () => {
+    stubRepo({ 'models/island/packed.mpd': CART, 'models/island/build.yaml': 'title: Serpent Island\nstatus: draft\n', 'models/island/check.json': failingReport });
+    location.hash = '#/repo/island/view';
+    const page = new ModelPage({ kind: 'repo', slug: 'island', tab: 'view' });
+    document.body.append(page.el);
+    const line = page.el.querySelector('.check-line') as HTMLElement;
+    await until(() => !line.hidden);
+    expect(badges(page.el.querySelector('.model-bar')!)).toEqual(['Draft', 'failing (6 blocking)']);
+    expect(line.textContent).toBe('6 blocking: L1 2, L2 1, L3 3');
+    line.querySelector('button')!.click();
+    expect(location.hash).toBe('#/repo/island/check');
+    await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
+    page.dispose();
+  });
+
+  it('model page: a passing ready model and a locked one show no blocking line', async () => {
+    for (const [yaml, label] of [
+      ['status: ready\n', 'Ready'],
+      ['status: ready\nlocked: true\n', 'Locked'],
+    ]) {
+      stubRepo({ 'models/r/packed.mpd': CART, 'models/r/build.yaml': yaml, 'models/r/check.json': passingReport });
+      window.__alphabrick = undefined;
+      const page = new ModelPage({ kind: 'repo', slug: 'r', tab: 'view' });
+      await until(() => !page.el.querySelector('.check-pending'));
+      expect(badges(page.el.querySelector('.model-bar')!)).toEqual([label, 'passing']);
+      expect((page.el.querySelector('.check-line') as HTMLElement).hidden).toBe(true);
+      await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
+      page.dispose();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('demo model page: check badge and line, no state badge', async () => {
+    const page = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'view' });
+    const line = page.el.querySelector('.check-line') as HTMLElement;
+    await until(() => !line.hidden);
+    expect(badges(page.el.querySelector('.model-bar')!)).toEqual(['failing (1 blocking)']);
+    expect(line.textContent).toBe('1 blocking: L2 1');
+    await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
     page.dispose();
   });
 });
