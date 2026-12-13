@@ -92,6 +92,8 @@ export class ModelPage {
   private packedFile: 'packed.mpd' | 'model.mpd' = 'packed.mpd';
   private scenes = new Map<string, ModelScene>();
   private diffScene: ModelScene | null = null;
+  /** Re-applies the diff colours (after a theme change). */
+  private diffApply: (() => void) | null = null;
   private current: ModelScene | null = null;
   private timing: Timing = { start: performance.now() };
   private check: Promise<CheckSummary | null> | null = null;
@@ -190,6 +192,11 @@ export class ModelPage {
       }
       this.view = new View3D(this.stage);
       this.view.onPick = (p) => this.onPick(p);
+      this.view.onTheme = () => {
+        // faded parts blend toward the background: re-apply colours for the new one
+        this.diffApply?.();
+        this.render();
+      };
       const m0 = performance.now();
       const scene = this.sceneFor(this.fileName());
       t.meshes = performance.now() - m0;
@@ -776,6 +783,7 @@ export class ModelPage {
           return { visible: true, tint: DIFF_COLOURS[it.kind] };
         });
       applyStates();
+      this.diffApply = applyStates;
       if (this.route.tab === 'diff') {
         this.current = this.diffScene;
         this.view?.setModel(this.diffScene, true);

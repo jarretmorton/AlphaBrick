@@ -1,5 +1,6 @@
 import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/github.ts';
 import { forgetToken, loadSettings, saveSettings, tokenExpiry, type AppSettings } from '../lib/settings.ts';
+import { themePicker } from './theme-picker.ts';
 import { versionEl } from './version.ts';
 import { h } from './dom.ts';
 
@@ -88,6 +89,7 @@ export function settingsPage(onSaved: () => void): HTMLElement {
     'section',
     { class: 'page' },
     h('h1', null, 'Settings'),
+    themePicker(),
     h(
       'form',
       { class: 'form', onsubmit: save },

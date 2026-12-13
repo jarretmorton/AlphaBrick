@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { PartInstance } from '@alphabrick/core';
+import { currentTheme, SCENE_COLOURS, THEME_EVENT, type Theme } from '../lib/theme.ts';
 import type { ModelScene } from './scene.ts';
 
 export class View3D {
@@ -19,6 +20,14 @@ export class View3D {
   onPick: ((p: PartInstance | null) => void) | null = null;
   /** Called after each rendered frame (used for timing). */
   onFrame: (() => void) | null = null;
+  /** Called after the theme changed and the background was updated (the page re-applies part colours). */
+  onTheme: ((t: Theme) => void) | null = null;
+  private themeListener = (e: Event) => {
+    const t = (e as CustomEvent<Theme>).detail;
+    this.renderer.setClearColor(SCENE_COLOURS[t].clear);
+    this.onTheme?.(t);
+    this.requestRender();
+  };
 
   constructor(container: HTMLElement) {
     this.canvas = document.createElement('canvas');
@@ -27,7 +36,8 @@ export class View3D {
     const coarse = matchMedia('(pointer: coarse)').matches;
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 2 : 2.5));
-    this.renderer.setClearColor(0xf3f4f6);
+    this.renderer.setClearColor(SCENE_COLOURS[currentTheme()].clear);
+    addEventListener(THEME_EVENT, this.themeListener);
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 1.6));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(0.5, 1, 0.8);
@@ -130,6 +140,7 @@ export class View3D {
 
   dispose() {
     cancelAnimationFrame(this.frame);
+    removeEventListener(THEME_EVENT, this.themeListener);
     this.ro.disconnect();
     this.controls.dispose();
     this.model?.dispose();

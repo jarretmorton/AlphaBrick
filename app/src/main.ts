@@ -1,5 +1,6 @@
 import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
+import { initTheme } from './lib/theme.ts';
 import { aboutPage } from './ui/about.ts';
 import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
@@ -23,6 +24,7 @@ export function parseRoute(hash: string): Route {
   return { page: 'home' };
 }
 
+initTheme();
 const root = document.getElementById('app')!;
 const banner = h('div', { class: 'banner', hidden: true, role: 'status' });
 const main = h('main');

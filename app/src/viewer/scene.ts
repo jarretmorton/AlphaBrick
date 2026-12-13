@@ -8,6 +8,7 @@ import type { PartInstance } from '@alphabrick/core';
 import { toMatrix4Elements } from '@alphabrick/core';
 import * as THREE from 'three';
 import type { LoadedModel } from '../lib/model.ts';
+import { currentTheme, SCENE_COLOURS } from '../lib/theme.ts';
 import { buildPartGeometry, type PartGeometry } from './partgeom.ts';
 
 export interface InstanceState {
@@ -152,7 +153,9 @@ export class ModelScene {
   /** Rewrite all instance buffers from a state function. */
   apply(state: (p: PartInstance) => InstanceState) {
     const tmp = new THREE.Color();
-    const white = new THREE.Color(1, 1, 1);
+    // faded parts blend toward a colour near the background: white in light mode, dark grey in dark mode
+    const fadeTo = new THREE.Color(SCENE_COLOURS[currentTheme()].fadeTo);
+    const fadeToEdge = new THREE.Color().setHex(SCENE_COLOURS[currentTheme()].fadeTo, THREE.LinearSRGBColorSpace);
     for (const set of this.sets) {
       const counts: Record<Category, number> = { opaque: 0, trans: 0, ghost: 0 };
       let edgeN = 0;
@@ -168,7 +171,7 @@ export class ModelScene {
           if (s.tint != null) tmp.setHex(s.tint);
           else if (sub.fixed != null) tmp.copy(this.colour(sub.fixed).rgb);
           else tmp.copy(natural.rgb);
-          if (s.fade) tmp.lerp(white, s.fade);
+          if (s.fade) tmp.lerp(fadeTo, s.fade);
           sub.mesh.instanceColor!.setXYZ(i, tmp.r, tmp.g, tmp.b);
           (sub.mesh.userData.ids as Int32Array)[i] = p.id;
         }
@@ -177,7 +180,7 @@ export class ModelScene {
           // edge colours go straight to the framebuffer: keep them in sRGB
           const e = s.tint != null ? 0x202020 : natural.edge.getHex(THREE.SRGBColorSpace);
           tmp.setHex(e, THREE.LinearSRGBColorSpace);
-          if (s.fade) tmp.lerp(white, s.fade * 0.8);
+          if (s.fade) tmp.lerp(fadeToEdge, s.fade * 0.8);
           set.edgeColor!.setXYZ(edgeN, tmp.r, tmp.g, tmp.b);
           edgeN++;
         }

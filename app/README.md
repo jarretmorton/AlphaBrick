@@ -23,6 +23,9 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   checked yet, in the model list and the model header. A failing model's
   header adds a line like “158 blocking: L1 8, L2 14, L3 136” that opens the
   Check tab.
+- **Theme**: System (default; follows the device), Light or Dark, picked in
+  Settings and kept on this device. `index.html` applies it before first
+  paint; the 3D background and faded parts follow it.
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
