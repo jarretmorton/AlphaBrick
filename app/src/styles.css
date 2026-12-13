@@ -229,7 +229,7 @@ ul.items { margin: 4px 0 0 1.6em; padding-left: 1em; font-size: 0.9rem; }
 ul.items li { margin: 4px 0; }
 button.issue { font-weight: 400; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 button.issue[aria-pressed='true'] { background: var(--err-bg); text-decoration: none; border-radius: 4px; }
-.step-link { margin-left: 6px; }
+.step-link, .alt-link { margin-left: 6px; }
 li.level .note { margin: 4px 0 0 1.9em; font-size: 0.85rem; color: var(--muted); }
 .sev-warning { color: var(--warn); }
 

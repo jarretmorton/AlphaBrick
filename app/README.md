@@ -73,6 +73,14 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   fetched once per page. A folder with photos but no model yet shows them under
   its notes.
 - **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
+  Tap an issue to highlight its parts in red and zoom to them (with some of
+  their neighbours, so a single small part can be found). Issues carry part
+  refs; an L1 “unresolved file” issue names only the file, so it shows the
+  parts placed under that name, else the parts that use the missing file. A
+  Studio-only or unresolved part's issue has **Alternates…**, which opens the
+  picker on it directly, listing first the part the check used in its place
+  (“checked as 2431.dat”) and the official number without `bl_` or the print,
+  then 2–3 suggestions like it (DECISIONS J2).
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recoloured (purple).
