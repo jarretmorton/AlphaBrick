@@ -16,6 +16,10 @@ on:
         description: 'models to check: set=setId:modelId, space separated (e.g. 8110-1=1097:1464); empty to skip'
         required: false
         default: ''
+      triage:
+        description: 'also write triage evidence (scripts/triage.ts) for the failing calibration sets and the held-out models'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,12 +53,12 @@ jobs:
           node scripts/fetch-omr.ts --discover "$DISCOVER" > tests/calibration/holdout/discover.txt 2>&1 || true
           grep -E '^#|^## ' tests/calibration/holdout/discover.txt | sed 's/^/::notice::/' || true
       - name: Fetch library
-        if: inputs.pairs != ''
+        if: inputs.pairs != '' || inputs.triage
         run: |
           node scripts/fetch-ldraw.ts
           node scripts/fetch-shadow.ts || echo "::warning::Shadow library download failed; falling back to per-file fetch"
       - name: Check held-out models (once each)
-        if: inputs.pairs != ''
+        if: inputs.pairs != '' && !inputs.triage
         run: |
           mkdir -p tests/calibration/holdout "$ALPHABRICK_CACHE/omr"
           for p in $PAIRS; do
@@ -70,20 +74,37 @@ jobs:
             echo "exit $rc" >> "tests/calibration/holdout/$set.txt"
             grep -E 'PASS|FAIL|^exit' "tests/calibration/holdout/$set.txt" | sed "s/^/::notice::$set /"
           done
+      - name: Triage evidence
+        if: inputs.triage
+        run: |
+          mkdir -p tests/calibration/triage
+          node scripts/fetch-omr.ts || echo "::warning::some OMR models could not be fetched"
+          # calibration sets: resolved library first, as calibrate.ts does
+          for s in 7140-1 10174-1 8259-1 1972-1; do
+            f=$(node -e 'import("./scripts/fetch-omr.ts").then(m=>{const s=m.omrSets().find(x=>x.set===process.argv[1]);console.log(m.omrPath(s))})' "$s")
+            node scripts/triage.ts "$f" --library-first --label "$s" > "tests/calibration/triage/$s.txt" 2>&1 || echo "::warning::triage $s failed"
+          done
+          # held-out models (not checked again): the same bytes, resolved as brick check does
+          for p in $PAIRS; do
+            set="${p%%=*}"; ids="${p#*=}"
+            f=$(cut -d' ' -f3- "tests/calibration/holdout/$set.sha256" 2>/dev/null)
+            if [ -n "$f" ] && [ ! -f "$ALPHABRICK_CACHE/omr/$f" ]; then node scripts/fetch-omr.ts --livewire "$ids" > /dev/null 2>&1 || true; fi
+            if [ -n "$f" ] && ! (cd "$ALPHABRICK_CACHE/omr" && sha256sum -c --quiet "$GITHUB_WORKSPACE/tests/calibration/holdout/$set.sha256"); then echo "::warning::$set: file changed since the held-out run"; fi
+            if [ -n "$f" ]; then node scripts/triage.ts "$ALPHABRICK_CACHE/omr/$f" --label "$set" > "tests/calibration/triage/$set.txt" 2>&1 || true; fi
+          done
       - name: Commit results
         if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          [ -d tests/calibration/holdout ] || { echo "nothing to commit"; exit 0; }
           stash=$(mktemp -d)
-          cp -r tests/calibration/holdout "$stash/"
+          for d in holdout triage; do if [ -d "tests/calibration/$d" ]; then cp -r "tests/calibration/$d" "$stash/"; fi; done
           for i in 1 2 3 4; do
             git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard FETCH_HEAD
-            mkdir -p tests/calibration && cp -r "$stash/holdout" tests/calibration/
-            git add tests/calibration/holdout
+            mkdir -p tests/calibration && cp -r "$stash"/. tests/calibration/
+            for d in holdout triage; do if [ -d "tests/calibration/$d" ]; then git add "tests/calibration/$d"; fi; done
             if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-            git commit -q -m "held-out results for ${GITHUB_SHA::7} [bot]"
+            git commit -q -m "held-out/triage results for ${GITHUB_SHA::7} [bot]"
             git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 5))
           done

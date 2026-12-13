@@ -1,0 +1,22 @@
+# Triage evidence: 8259-1
+resolution: library first (calibrate.ts); inset 0.5; library colours loaded
+summary: FAIL 13 blocking, 165 parts, 5 submodels
+header: 0 Name: 8259 - Mini Bulldozer.ldr
+header: 0 Author: Tomas Kralicek [RabbiT_CZ]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+## L2 (13 blocking)
+- 3647.dat "Technic Gear 8 Tooth" (official, line 55 of 8259 - mini bulldozer.ldr) × 4716.dat "Technic Worm Gear 2L" (official, line 78 of 8259 - mini bulldozer.ldr); same file; clears at inset 0.75; box overlap 20.0 × 5.1 × 22.4 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 190 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 29.0 × 20.3 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 191 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 21.4 × 29.1 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 192 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1; box overlap 20.0 × 13.8 × 28.4 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 200 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 13.4 × 28.4 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 201 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 20.2 × 29.0 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 202 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 29.1 × 21.6 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 203 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 28.7 × 19.0 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 204 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1; box overlap 20.0 × 22.6 × 29.0 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 102 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 205 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 13.2 × 26.2 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 213 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1; box overlap 20.0 × 12.9 × 26.0 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 214 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 21.3 × 29.1 LDU
+- 4019.dat "Technic Gear 16 Tooth" (official, line 76 of 8259 - mini bulldozer.ldr) × 3873.dat "Technic Chain Tread 2.5 Wide" (official, line 215 of 8259 - technicchaintread17closed-1_subpart1.ldr); different files; clears at inset 1.5; box overlap 20.0 × 29.0 × 20.3 LDU

@@ -1,0 +1,27 @@
+# Triage evidence: 928-1
+resolution: embedded first (brick check); inset 0.5; library colours loaded
+summary: FAIL 16 blocking, 368 parts, 11 submodels
+header: 0 Name: 928 - Main Model.ldr
+header: 0 Author: Willy Tschager [Holly-Wood]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+## L2 (2 blocking)
+- 3020.dat "Plate 2 x 4" (official, line 47 of 928 - space ship.ldr) × 3940.dat "Support 2 x 2 x 2 Round with Open Hole and Stud Holders" (official, line 225 of 928 - space ship.ldr); same file; clears at inset 1; box overlap 54.6 × 4.0 × 54.6 LDU
+- 3034.dat "Plate 2 x 8" (official, line 45 of 928 - space ship.ldr) × 3940.dat "Support 2 x 2 x 2 Round with Open Hole and Stud Holders" (official, line 225 of 928 - space ship.ldr); same file; clears at inset 1; box overlap 48.7 × 4.0 × 54.6 LDU
+
+## L3 (14 blocking groups)
+- #1 928 - main model.ldr: 88 parts (3947.dat "Baseplate 32 x 32 with Craters", 3040b.dat "Slope Brick 45 2 x 1", 3660.dat "Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete)", 3479.dat "Tail 4 x 2 x 2", 3034.dat "Plate 2 x 8", …); in 928 - base.ldr; 928 - space buggy.ldr; 928 - space buggy.ldr > 928 - white minifig2.ldr; no snap data: 4/88 (3641.dat); gap to rest 0.00 LDU (3947.dat line 381 ↔ 3816.dat "Minifig Leg Right (Obsolete)" line 533); nearest snap pair: 3820.dat [clpF R4x11] ↔ 3959.dat line 581 [cylM R4x12]: lateral 0.74; group is 88 of the 90 parts of the submodel instance(s) at root line 12, 14
+- #2 928 - main model.ldr: 12 parts (3842a.dat "Minifig Helmet Classic with Thin Chin Guard and Visor Dimples", 3626bp01.dat "Minifig Head with Standard Grin Pattern (Blocked Hollow Stud)", 3838.dat "Minifig Airtanks", 973p90.dat "Minifig Torso with Classic Space Pattern", 3815.dat "Minifig Hips (Obsolete)", …); in 928 - red minifig2.ldr; no snap data: 0/12; gap to rest 0.00 LDU (3820.dat line 554 ↔ 3962a.dat "Minifig Radio with Short Handle" line 556); nearest snap pair: 3820.dat [clpF R4x11] ↔ 3962a.dat line 556 [cylM R4x14]: lateral 0.61; group is 12 of the 13 parts of the submodel instance(s) at root line 16
+- #3 928 - main model.ldr: 11 parts (3842a.dat "Minifig Helmet Classic with Thin Chin Guard and Visor Dimples", 3626bp01.dat "Minifig Head with Standard Grin Pattern (Blocked Hollow Stud)", 3838.dat "Minifig Airtanks", 973p90.dat "Minifig Torso with Classic Space Pattern", 3815.dat "Minifig Hips (Obsolete)", …); in 928 - white minifig1.ldr; no snap data: 0/11; gap to rest 0.00 LDU (3820.dat line 530 ↔ 3962a.dat "Minifig Radio with Short Handle" line 532); nearest snap pair: 3820.dat [clpF R4x11] ↔ 3962a.dat line 532 [cylM R4x14]: lateral 0.61; group is 11 of the 12 parts of the submodel instance(s) at root line 15
+- #4 928 - main model.ldr: 1 parts (3062b.dat "Brick 1 x 1 Round with Hollow Stud"); in 928 - base.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3062b.dat line 429 ↔ 3032.dat "Plate 4 x 6" line 427); nearest snap pair: 3062b.dat [cylF R6x20] ↔ 3032.dat line 427 [cylM R6x4]: lateral 14.14; group is 1 of the 66 parts of the submodel instance(s) at root line 12
+- #5 928 - main model.ldr: 1 parts (3940.dat "Support 2 x 2 x 2 Round with Open Hole and Stud Holders"); in 928 - space ship.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3940.dat line 225 ↔ 6099p05.dat "Baseplate 32 x 32 Road 9-Stud Landing Pad Type 2 (Orange) Pattern" line 444); nearest snap pair: 3940.dat [cylM R6x4] ↔ 3020.dat line 47 [cylF R6x4]: lateral 10.00; group is 1 of the 253 parts of the submodel instance(s) at root line 13
+- #6 928 - main model.ldr: 1 parts (3959.dat "Minifig Torch"); in 928 - space buggy.ldr > 928 - white minifig2.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3959.dat line 581 ↔ 3820.dat "Minifig Hand" line 579); nearest snap pair: 3959.dat [cylM R4x12] ↔ 3820.dat line 579 [clpF R4x11]: lateral 0.62; group is 1 of the 24 parts of the submodel instance(s) at root line 14
+- #7 928 - main model.ldr: 1 parts (3962a.dat "Minifig Radio with Short Handle"); in 928 - white minifig1.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3962a.dat line 532 ↔ 3820.dat "Minifig Hand" line 530); nearest snap pair: 3962a.dat [cylM R4x14] ↔ 3820.dat line 530 [clpF R4x11]: lateral 0.62; group is 1 of the 12 parts of the submodel instance(s) at root line 15
+- #8 928 - main model.ldr: 1 parts (3962a.dat "Minifig Radio with Short Handle"); in 928 - red minifig2.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3962a.dat line 556 ↔ 3820.dat "Minifig Hand" line 554); nearest snap pair: 3962a.dat [cylM R4x14] ↔ 3820.dat line 554 [clpF R4x11]: lateral 0.62; group is 1 of the 13 parts of the submodel instance(s) at root line 16
+- #9 928 - space ship.ldr: same parts as #5 (1 parts)
+- #10 928 - base.ldr: same parts as #4 (1 parts)
+- #11 928 - space buggy.ldr: same parts as #6 (1 parts)
+- #12 928 - white minifig1.ldr: same parts as #7 (1 parts)
+- #13 928 - red minifig2.ldr: same parts as #8 (1 parts)
+- #14 928 - white minifig2.ldr: same parts as #6 (1 parts)
