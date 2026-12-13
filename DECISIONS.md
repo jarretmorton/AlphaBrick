@@ -30,11 +30,10 @@ what to do; nothing here needs a reply.
 - **Reference photos:** shown in the app per model. Any image in `refs/`
   over 1600 px on the long side or over 400 KB is resized (JPEG quality 85)
   by the check Action; the original is not kept in the repo.
-- **Proposed, waiting for Jarret: a write-capable phone token.** The picker,
-  loose approval and save-as-new-version need the app to write to
-  AlphaBrick-Builds. Build those features so they try to save and show
-  "this token is read-only" if the write is refused; until Jarret decides,
-  no plan change.
+- **Write-capable token: approved (plan D16 amended).** Jarret's device tokens
+  now have Contents read and write on AlphaBrick-Builds only. The app saves
+  part picks, loose approvals and new model versions as commits under his
+  name. Keep the "this token is read-only" message for older tokens.
 
 ## 2026-12-13
 
