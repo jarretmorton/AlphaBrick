@@ -128,7 +128,7 @@ export class GitHubClient {
   }
 
   private async request(url: string, accept: string, extra: Record<string, string> = {}, init: { method?: string; body?: unknown } = {}): Promise<Response> {
-    if (!this.settings.token) throw new GitHubError('no-token', 0, 'No token set. Open Settings and paste a read-only fine-grained token.');
+    if (!this.settings.token) throw new GitHubError('no-token', 0, 'No token set. Open Settings and paste a fine-grained token with Contents read and write on the builds repo.');
     if (!REPO_RE.test(this.settings.repo))
       throw new GitHubError('not-found', 0, `“${this.settings.repo}” is not a repo name. Use owner/name, e.g. jarretmorton/AlphaBrick-Builds.`);
     let res: Response;
@@ -167,7 +167,7 @@ export class GitHubClient {
       return new GitHubError(
         'unauthorized',
         401,
-        `GitHub rejected the token (401): it has expired, been revoked or was pasted wrong. Make a new fine-grained token with read-only Contents on ${repo} and paste it in Settings.`,
+        `GitHub rejected the token (401): it has expired, been revoked or was pasted wrong. Make a new fine-grained token with Contents read and write on ${repo} only and paste it in Settings.`,
       );
     if (res.status === 403 || res.status === 429) {
       if (res.headers.get('x-ratelimit-remaining') === '0' || res.status === 429) {
@@ -178,7 +178,7 @@ export class GitHubClient {
       return new GitHubError(
         'forbidden',
         403,
-        `The token cannot read ${what} (403${detail ? `: ${detail}` : ''}). Give it read-only “Contents” permission on ${repo}.`,
+        `The token cannot read ${what} (403${detail ? `: ${detail}` : ''}). Give it “Contents: Read and write” on ${repo}.`,
       );
     }
     if (res.status === 404)
@@ -228,6 +228,14 @@ export class GitHubClient {
     const etag = res.headers.get('etag');
     if (this.cache && etag) await this.cache.put(key, text, etag).catch(() => {});
     return text;
+  }
+
+  /** Raw bytes of a file (images in refs/), or null if it does not exist. */
+  async blob(path: string, ref?: string): Promise<Blob | null> {
+    const res = await this.request(this.contentsUrl(path, ref), 'application/vnd.github.raw+json');
+    if (res.status === 404) return null;
+    if (!res.ok) throw await this.toError(res, path);
+    return res.blob();
   }
 
   /** Commits touching a path, newest first. */

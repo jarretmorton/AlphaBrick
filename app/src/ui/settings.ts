@@ -5,7 +5,10 @@ import { versionEl } from './version.ts';
 import { h } from './dom.ts';
 
 /** GitHub's API cannot tell a page what a fine-grained token may do, so say so instead of guessing. */
-export const TOKEN_SCOPE_NOTE = "GitHub doesn't report a fine-grained token's scopes; make sure it has read-only Contents only.";
+export const TOKEN_SCOPE_NOTE = "GitHub doesn't report a fine-grained token's scopes; make sure it has Contents read and write on the builds repo only, and nothing else.";
+/** What the token needs and why (plan D16, amended). */
+export const TOKEN_SCOPE_HINT =
+  'A fine-grained token with Contents read and write on the builds repo only. The app saves part picks, loose-part approvals and new model versions as commits under your name. An older read-only token still shows models; saving then says it is read-only.';
 
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 
@@ -97,8 +100,9 @@ export function settingsPage(onSaved: () => void): HTMLElement {
       repo,
       h('label', { for: 'branch' }, 'Branch (optional)'),
       branch,
-      h('label', { for: 'token' }, 'Read-only token'),
+      h('label', { for: 'token' }, 'Token (Contents read and write, builds repo only)'),
       h('div', { class: 'row' }, token, show),
+      h('p', { class: 'muted hint token-hint' }, TOKEN_SCOPE_HINT),
       h('label', { for: 'expires' }, 'Token expires on'),
       expires,
       expiryLine,
@@ -114,8 +118,9 @@ export function settingsPage(onSaved: () => void): HTMLElement {
         null,
         h('li', null, 'Open ', h('a', { href: NEW_TOKEN_URL, target: '_blank', rel: 'noopener' }, 'GitHub → Fine-grained tokens → Generate new token'), '.'),
         h('li', null, 'Name it for this device, e.g. ', h('code', null, 'alphabrick-builds-phone'), ', and set an expiry date.'),
-        h('li', null, 'Repository access: ', h('em', null, 'Only select repositories'), ' → the builds repo.'),
-        h('li', null, 'Permissions → Repository → ', h('em', null, 'Contents: Read-only'), '. Nothing else.'),
+        h('li', null, 'Repository access: ', h('em', null, 'Only select repositories'), ' → the builds repo (', h('code', null, 'AlphaBrick-Builds'), ') and no other.'),
+        h('li', null, 'Permissions → Repository → ', h('em', null, 'Contents: Read and write'), '. Nothing else (GitHub adds ', h('em', null, 'Metadata: Read-only'), ' by itself).'),
+        h('li', null, 'Generate the token. Saves from the app are commits under your name, so the token can change only files in the builds repo.'),
         h('li', null, 'Paste the token above, and copy its expiry date into “Token expires on”. GitHub does not let a web page read a token’s expiry, so the app warns from this date.'),
       ),
       h('p', { class: 'muted' }, 'The token is stored only in this browser on this device and sent only to api.github.com.'),

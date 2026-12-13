@@ -29,7 +29,7 @@ export function homePage(): HTMLElement {
   if (!s.token) {
     repoBox.append(
       h('h2', null, s.repo),
-      h('p', null, 'Connect this device to the builds repo with a read-only token.'),
+      h('p', null, 'Connect this device to the builds repo with a fine-grained token: Contents read and write on the builds repo only.'),
       h('a', { class: 'button primary', href: '#/settings' }, 'Open settings'),
     );
   } else {

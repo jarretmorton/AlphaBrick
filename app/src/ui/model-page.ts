@@ -3,17 +3,19 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { canonicalName, isSubmodel, normalizeName, parseLDraw, type PartInstance, type RefLine } from '@alphabrick/core';
+import { canonicalName, isSubmodel, parseLDraw, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { LibrarySource } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
-import { loadPartIndex } from '../lib/part-index.ts';
+import { checkedAs, issueInstanceIds, offersAlternates, refInstanceIds } from '../lib/issue-parts.ts';
+import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { saveSwaps } from '../lib/save.ts';
 import { readAlternates, readSources, saveMode, type Swap } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
+import type { Photo } from '../lib/photos.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
@@ -22,14 +24,16 @@ import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
+import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
-export type Tab = 'view' | 'steps' | 'parts' | 'check' | 'diff';
+export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'view', label: '3D' },
   { id: 'steps', label: 'Steps' },
   { id: 'parts', label: 'Parts' },
+  { id: 'photos', label: 'Photos' },
   { id: 'check', label: 'Check' },
   { id: 'diff', label: 'Diff' },
 ];
@@ -139,6 +143,9 @@ export class ModelPage {
   private buildTitle?: string;
   private modelTitle?: string;
   private checkLineEl: HTMLElement;
+  /** Reference photos (refs/): listed once, images loaded once per page. */
+  private photoList: Promise<Photo[]> | null = null;
+  private photos = photoLoader((p) => this.source.photo(p));
 
   constructor(route: ModelRoute) {
     this.route = route;
@@ -261,12 +268,13 @@ export class ModelPage {
       window.__alphabrick = { timing: this.timing, error: String(err) };
       this.overlay.replaceChildren(errorBox(err, this.errorActions(err)));
       this.overlay.classList.add('failed');
-      this.renderTabs();
+      this.renderPanel();
     }
   }
 
   /** A model folder with build.yaml but no model.mpd yet (e.g. a draft awaiting photos). */
   private showNoModel(build: BuildInfo) {
+    let photosEl!: HTMLElement;
     const title = build.title ?? this.route.slug;
     this.el.querySelector('h1')!.textContent = title;
     document.title = `${title} · AlphaBrick`;
@@ -282,8 +290,10 @@ export class ModelPage {
         h('h2', null, title),
         h('p', { class: 'no-model-label' }, h('strong', null, 'No model yet.'), ` models/${this.route.slug}/ has a build.yaml but no model.mpd.`),
         build.notes ? h('div', { class: 'notes' }, h('h3', null, 'Notes'), ...build.notes.split('\n').map((para) => h('p', null, para))) : null,
+        (photosEl = h('div', { class: 'photos' })),
       ),
     );
+    void this.panelPhotos(photosEl, true);
     window.__alphabrick = { timing: this.timing, empty: true };
   }
 
@@ -372,7 +382,7 @@ export class ModelPage {
     const tabChanged = route.tab !== this.route.tab;
     this.route = route;
     if (!this.model || !this.view) {
-      this.renderTabs();
+      this.renderPanel();
       return;
     }
     if (fileChanged || tabChanged) {
@@ -488,8 +498,16 @@ export class ModelPage {
 
   private renderPanel() {
     this.renderTabs();
-    if (!this.model) return;
     const p = this.panel;
+    // photos need no model: they show while the model loads, or if it can't
+    if (this.route.tab === 'photos') {
+      p.replaceChildren();
+      return void this.panelPhotos(p);
+    }
+    if (!this.model) {
+      if (p.querySelector('.photo-grid, .photos-note')) p.replaceChildren();
+      return;
+    }
     p.replaceChildren();
     switch (this.route.tab) {
       case 'view':
@@ -705,6 +723,43 @@ export class ModelPage {
     if (this.highlight) [...this.panel.querySelectorAll('tbody tr')].find((tr) => tr.textContent?.includes(r.name) && tr.innerHTML.includes(r.colourName))?.classList.add('hl');
   }
 
+  // ---- Photos tab ---------------------------------------------------------
+
+  private photoListFor(): Promise<Photo[]> {
+    if (!this.photoList) {
+      this.photoList = this.source.photos(this.route.slug);
+      this.photoList.catch(() => (this.photoList = null));
+    }
+    return this.photoList;
+  }
+
+  /** Reference photos as thumbnails; tap one to enlarge. */
+  private async panelPhotos(p: HTMLElement, standalone = false) {
+    const loading = h('p', { class: 'muted photos-note' }, 'Loading photos…');
+    p.append(loading);
+    let photos: Photo[];
+    try {
+      photos = await this.photoListFor();
+    } catch (err) {
+      if (standalone || this.route.tab === 'photos') loading.replaceWith(errorBox(err, this.errorActions(err)));
+      return;
+    }
+    if (this.disposed || (!standalone && (this.route.tab !== 'photos' || !p.contains(loading)))) return;
+    if (!photos.length) {
+      loading.replaceWith(
+        h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+      );
+      return;
+    }
+    loading.replaceWith(
+      ...[
+        standalone ? h('h3', null, 'Photos') : null,
+        photoGrid(photos, this.route.slug, this.photos),
+        h('p', { class: 'hint photos-note' }, `${photos.length} photo${photos.length === 1 ? '' : 's'} from refs/. Tap one to enlarge; tap it again for full size.`),
+      ].filter((x): x is HTMLElement => !!x),
+    );
+  }
+
   // ---- Check tab ----------------------------------------------------------
 
   private async panelCheck(p: HTMLElement) {
@@ -733,7 +788,7 @@ export class ModelPage {
     const LIMIT = 25;
     const itemEl = (i: CheckItem) => {
       const li = h('li', { class: `sev-${i.severity}` });
-      const refs = i.refs?.length ? this.refIds(i.refs) : [];
+      const refs = issueInstanceIds(i, this.model!.flatten(this.model!.doc.main));
       const msg = refs.length
         ? h('button', { class: 'link issue', title: 'Show these parts in 3D', 'aria-pressed': 'false', onclick: () => this.showIssue(refs, li) }, i.message)
         : h('span', null, i.message);
@@ -742,6 +797,10 @@ export class ModelPage {
         msg,
         i.where ? h('small', null, ` (${i.where})`) : null,
         i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
+        // a Studio-only or unresolved part: pick an official one right here (DECISIONS J2)
+        offersAlternates(i) && this.swappable(refs)
+          ? h('button', { type: 'button', class: 'small alt-link', title: 'Pick an official part for these', onclick: () => void this.openIssuePicker(i, refs, li) }, 'Alternates…')
+          : null,
       );
       return li;
     };
@@ -778,24 +837,45 @@ export class ModelPage {
   /** Instance ids in the whole-build flattening for an issue's part refs. */
   private refIds(refs: CheckPartRef[]): number[] {
     const m = this.model!;
+    return refInstanceIds(refs, m.flatten(m.doc.main));
+  }
+
+  /** The first of these whole-build instances placed by a model-file line (one the picker can change). */
+  private swapTarget(ids: number[]): PartInstance | null {
+    const m = this.model!;
     const parts = m.flatten(m.doc.main);
-    const out = new Set<number>();
-    for (const r of refs) {
-      const name = canonicalName(r.part);
-      // the checker flattens model.mpd the same way, so ids line up; verify by part name
-      const byId = r.id != null ? parts[r.id] : undefined;
-      if (byId && canonicalName(byId.part) === name && (r.color == null || byId.color === r.color)) {
-        out.add(byId.id);
-        continue;
-      }
-      // fallback: every instance of that part (and colour) placed by that file
-      for (const p of parts) if (canonicalName(p.part) === name && (r.color == null || p.color === r.color) && (!r.file || p.file === normalizeName(r.file))) out.add(p.id);
+    const byId = new Map(parts.map((p) => [p.id, p]));
+    for (const id of ids) {
+      const p = byId.get(id);
+      if (p && this.refOf(p)) return p;
     }
-    return [...out];
+    return null;
+  }
+
+  private swappable(ids: number[]): boolean {
+    return ids.length > 0 && this.swapTarget(ids) != null;
+  }
+
+  /** Alternates for a Studio-only or unresolved part, opened from its check issue, with the checker's stand-in first. */
+  private async openIssuePicker(i: CheckItem, ids: number[], li: HTMLElement) {
+    const p = this.swapTarget(ids);
+    if (!p) return;
+    if (!this.isShown(ids)) this.showIssue(ids, li);
+    const index = await loadPartIndex();
+    const picks: { part: string; note: string }[] = [];
+    const sub = checkedAs(i.message);
+    if (sub) picks.push({ part: sub, note: 'what the check used for it' });
+    const bare = p.part.toLowerCase().replace(/\.dat$/, '').replace(/^bl_/, '');
+    for (const b of baseCandidates(index, p.part)) if (!picks.some((x) => x.part === b)) picks.push({ part: b, note: b === bare ? 'the official LDraw number' : 'the same part without the print' });
+    await this.openPicker(p, { picks, suggestFor: sub ?? picks[0]?.part ?? null });
+  }
+
+  private isShown(ids: number[]): boolean {
+    return !!this.issueIds && ids.length === this.issueIds.size && ids.every((i) => this.issueIds!.has(i));
   }
 
   private showIssue(ids: number[], li: HTMLElement) {
-    const same = this.issueIds && ids.length === this.issueIds.size && ids.every((i) => this.issueIds!.has(i));
+    const same = this.isShown(ids);
     this.panel.querySelectorAll('button.issue[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     this.issueIds = same ? null : new Set(ids);
     if (!same) li.querySelector('button.issue')?.setAttribute('aria-pressed', 'true');
@@ -811,7 +891,10 @@ export class ModelPage {
     const scene = this.current;
     if (scene && this.issueIds) {
       const sel = this.issueIds;
-      this.view?.fit(scene.bounds((p) => sel.has(p.id)), true);
+      // one small part: keep some of its neighbours in view so it can be found
+      const b = scene.bounds((p) => sel.has(p.id));
+      if (!b.isEmpty()) b.expandByScalar(Math.max(0, 50 - b.min.distanceTo(b.max) / 2));
+      this.view?.fit(b, true);
     } else this.view?.fit(undefined, true);
   }
 
@@ -975,7 +1058,7 @@ export class ModelPage {
     return this.yamlText;
   }
 
-  private async openPicker(p: PartInstance) {
+  private async openPicker(p: PartInstance, fromCheck?: { picks: { part: string; note: string }[]; suggestFor: string | null }) {
     const m = this.model;
     const ref0 = this.refOf(p);
     if (!m || !ref0) return;
@@ -994,6 +1077,7 @@ export class ModelPage {
       rbColour: typeof rb === 'number' ? rb : null,
       sameCount: same.length,
       picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
+      fromCheck,
       index: loadPartIndex(),
       preview: async (part: string, scope: SwapScope) => {
         const refs = scope === 'all' ? same : [ref0];
@@ -1023,6 +1107,9 @@ export class ModelPage {
       el.classList.add('inline');
       this.stage.after(el);
       this.el.classList.add('rp-open');
+      // opened from far down the Check tab: bring it up under the pinned view
+      const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
+      if (Math.abs(gap) > 1) window.scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;
   }
@@ -1144,5 +1231,6 @@ export class ModelPage {
     this.diffScene?.dispose();
     this.view?.setModel(null);
     this.view?.dispose();
+    this.photos.dispose();
   }
 }
