@@ -92,3 +92,23 @@ mirrored references to three files embedded in the model (`8258 - ls70.dat`
 ×491, `ls41.dat` ×38, `ls40.dat` ×2: the flexible-hose segments the file
 defines itself) plus 3713 ×1, and 2 skewed matrices (32062, 2853). Sorting
 these into model error, checker error and missing data: `triage.md`.
+
+The Dec 12 sets (8258-1, 374-1, 928-1) are tuning data since the J4
+changes (#2, #3 and #6 drew on them); they now run in calibration.
+
+## Held-out result 2 (Dec 13, after the J4 changes)
+
+Chosen before any of them was checked, from an OMR discovery run on
+candidate sets named in advance (`tests/calibration/holdout/discover.txt`).
+Not used for tuning. Pirates and 9V Train are themes not in calibration.
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 8110-1 Mercedes-Benz Unimog U400 | 1097:1464 | Technic, large (well over 300 parts), pneumatic hoses |
+| 6285-1 Black Seas Barracuda | 1209:1512 | System, Pirates, over 300 parts |
+| 10020-1 Santa Fe Super Chief | 1419:1755 | System, 9V Train |
+
+Method as for the Dec 12 run: the `holdout` Action on main, once per set,
+result recorded unchanged below.
+
+Result: pending.
