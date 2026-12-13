@@ -32,6 +32,18 @@ export interface Edge {
   a: number;
   b: number;
   kind: EdgeKind;
+  /** A snap through an axle, pin or bar: a nominal fit, which L2 compares at the compliant inset (J4 #3). */
+  fit?: boolean;
+}
+
+/**
+ * True when a cylinder snap pair is a nominal fit: the male is an axle, a pin
+ * (rounded ends or a long round section) or a bar. Studs (R 6 x 4) are not.
+ */
+export function isFit(x: Snap, y: Snap): boolean {
+  if (x.kind !== 'cyl' || y.kind !== 'cyl' || x.gender === y.gender) return false;
+  const male = x.gender === 'M' ? x : y;
+  return male.secs.some((s) => s.shape === 'A' || s.shape === 'L' || (s.shape === 'R' && s.radius <= 6 && s.length >= 8));
 }
 
 interface WorldSnap {
@@ -188,11 +200,19 @@ export function connectionGraph(
   const noData = local.filter((_, i) => ws[i].every((s) => s.snap.kind === 'gen')).map((p) => p.id);
   const edges: Edge[] = [];
   const linked = new Set<string>();
-  const addEdge = (a: number, b: number, kind: EdgeKind) => {
+  const byKey = new Map<string, Edge>();
+  const addEdge = (a: number, b: number, kind: EdgeKind, fit = false) => {
     const k = a < b ? `${a},${b}` : `${b},${a}`;
-    if (linked.has(k)) return;
+    const old = byKey.get(k);
+    if (old) {
+      if (fit) old.fit = true;
+      return;
+    }
     linked.add(k);
-    edges.push({ a: Math.min(a, b), b: Math.max(a, b), kind });
+    const e: Edge = { a: Math.min(a, b), b: Math.max(a, b), kind };
+    if (fit) e.fit = true;
+    byKey.set(k, e);
+    edges.push(e);
   };
 
   // spatial hash of snap segments
@@ -219,8 +239,10 @@ export function connectionGraph(
         const y = list[j];
         if (x.part === y.part) continue;
         const k = x.part < y.part ? `${x.part},${y.part}` : `${y.part},${x.part}`;
-        if (linked.has(k)) continue;
-        if (snapsConnect(x, y, tol)) addEdge(x.part, y.part, 'snap');
+        const fit = isFit(x.snap, y.snap);
+        // a pair already linked is still checked for a fit (a stud and a pin can join the same two parts)
+        if (linked.has(k) && (!fit || byKey.get(k)!.fit)) continue;
+        if (snapsConnect(x, y, tol)) addEdge(x.part, y.part, 'snap', fit);
       }
     }
   }

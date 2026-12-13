@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T18:41:26.294Z",
+  "generated": "2026-12-13T18:47:48.342Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 9,
       "parts": 340,
-      "ms": 853,
+      "ms": 893,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -29,8 +29,9 @@
       "l2": {
         "candidatePairs": 701,
         "testedPairs": 376,
+        "fitPairs": 0,
         "collisions": 6,
-        "ms": 233,
+        "ms": 217,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -40,7 +41,7 @@
         "contactEdges": 179,
         "components": 8,
         "floating": 4,
-        "ms": 140,
+        "ms": 231,
         "submodelFloating": 8,
         "repeatsDropped": 6
       },
@@ -86,7 +87,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 108,
+      "ms": 122,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -102,8 +103,9 @@
       "l2": {
         "candidatePairs": 72,
         "testedPairs": 28,
+        "fitPairs": 0,
         "collisions": 0,
-        "ms": 16,
+        "ms": 14,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -113,7 +115,7 @@
         "contactEdges": 8,
         "components": 1,
         "floating": 0,
-        "ms": 15,
+        "ms": 26,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -131,7 +133,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 203,
+      "ms": 234,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -147,8 +149,9 @@
       "l2": {
         "candidatePairs": 255,
         "testedPairs": 181,
+        "fitPairs": 13,
         "collisions": 0,
-        "ms": 62,
+        "ms": 52,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -158,7 +161,7 @@
         "contactEdges": 24,
         "components": 2,
         "floating": 0,
-        "ms": 24,
+        "ms": 46,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -173,9 +176,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 58,
+      "blocking": 48,
       "parts": 1216,
-      "ms": 1721,
+      "ms": 1815,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -186,7 +189,7 @@
       },
       "byCode": {
         "L1:rotation-rounded:warn": 403,
-        "L2:collision:block": 36,
+        "L2:collision:block": 26,
         "L3:no-connection-data:warn": 1,
         "L3:separate-model:info": 3,
         "L3:floating:block": 22,
@@ -195,8 +198,9 @@
       "l2": {
         "candidatePairs": 5018,
         "testedPairs": 4442,
-        "collisions": 36,
-        "ms": 914,
+        "fitPairs": 429,
+        "collisions": 26,
+        "ms": 784,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -206,15 +210,12 @@
         "contactEdges": 290,
         "components": 23,
         "floating": 49,
-        "ms": 215,
+        "ms": 325,
         "submodelFloating": 93,
         "repeatsDropped": 27
       },
       "blockingIssues": [
         "41749.dat \"Slope Brick Round 3 x 8 x 2 Right\" (line 394) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 425)",
-        "32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 465 of 10174 - submodel-1.ldr, instance at root line 367) intersects 32073.dat \"Technic Axle 5\" (line 485 of 10174 - submodel-1.ldr, instance at root line 367)",
-        "32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 469 of 10174 - submodel-1.ldr, instance at root line 367) intersects 32073.dat \"Technic Axle 5\" (line 485 of 10174 - submodel-1.ldr, instance at root line 367)",
-        "3895.dat \"Technic Brick 1 x 12 with Holes\" (line 672 of 10174 - submodel-11.ldr, instance at root line 404) intersects 6587.dat \"Technic Axle 3 with Stud\" (line 677 of 10174 - submodel-11.ldr, instance at root line 404)",
         "41750.dat \"Slope Brick Round 3 x 8 x 2 Left\" (line 393) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 425)",
         "2445.dat \"Plate 2 x 12\" (line 825 of 10174 - submodel-19.ldr, instance at root line 408) intersects 3068b.dat \"Tile 2 x 2 with Groove\" (line 828 of 10174 - submodel-19.ldr, instance at root line 408)",
         "42445.dat \"Bar 12L with Plate 1 x 2 with Solid Studs and Hollow Stud\" (line 848 of 10174 - submodel-20.ldr, instance at root line 408) intersects 3937.dat \"Hinge 1 x 2 Base\" (line 851 of 10174 - submodel-20.ldr, instance at root line 408)",
@@ -233,19 +234,12 @@
         "3009.dat \"Brick 1 x 6\" (line 1947 of 10174 - submodel-50.ldr, instance at root line 428) intersects 3020.dat \"Plate 2 x 4\" (line 2093 of 10174 - submodel-57.ldr, instance at root line 432)",
         "3009.dat \"Brick 1 x 6\" (line 1947 of 10174 - submodel-50.ldr, instance at root line 428) intersects 3020.dat \"Plate 2 x 4\" (line 433)",
         "3010.dat \"Brick 1 x 4\" (line 1948 of 10174 - submodel-50.ldr, instance at root line 428) intersects 3020.dat \"Plate 2 x 4\" (line 433)",
-        "3941.dat \"Brick 2 x 2 Round without Reinforcement\" (line 1814 of 10174 - submodel-44.ldr, instance at root line 428) intersects 3707.dat \"Technic Axle 8\" (line 1862 of 10174 - submodel-44.ldr, instance at root line 428)",
-        "32013.dat \"Technic Angle Connector #1\" (line 2646 of 10174 - submodel-78.ldr, instance at root line 449) intersects 4519.dat \"Technic Axle 3\" (line 2677 of 10174 - submodel-80.ldr, instance at root line 449)",
         "3623.dat \"Plate 1 x 3\" (line 1953 of 10174 - submodel-50.ldr, instance at root line 428) intersects 47397.dat \"Wing 3 x 12 Left\" (line 2068 of 10174 - submodel-56.ldr, instance at root line 432)",
         "3021.dat \"Plate 2 x 3\" (line 2335 of 10174 - submodel-66.ldr, instance at root line 440) intersects 3031.dat \"Plate 4 x 4\" (line 2584 of 10174 - submodel-77.ldr, instance at root line 449)",
         "2420.dat \"Plate 2 x 2 Corner\" (line 2061 of 10174 - submodel-56.ldr, instance at root line 432) intersects 2445.dat \"Plate 2 x 12\" (line 2329 of 10174 - submodel-66.ldr, instance at root line 440)",
         "47398.dat \"Wing 3 x 12 Right\" (line 2321 of 10174 - submodel-66.ldr, instance at root line 440) intersects 47397.dat \"Wing 3 x 12 Left\" (line 2572 of 10174 - submodel-77.ldr, instance at root line 449)",
         "54383.dat \"Wing 3 x 6 Right\" (line 2322 of 10174 - submodel-66.ldr, instance at root line 440) intersects 47397.dat \"Wing 3 x 12 Left\" (line 2572 of 10174 - submodel-77.ldr, instance at root line 449)",
         "41749.dat \"Slope Brick Round 3 x 8 x 2 Right\" (line 1459 of 10174 - submodel-31.ldr, instance at root line 421) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 426)",
-        "4095.dat \"Bar 6.6L with Stop\" (line 2382 of 10174 - submodel-68.ldr, instance at root line 440) intersects 4589.dat \"Cone 1 x 1\" (line 2383 of 10174 - submodel-68.ldr, instance at root line 440)",
-        "32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 1499 of 10174 - submodel-32.ldr, instance at root line 421) intersects 32073.dat \"Technic Axle 5\" (line 1515 of 10174 - submodel-32.ldr, instance at root line 421)",
-        "32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 1495 of 10174 - submodel-32.ldr, instance at root line 421) intersects 32073.dat \"Technic Axle 5\" (line 1515 of 10174 - submodel-32.ldr, instance at root line 421)",
-        "4095.dat \"Bar 6.6L with Stop\" (line 2382 of 10174 - submodel-68.ldr, instance at root line 440) intersects 4589.dat \"Cone 1 x 1\" (line 2383 of 10174 - submodel-68.ldr, instance at root line 440)",
-        "4095.dat \"Bar 6.6L with Stop\" (line 2399 of 10174 - submodel-69.ldr, instance at root line 440) intersects 4589.dat \"Cone 1 x 1\" (line 2400 of 10174 - submodel-69.ldr, instance at root line 440)",
         "41750.dat \"Slope Brick Round 3 x 8 x 2 Left\" (line 1460 of 10174 - submodel-31.ldr, instance at root line 421) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 426)",
         "8 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 576), 43723.dat (line 577), 2412b.dat (line 579), 44728.dat (line 581), 44728.dat (line 582), 3068b.dat (line 584), …",
         "8 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 1546), 43723.dat (line 1547), 2412b.dat (line 1549), 44728.dat (line 1551), 44728.dat (line 1552), 3068b.dat (line 1554), …",
@@ -301,7 +295,7 @@
       "pass": false,
       "blocking": 13,
       "parts": 165,
-      "ms": 202,
+      "ms": 163,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -318,8 +312,9 @@
       "l2": {
         "candidatePairs": 292,
         "testedPairs": 292,
+        "fitPairs": 137,
         "collisions": 13,
-        "ms": 118,
+        "ms": 69,
         "inset": 0.5,
         "exempt": ""
       },
@@ -329,7 +324,7 @@
         "contactEdges": 0,
         "components": 3,
         "floating": 0,
-        "ms": 5,
+        "ms": 6,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -363,7 +358,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 235,
+      "ms": 191,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -378,8 +373,9 @@
       "l2": {
         "candidatePairs": 201,
         "testedPairs": 193,
+        "fitPairs": 131,
         "collisions": 0,
-        "ms": 103,
+        "ms": 32,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -389,7 +385,7 @@
         "contactEdges": 5,
         "components": 1,
         "floating": 0,
-        "ms": 23,
+        "ms": 48,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -406,7 +402,7 @@
       "pass": false,
       "blocking": 237,
       "parts": 228,
-      "ms": 282,
+      "ms": 310,
       "levels": {
         "L1": "fail",
         "L2": "pass",
@@ -424,8 +420,9 @@
       "l2": {
         "candidatePairs": 403,
         "testedPairs": 383,
+        "fitPairs": 56,
         "collisions": 0,
-        "ms": 63,
+        "ms": 41,
         "inset": 0.5,
         "exempt": "3959.dat 3483.dat"
       },
@@ -435,7 +432,7 @@
         "contactEdges": 38,
         "components": 107,
         "floating": 122,
-        "ms": 69,
+        "ms": 95,
         "submodelFloating": 246,
         "repeatsDropped": 226
       },
@@ -520,7 +517,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 286,
+      "ms": 231,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -535,8 +532,9 @@
       "l2": {
         "candidatePairs": 292,
         "testedPairs": 284,
+        "fitPairs": 165,
         "collisions": 0,
-        "ms": 152,
+        "ms": 46,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -546,7 +544,7 @@
         "contactEdges": 4,
         "components": 1,
         "floating": 0,
-        "ms": 24,
+        "ms": 61,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -561,9 +559,9 @@
       "technic": true,
       "inset": 0.5,
       "pass": false,
-      "blocking": 631,
+      "blocking": 623,
       "parts": 2196,
-      "ms": 8541,
+      "ms": 8112,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -575,7 +573,7 @@
       "byCode": {
         "L1:mirrored:block": 532,
         "L1:rotation:block": 2,
-        "L2:collision:block": 85,
+        "L2:collision:block": 77,
         "L3:no-connection-data:warn": 1,
         "L3:floating:block": 12,
         "step:floating-at-step:warn": 158
@@ -583,8 +581,9 @@
       "l2": {
         "candidatePairs": 4440,
         "testedPairs": 4440,
-        "collisions": 85,
-        "ms": 1791,
+        "fitPairs": 2200,
+        "collisions": 77,
+        "ms": 261,
         "inset": 0.5,
         "exempt": ""
       },
@@ -594,7 +593,7 @@
         "contactEdges": 1280,
         "components": 12,
         "floating": 57,
-        "ms": 577,
+        "ms": 770,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -691,7 +690,7 @@
       "pass": false,
       "blocking": 8,
       "parts": 363,
-      "ms": 476,
+      "ms": 639,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -709,8 +708,9 @@
       "l2": {
         "candidatePairs": 587,
         "testedPairs": 469,
+        "fitPairs": 5,
         "collisions": 0,
-        "ms": 209,
+        "ms": 244,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -720,7 +720,7 @@
         "contactEdges": 54,
         "components": 15,
         "floating": 8,
-        "ms": 94,
+        "ms": 178,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
@@ -760,7 +760,7 @@
       "pass": false,
       "blocking": 3,
       "parts": 368,
-      "ms": 544,
+      "ms": 658,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -780,8 +780,9 @@
       "l2": {
         "candidatePairs": 1573,
         "testedPairs": 1324,
+        "fitPairs": 4,
         "collisions": 2,
-        "ms": 336,
+        "ms": 362,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -791,7 +792,7 @@
         "contactEdges": 8,
         "components": 5,
         "floating": 1,
-        "ms": 39,
+        "ms": 98,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
