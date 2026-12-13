@@ -108,6 +108,10 @@ export class RepoSource implements ModelSource {
       }),
     );
   }
+  /** build.yaml as text (part picks under `alternates:`, sources), or null. */
+  buildText(slug: string): Promise<string | null> {
+    return this.yamlText(slug);
+  }
   async build(slug: string): Promise<BuildInfo | null> {
     const y = await this.yamlText(slug);
     return y == null ? null : readBuildYaml(y);

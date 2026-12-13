@@ -8,8 +8,9 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 ## What it does
 
 - **Open a model** from `models/<slug>/packed.mpd` in the builds repo through
-  the GitHub contents API, with a per-device read-only fine-grained token kept
-  in browser storage. Falls back to `model.mpd` (library parts then show as
+  the GitHub contents API, with a per-device fine-grained token kept in
+  browser storage (read-only is enough to view; saving part swaps needs
+  Contents read and write). Falls back to `model.mpd` (library parts then show as
   boxes) until the Action has written `packed.mpd`. Repeat opens send the
   cached ETag and reuse the cached text on `304`.
 - **Settings**: repo, optional branch, token, token expiry date, “Test
@@ -29,6 +30,24 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
+- **Alternates and part swaps**: a tapped part's card has **Alternates…**. It
+  lists the picks for that part under `alternates:` in `build.yaml` (written by
+  whoever built the model, best first), suggestions (same base number, same
+  size in the same category or as a plate, tile or brick, nearby sizes, the
+  same category), and a search over every official LDraw part by number or
+  name (`data/part-index.json`). Tapping one swaps it in at once, keeping
+  colour, position and rotation, for this part or all parts of that part and
+  colour in the model; its geometry comes from a GitHub copy of the LDraw
+  library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
+  Swaps stay unsaved (a bar over the view, with Undo all) until **Save**, which
+  makes one commit under the token owner's name: `model.mpd` changed in place,
+  or, for a locked or imported model (a URL or a Studio/LDraw file in
+  `sources:`), a new draft folder `<slug>-v2` (next free number) with
+  `sources:` pointing at the original (DECISIONS J2). Each line is re-found in
+  `model.mpd` at the branch head and must still hold the same part, colour
+  and placement, or nothing is saved. Saving needs a token with Contents read
+  and write; a read-only token gets a message saying so. Commit messages read
+  like `alphy: swap 2x 3023 -> 3004 (white)`.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), colour by (colour / top-level submodel / step,
@@ -93,7 +112,8 @@ Plan Section 11 target: ≤ 3 s.
 ## Layout
 
 ```
-src/lib/       GitHub client, settings, colours, model loading, parts export, diff, check.json reader
+src/lib/       GitHub client, settings, colours, model loading, parts export, diff, check.json reader,
+               part index and suggestions, part swaps and saving, library geometry
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
 src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)
 src/source.ts  repo source (GitHub) and demo source (bundled fixtures)

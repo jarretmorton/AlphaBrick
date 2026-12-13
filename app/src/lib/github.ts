@@ -1,10 +1,21 @@
 /**
- * Read-only GitHub contents API client for the private builds repo, using a
- * per-device fine-grained token (plan D16). Errors are classified so the UI
- * can say exactly what went wrong (plan risk R6).
+ * GitHub client for the private builds repo, using a per-device
+ * fine-grained token (plan D16). Reads go through the contents API; saves
+ * (part swaps) are single commits through the Git Data API, which needs a
+ * token with Contents read and write (D16 amended). Errors are classified so
+ * the UI can say exactly what went wrong (plan risk R6).
  */
 
-export type GitHubErrorKind = 'no-token' | 'unauthorized' | 'forbidden' | 'rate-limited' | 'not-found' | 'network' | 'other';
+export type GitHubErrorKind =
+  | 'no-token'
+  | 'unauthorized'
+  | 'forbidden'
+  | 'read-only'
+  | 'conflict'
+  | 'rate-limited'
+  | 'not-found'
+  | 'network'
+  | 'other';
 
 export class GitHubError extends Error {
   readonly kind: GitHubErrorKind;
@@ -116,15 +127,17 @@ export class GitHubClient {
     return this.repoUrl(`/contents/${p}`) + (r ? `?ref=${encodeURIComponent(r)}` : '');
   }
 
-  private async request(url: string, accept: string, extra: Record<string, string> = {}): Promise<Response> {
+  private async request(url: string, accept: string, extra: Record<string, string> = {}, init: { method?: string; body?: unknown } = {}): Promise<Response> {
     if (!this.settings.token) throw new GitHubError('no-token', 0, 'No token set. Open Settings and paste a read-only fine-grained token.');
     if (!REPO_RE.test(this.settings.repo))
       throw new GitHubError('not-found', 0, `“${this.settings.repo}” is not a repo name. Use owner/name, e.g. jarretmorton/AlphaBrick-Builds.`);
     let res: Response;
     try {
       res = await this.fetchImpl(url, {
-        headers: { Accept: accept, Authorization: `Bearer ${this.settings.token}`, ...extra },
+        headers: { Accept: accept, Authorization: `Bearer ${this.settings.token}`, ...(init.body != null ? { 'Content-Type': 'application/json' } : {}), ...extra },
         cache: 'no-cache',
+        ...(init.method ? { method: init.method } : {}),
+        ...(init.body != null ? { body: JSON.stringify(init.body) } : {}),
       });
     } catch (e) {
       throw new GitHubError('network', 0, `Could not reach GitHub (${(e as Error).message}). Check the connection and try again.`);
@@ -241,4 +254,103 @@ export class GitHubClient {
       };
     });
   }
+
+  // ---- writes ---------------------------------------------------------------
+
+  private async json<T>(path: string, what: string, init: { method?: string; body?: unknown } = {}, write = false): Promise<T> {
+    const res = await this.request(this.repoUrl(path), 'application/vnd.github+json', {}, init);
+    if (!res.ok) throw write ? await this.toWriteError(res, what) : await this.toError(res, what);
+    return (await res.json()) as T;
+  }
+
+  /** A failed write: read-only tokens and moved branches get their own kinds. */
+  async toWriteError(res: Response, what: string): Promise<GitHubError> {
+    const repo = this.settings.repo;
+    if (res.status === 403 && res.headers.get('x-ratelimit-remaining') !== '0')
+      return new GitHubError(
+        'read-only',
+        403,
+        `This token is read-only: it can show models but not save ${what}. To save from the app, make a fine-grained token with Contents read and write on ${repo} and paste it in Settings.`,
+      );
+    if (res.status === 409 || res.status === 422)
+      return new GitHubError('conflict', res.status, `The branch moved while saving ${what} (someone else pushed). Try again.`);
+    return this.toError(res, what);
+  }
+
+  /** The branch commits go to: the configured one, else the repo's default. */
+  async branch(): Promise<string> {
+    return this.settings.branch || (await this.repoInfo()).defaultBranch;
+  }
+
+  /** Head commit of a branch. */
+  async head(branch: string): Promise<string> {
+    const j = await this.json<{ object: { sha: string } }>(`/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`, `the branch ${branch}`);
+    return j.object.sha;
+  }
+
+  /** A file's bytes and blob sha at a commit, or null if it does not exist. Works past the contents API's 1 MB limit. */
+  async file(path: string, ref: string): Promise<{ sha: string; bytes: Uint8Array } | null> {
+    const res = await this.request(this.contentsUrl(path, ref), 'application/vnd.github+json');
+    if (res.status === 404) return null;
+    if (!res.ok) throw await this.toError(res, path);
+    const j = (await res.json()) as { type?: string; sha: string; content?: string; encoding?: string };
+    if (Array.isArray(j) || j.type !== 'file') return null;
+    let b64 = j.encoding === 'base64' ? j.content ?? '' : '';
+    if (!b64) b64 = (await this.json<{ content: string }>(`/git/blobs/${j.sha}`, path)).content;
+    return { sha: j.sha, bytes: fromBase64(b64) };
+  }
+
+  /**
+   * One commit on `branch` with the given files (created or replaced), on top
+   * of `parent`. Fails with kind 'conflict' if the branch is no longer at
+   * `parent`; nothing is changed then.
+   */
+  async commitFiles(branch: string, parent: string, files: { path: string; bytes: Uint8Array }[], message: string): Promise<string> {
+    const what = files.map((f) => f.path).join(', ');
+    const base = await this.json<{ tree: { sha: string } }>(`/git/commits/${parent}`, 'the head commit');
+    const blobs = await Promise.all(
+      files.map((f) => this.json<{ sha: string }>('/git/blobs', what, { method: 'POST', body: { content: toBase64(f.bytes), encoding: 'base64' } }, true)),
+    );
+    const tree = await this.json<{ sha: string }>(
+      '/git/trees',
+      what,
+      { method: 'POST', body: { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i].sha })) } },
+      true,
+    );
+    const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message, tree: tree.sha, parents: [parent] } }, true);
+    await this.json(`/git/refs/heads/${branch.split('/').map(encodeURIComponent).join('/')}`, what, { method: 'PATCH', body: { sha: commit.sha, force: false } }, true);
+    return commit.sha;
+  }
+}
+
+export function toBase64(bytes: Uint8Array): string {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+export function fromBase64(b64: string): Uint8Array {
+  const s = atob(b64.replace(/\s+/g, ''));
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+/** Text of a file's bytes: UTF-8 when valid, else Latin-1 (older LDraw files), so it can be written back unchanged. */
+export function decodeText(bytes: Uint8Array): { text: string; encoding: 'utf-8' | 'latin1' } {
+  try {
+    return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), encoding: 'utf-8' };
+  } catch {
+    // byte for byte (TextDecoder's 'latin1' is windows-1252, which would not round-trip)
+    let text = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return { text, encoding: 'latin1' };
+  }
+}
+
+export function encodeText(text: string, encoding: 'utf-8' | 'latin1'): Uint8Array {
+  if (encoding === 'utf-8') return new TextEncoder().encode(text);
+  const out = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i) & 0xff;
+  return out;
 }
