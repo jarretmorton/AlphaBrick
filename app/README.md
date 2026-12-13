@@ -9,8 +9,10 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 
 - **Open a model** from `models/<slug>/packed.mpd` in the builds repo through
   the GitHub contents API, with a per-device fine-grained token kept in
-  browser storage (read-only is enough to view; saving part swaps needs
-  Contents read and write). Falls back to `model.mpd` (library parts then show as
+  browser storage: Contents read and write on the builds repo only (plan D16,
+  amended), so the app can save part picks, loose-part approvals and new
+  versions as commits; an older read-only token still views, and saving
+  says it is read-only). Falls back to `model.mpd` (library parts then show as
   boxes) until the Action has written `packed.mpd`. Repeat opens send the
   cached ETag and reuse the cached text on `304`.
 - **Settings**: repo, optional branch, token, token expiry date, “Test
