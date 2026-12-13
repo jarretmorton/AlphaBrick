@@ -3,6 +3,39 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-13 (later)
+
+- **J2, Studio-only parts: approved as lane A's #10 plus a picker.** The
+  checker and viewer map Studio-only parts and colours to their plain LDraw
+  part with a warning, leaving the imported file untouched. In the app, each
+  unresolved part lists 2–3 suggested replacements; Jarret picks one. Saving a
+  change to an imported model never overwrites it: the app offers to save a
+  new version as a new draft model folder (`<slug>-v2`, `sources:` pointing
+  at the original).
+- **J3, loose parts: manual approval with recommendations.** The checker
+  marks each floating group with a recommendation (likely loose by design,
+  e.g. coins, cargo, held accessories; or likely a mistake) and a reason.
+  Jarret approves groups in the app; approved groups go into `loose_ok:` in
+  `build.yaml` with the reason, and the checker reports them as info, not
+  blocking. Highlighting from the Check tab already works.
+- **J4, lane A's checker proposals:** approved #1 (flexible runs; report each
+  as a warning), #2 (meshing drive parts at 2 LDU), #3 (nominal fits at
+  2 LDU), #4 (report each cause once), #5 (square-socket bug), #6 (fix the
+  3820 hand-clip data rather than a tolerance), #7 (submodel floating warns
+  for Studio files), #9 (connection-data overrides, one commit per family),
+  #10 (see J2). #8 (fingers 1 LDU off): investigate first, no change. Each
+  change is its own commit with a full calibration re-run; because #2, #3
+  and #6 used held-out sets, pick 3 new held-out sets afterwards and run them
+  once, unchanged.
+- **Reference photos:** shown in the app per model. Any image in `refs/`
+  over 1600 px on the long side or over 400 KB is resized (JPEG quality 85)
+  by the check Action; the original is not kept in the repo.
+- **Proposed, waiting for Jarret: a write-capable phone token.** The picker,
+  loose approval and save-as-new-version need the app to write to
+  AlphaBrick-Builds. Build those features so they try to save and show
+  "this token is read-only" if the write is refused; until Jarret decides,
+  no plan change.
+
 ## 2026-12-13
 
 - **J1, lock guard (D5): keep it as is.** No branch protection or ruleset on
@@ -14,10 +47,7 @@ what to do; nothing here needs a reply.
 - **Closed:** real-phone open time (1621-1 Lunar MPV opened in 393 ms on
   Jarret's phone, app v0.4.1) and the live-site check (he has used it on
   desktop and phone).
-- **Pending, don't act yet:** J2 (Studio-only parts in Serpent Island), J3
-  (floating parts inside imported submodels; accepted-loose parts such as
-  treasure in a chest), J4 (lane A's ten proposed checker changes). Jarret is
-  reviewing them.
+- J2, J3 and J4: decided, see the later entry above.
 - **Feature request (v2 candidate): help identifying parts.** When a model is
   built from photos, or an imported model has parts the checker can't place,
   list each uncertain part with the top 2–3 candidate parts (number, name,
