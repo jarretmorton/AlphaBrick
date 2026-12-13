@@ -83,6 +83,26 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   picker on it directly, listing first the part the check used in its place
   (“checked as 2431.dat”) and the official number without `bl_` or the print,
   then 2–3 suggestions like it (DECISIONS J2).
+- **Loose review** (DECISIONS J3), on the Check tab: a floating group that
+  `check.json` gives a recommendation shows it (“Likely loose by design” or
+  “Likely a mistake”) with the checker's reason and **Approve** / **Leave**.
+  Approve asks first, then adds the group to `build.yaml` as one commit under
+  the token owner's name (read fresh at the branch head, retried if the branch
+  moves; a locked model is not changed):
+
+  ```yaml
+  loose_ok:
+    - group: "rock door:1981 +9"
+      reason: "a door that opens"
+      date: 2026-12-13
+  ```
+
+  The checker then reports the group as info. Leave keeps it as it is and is
+  remembered on this device, with Undo. Fields read per floating issue:
+  `recommendation` (`loose` / `mistake`, or `{verdict, reason}`), `reason`,
+  `group` (written verbatim; without it the app uses `<file>:<line> +<n>`).
+  Built against a fixture (`test/loose.test.ts`) until the checker writes
+  them.
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recoloured (purple).

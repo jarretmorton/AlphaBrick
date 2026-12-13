@@ -11,7 +11,8 @@ import { LibrarySource } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { checkedAs, issueInstanceIds, offersAlternates, refInstanceIds } from '../lib/issue-parts.ts';
 import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
-import { saveSwaps } from '../lib/save.ts';
+import { looseMessage, readLooseOk } from '../lib/loose.ts';
+import { saveLooseOk, saveSwaps } from '../lib/save.ts';
 import { readAlternates, readSources, saveMode, type Swap } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
@@ -146,6 +147,9 @@ export class ModelPage {
   /** Reference photos (refs/): listed once, images loaded once per page. */
   private photoList: Promise<Photo[]> | null = null;
   private photos = photoLoader((p) => this.source.photo(p));
+  /** Floating groups approved as loose (build.yaml loose_ok:, plus approvals made on this page): group → date. */
+  private looseOk = new Map<string, string>();
+  private looseSaving = new Set<string>();
 
   constructor(route: ModelRoute) {
     this.route = route;
@@ -771,6 +775,8 @@ export class ModelPage {
       if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
       return;
     }
+    const yaml = await this.buildYaml();
+    for (const e of yaml ? readLooseOk(yaml) : []) if (!this.looseOk.has(e.group)) this.looseOk.set(e.group, e.date);
     if (this.route.tab !== 'check') return;
     if (!c) {
       p.replaceChildren(h('p', null, 'No check.json next to this model yet. The builds-repo Action writes it after `brick check`.'));
@@ -797,6 +803,7 @@ export class ModelPage {
         msg,
         i.where ? h('small', null, ` (${i.where})`) : null,
         i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
+        i.recommendation && i.group ? this.looseEl(i) : null,
         // a Studio-only or unresolved part: pick an official one right here (DECISIONS J2)
         offersAlternates(i) && this.swappable(refs)
           ? h('button', { type: 'button', class: 'small alt-link', title: 'Pick an official part for these', onclick: () => void this.openIssuePicker(i, refs, li) }, 'Alternates…')
@@ -818,6 +825,9 @@ export class ModelPage {
       h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL'),
       meta.length ? h('p', { class: 'muted' }, meta.join(' · ')) : null,
       h('p', { class: 'hint' }, 'Tap an issue to show its parts in 3D.'),
+      c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
+        ? h('p', { class: 'hint' }, 'Floating groups the checker has a view on: Approve keeps one as loose by design (saved to build.yaml loose_ok:, then reported as info); Leave keeps it as it is.')
+        : null,
       h(
         'ul',
         { class: 'levels' },
@@ -896,6 +906,83 @@ export class ModelPage {
       if (!b.isEmpty()) b.expandByScalar(Math.max(0, 50 - b.min.distanceTo(b.max) / 2));
       this.view?.fit(b, true);
     } else this.view?.fit(undefined, true);
+  }
+
+  // ---- loose review (DECISIONS J3) ----------------------------------------------
+
+  private leftKey() {
+    return `alphabrick.loose-left.${this.route.kind}.${this.route.slug}`;
+  }
+  private leftGroups(): Set<string> {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(this.leftKey()) ?? '[]') as string[]);
+    } catch {
+      return new Set();
+    }
+  }
+  private setLeft(group: string, left: boolean) {
+    const s = this.leftGroups();
+    if (left) s.add(group);
+    else s.delete(group);
+    localStorage.setItem(this.leftKey(), JSON.stringify([...s]));
+  }
+
+  /** The checker's recommendation for a floating group, with Approve / Leave. */
+  private looseEl(i: CheckItem): HTMLElement {
+    const box = h('div', { class: `loose-review rec-${i.recommendation!.kind}` });
+    const draw = (note?: Node) => {
+      const g = i.group!;
+      const rec = i.recommendation!;
+      const label = rec.kind === 'loose' ? 'Likely loose by design' : rec.kind === 'mistake' ? 'Likely a mistake' : 'Checker’s note';
+      const approved = this.looseOk.get(g);
+      const left = !approved && this.leftGroups().has(g);
+      const saving = this.looseSaving.has(g);
+      replace(
+        box,
+        h('span', { class: `badge rec rec-${rec.kind}` }, label),
+        rec.reason ? h('span', { class: 'rec-reason' }, ` ${rec.reason}`) : null,
+        h(
+          'div',
+          { class: 'actions' },
+          approved != null
+            ? h('span', { class: 'rec-state approved' }, `Approved as loose${approved ? ` (${approved})` : ''}.`)
+            : left
+              ? [h('span', { class: 'rec-state left' }, 'Left as it is. '), h('button', { type: 'button', class: 'small', onclick: () => (this.setLeft(g, false), draw()) }, 'Undo')]
+              : [
+                  h('button', { type: 'button', class: 'small primary', disabled: saving, onclick: () => void this.approveLoose(i, draw) }, saving ? 'Saving…' : rec.kind === 'mistake' ? 'Approve anyway' : 'Approve'),
+                  h('button', { type: 'button', class: 'small', disabled: saving, onclick: () => (this.setLeft(g, true), draw()) }, 'Leave'),
+                ],
+        ),
+        note ?? null,
+      );
+    };
+    draw();
+    return box;
+  }
+
+  private async approveLoose(i: CheckItem, draw: (note?: Node) => void) {
+    const g = i.group!;
+    const reason = i.recommendation!.reason;
+    if (!(this.source instanceof RepoSource)) {
+      draw(h('p', { class: 'error', role: 'alert' }, 'Demo models cannot be saved.'));
+      return;
+    }
+    const n = i.refs?.length ?? 0;
+    if (!confirm(`Approve ${n ? `these ${n} part${n === 1 ? '' : 's'}` : 'this group'} as loose by design? This adds it to models/${this.route.slug}/build.yaml loose_ok: as a commit under your name; the check then reports it as info.`)) return;
+    const date = new Date().toISOString().slice(0, 10);
+    const message = looseMessage(this.route.slug, g, (i.refs ?? []).map((r) => r.part), i.refs?.[0]?.file, reason);
+    this.looseSaving.add(g);
+    draw();
+    try {
+      const r = await saveLooseOk(this.source.client, this.route.slug, { group: g, reason, date }, message);
+      this.looseSaving.delete(g);
+      this.looseOk.set(g, date);
+      this.setLeft(g, false);
+      draw(h('p', { class: 'muted rec-saved' }, r.changed ? `Commit ${r.commit.slice(0, 7)} added it to build.yaml. The check runs now; reload in a minute or two for its result.` : 'It was already in build.yaml loose_ok:.'));
+    } catch (e) {
+      this.looseSaving.delete(g);
+      draw(h('p', { class: 'error', role: 'alert' }, h('strong', null, 'Not saved. '), (e as Error).message, ' ', e instanceof GitHubError && e.kind === 'read-only' ? h('a', { href: '#/settings' }, 'Open settings') : null));
+    }
   }
 
   // ---- Diff tab -----------------------------------------------------------
