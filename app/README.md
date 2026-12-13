@@ -65,6 +65,13 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   IDs and colours come from `data/part-map.json` when it exists at build time;
   otherwise they fall back to LDraw IDs and a built-in colour table, and the
   rows say so. `~Moved to` alias parts are counted under their target.
+- **Photos**: the images in the model's `refs/` folder (jpg, png, webp, gif,
+  avif, heic), in the order `build.yaml` `sources:` lists them, then by name,
+  labelled without the slug (`alphy-front.jpg` → “Front”). Tap one to see it
+  full screen; ‹ › or arrow keys or a swipe for the next, tap the photo for full
+  size (scroll around), Escape, × or a tap outside to close. Each image is
+  fetched once per page. A folder with photos but no model yet shows them under
+  its notes.
 - **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at

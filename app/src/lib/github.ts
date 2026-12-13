@@ -230,6 +230,14 @@ export class GitHubClient {
     return text;
   }
 
+  /** Raw bytes of a file (images in refs/), or null if it does not exist. */
+  async blob(path: string, ref?: string): Promise<Blob | null> {
+    const res = await this.request(this.contentsUrl(path, ref), 'application/vnd.github.raw+json');
+    if (res.status === 404) return null;
+    if (!res.ok) throw await this.toError(res, path);
+    return res.blob();
+  }
+
   /** Commits touching a path, newest first. */
   async commits(path: string, opts: { perPage?: number; ref?: string } = {}): Promise<CommitInfo[]> {
     const q = new URLSearchParams({ path, per_page: String(opts.perPage ?? 30) });

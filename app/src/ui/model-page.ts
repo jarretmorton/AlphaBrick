@@ -14,6 +14,7 @@ import { saveSwaps } from '../lib/save.ts';
 import { readAlternates, readSources, saveMode, type Swap } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
+import type { Photo } from '../lib/photos.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
@@ -22,14 +23,16 @@ import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
+import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
-export type Tab = 'view' | 'steps' | 'parts' | 'check' | 'diff';
+export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'view', label: '3D' },
   { id: 'steps', label: 'Steps' },
   { id: 'parts', label: 'Parts' },
+  { id: 'photos', label: 'Photos' },
   { id: 'check', label: 'Check' },
   { id: 'diff', label: 'Diff' },
 ];
@@ -139,6 +142,9 @@ export class ModelPage {
   private buildTitle?: string;
   private modelTitle?: string;
   private checkLineEl: HTMLElement;
+  /** Reference photos (refs/): listed once, images loaded once per page. */
+  private photoList: Promise<Photo[]> | null = null;
+  private photos = photoLoader((p) => this.source.photo(p));
 
   constructor(route: ModelRoute) {
     this.route = route;
@@ -261,12 +267,13 @@ export class ModelPage {
       window.__alphabrick = { timing: this.timing, error: String(err) };
       this.overlay.replaceChildren(errorBox(err, this.errorActions(err)));
       this.overlay.classList.add('failed');
-      this.renderTabs();
+      this.renderPanel();
     }
   }
 
   /** A model folder with build.yaml but no model.mpd yet (e.g. a draft awaiting photos). */
   private showNoModel(build: BuildInfo) {
+    let photosEl!: HTMLElement;
     const title = build.title ?? this.route.slug;
     this.el.querySelector('h1')!.textContent = title;
     document.title = `${title} · AlphaBrick`;
@@ -282,8 +289,10 @@ export class ModelPage {
         h('h2', null, title),
         h('p', { class: 'no-model-label' }, h('strong', null, 'No model yet.'), ` models/${this.route.slug}/ has a build.yaml but no model.mpd.`),
         build.notes ? h('div', { class: 'notes' }, h('h3', null, 'Notes'), ...build.notes.split('\n').map((para) => h('p', null, para))) : null,
+        (photosEl = h('div', { class: 'photos' })),
       ),
     );
+    void this.panelPhotos(photosEl, true);
     window.__alphabrick = { timing: this.timing, empty: true };
   }
 
@@ -372,7 +381,7 @@ export class ModelPage {
     const tabChanged = route.tab !== this.route.tab;
     this.route = route;
     if (!this.model || !this.view) {
-      this.renderTabs();
+      this.renderPanel();
       return;
     }
     if (fileChanged || tabChanged) {
@@ -488,8 +497,16 @@ export class ModelPage {
 
   private renderPanel() {
     this.renderTabs();
-    if (!this.model) return;
     const p = this.panel;
+    // photos need no model: they show while the model loads, or if it can't
+    if (this.route.tab === 'photos') {
+      p.replaceChildren();
+      return void this.panelPhotos(p);
+    }
+    if (!this.model) {
+      if (p.querySelector('.photo-grid, .photos-note')) p.replaceChildren();
+      return;
+    }
     p.replaceChildren();
     switch (this.route.tab) {
       case 'view':
@@ -703,6 +720,43 @@ export class ModelPage {
     this.render();
     this.panel.querySelectorAll('tr.hl').forEach((x) => x.classList.remove('hl'));
     if (this.highlight) [...this.panel.querySelectorAll('tbody tr')].find((tr) => tr.textContent?.includes(r.name) && tr.innerHTML.includes(r.colourName))?.classList.add('hl');
+  }
+
+  // ---- Photos tab ---------------------------------------------------------
+
+  private photoListFor(): Promise<Photo[]> {
+    if (!this.photoList) {
+      this.photoList = this.source.photos(this.route.slug);
+      this.photoList.catch(() => (this.photoList = null));
+    }
+    return this.photoList;
+  }
+
+  /** Reference photos as thumbnails; tap one to enlarge. */
+  private async panelPhotos(p: HTMLElement, standalone = false) {
+    const loading = h('p', { class: 'muted photos-note' }, 'Loading photos…');
+    p.append(loading);
+    let photos: Photo[];
+    try {
+      photos = await this.photoListFor();
+    } catch (err) {
+      if (standalone || this.route.tab === 'photos') loading.replaceWith(errorBox(err, this.errorActions(err)));
+      return;
+    }
+    if (this.disposed || (!standalone && (this.route.tab !== 'photos' || !p.contains(loading)))) return;
+    if (!photos.length) {
+      loading.replaceWith(
+        h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+      );
+      return;
+    }
+    loading.replaceWith(
+      ...[
+        standalone ? h('h3', null, 'Photos') : null,
+        photoGrid(photos, this.route.slug, this.photos),
+        h('p', { class: 'hint photos-note' }, `${photos.length} photo${photos.length === 1 ? '' : 's'} from refs/. Tap one to enlarge; tap it again for full size.`),
+      ].filter((x): x is HTMLElement => !!x),
+    );
   }
 
   // ---- Check tab ----------------------------------------------------------
@@ -1144,5 +1198,6 @@ export class ModelPage {
     this.diffScene?.dispose();
     this.view?.setModel(null);
     this.view?.dispose();
+    this.photos.dispose();
   }
 }
