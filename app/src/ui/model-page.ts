@@ -9,12 +9,15 @@ import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
+import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import { loadSettings } from '../lib/settings.ts';
+import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { DemoSource, demoNotice, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
+import { renderPanel } from './render-panel.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'check' | 'diff';
@@ -94,6 +97,10 @@ export class ModelPage {
   private diffScene: ModelScene | null = null;
   /** Re-applies the diff colours (after a theme change). */
   private diffApply: (() => void) | null = null;
+  /** 3D view settings (per device) and their panel, opened from the gear on the 3D view. */
+  private renderSettings: RenderSettings = loadRender();
+  private renderPanelEl: { el: HTMLElement; redraw: () => void } | null = null;
+  private renderBtn: HTMLButtonElement;
   private current: ModelScene | null = null;
   private timing: Timing = { start: performance.now() };
   private check: Promise<CheckSummary | null> | null = null;
@@ -117,7 +124,8 @@ export class ModelPage {
     this.fileSelect.hidden = true;
     this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
     this.infoCard = h('div', { class: 'info-card', hidden: true });
-    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard);
+    this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, '⚙');
+    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.renderBtn);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
     this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
@@ -204,12 +212,10 @@ export class ModelPage {
         this.fileSelect.hidden = false;
       }
       this.view = new View3D(this.stage);
+      this.view.applyRender(this.renderSettings);
+      this.renderBtn.hidden = false;
       this.view.onPick = (p) => this.onPick(p);
-      this.view.onTheme = () => {
-        // faded parts blend toward the background: re-apply colours for the new one
-        this.diffApply?.();
-        this.render();
-      };
+      this.view.onTheme = () => this.refreshScenes(); // faded parts blend toward the (new) background
       const m0 = performance.now();
       const scene = this.sceneFor(this.fileName());
       t.meshes = performance.now() - m0;
@@ -267,8 +273,57 @@ export class ModelPage {
 
   private sceneFor(file: string): ModelScene {
     let s = this.scenes.get(file);
-    if (!s) this.scenes.set(file, (s = new ModelScene(this.model!, this.model!.flatten(file))));
+    if (!s) {
+      this.scenes.set(file, (s = new ModelScene(this.model!, this.model!.flatten(file))));
+      this.configureScene(s);
+    }
     return s;
+  }
+
+  // ---- 3D view settings -----------------------------------------------------
+
+  /** Render settings that belong to a scene: edges, colours, fade, see-through, shading. */
+  private configureScene(s: ModelScene) {
+    const r = this.renderSettings;
+    s.opts = { edges: effectiveEdges(r, s.triangles), colourBy: r.colourBy, fadeStrength: r.fade, fadeTo: backgroundFor(r.background, currentTheme()).fadeTo };
+    s.setTransOpacity(r.transOpacity);
+    s.setFlat(!r.smooth);
+  }
+
+  /** Re-configure every scene and redraw (after a settings or theme change). */
+  private refreshScenes() {
+    for (const s of this.scenes.values()) this.configureScene(s);
+    if (this.diffScene) this.configureScene(this.diffScene);
+    this.diffApply?.();
+    this.render();
+  }
+
+  private setRenderSettings(next: RenderSettings) {
+    this.renderSettings = next;
+    saveRender(next);
+    this.view?.applyRender(next);
+    this.refreshScenes();
+  }
+
+  private toggleRenderPanel(open = !this.renderPanelEl) {
+    this.renderPanelEl?.el.remove();
+    this.renderPanelEl = null;
+    if (open) {
+      this.renderPanelEl = renderPanel({
+        get: () => this.renderSettings,
+        set: (next) => this.setRenderSettings(next),
+        legend: () => (this.current ? this.current.submodelLegend() : null),
+        close: () => this.toggleRenderPanel(false),
+      });
+      // desktop: over the view's corner. Phone: under the view, which stays pinned while the settings scroll.
+      if (matchMedia('(min-width: 900px)').matches) this.stage.append(this.renderPanelEl.el);
+      else {
+        this.renderPanelEl.el.classList.add('inline');
+        this.stage.after(this.renderPanelEl.el);
+      }
+    }
+    this.el.classList.toggle('rp-open', open);
+    this.renderBtn.setAttribute('aria-expanded', String(open));
   }
 
   /** Navigate within the page, keeping history clean for step changes. */
@@ -316,6 +371,7 @@ export class ModelPage {
     if (this.current !== scene) {
       this.current = scene;
       this.view.setModel(scene, true);
+      this.renderPanelEl?.redraw(); // submodel legend of the newly shown file
     } else if (refit) this.view.fit();
     scene.apply(this.stateFn());
     this.view.requestRender();
@@ -374,6 +430,10 @@ export class ModelPage {
   }
 
   private onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' && this.renderPanelEl) {
+      this.toggleRenderPanel(false);
+      return;
+    }
     if (this.route.tab !== 'steps' || !this.model || (e.target as HTMLElement)?.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.go({ step: Math.min(this.stepIndex() + 1, this.stepCount() - 1) }, true);
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.go({ step: Math.max(this.stepIndex() - 1, 0) }, true);
@@ -788,6 +848,7 @@ export class ModelPage {
       const kindOf = items.map((it) => it);
       this.diffScene?.dispose();
       this.diffScene = new ModelScene(lb, parts);
+      this.configureScene(this.diffScene);
       const applyStates = () =>
         this.diffScene!.apply((p) => {
           const it = kindOf[p.id];

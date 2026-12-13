@@ -29,6 +29,15 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
+- **3D view settings** (gear on the 3D view; kept per device): edges
+  (on / soft / off), lighting (studio / soft / bright), background (theme /
+  white / grey / gradient), colour by (colour / top-level submodel / step,
+  with a legend), camera (perspective / orthographic), ground shadow (a soft
+  contact shadow, redrawn only when the shown parts change), smooth shading,
+  see-through opacity, fade strength, quality (auto / high / saver: saver
+  renders at 1× and drops edges above 100k triangles). On desktop the panel
+  floats over the view's corner; on a phone it opens under the view, which
+  stays pinned while the settings scroll.
 - **Steps**: walk `0 STEP`s; new parts bright, earlier ones faded, later ones
   hidden; parts list per step; submodels placed in a step get a “Build it”
   button. The file picker shows any submodel on its own, with its own steps.

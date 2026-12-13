@@ -8,6 +8,7 @@ import type { PartInstance } from '@alphabrick/core';
 import { toMatrix4Elements } from '@alphabrick/core';
 import * as THREE from 'three';
 import type { LoadedModel } from '../lib/model.ts';
+import { NO_SUBMODEL_COLOUR, PALETTE, type ColourBy, type EdgeMode } from '../lib/render-settings.ts';
 import { currentTheme, SCENE_COLOURS } from '../lib/theme.ts';
 import { buildPartGeometry, type PartGeometry } from './partgeom.ts';
 
@@ -19,6 +20,16 @@ export interface InstanceState {
   fade?: number;
   /** Draw see-through (removed parts in a diff, context parts). */
   ghost?: boolean;
+}
+
+/** How apply() draws: set by the page from the render settings. */
+export interface SceneOptions {
+  edges: EdgeMode;
+  colourBy: ColourBy;
+  /** Multiplier on InstanceState.fade. */
+  fadeStrength: number;
+  /** Colour faded parts blend toward (sRGB hex), near the background. */
+  fadeTo: number;
 }
 
 type Category = 'opaque' | 'trans' | 'ghost';
@@ -83,11 +94,20 @@ export class ModelScene {
   private colourCache = new Map<number, { rgb: THREE.Color; edge: THREE.Color; trans: boolean }>();
   /** Total triangles uploaded (one copy per distinct part). */
   readonly triangles: number;
+  opts: SceneOptions = { edges: 'on', colourBy: 'colour', fadeStrength: 1, fadeTo: SCENE_COLOURS[currentTheme()].fadeTo };
+  /** Bumped by every apply(), so the view knows when to redraw the ground shadow. */
+  version = 0;
+  /** Top-level submodel name -> palette colour, in first-seen order (for "colour by submodel"). */
+  private submodelColours = new Map<string, number>();
 
   constructor(model: LoadedModel, parts: PartInstance[]) {
     this.model = model;
     this.parts = parts;
     this.root.rotation.x = Math.PI;
+    for (const p of parts) {
+      const sub = p.path[1];
+      if (sub != null && !this.submodelColours.has(sub)) this.submodelColours.set(sub, PALETTE[this.submodelColours.size % PALETTE.length]);
+    }
     const byPart = new Map<string, PartInstance[]>();
     for (const p of parts) {
       const l = byPart.get(p.part);
@@ -153,9 +173,13 @@ export class ModelScene {
   /** Rewrite all instance buffers from a state function. */
   apply(state: (p: PartInstance) => InstanceState) {
     const tmp = new THREE.Color();
-    // faded parts blend toward a colour near the background: white in light mode, dark grey in dark mode
-    const fadeTo = new THREE.Color(SCENE_COLOURS[currentTheme()].fadeTo);
-    const fadeToEdge = new THREE.Color().setHex(SCENE_COLOURS[currentTheme()].fadeTo, THREE.LinearSRGBColorSpace);
+    const o = this.opts;
+    // faded parts blend toward a colour near the background (white in light mode, dark grey in dark mode)
+    const fadeTo = new THREE.Color(o.fadeTo);
+    const fadeToEdge = new THREE.Color().setHex(o.fadeTo, THREE.LinearSRGBColorSpace);
+    const faceSrgb = new THREE.Color();
+    const fade = (f: number | undefined) => Math.min(0.95, (f ?? 0) * o.fadeStrength);
+    this.version++;
     for (const set of this.sets) {
       const counts: Record<Category, number> = { opaque: 0, trans: 0, ghost: 0 };
       let edgeN = 0;
@@ -168,19 +192,27 @@ export class ModelScene {
         const i = counts[cat]++;
         for (const sub of this.meshesFor(set, cat)) {
           sub.mesh.instanceMatrix.array.set(el, i * 16);
+          const by = s.tint == null ? this.byColour(p) : null;
           if (s.tint != null) tmp.setHex(s.tint);
+          else if (by != null) tmp.setHex(by);
           else if (sub.fixed != null) tmp.copy(this.colour(sub.fixed).rgb);
           else tmp.copy(natural.rgb);
-          if (s.fade) tmp.lerp(fadeTo, s.fade);
+          if (s.fade) tmp.lerp(fadeTo, fade(s.fade));
           sub.mesh.instanceColor!.setXYZ(i, tmp.r, tmp.g, tmp.b);
           (sub.mesh.userData.ids as Int32Array)[i] = p.id;
         }
-        if (set.edges && cat !== 'ghost') {
+        if (set.edges && cat !== 'ghost' && o.edges !== 'off') {
           set.edgeMatrix!.array.set(el, edgeN * 16);
           // edge colours go straight to the framebuffer: keep them in sRGB
-          const e = s.tint != null ? 0x202020 : natural.edge.getHex(THREE.SRGBColorSpace);
+          const by = s.tint == null ? this.byColour(p) : null;
+          const e = s.tint != null || by != null ? 0x202020 : natural.edge.getHex(THREE.SRGBColorSpace);
           tmp.setHex(e, THREE.LinearSRGBColorSpace);
-          if (s.fade) tmp.lerp(fadeToEdge, s.fade * 0.8);
+          if (o.edges === 'soft') {
+            // soft: most of the way toward the face colour, so lines only hint at the shape
+            faceSrgb.setHex(s.tint ?? by ?? natural.rgb.getHex(THREE.SRGBColorSpace), THREE.LinearSRGBColorSpace);
+            tmp.lerp(faceSrgb, 0.6);
+          }
+          if (s.fade) tmp.lerp(fadeToEdge, fade(s.fade) * 0.8);
           set.edgeColor!.setXYZ(edgeN, tmp.r, tmp.g, tmp.b);
           edgeN++;
         }
@@ -201,6 +233,35 @@ export class ModelScene {
         set.edgeMatrix!.needsUpdate = true;
         set.edgeColor!.needsUpdate = true;
       }
+    }
+  }
+
+  /** Colour for "colour by submodel / step", or null for the part's own colour. */
+  private byColour(p: PartInstance): number | null {
+    if (this.opts.colourBy === 'step') return PALETTE[p.step % PALETTE.length];
+    if (this.opts.colourBy === 'submodel') {
+      const sub = p.path[1];
+      return sub == null ? NO_SUBMODEL_COLOUR : (this.submodelColours.get(sub) ?? NO_SUBMODEL_COLOUR);
+    }
+    return null;
+  }
+
+  /** Top-level submodels of this scene with their "colour by submodel" colour, in build order. */
+  submodelLegend(): { name: string; colour: number }[] {
+    return [...this.submodelColours].map(([name, colour]) => ({ name, colour }));
+  }
+
+  /** Opacity of see-through parts. */
+  setTransOpacity(v: number) {
+    this.mats.trans.opacity = v;
+  }
+
+  /** Faceted (flat) or smooth shading. */
+  setFlat(flat: boolean) {
+    for (const m of [this.mats.opaque, this.mats.trans, this.mats.ghost]) {
+      if (m.flatShading === flat) continue;
+      m.flatShading = flat;
+      m.needsUpdate = true;
     }
   }
 

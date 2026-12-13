@@ -5,13 +5,32 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { PartInstance } from '@alphabrick/core';
-import { currentTheme, SCENE_COLOURS, THEME_EVENT, type Theme } from '../lib/theme.ts';
+import { backgroundFor, DEFAULT_RENDER, LIGHTING, orthoHalfHeight, perspectiveDistance, pixelRatioFor, type RenderSettings } from '../lib/render-settings.ts';
+import { currentTheme, THEME_EVENT, type Theme } from '../lib/theme.ts';
 import type { ModelScene } from './scene.ts';
+import { ContactShadow } from './shadow.ts';
+
+const FOV = 35;
 
 export class View3D {
   readonly canvas: HTMLCanvasElement;
   readonly renderer: THREE.WebGLRenderer;
-  readonly camera = new THREE.PerspectiveCamera(35, 1, 1, 100_000);
+  private persp = new THREE.PerspectiveCamera(FOV, 1, 1, 100_000);
+  private ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 100_000);
+  /** The active camera (perspective or orthographic, from the render settings). */
+  camera: THREE.PerspectiveCamera | THREE.OrthographicCamera = this.persp;
+  /** Orthographic frustum half-height at zoom 1. */
+  private orthoHalf = 100;
+  private aspect = 1;
+  private settings: RenderSettings = { ...DEFAULT_RENDER };
+  private coarse = false;
+  private hemi = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, LIGHTING.studio.hemi);
+  private key = new THREE.DirectionalLight(0xffffff, LIGHTING.studio.key);
+  private fill = new THREE.DirectionalLight(0xffffff, LIGHTING.studio.fill);
+  private gradient: THREE.CanvasTexture | null = null;
+  private shadow: ContactShadow | null = null;
+  /** ModelScene.version the shadow was drawn for (-1: redraw). */
+  private shadowVersion = -1;
   readonly scene = new THREE.Scene();
   readonly controls: OrbitControls;
   private model: ModelScene | null = null;
@@ -24,7 +43,7 @@ export class View3D {
   onTheme: ((t: Theme) => void) | null = null;
   private themeListener = (e: Event) => {
     const t = (e as CustomEvent<Theme>).detail;
-    this.renderer.setClearColor(SCENE_COLOURS[t].clear);
+    this.applyBackground(t);
     this.onTheme?.(t);
     this.requestRender();
   };
@@ -33,18 +52,16 @@ export class View3D {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'view3d';
     container.append(this.canvas);
-    const coarse = matchMedia('(pointer: coarse)').matches;
+    this.coarse = matchMedia('(pointer: coarse)').matches;
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 2 : 2.5));
-    this.renderer.setClearColor(SCENE_COLOURS[currentTheme()].clear);
+    this.renderer.setPixelRatio(pixelRatioFor('auto', devicePixelRatio, this.coarse));
+    this.applyBackground(currentTheme());
     addEventListener(THEME_EVENT, this.themeListener);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 1.6));
-    const key = new THREE.DirectionalLight(0xffffff, 2.2);
-    key.position.set(0.5, 1, 0.8);
-    this.camera.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff, 0.6);
-    fill.position.set(-1, -0.3, -0.5);
-    this.camera.add(fill);
+    this.scene.add(this.hemi);
+    // key and fill lights ride on the camera, so the model is lit from the viewer's side
+    this.key.position.set(0.5, 1, 0.8);
+    this.fill.position.set(-1, -0.3, -0.5);
+    this.camera.add(this.key, this.fill);
     this.scene.add(this.camera);
 
     this.controls = new OrbitControls(this.camera, this.canvas);
@@ -76,14 +93,109 @@ export class View3D {
     this.renderer.setSize(w, h, false);
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
+    this.aspect = w / h;
+    this.persp.aspect = this.aspect;
+    this.persp.updateProjectionMatrix();
+    this.updateOrtho();
     this.requestRender();
+  }
+
+  private updateOrtho() {
+    const hh = this.orthoHalf;
+    Object.assign(this.ortho, { left: -hh * this.aspect, right: hh * this.aspect, top: hh, bottom: -hh });
+    this.ortho.updateProjectionMatrix();
+  }
+
+  /** Apply render settings that belong to the view (the page passes the rest to its scenes). */
+  applyRender(s: RenderSettings) {
+    const prev = this.settings;
+    this.settings = { ...s };
+    const l = LIGHTING[s.lighting];
+    this.hemi.intensity = l.hemi;
+    this.key.intensity = l.key;
+    this.fill.intensity = l.fill;
+    this.applyBackground(currentTheme());
+    if (s.quality !== prev.quality) {
+      this.renderer.setPixelRatio(pixelRatioFor(s.quality, devicePixelRatio, this.coarse));
+      this.resize();
+    }
+    if (s.camera !== (this.camera === this.ortho ? 'ortho' : 'perspective')) this.switchCamera(s.camera);
+    if (s.shadow && !this.shadow) {
+      this.shadow = new ContactShadow();
+      this.scene.add(this.shadow.group);
+      this.shadowVersion = -1;
+    } else if (!s.shadow && this.shadow) {
+      this.scene.remove(this.shadow.group);
+      this.shadow.dispose();
+      this.shadow = null;
+    }
+    this.requestRender();
+  }
+
+  private applyBackground(theme: Theme) {
+    const bg = backgroundFor(this.settings.background, theme);
+    this.gradient?.dispose();
+    this.gradient = null;
+    if (bg.gradient) {
+      const c = document.createElement('canvas');
+      c.width = 2;
+      c.height = 256;
+      const g = c.getContext('2d');
+      if (g) {
+        const grad = g.createLinearGradient(0, 0, 0, 256);
+        const css = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
+        grad.addColorStop(0, css(bg.gradient[0]));
+        grad.addColorStop(1, css(bg.gradient[1]));
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 2, 256);
+        this.gradient = new THREE.CanvasTexture(c);
+        this.gradient.colorSpace = THREE.SRGBColorSpace;
+      }
+    }
+    this.scene.background = this.gradient;
+    this.renderer.setClearColor(bg.clear);
+  }
+
+  /** Switch camera type, keeping the view: same direction, target and apparent size. */
+  private switchCamera(mode: 'perspective' | 'ortho') {
+    const from = this.camera;
+    const target = this.controls?.target ?? new THREE.Vector3();
+    const offset = from.position.clone().sub(target);
+    const dist = offset.length() || 1;
+    if (mode === 'ortho') {
+      this.orthoHalf = orthoHalfHeight(dist, FOV) / (from as THREE.PerspectiveCamera).zoom;
+      this.ortho.zoom = 1;
+      this.ortho.near = -dist * 20; // nothing clipped in front of the camera when zoomed in
+      this.ortho.far = dist * 20;
+      this.ortho.position.copy(from.position);
+      this.ortho.quaternion.copy(from.quaternion);
+      this.updateOrtho();
+      this.camera = this.ortho;
+    } else {
+      const half = this.orthoHalf / this.ortho.zoom;
+      const d = perspectiveDistance(half, FOV);
+      this.persp.position.copy(target).addScaledVector(offset.normalize(), d);
+      this.persp.quaternion.copy(from.quaternion);
+      this.persp.near = Math.max(0.5, d / 200);
+      this.persp.far = d * 20;
+      this.persp.zoom = 1;
+      this.persp.updateProjectionMatrix();
+      this.camera = this.persp;
+    }
+    from.remove(this.key, this.fill);
+    this.scene.remove(from);
+    this.camera.add(this.key, this.fill);
+    this.scene.add(this.camera);
+    if (this.controls) {
+      this.controls.object = this.camera;
+      this.controls.update();
+    }
   }
 
   setModel(m: ModelScene | null, fit = true) {
     if (this.model) this.scene.remove(this.model.root);
     this.model = m;
+    this.shadowVersion = -1;
     if (m) {
       this.scene.add(m.root);
       if (fit) this.fit();
@@ -97,9 +209,9 @@ export class View3D {
     if (!b || b.isEmpty()) return;
     const sphere = b.getBoundingSphere(new THREE.Sphere());
     const r = Math.max(sphere.radius, 10);
-    const fov = THREE.MathUtils.degToRad(this.camera.fov);
+    const fov = THREE.MathUtils.degToRad(FOV);
     const fitH = r / Math.sin(fov / 2);
-    const fitW = r / Math.sin(Math.atan(Math.tan(fov / 2) * this.camera.aspect));
+    const fitW = r / Math.sin(Math.atan(Math.tan(fov / 2) * this.aspect));
     // the bounding sphere overestimates a box-shaped model: pull in a little
     const d = Math.max(fitH, fitW) * 0.85;
     const dir = keepDirection
@@ -107,9 +219,18 @@ export class View3D {
       : new THREE.Vector3(1, 0.8, 1.3).normalize();
     this.controls.target.copy(sphere.center);
     this.camera.position.copy(sphere.center).addScaledVector(dir, d);
-    this.camera.near = Math.max(0.5, d / 200);
-    this.camera.far = d * 20;
-    this.camera.updateProjectionMatrix();
+    if (this.camera === this.ortho) {
+      this.orthoHalf = orthoHalfHeight(d, FOV);
+      this.ortho.zoom = 1;
+      this.ortho.near = -d * 20;
+      this.ortho.far = d * 20;
+      this.updateOrtho();
+    } else {
+      this.persp.zoom = 1;
+      this.persp.near = Math.max(0.5, d / 200);
+      this.persp.far = d * 20;
+      this.persp.updateProjectionMatrix();
+    }
     this.controls.update();
     this.requestRender();
   }
@@ -127,13 +248,21 @@ export class View3D {
     if (this.frame) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
-      this.renderer.render(this.scene, this.camera);
-      this.onFrame?.();
+      this.draw();
     });
   }
 
   /** Render now (synchronously); used to measure time to first frame. */
   renderNow() {
+    this.draw();
+  }
+
+  private draw() {
+    if (this.shadow && this.model && this.model.version !== this.shadowVersion) {
+      this.shadow.fit(this.model.bounds());
+      this.shadow.update(this.renderer, this.scene);
+      this.shadowVersion = this.model.version;
+    }
     this.renderer.render(this.scene, this.camera);
     this.onFrame?.();
   }
@@ -141,6 +270,8 @@ export class View3D {
   dispose() {
     cancelAnimationFrame(this.frame);
     removeEventListener(THEME_EVENT, this.themeListener);
+    this.shadow?.dispose();
+    this.gradient?.dispose();
     this.ro.disconnect();
     this.controls.dispose();
     this.model?.dispose();

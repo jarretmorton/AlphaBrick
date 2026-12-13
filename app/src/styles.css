@@ -248,6 +248,27 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 
 .version-line a { color: inherit; }
 
+/* 3D view settings: gear on the view, panel over its lower part (phone) or top-right corner (desktop) */
+.render-toggle { position: absolute; top: 8px; right: 8px; z-index: 4; width: 40px; min-height: 40px; padding: 0; font-size: 1.25rem; border-radius: 999px; background: var(--float); }
+.render-toggle[aria-expanded='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.render-panel { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: 58%; overflow: auto; z-index: 4; background: var(--float); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 0.85rem; overscroll-behavior: contain; touch-action: pan-y; }
+/* phone: the panel sits under the view; the view stays pinned (a bit shorter) while the settings scroll */
+.render-panel.inline { position: static; max-height: none; margin: 8px; box-shadow: none; overflow: visible; }
+.render-panel.inline .rp-head { position: static; }
+.model-page.rp-open .stage { position: sticky; top: var(--top-h); z-index: 6; height: 42svh; }
+.render-panel .rp-head { display: flex; align-items: center; gap: 8px; position: sticky; top: -6px; background: inherit; padding: 4px 0; z-index: 1; }
+.render-panel .rp-head strong { flex: 1; }
+.render-panel .rp-close { width: 32px; padding: 0; font-size: 1.2rem; }
+.render-panel .rp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+.render-panel .rp-label { font-weight: 600; white-space: nowrap; }
+.render-panel .hint { margin: 4px 0 0; font-size: 0.78rem; }
+.segmented.small button { min-width: 0; min-height: 30px; padding: 2px 8px; font-size: 0.8rem; }
+.render-panel .slider { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }
+.render-panel .slider input { width: min(160px, 100%); }
+.render-panel .slider output { min-width: 6.5em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.render-panel ul.rp-legend { list-style: none; margin: 2px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 2px 10px; }
+.render-panel ul.rp-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* wide screens: 3D left, panel right */
 @media (min-width: 900px) {
   body.on-model { overflow: hidden; }
@@ -258,6 +279,7 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
   .stage { height: auto; min-height: 0; }
   .side { border-left: 1px solid var(--line); overflow: auto; background: var(--surface); }
   .tabs { top: 0; }
+  .render-panel { left: auto; bottom: auto; top: 56px; width: 340px; max-height: calc(100% - 64px); }
 }
 
 /* Settings: theme picker */
