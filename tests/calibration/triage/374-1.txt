@@ -1,0 +1,38 @@
+# Triage evidence: 374-1
+resolution: embedded first (brick check); inset 0.5; library colours loaded
+summary: FAIL 29 blocking, 363 parts, 7 submodels
+header: 0 Name: 374 - main.ldr
+header: 0 Author: Takeshi Takahashi [RainbowDolphin]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+## L3 (29 blocking groups)
+- #1 374 - main.ldr: 11 parts (3834.dat "Minifig Fire Helmet", 3626bp01.dat "Minifig Head with Standard Grin Pattern (Blocked Hollow Stud)", 3838.dat "Minifig Airtanks", 973d02.dat "Minifig Torso with Yellow Buttons and Grey Belt Sticker", 3815.dat "Minifig Hips (Obsolete)", …); in 374 - minifig firefighter 2.ldr; no snap data: 0/11; gap to rest 0.00 LDU (3820.dat line 462 ↔ 3835.dat "Minifig Tool Handaxe" line 464); nearest snap pair: 3820.dat [clpF R4x11] ↔ 3835.dat line 464 [cylM R4x44]: lateral 0.89; group is 11 of the 12 parts of the submodel instance(s) at root line 19
+- #2 374 - main.ldr: 10 parts (3834.dat "Minifig Fire Helmet", 3626bp01.dat "Minifig Head with Standard Grin Pattern (Blocked Hollow Stud)", 973d02.dat "Minifig Torso with Yellow Buttons and Grey Belt Sticker", 3815.dat "Minifig Hips (Obsolete)", 3818.dat "Minifig Arm Right", …); in 374 - minifig firefighter 1.ldr; no snap data: 0/10; gap to rest 0.00 LDU (3820.dat line 434 ↔ 3837.dat "Minifig Shovel" line 436); nearest snap pair: 3820.dat [clpF R4x11] ↔ 3837.dat line 436 [cylM R4x64]: lateral 0.94; group is 10 of the 11 parts of the submodel instance(s) at root line 18
+- #3 374 - main.ldr: 10 parts (3834.dat "Minifig Fire Helmet", 3626bp01.dat "Minifig Head with Standard Grin Pattern (Blocked Hollow Stud)", 973d02.dat "Minifig Torso with Yellow Buttons and Grey Belt Sticker", 3815.dat "Minifig Hips (Obsolete)", 3818.dat "Minifig Arm Right", …); in 374 - minifig firefighter 3.ldr; no snap data: 0/10; gap to rest 0.00 LDU (3820.dat line 490 ↔ 3841.dat "Minifig Pickaxe" line 491); nearest snap pair: 3816.dat [cylF R6x4] ↔ 3857.dat line 173 [cylM R6x4]: lateral 1.00; group is 10 of the 11 parts of the submodel instance(s) at root line 20
+- #4 374 - main.ldr: 1 parts (3022.dat "Plate 2 x 2"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3022.dat line 254 ↔ 3062b.dat "Brick 1 x 1 Round with Hollow Stud" line 227); nearest snap pair: 3022.dat [cylF S16x4] ↔ 3062b.dat line 227 [cylM R6x4]: section shapes/radii incompatible; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #5 374 - main.ldr: 1 parts (3854.dat "Window 1 x 2 x 3 Pane"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3854.dat line 301 ↔ 3853.dat "Window 1 x 4 x 3" line 299); nearest snap pair: 3854.dat [fgrM R2x60] ↔ 3853.dat line 299 [fgrF R2x60]: lateral 1.41; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #6 374 - main.ldr: 1 parts (3854.dat "Window 1 x 2 x 3 Pane"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3854.dat line 302 ↔ 3853.dat "Window 1 x 4 x 3" line 300); nearest snap pair: 3854.dat [fgrM R2x60] ↔ 3853.dat line 300 [fgrF R2x60]: lateral 1.41; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #7 374 - main.ldr: 1 parts (3854.dat "Window 1 x 2 x 3 Pane"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3854.dat line 303 ↔ 3853.dat "Window 1 x 4 x 3" line 299); nearest snap pair: 3854.dat [fgrM R2x60] ↔ 3853.dat line 299 [fgrF R2x60]: lateral 1.00; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #8 374 - main.ldr: 1 parts (3854.dat "Window 1 x 2 x 3 Pane"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3854.dat line 304 ↔ 3853.dat "Window 1 x 4 x 3" line 300); nearest snap pair: 3854.dat [fgrM R2x60] ↔ 3853.dat line 300 [fgrF R2x60]: lateral 1.41; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #9 374 - main.ldr: 1 parts (3144.dat "Antenna 5H with Side Spokes"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3144.dat line 402 ↔ 3030.dat "Plate 4 x 10" line 351); nearest snap pair: 3144.dat [cylF R6x20] ↔ 3030.dat line 351 [cylM R6x4]: lateral 14.14; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #10 374 - main.ldr: 1 parts (3644.dat "Door 1 x 4 x 6 Grooved"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3644.dat line 403 ↔ 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" line 275); nearest snap pair: 3644.dat [fgrM R2x40] ↔ 3581.dat line 275 [fgrM R2x48]: lateral 1.00; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #11 374 - main.ldr: 1 parts (3644.dat "Door 1 x 4 x 6 Grooved"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3644.dat line 404 ↔ 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" line 277); nearest snap pair: 3644.dat [fgrM R2x40] ↔ 3581.dat line 277 [fgrM R2x48]: lateral 1.00; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #12 374 - main.ldr: 1 parts (3644.dat "Door 1 x 4 x 6 Grooved"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3644.dat line 405 ↔ 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" line 276); nearest snap pair: 3644.dat [fgrM R2x40] ↔ 3581.dat line 276 [fgrM R2x48]: lateral 1.00; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #13 374 - main.ldr: 1 parts (3644.dat "Door 1 x 4 x 6 Grooved"); in 374 - building.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3644.dat line 406 ↔ 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" line 278); nearest snap pair: 3644.dat [fgrM R2x40] ↔ 3581.dat line 278 [fgrM R2x48]: lateral 1.00; group is 1 of the 227 parts of the submodel instance(s) at root line 17
+- #14 374 - main.ldr: 1 parts (3837.dat "Minifig Shovel"); in 374 - minifig firefighter 1.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3837.dat line 436 ↔ 3820.dat "Minifig Hand" line 434); nearest snap pair: 3837.dat [cylM R4x64] ↔ 3820.dat line 434 [clpF R4x11]: lateral 0.62; group is 1 of the 11 parts of the submodel instance(s) at root line 18
+- #15 374 - main.ldr: 1 parts (3835.dat "Minifig Tool Handaxe"); in 374 - minifig firefighter 2.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3835.dat line 464 ↔ 3820.dat "Minifig Hand" line 462); nearest snap pair: 3835.dat [cylM R4x44] ↔ 3820.dat line 462 [clpF R4x11]: lateral 0.62; group is 1 of the 12 parts of the submodel instance(s) at root line 19
+- #16 374 - main.ldr: 1 parts (3841.dat "Minifig Pickaxe"); in 374 - minifig firefighter 3.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3841.dat line 491 ↔ 3820.dat "Minifig Hand" line 490); nearest snap pair: 3841.dat [cylM R4x70] ↔ 3820.dat line 490 [clpF R4x11]: lateral 0.62; group is 1 of the 11 parts of the submodel instance(s) at root line 20
+- #17 374 - building.ldr: same parts as #4 (1 parts)
+- #18 374 - building.ldr: same parts as #5 (1 parts)
+- #19 374 - building.ldr: same parts as #6 (1 parts)
+- #20 374 - building.ldr: same parts as #7 (1 parts)
+- #21 374 - building.ldr: same parts as #8 (1 parts)
+- #22 374 - building.ldr: same parts as #9 (1 parts)
+- #23 374 - building.ldr: same parts as #10 (1 parts)
+- #24 374 - building.ldr: same parts as #11 (1 parts)
+- #25 374 - building.ldr: same parts as #12 (1 parts)
+- #26 374 - building.ldr: same parts as #13 (1 parts)
+- #27 374 - minifig firefighter 1.ldr: same parts as #14 (1 parts)
+- #28 374 - minifig firefighter 2.ldr: same parts as #15 (1 parts)
+- #29 374 - minifig firefighter 3.ldr: same parts as #16 (1 parts)

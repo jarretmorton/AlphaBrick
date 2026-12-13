@@ -1,0 +1,29 @@
+# Triage evidence: 7140-1
+resolution: library first (calibrate.ts); inset 0.5; library colours loaded
+summary: FAIL 18 blocking, 340 parts, 21 submodels
+header: 0 Name: LDConfig.ldr
+header: 0 Author: LDraw.org
+header: 0 !LDRAW_ORG Configuration UPDATE 2017-12-15
+embedded part files: 376 (parts/756.dat, p/t01o3333.dat, parts/755.dat, parts/750.dat, p/1-8con3.dat, p/box2-9.dat, parts/30180.dat, parts/s/30180s01.dat, parts/3623.dat, parts/s/3623s01.dat, p/stug-1x3.dat, parts/3062b.dat, …)
+
+## L2 (6 blocking)
+- 3298.dat "Slope Brick 33 3 x 2" (official, line 868 of 7140 - upper right wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 891 of 7140 - upper right wing engine.ldr); different files; clears at inset 1; box overlap 20.0 × 28.0 × 40.0 LDU
+- 30364.dat "Hinge Brick 1 x 2 Locking with Single Finger On End" (official, line 865 of 7140 - upper right wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 891 of 7140 - upper right wing engine.ldr); different files; clears at inset 1; box overlap 40.0 × 28.0 × 20.0 LDU
+- 30364.dat "Hinge Brick 1 x 2 Locking with Single Finger On End" (official, line 866 of 7140 - upper right wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 891 of 7140 - upper right wing engine.ldr); different files; clears at inset 1; box overlap 40.0 × 28.0 × 20.0 LDU
+- 30364.dat "Hinge Brick 1 x 2 Locking with Single Finger On End" (official, line 824 of 7140 - upper left wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 850 of 7140 - upper left wing engine.ldr); different files; clears at inset 1; box overlap 40.0 × 28.0 × 20.0 LDU
+- 30364.dat "Hinge Brick 1 x 2 Locking with Single Finger On End" (official, line 825 of 7140 - upper left wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 850 of 7140 - upper left wing engine.ldr); different files; clears at inset 0.75; box overlap 40.0 × 28.0 × 20.0 LDU
+- 3298.dat "Slope Brick 33 3 x 2" (official, line 827 of 7140 - upper left wing.ldr) × 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (official, line 850 of 7140 - upper left wing engine.ldr); different files; clears at inset 1; box overlap 20.0 × 28.0 × 40.0 LDU
+
+## L3 (12 blocking groups)
+- #1 7140-1-x-wingfighter.mpd: 105 parts (3032.dat "Plate 4 x 6", 2654.dat "Dish 2 x 2 with Rim", 3730.dat "Plate 2 x 2 with Towball Socket", 3020.dat "Plate 2 x 4", 4854.dat "Slope Brick 45 4 x 4 Double Inverted with Open Centre", …); in 7140 - support vehicle.ldr > 7140 - support vehicle section 1.ldr; 7140 - support vehicle.ldr > 7140 - support vehicle section 2.ldr; 7140 - support vehicle.ldr > 7140 - support vehicle section 3.ldr; no snap data: 48/105 (756.dat); gap to rest 0.00 LDU (3020.dat line 454 ↔ 3816.dat "Minifig Leg Right (Obsolete)" line 408); nearest snap pair: 3020.dat [cylM R6x4] ↔ 3816.dat line 408 [cylF R6x4]: lateral 1.00; group is 105 of the 109 parts of the submodel instance(s) at root line 352
+- #2 7140-1-x-wingfighter.mpd: 5 parts (6120.dat "Minifig Ski 4L with Hinge", 6141.dat "Plate 1 x 1 Round", 3062b.dat "Brick 1 x 1 Round with Hollow Stud", 3665.dat "Slope Brick 45 2 x 1 Inverted without Inner Stopper Ring"); in 7140 - ship.ldr > 7140 - landing gear bow.ldr; no snap data: 0/5; gap to rest 0.00 LDU (3665.dat line 927 ↔ 2445.dat "Plate 2 x 12" line 710); nearest snap pair: 3665.dat [cylM R6x4] ↔ 2445.dat line 710 [cylF R6x4]: lateral 14.14; group is 5 of the 197 parts of the submodel instance(s) at root line 353
+- #3 7140-1-x-wingfighter.mpd: 2 parts (3003.dat "Brick 2 x 2"); in 7140 - support vehicle.ldr > 7140 - support vehicle section 1.ldr; no snap data: 0/2; gap to rest 0.00 LDU (3003.dat line 467 ↔ 4854.dat "Slope Brick 45 4 x 4 Double Inverted with Open Centre" line 456); nearest snap pair: 3003.dat [cylF R6x20] ↔ 4854.dat line 456 [cylM R6x4]: |cos| 0.000, lateral 14.00, axial overlap 0.00; group is 2 of the 109 parts of the submodel instance(s) at root line 352
+- #4 7140-1-x-wingfighter.mpd: 1 parts (4593.dat "Hinge Control Stick"); in 7140 - support vehicle.ldr > 7140 - support vehicle section 1.ldr; no snap data: 0/1; gap to rest 0.00 LDU (4593.dat line 463 ↔ 3820.dat "Minifig Hand" line 415); nearest snap pair: 4593.dat [fgrM R4x4] ↔ 4592.dat line 462 [fgrM R4x16]: lateral 2.00; group is 1 of the 109 parts of the submodel instance(s) at root line 352
+- #5 7140-1-x-wingfighter.mpd: 1 parts (4593.dat "Hinge Control Stick"); in 7140 - support vehicle.ldr > 7140 - support vehicle section 1.ldr; no snap data: 0/1; gap to rest 0.00 LDU (4593.dat line 465 ↔ 3820.dat "Minifig Hand" line 414); nearest snap pair: 4593.dat [fgrM R4x4] ↔ 4592.dat line 464 [fgrM R4x16]: lateral 2.00; group is 1 of the 109 parts of the submodel instance(s) at root line 352
+- #6 7140 - support vehicle section 1.ldr: same parts as #3 (2 parts)
+- #7 7140 - support vehicle section 1.ldr: same parts as #4 (1 parts)
+- #8 7140 - support vehicle section 1.ldr: same parts as #5 (1 parts)
+- #9 7140 - support vehicle.ldr: same parts as #3 (2 parts)
+- #10 7140 - support vehicle.ldr: same parts as #4 (1 parts)
+- #11 7140 - support vehicle.ldr: same parts as #5 (1 parts)
+- #12 7140 - ship.ldr: same parts as #2 (5 parts)
