@@ -33,6 +33,10 @@ header.top {
 }
 header.top .brand { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
 header.top .brand small { color: #9ca3af; font-weight: 400; }
+/* app version under the name, small and muted */
+header.top .brand-block { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+header.top .app-version { color: #9ca3af; font-size: 0.68rem; white-space: nowrap; }
+header.top .app-version a { color: inherit; }
 header.top nav { display: flex; gap: 2px; }
 header.top nav a { color: #d1d5db; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 0.95rem; }
 header.top nav a.active { background: #374151; color: #fff; }
@@ -186,15 +190,10 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .no-model .notes h3 { font-size: 0.95rem; margin: 12px 0 4px; }
 .no-model .notes p { margin: 4px 0; line-height: 1.45; }
 
-/* app version: small and muted; over the 3D view's corner on desktop model pages */
-#app { display: flex; flex-direction: column; min-height: 100svh; }
-#app > main { flex: 1 0 auto; }
-.app-footer { padding: 10px 12px 14px; font-size: 0.75rem; color: var(--muted); text-align: center; }
-.app-footer a, .version-line a { color: inherit; }
+.version-line a { color: inherit; }
 
 /* wide screens: 3D left, panel right */
 @media (min-width: 900px) {
-  body.on-model .app-footer { position: fixed; right: 408px; bottom: 4px; padding: 2px 6px; background: rgba(255, 255, 255, 0.7); border-radius: 6px; z-index: 4; }
   body.on-model { overflow: hidden; }
   .model-page.empty { display: block; height: auto; }
   .model-page { display: grid; grid-template-columns: 1fr 400px; grid-template-rows: auto 1fr; height: calc(100svh - var(--top-h)); }

@@ -46,8 +46,8 @@ work without a token.
 
 ## Version
 
-Every page shows `v<version> · <commit> · <build date>` in its footer, and
-About and Settings repeat it; the commit links to GitHub. `build-info.ts`
+Every page shows `v<version> · <commit> · <build date>` in the header, under
+the app name, and About and Settings repeat it; the commit links to GitHub. `build-info.ts`
 reads `version` from `app/package.json`, the commit from `GITHUB_SHA` (deploy
 Action) or `git rev-parse HEAD` (local), and the date in UTC; `vite.config.ts`
 injects them with `define`.

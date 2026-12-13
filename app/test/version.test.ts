@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** The app version string: injected at build time, shown in the footer, About and Settings. */
+/** The app version string: injected at build time, shown in the header, About and Settings. */
 import { beforeEach, describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 import { buildInfo } from '../build-info.ts';
@@ -55,15 +55,17 @@ describe('version string', () => {
       expect(v.querySelector('a')?.getAttribute('href')).toBe(commitUrl());
     }
   });
-  it('renders in the footer of every page', async () => {
+  it('renders in the header of every page', async () => {
     document.body.append(Object.assign(document.createElement('div'), { id: 'app' }));
     for (const hash of ['#/', '#/settings', '#/about']) {
       location.hash = hash;
       await import('../src/main.ts'); // first time renders; later hashchange re-renders
       window.dispatchEvent(new HashChangeEvent('hashchange'));
-      const footers = document.querySelectorAll('footer.app-footer');
-      expect(footers).toHaveLength(1);
-      expect(footers[0].textContent).toBe(versionText());
+      const inHeader = document.querySelectorAll('header.top .app-version');
+      expect(inHeader).toHaveLength(1);
+      expect(inHeader[0].textContent).toBe(versionText());
+      expect(inHeader[0].querySelector('a')?.getAttribute('href')).toBe(commitUrl());
+      expect(document.querySelector('footer')).toBeNull();
       expect(document.querySelector('main')!.childElementCount).toBe(1);
     }
   });

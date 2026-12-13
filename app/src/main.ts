@@ -32,10 +32,14 @@ const navLinks = {
   about: h('a', { href: '#/about' }, 'About'),
 };
 root.append(
-  h('header', { class: 'top' }, h('a', { class: 'brand', href: '#/' }, 'AlphaBrick', h('small', null, ' brick-compatible viewer')), h('nav', null, navLinks.home, navLinks.settings, navLinks.about)),
+  h(
+    'header',
+    { class: 'top' },
+    h('div', { class: 'brand-block' }, h('a', { class: 'brand', href: '#/' }, 'AlphaBrick', h('small', null, ' brick-compatible viewer')), versionEl()),
+    h('nav', null, navLinks.home, navLinks.settings, navLinks.about),
+  ),
   banner,
   main,
-  h('footer', { class: 'app-footer' }, versionEl()),
 );
 
 function updateBanner() {
