@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T14:39:26.446Z",
+  "generated": "2026-12-13T14:46:06.803Z",
   "results": [
     {
       "set": "7140-1",
@@ -7,9 +7,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 18,
+      "blocking": 10,
       "parts": 340,
-      "ms": 611,
+      "ms": 726,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -22,15 +22,15 @@
         "L1:mirrored:warn": 49,
         "L2:collision:block": 6,
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 12,
-        "L3:separate-model:info": 3,
+        "L3:separate-model:info": 4,
+        "L3:floating:block": 4,
         "step:floating-at-step:warn": 3
       },
       "l2": {
         "candidatePairs": 701,
         "testedPairs": 376,
         "collisions": 6,
-        "ms": 170,
+        "ms": 214,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -39,9 +39,10 @@
         "snapEdges": 391,
         "contactEdges": 179,
         "components": 9,
-        "floating": 114,
-        "ms": 106,
-        "submodelFloating": 13
+        "floating": 9,
+        "ms": 149,
+        "submodelFloating": 13,
+        "repeatsDropped": 7
       },
       "blockingIssues": [
         "3298.dat \"Slope Brick 33 3 x 2\" (line 868 of 7140 - upper right wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 891 of 7140 - upper right wing engine.ldr, instance at root line 353)",
@@ -50,18 +51,10 @@
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 824 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 825 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "3298.dat \"Slope Brick 33 3 x 2\" (line 827 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
-        "105 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3032.dat (line 444), 2654.dat (line 447), 2654.dat (line 448), 2654.dat (line 449), 2654.dat (line 450), 3730.dat (line 453), …",
         "5 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 6120.dat (line 921), 6141.dat (line 923), 3062b.dat (line 925), 3062b.dat (line 926), 3665.dat (line 927)",
         "2 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3003.dat (line 467), 3003.dat (line 468)",
         "1 part not connected to the main body in 7140-1-x-wingfighter.mpd: 4593.dat (line 463)",
-        "1 part not connected to the main body in 7140-1-x-wingfighter.mpd: 4593.dat (line 465)",
-        "2 parts not connected to the main body in 7140 - support vehicle section 1.ldr: 3003.dat (line 467), 3003.dat (line 468)",
-        "1 part not connected to the main body in 7140 - support vehicle section 1.ldr: 4593.dat (line 463)",
-        "1 part not connected to the main body in 7140 - support vehicle section 1.ldr: 4593.dat (line 465)",
-        "2 parts not connected to the main body in 7140 - support vehicle.ldr: 3003.dat (line 467), 3003.dat (line 468)",
-        "1 part not connected to the main body in 7140 - support vehicle.ldr: 4593.dat (line 463)",
-        "1 part not connected to the main body in 7140 - support vehicle.ldr: 4593.dat (line 465)",
-        "5 parts not connected to the main body in 7140 - ship.ldr: 6120.dat (line 921), 6141.dat (line 923), 3062b.dat (line 925), 3062b.dat (line 926), 3665.dat (line 927)"
+        "1 part not connected to the main body in 7140-1-x-wingfighter.mpd: 4593.dat (line 465)"
       ],
       "warnings": [
         "755.dat is mirrored (det -1.000); allowed for flat stickers",
@@ -94,7 +87,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 83,
+      "ms": 101,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -111,7 +104,7 @@
         "candidatePairs": 72,
         "testedPairs": 28,
         "collisions": 0,
-        "ms": 13,
+        "ms": 16,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -121,8 +114,9 @@
         "contactEdges": 8,
         "components": 1,
         "floating": 0,
-        "ms": 11,
-        "submodelFloating": 0
+        "ms": 16,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
@@ -138,7 +132,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 156,
+      "ms": 182,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -155,7 +149,7 @@
         "candidatePairs": 255,
         "testedPairs": 181,
         "collisions": 0,
-        "ms": 45,
+        "ms": 59,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -165,8 +159,9 @@
         "contactEdges": 24,
         "components": 2,
         "floating": 0,
-        "ms": 14,
-        "submodelFloating": 0
+        "ms": 19,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
@@ -179,9 +174,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 96,
+      "blocking": 58,
       "parts": 1216,
-      "ms": 1299,
+      "ms": 1530,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -194,15 +189,15 @@
         "L1:rotation-rounded:warn": 403,
         "L2:collision:block": 36,
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 60,
-        "L3:separate-model:info": 1,
+        "L3:separate-model:info": 3,
+        "L3:floating:block": 22,
         "step:floating-at-step:warn": 96
       },
       "l2": {
         "candidatePairs": 5018,
         "testedPairs": 4442,
         "collisions": 36,
-        "ms": 660,
+        "ms": 793,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -211,9 +206,10 @@
         "snapEdges": 1539,
         "contactEdges": 290,
         "components": 25,
-        "floating": 91,
-        "ms": 181,
-        "submodelFloating": 99
+        "floating": 49,
+        "ms": 201,
+        "submodelFloating": 99,
+        "repeatsDropped": 36
       },
       "blockingIssues": [
         "41749.dat \"Slope Brick Round 3 x 8 x 2 Right\" (line 394) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 425)",
@@ -252,8 +248,6 @@
         "4095.dat \"Bar 6.6L with Stop\" (line 2382 of 10174 - submodel-68.ldr, instance at root line 440) intersects 4589.dat \"Cone 1 x 1\" (line 2383 of 10174 - submodel-68.ldr, instance at root line 440)",
         "4095.dat \"Bar 6.6L with Stop\" (line 2399 of 10174 - submodel-69.ldr, instance at root line 440) intersects 4589.dat \"Cone 1 x 1\" (line 2400 of 10174 - submodel-69.ldr, instance at root line 440)",
         "41750.dat \"Slope Brick Round 3 x 8 x 2 Left\" (line 1460 of 10174 - submodel-31.ldr, instance at root line 421) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 426)",
-        "34 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 3832.dat (line 2048), 3020.dat (line 2050), 3666.dat (line 2051), 3666.dat (line 2052), 41770.dat (line 2053), 41769.dat (line 2054), …",
-        "8 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 2817.dat (line 843), 3062b.dat (line 844), 3062b.dat (line 845), 3023.dat (line 847), 42445.dat (line 848), 3023.dat (line 850), …",
         "6 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 576), 43723.dat (line 577), 2412b.dat (line 579), 44728.dat (line 581), 44728.dat (line 582), 3068b.dat (line 584)",
         "6 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 1546), 43723.dat (line 1547), 2412b.dat (line 1549), 44728.dat (line 1551), 44728.dat (line 1552), 3068b.dat (line 1554)",
         "5 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 561), 43723.dat (line 562), 2412b.dat (line 564), 3023.dat (line 565), 3023.dat (line 566)",
@@ -275,7 +269,7 @@
         "1 part not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43723.dat (line 2157)",
         "1 part not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43723.dat (line 2288)",
         "1 part not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 43722.dat (line 2307)",
-        "6 parts not connected to the main body in 10174 - submodel-1.ldr: 43722.dat (line 576), 43723.dat (line 577), 2412b.dat (line 579), 44728.dat (line 581), 44728.dat (line 582), 3068b.dat (line 584)"
+        "2 parts not connected to the main body in 10174 - submodel-25.ldr: 10174 - 30658.dat (line 1085), 87081.dat (line 1086)"
       ],
       "warnings": [
         "2445.dat rotation is imprecise (error 0.0530); checked as the nearest rotation",
@@ -308,7 +302,7 @@
       "pass": false,
       "blocking": 13,
       "parts": 165,
-      "ms": 140,
+      "ms": 180,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -326,7 +320,7 @@
         "candidatePairs": 292,
         "testedPairs": 292,
         "collisions": 13,
-        "ms": 73,
+        "ms": 105,
         "inset": 0.5,
         "exempt": ""
       },
@@ -336,8 +330,9 @@
         "contactEdges": 0,
         "components": 3,
         "floating": 0,
-        "ms": 3,
-        "submodelFloating": 0
+        "ms": 5,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
       },
       "blockingIssues": [
         "3647.dat \"Technic Gear 8 Tooth\" (line 55) intersects 4716.dat \"Technic Worm Gear 2L\" (line 78)",
@@ -369,7 +364,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 162,
+      "ms": 197,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -385,7 +380,7 @@
         "candidatePairs": 201,
         "testedPairs": 193,
         "collisions": 0,
-        "ms": 68,
+        "ms": 92,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -395,8 +390,9 @@
         "contactEdges": 5,
         "components": 1,
         "floating": 0,
-        "ms": 17,
-        "submodelFloating": 0
+        "ms": 21,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
@@ -409,9 +405,9 @@
       "technic": true,
       "inset": 0.5,
       "pass": false,
-      "blocking": 463,
+      "blocking": 237,
       "parts": 228,
-      "ms": 198,
+      "ms": 251,
       "levels": {
         "L1": "fail",
         "L2": "pass",
@@ -423,14 +419,14 @@
       "byCode": {
         "L1:rotation:block": 128,
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 335,
+        "L3:floating:block": 109,
         "step:floating-at-step:warn": 7
       },
       "l2": {
         "candidatePairs": 403,
         "testedPairs": 383,
         "collisions": 0,
-        "ms": 40,
+        "ms": 54,
         "inset": 0.5,
         "exempt": "3959.dat 3483.dat"
       },
@@ -440,8 +436,9 @@
         "contactEdges": 38,
         "components": 107,
         "floating": 122,
-        "ms": 48,
-        "submodelFloating": 246
+        "ms": 63,
+        "submodelFloating": 246,
+        "repeatsDropped": 226
       },
       "blockingIssues": [
         "71533k03.dat matrix is not a rotation (scaled or skewed; error 14.9246)",
@@ -524,7 +521,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 197,
+      "ms": 246,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -540,7 +537,7 @@
         "candidatePairs": 292,
         "testedPairs": 284,
         "collisions": 0,
-        "ms": 101,
+        "ms": 134,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -550,8 +547,9 @@
         "contactEdges": 4,
         "components": 1,
         "floating": 0,
-        "ms": 12,
-        "submodelFloating": 0
+        "ms": 16,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
