@@ -42,6 +42,12 @@ if (mode === 'pool') {
   p(`inventory_minifigs: ${JSON.stringify(figs)}`);
   const rows = setInventory(set) ?? [];
   p(`setInventory(): ${rows.length} rows, ${rows.reduce((n, r) => n + r.quantity, 0)} parts; first: ${JSON.stringify(rows.slice(0, 5))}`);
+  const bySource = new Map<string, number>();
+  for (const r of rows) bySource.set(r.source, (bySource.get(r.source) ?? 0) + 1);
+  p(`setInventory() rows by source: ${JSON.stringify([...bySource])}`);
+  const probe = new Set(['2780', '32316', '54696', '45601', '39367pat0002', '54675']);
+  p(`setInventory() probe rows: ${JSON.stringify(rows.filter((r) => probe.has(r.part)))}`);
+  p(`setInventory() all keys: ${rows.map((r) => `${r.part}|${r.color}`).join(' ')}`);
   const pool = poolData([set]);
   p(`poolData(): ${pool ? pool.counts.size : 'undefined'} keys; first: ${JSON.stringify([...(pool?.counts ?? [])].slice(0, 8))}`);
   const m = mapper();
