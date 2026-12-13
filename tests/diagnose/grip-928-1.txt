@@ -1,0 +1,9 @@
+# grip 928-1: parts held in 3820 hand clips (lateral = distance of the held snap's axis from the clip axis)
+3820 line 507 (928 - red minifig1.ldr): nothing held within 3 LDU
+3820 line 508 (928 - red minifig1.ldr): nothing held within 3 LDU
+3820 line 579 (928 - white minifig2.ldr): 3959.dat line 581 "Minifig Torch" lateral 0.669 |cos| 1.0000; held axis point in hand coords 0.000 -0.985 -9.246; offset in hand coords 0.000 -0.168 0.648
+3820 line 580 (928 - white minifig2.ldr): nothing held within 3 LDU
+3820 line 530 (928 - white minifig1.ldr): 3962a.dat line 532 "Minifig Radio with Short Handle" lateral 0.669 |cos| 1.0000; held axis point in hand coords 0.000 -0.985 -9.246; offset in hand coords 0.000 -0.168 0.648
+3820 line 531 (928 - white minifig1.ldr): nothing held within 3 LDU
+3820 line 554 (928 - red minifig2.ldr): 3962a.dat line 556 "Minifig Radio with Short Handle" lateral 0.669 |cos| 1.0000; held axis point in hand coords 0.000 -0.985 -9.246; offset in hand coords 0.000 -0.167 0.648
+3820 line 555 (928 - red minifig2.ldr): 4006.dat line 560 "Minifig Tool Spanner/Screwdriver" lateral 0.006 |cos| 1.0000; held axis point in hand coords 0.005 -0.822 -9.898; offset in hand coords 0.005 0.001 -0.003
