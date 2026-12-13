@@ -13,6 +13,8 @@ export interface BuildYaml {
   pool?: string[];
   sources?: string[];
   notes?: string;
+  /** Floating groups approved as loose by design (DECISIONS J3), written by the app. */
+  loose_ok?: { group: string; reason?: string; date?: string }[];
 }
 
 export interface ModelContext {
@@ -64,6 +66,7 @@ export function readBuildYaml(dir: string): BuildYaml {
   if (!existsSync(p)) return {};
   const y = parseYaml(readFileSync(p, 'utf8')) ?? {};
   if (y.pool != null && !Array.isArray(y.pool)) y.pool = [String(y.pool)];
+  if (y.loose_ok != null) y.loose_ok = (Array.isArray(y.loose_ok) ? y.loose_ok : []).map((g: unknown) => (typeof g === 'string' ? { group: g } : g));
   return y;
 }
 

@@ -20,6 +20,12 @@ export interface PickerOptions {
   sameCount: number;
   /** Picks for this part from build.yaml `alternates:`. */
   picks: { part: string; note: string }[];
+  /**
+   * Opened from a check issue about a Studio-only or unresolved part: the
+   * checker's stand-in first, then official parts the name points at, and
+   * suggestions like those (the part itself is not in the index).
+   */
+  fromCheck?: { picks: { part: string; note: string }[]; suggestFor: string | null };
   index: Promise<PartIndex | null>;
   /** Swap the part in; resolves false if its geometry could not be found. */
   preview(part: string, scope: SwapScope): Promise<boolean>;
@@ -63,13 +69,17 @@ export function partPicker(o: PickerOptions): { el: HTMLElement } {
 
   const drawLists = () => {
     const picks = o.picks.map((p) => row(p.part, indexName(index, p.part) ?? p.part, p.note));
-    const pickIds = new Set(o.picks.map((p) => p.part));
-    const sugg = index ? suggestAlternates(index, o.part, 10).filter((s) => !pickIds.has(s.id)).slice(0, 8) : [];
+    const checkPicks = (o.fromCheck?.picks ?? []).map((p) => row(p.part, indexName(index, p.part) ?? p.part, p.note));
+    const pickIds = new Set([...o.picks, ...(o.fromCheck?.picks ?? [])].map((p) => p.part));
+    let sugg = index ? suggestAlternates(index, o.part, 10).filter((s) => !pickIds.has(s.id)).slice(0, 8) : [];
+    // a Studio-only part is not in the index: suggest parts like its stand-in, a few only (DECISIONS J2)
+    if (index && !sugg.length && o.fromCheck?.suggestFor) sugg = suggestAlternates(index, o.fromCheck.suggestFor, 10).filter((s) => !pickIds.has(s.id)).slice(0, 3);
     replace(
       lists,
+      ...section('From the check', checkPicks),
       ...section('From the build notes', picks),
       ...section('Suggested', sugg.map((s) => row(s.id, s.name, s.why))),
-      index && !sugg.length && !picks.length ? h('p', { class: 'muted hint' }, 'No suggestions for this part: search below.') : null,
+      index && !sugg.length && !picks.length && !checkPicks.length ? h('p', { class: 'muted hint' }, 'No suggestions for this part: search below.') : null,
       !index ? h('p', { class: 'muted hint' }, 'Loading the parts list…') : null,
     );
   };

@@ -229,7 +229,7 @@ ul.items { margin: 4px 0 0 1.6em; padding-left: 1em; font-size: 0.9rem; }
 ul.items li { margin: 4px 0; }
 button.issue { font-weight: 400; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 button.issue[aria-pressed='true'] { background: var(--err-bg); text-decoration: none; border-radius: 4px; }
-.step-link { margin-left: 6px; }
+.step-link, .alt-link { margin-left: 6px; }
 li.level .note { margin: 4px 0 0 1.9em; font-size: 0.85rem; color: var(--muted); }
 .sev-warning { color: var(--warn); }
 
@@ -339,3 +339,15 @@ body.lb-open { overflow: hidden; }
 .lightbox .lb-prev { left: 8px; }
 .lightbox .lb-next { right: 8px; }
 .lightbox .error { max-width: 480px; margin: auto; color: var(--fg); }
+
+/* Loose review (DECISIONS J3): the checker's view of a floating group, with Approve / Leave */
+.loose-review { margin: 4px 0 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.85rem; }
+.loose-review .badge.rec { font-size: 0.75rem; }
+.badge.rec-loose { background: var(--info-bg); color: var(--info-fg); }
+.badge.rec-mistake { background: var(--err-bg); color: var(--err); }
+.badge.rec-unknown { background: var(--pill); color: var(--pill-fg); }
+.loose-review .rec-reason { color: var(--fg); }
+.loose-review .actions { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.loose-review .rec-state.approved { color: var(--ok); font-weight: 600; }
+.loose-review .rec-state.left { color: var(--muted); }
+.loose-review p { margin: 6px 0 0; }

@@ -135,3 +135,16 @@ export function suggestAlternates(index: PartIndex, part: string, limit = 8): Su
     for (const l of buckets) if (l[i] && out.length < limit) out.push(l[i]);
   return out;
 }
+
+/**
+ * Official ids a Studio/BrickLink or unknown part name may stand for, most
+ * specific first: without the "bl_" prefix, then without a print or pattern
+ * suffix ("bl_3626cpb1004" → "3626cpb1004", "3626c"). Only ids in the index.
+ */
+export function baseCandidates(index: PartIndex | null, part: string): string[] {
+  const id = partId(part).replace(/^bl_/, '');
+  const tries = [id, id.replace(/(?:pb|pr|pat|px|pc)\d+[a-z0-9]*$/, ''), id.replace(/p[0-9a-z]{2,4}$/, '')];
+  const out: string[] = [];
+  for (const t of tries) if (t && t !== partId(part) && !out.includes(t) && index?.byId.has(t)) out.push(t);
+  return out;
+}

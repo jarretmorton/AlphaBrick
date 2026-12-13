@@ -23,15 +23,29 @@ export interface L3Tolerances {
   radius: number;
   /** Max mesh distance counted as contact for parts without connection data (LDU). */
   contact: number;
+  /** Max gap (LDU) between a flexible segment and its neighbours (J4 #1). */
+  flexGap?: number;
 }
 
-export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5 };
+export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2 };
 
 export type EdgeKind = 'snap' | 'contact';
 export interface Edge {
   a: number;
   b: number;
   kind: EdgeKind;
+  /** A snap through an axle, pin or bar: a nominal fit, which L2 compares at the compliant inset (J4 #3). */
+  fit?: boolean;
+}
+
+/**
+ * True when a cylinder snap pair is a nominal fit: the male is an axle, a pin
+ * (rounded ends or a long round section) or a bar. Studs (R 6 x 4) are not.
+ */
+export function isFit(x: Snap, y: Snap): boolean {
+  if (x.kind !== 'cyl' || y.kind !== 'cyl' || x.gender === y.gender) return false;
+  const male = x.gender === 'M' ? x : y;
+  return male.secs.some((s) => s.shape === 'A' || s.shape === 'L' || (s.shape === 'R' && s.radius <= 6 && s.length >= 8));
 }
 
 interface WorldSnap {
@@ -123,7 +137,7 @@ export interface L3Result {
   /** Parts (by index) with no connection data at all. */
   noData: number[];
   components: number[][];
-  stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; ms: number };
+  stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; flexibleRuns: number; ms: number };
 }
 
 function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
@@ -180,6 +194,7 @@ export function connectionGraph(
   cm: ConnectionModel,
   store: MeshStore,
   tol: L3Tolerances = DEFAULT_L3,
+  segment?: (part: string) => boolean,
 ): { edges: Edge[]; noData: number[]; snapCount: number } {
   const local = parts.map((p, i) => ({ ...p, id: i }));
   const ws = worldSnaps(local, cm);
@@ -188,11 +203,19 @@ export function connectionGraph(
   const noData = local.filter((_, i) => ws[i].every((s) => s.snap.kind === 'gen')).map((p) => p.id);
   const edges: Edge[] = [];
   const linked = new Set<string>();
-  const addEdge = (a: number, b: number, kind: EdgeKind) => {
+  const byKey = new Map<string, Edge>();
+  const addEdge = (a: number, b: number, kind: EdgeKind, fit = false) => {
     const k = a < b ? `${a},${b}` : `${b},${a}`;
-    if (linked.has(k)) return;
+    const old = byKey.get(k);
+    if (old) {
+      if (fit) old.fit = true;
+      return;
+    }
     linked.add(k);
-    edges.push({ a: Math.min(a, b), b: Math.max(a, b), kind });
+    const e: Edge = { a: Math.min(a, b), b: Math.max(a, b), kind };
+    if (fit) e.fit = true;
+    byKey.set(k, e);
+    edges.push(e);
   };
 
   // spatial hash of snap segments
@@ -219,30 +242,62 @@ export function connectionGraph(
         const y = list[j];
         if (x.part === y.part) continue;
         const k = x.part < y.part ? `${x.part},${y.part}` : `${y.part},${x.part}`;
-        if (linked.has(k)) continue;
-        if (snapsConnect(x, y, tol)) addEdge(x.part, y.part, 'snap');
+        const fit = isFit(x.snap, y.snap);
+        // a pair already linked is still checked for a fit (a stud and a pin can join the same two parts)
+        if (linked.has(k) && (!fit || byKey.get(k)!.fit)) continue;
+        if (snapsConnect(x, y, tol)) addEdge(x.part, y.part, 'snap', fit);
       }
     }
   }
 
-  // contact for parts without connection data
-  if (noData.length) {
+  // contact for parts without connection data; flexible segments (hose and
+  // tube pieces, scaled in place) chain to each other and to their end parts
+  // across a gap of up to tol.flexGap
+  const seg = new Set(segment ? local.filter((p) => segment(p.part)).map((p) => p.id) : []);
+  if (noData.length || seg.size) {
     const nd = new Set(noData);
+    const flexGap = Math.max(tol.flexGap ?? 0, tol.contact);
     const bounds = partBounds(store, local);
-    for (const [i, j] of overlappingPairs(bounds, -tol.contact)) {
-      if (!nd.has(i) && !nd.has(j)) continue;
-      const k = `${i},${j}`;
+    for (const [i0, j0] of overlappingPairs(bounds, seg.size ? -flexGap : -tol.contact)) {
+      const flex = seg.has(i0) || seg.has(j0);
+      if (!flex && !nd.has(i0) && !nd.has(j0)) continue;
+      const k = `${i0},${j0}`;
       if (linked.has(k)) continue;
+      // distances are measured in the first part's frame: keep an unscaled part first
+      const [i, j] = seg.has(i0) && !seg.has(j0) ? [j0, i0] : [i0, j0];
       const ma = store.contact(local[i].part);
       const mb = store.contact(local[j].part);
       if (!ma || !mb) continue;
       const m = relativeMatrix(local[i].matrix, local[j].matrix);
-      if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, tol.contact)) {
+      const gap = flex ? flexGap : tol.contact;
+      if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, gap)) {
         addEdge(i, j, 'contact');
       }
     }
   }
   return { edges, noData, snapCount: all.length };
+}
+
+/**
+ * Runs of flexible segments (J4 #1): segments joined to each other, in file
+ * order, with the other parts each run touches.
+ */
+export function flexibleRuns(parts: PartInstance[], edges: Edge[], isSeg: (i: number) => boolean): { segments: number[]; ends: number[] }[] {
+  const uf = new UnionFind(parts.length);
+  const segs = parts.map((_, i) => i).filter(isSeg);
+  if (!segs.length) return [];
+  for (const e of edges) if (isSeg(e.a) && isSeg(e.b)) uf.union(e.a, e.b);
+  const touch = new Map<number, Set<number>>();
+  for (const e of edges) {
+    if (isSeg(e.a) === isSeg(e.b)) continue;
+    const [s, o] = isSeg(e.a) ? [e.a, e.b] : [e.b, e.a];
+    const r = uf.find(s);
+    touch.set(r, (touch.get(r) ?? new Set()).add(o));
+  }
+  return uf.groups(segs).map((g) => {
+    const segments = [...g].sort((a, b) => a - b);
+    return { segments, ends: [...(touch.get(uf.find(segments[0])) ?? [])].sort((a, b) => a - b) };
+  });
 }
 
 /** Run L3 on one model file's parts. `model` labels the issues. */
@@ -252,10 +307,13 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { separateModels?: boolean } = {},
+  opts: { separateModels?: boolean; segment?: (part: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
-  const { edges, noData, snapCount } = connectionGraph(parts, cm, store, tol);
+  const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment);
+  const isSeg = (i: number) => !!opts.segment?.(parts[i].part);
+  // flexible segments are reported per run below, not as parts without data
+  const noData = rawNoData.filter((i) => !isSeg(i));
   const uf = new UnionFind(parts.length);
   for (const e of edges) uf.union(e.a, e.b);
   const components = uf.groups(parts.map((_, i) => i));
@@ -270,6 +328,21 @@ export function checkL3(
       model,
       message: `${noData.length} parts have no (or only generic) connection data and count as connected by contact: ${[...byPart].map(([p, n]) => `${p}×${n}`).join(', ')}`,
       parts: noData.map((i) => ref(parts[i])),
+    });
+  }
+  const runs = flexibleRuns(parts, edges, isSeg);
+  for (const run of runs) {
+    const ends = run.ends.map((i) => `${parts[i].part} (line ${parts[i].line})`);
+    const part = [...new Set(run.segments.map((i) => parts[i].part))].join(', ');
+    issues.push({
+      level: 'L3',
+      severity: 'warn',
+      code: 'flexible-run',
+      model,
+      message:
+        `flexible run of ${run.segments.length} segment${run.segments.length > 1 ? 's' : ''} (${part}) checked as one body: ` +
+        (ends.length >= 2 ? `its ends connect ${ends.slice(0, 4).join(', ')}${ends.length > 4 ? ', …' : ''}` : ends.length === 1 ? `only one end connects, to ${ends[0]}` : 'neither end connects'),
+      parts: [run.segments[0], run.segments.at(-1)!].map((i) => ref(parts[i])),
     });
   }
   let floating = 0;
@@ -314,6 +387,7 @@ export function checkL3(
       contactEdges: edges.filter((e) => e.kind === 'contact').length,
       components: components.length,
       floating,
+      flexibleRuns: runs.length,
       ms: Math.round(performance.now() - t0),
     },
   };

@@ -92,3 +92,35 @@ mirrored references to three files embedded in the model (`8258 - ls70.dat`
 ×491, `ls41.dat` ×38, `ls40.dat` ×2: the flexible-hose segments the file
 defines itself) plus 3713 ×1, and 2 skewed matrices (32062, 2853). Sorting
 these into model error, checker error and missing data: `triage.md`.
+
+The Dec 12 sets (8258-1, 374-1, 928-1) are tuning data since the J4
+changes (#2, #3 and #6 drew on them); they now run in calibration.
+
+## Held-out result 2 (Dec 13, after the J4 changes)
+
+Chosen before any of them was checked, from an OMR discovery run on
+candidate sets named in advance (`tests/calibration/holdout/discover.txt`).
+Not used for tuning. Pirates and 9V Train are themes not in calibration.
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 8110-1 Mercedes-Benz Unimog U400 | 1097:1464 | Technic, large (well over 300 parts), pneumatic hoses |
+| 6285-1 Black Seas Barracuda | 1209:1512 | System, Pirates, over 300 parts |
+| 10020-1 Santa Fe Super Chief | 1419:1755 | System, 9V Train |
+
+Method as for the Dec 12 run: the `holdout` Action on main, once per set,
+result recorded unchanged below.
+
+Result, recorded unchanged (holdout Action on main 63dbb24, after J4 #1–#7
+and #9–#10; raw output in `tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 8110-1 Mercedes-Benz Unimog U400 | yes | 4040 | FAIL: 48 blocking | L1 duplicate 1, L2 collision 33, L3 floating 14 | 18.5 s |
+| 6285-1 Black Seas Barracuda | | 1002 | FAIL: 106 blocking | L2 collision 40, L3 floating 66 | 3.2 s |
+| 10020-1 Santa Fe Super Chief | | 444 | FAIL: 28 blocking | L2 collision 13, L3 floating 15 | 1.6 s |
+
+0 of 3 held-out sets pass L1–L3. No L1 rotation or mirror blocks: 8110-1's
+4 hose runs and 6285-1's 1 run were checked as flexible runs (warnings).
+L2 compared 2636 axle/pin/bar fits and 45 meshing drive pairs on 8110-1 at
+2 LDU. Not triaged yet.

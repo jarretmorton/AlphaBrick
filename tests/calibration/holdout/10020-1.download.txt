@@ -1,0 +1,10 @@
+# livewire set 1419 model 1755: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35875
+## downloadModel: HTTP 200, 46857 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 10020 - Santa Fe Super Chief.mpd (23183 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"10020 - Santa Fe Super Chief.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"DtkWEDIwP5BAUm0C7LI6","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1755/10020-1.png?v=1795741905
+## viewModel: HTTP 200, 15990 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1755,"mainModelName":"10020-1.mpd"}},{"name":"sync-action-modals","params":{"id":"DtkWEDIwP5BAUm0C7LI6","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1755/10020-1.png?v=1795741905

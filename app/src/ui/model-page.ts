@@ -3,13 +3,15 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { canonicalName, isSubmodel, normalizeName, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
+import { canonicalName, isSubmodel, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { LibrarySource } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
-import { loadPartIndex } from '../lib/part-index.ts';
+import { checkedAs, issueInstanceIds, offersAlternates, refInstanceIds } from '../lib/issue-parts.ts';
+import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
+import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
 import { boxCentre, turn, type TurnAxis } from '../lib/edit.ts';
@@ -121,14 +123,18 @@ export class ModelPage {
   private library = new LibrarySource();
   /** Lines changed and not saved yet: their model file, and the part and matrix model.mpd has. */
   private edits = new Map<RefLine, { file: string; part: string; matrix: Mat }>();
-  /** Each step's lines as they were before it, for Undo. */
-  private undoStack: { ref: RefLine; part: string; matrix: Mat; hidden: string | null }[][] = [];
+  /** Floating groups approved on this page and not saved yet (build.yaml loose_ok:), by group key. */
+  private pendingLoose = new Map<string, LooseApproval>();
+  /** Redraw each loose-review box on the Check tab, by group key. */
+  private looseDraws = new Map<string, (note?: Node) => void>();
+  /** One entry per step, for Undo: the lines as they were before it, or a loose approval it added. */
+  private undoStack: ({ lines: { ref: RefLine; part: string; matrix: Mat; hidden: string | null }[] } | { loose: string })[] = [];
   /** The open tool panel (Alternates, Turn or Connect). */
   private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
   private saving = false;
   private unloadGuard = (e: BeforeUnloadEvent) => {
-    if (this.edits.size) e.preventDefault();
+    if (this.edits.size || this.pendingLoose.size) e.preventDefault();
   };
   private highlight: Set<string> | null = null;
   /** Parts of the check issue being shown (whole-build instance ids). */
@@ -149,6 +155,8 @@ export class ModelPage {
   /** Reference photos (refs/): listed once, images loaded once per page. */
   private photoList: Promise<Photo[]> | null = null;
   private photos = photoLoader((p) => this.source.photo(p));
+  /** Floating groups approved as loose (build.yaml loose_ok:, plus approvals made on this page): group → date. */
+  private looseOk = new Map<string, string>();
 
   constructor(route: ModelRoute) {
     this.route = route;
@@ -787,6 +795,8 @@ export class ModelPage {
       if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
       return;
     }
+    const yaml = await this.buildYaml();
+    for (const e of yaml ? readLooseOk(yaml) : []) if (!this.looseOk.has(groupKey(e.group))) this.looseOk.set(groupKey(e.group), e.approved);
     if (this.route.tab !== 'check') return;
     if (!c) {
       p.replaceChildren(h('p', null, 'No check.json next to this model yet. The builds-repo Action writes it after `brick check`.'));
@@ -804,7 +814,7 @@ export class ModelPage {
     const LIMIT = 25;
     const itemEl = (i: CheckItem) => {
       const li = h('li', { class: `sev-${i.severity}` });
-      const refs = i.refs?.length ? this.refIds(i.refs) : [];
+      const refs = issueInstanceIds(i, this.model!.flatten(this.model!.doc.main));
       const msg = refs.length
         ? h('button', { class: 'link issue', title: 'Show these parts in 3D', 'aria-pressed': 'false', onclick: () => this.showIssue(refs, li) }, i.message)
         : h('span', null, i.message);
@@ -813,6 +823,11 @@ export class ModelPage {
         msg,
         i.where ? h('small', null, ` (${i.where})`) : null,
         i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
+        i.recommendation && i.group ? this.looseEl(i) : null,
+        // a Studio-only or unresolved part: pick an official one right here (DECISIONS J2)
+        offersAlternates(i) && this.swappable(refs)
+          ? h('button', { type: 'button', class: 'small alt-link', title: 'Pick an official part for these', onclick: () => void this.openIssuePicker(i, refs, li) }, 'Alternates…')
+          : null,
       );
       return li;
     };
@@ -830,6 +845,9 @@ export class ModelPage {
       h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL'),
       meta.length ? h('p', { class: 'muted' }, meta.join(' · ')) : null,
       h('p', { class: 'hint' }, 'Tap an issue to show its parts in 3D.'),
+      c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
+        ? h('p', { class: 'hint' }, 'Floating groups the checker has a view on: Approve keeps one as loose by design (saved to build.yaml loose_ok:, then reported as info); Leave keeps it as it is.')
+        : null,
       h(
         'ul',
         { class: 'levels' },
@@ -849,24 +867,45 @@ export class ModelPage {
   /** Instance ids in the whole-build flattening for an issue's part refs. */
   private refIds(refs: CheckPartRef[]): number[] {
     const m = this.model!;
+    return refInstanceIds(refs, m.flatten(m.doc.main));
+  }
+
+  /** The first of these whole-build instances placed by a model-file line (one the picker can change). */
+  private swapTarget(ids: number[]): PartInstance | null {
+    const m = this.model!;
     const parts = m.flatten(m.doc.main);
-    const out = new Set<number>();
-    for (const r of refs) {
-      const name = canonicalName(r.part);
-      // the checker flattens model.mpd the same way, so ids line up; verify by part name
-      const byId = r.id != null ? parts[r.id] : undefined;
-      if (byId && canonicalName(byId.part) === name && (r.color == null || byId.color === r.color)) {
-        out.add(byId.id);
-        continue;
-      }
-      // fallback: every instance of that part (and colour) placed by that file
-      for (const p of parts) if (canonicalName(p.part) === name && (r.color == null || p.color === r.color) && (!r.file || p.file === normalizeName(r.file))) out.add(p.id);
+    const byId = new Map(parts.map((p) => [p.id, p]));
+    for (const id of ids) {
+      const p = byId.get(id);
+      if (p && this.refOf(p)) return p;
     }
-    return [...out];
+    return null;
+  }
+
+  private swappable(ids: number[]): boolean {
+    return ids.length > 0 && this.swapTarget(ids) != null;
+  }
+
+  /** Alternates for a Studio-only or unresolved part, opened from its check issue, with the checker's stand-in first. */
+  private async openIssuePicker(i: CheckItem, ids: number[], li: HTMLElement) {
+    const p = this.swapTarget(ids);
+    if (!p) return;
+    if (!this.isShown(ids)) this.showIssue(ids, li);
+    const index = await loadPartIndex();
+    const picks: { part: string; note: string }[] = [];
+    const sub = checkedAs(i.message);
+    if (sub) picks.push({ part: sub, note: 'what the check used for it' });
+    const bare = p.part.toLowerCase().replace(/\.dat$/, '').replace(/^bl_/, '');
+    for (const b of baseCandidates(index, p.part)) if (!picks.some((x) => x.part === b)) picks.push({ part: b, note: b === bare ? 'the official LDraw number' : 'the same part without the print' });
+    await this.openPicker(p, { picks, suggestFor: sub ?? picks[0]?.part ?? null });
+  }
+
+  private isShown(ids: number[]): boolean {
+    return !!this.issueIds && ids.length === this.issueIds.size && ids.every((i) => this.issueIds!.has(i));
   }
 
   private showIssue(ids: number[], li: HTMLElement) {
-    const same = this.issueIds && ids.length === this.issueIds.size && ids.every((i) => this.issueIds!.has(i));
+    const same = this.isShown(ids);
     this.panel.querySelectorAll('button.issue[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     this.issueIds = same ? null : new Set(ids);
     if (!same) li.querySelector('button.issue')?.setAttribute('aria-pressed', 'true');
@@ -882,8 +921,90 @@ export class ModelPage {
     const scene = this.current;
     if (scene && this.issueIds) {
       const sel = this.issueIds;
-      this.view?.fit(scene.bounds((p) => sel.has(p.id)), true);
+      // one small part: keep some of its neighbours in view so it can be found
+      const b = scene.bounds((p) => sel.has(p.id));
+      if (!b.isEmpty()) b.expandByScalar(Math.max(0, 50 - b.min.distanceTo(b.max) / 2));
+      this.view?.fit(b, true);
     } else this.view?.fit(undefined, true);
+  }
+
+  // ---- loose review (DECISIONS J3) ----------------------------------------------
+
+  private leftKey() {
+    return `alphabrick.loose-left.${this.route.kind}.${this.route.slug}`;
+  }
+  private leftGroups(): Set<string> {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(this.leftKey()) ?? '[]') as string[]);
+    } catch {
+      return new Set();
+    }
+  }
+  private setLeft(group: string, left: boolean) {
+    const s = this.leftGroups();
+    if (left) s.add(group);
+    else s.delete(group);
+    localStorage.setItem(this.leftKey(), JSON.stringify([...s]));
+  }
+
+  /** The checker's recommendation for a floating group, with Approve / Leave. Approve is an unsaved change until Save. */
+  private looseEl(i: CheckItem): HTMLElement {
+    const box = h('div', { class: `loose-review rec-${i.recommendation!.kind}` });
+    const g = groupKey(i.group!);
+    const draw = (note?: Node) => {
+      const rec = i.recommendation!;
+      const label = rec.kind === 'loose' ? 'Likely loose by design' : rec.kind === 'mistake' ? 'Likely a mistake' : 'Checker’s note';
+      const approved = this.looseOk.get(g);
+      const pending = this.pendingLoose.has(g);
+      const left = approved == null && !pending && this.leftGroups().has(g);
+      replace(
+        box,
+        h('span', { class: `badge rec rec-${rec.kind}` }, label),
+        rec.reason ? h('span', { class: 'rec-reason' }, ` ${rec.reason}`) : null,
+        h(
+          'div',
+          { class: 'actions' },
+          approved != null
+            ? h('span', { class: 'rec-state approved' }, `Approved as loose${approved ? ` (${approved})` : ''}.`)
+            : pending
+              ? [h('span', { class: 'rec-state pending' }, 'Approved, not saved yet. '), h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => this.unapproveLoose(g) }, 'Undo')]
+              : left
+                ? [h('span', { class: 'rec-state left' }, 'Left as it is. '), h('button', { type: 'button', class: 'small', onclick: () => (this.setLeft(g, false), draw()) }, 'Undo')]
+                : [
+                    h('button', { type: 'button', class: 'small primary', disabled: this.saving, onclick: () => this.approveLoose(i, draw) }, rec.kind === 'mistake' ? 'Approve anyway' : 'Approve'),
+                    h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => (this.setLeft(g, true), draw()) }, 'Leave'),
+                  ],
+        ),
+        note ?? null,
+      );
+    };
+    this.looseDraws.set(g, draw);
+    draw();
+    return box;
+  }
+
+  /** Approve a floating group as loose: one undoable step, saved with the other changes. */
+  private approveLoose(i: CheckItem, draw: (note?: Node) => void) {
+    if (!(this.source instanceof RepoSource)) {
+      draw(h('p', { class: 'error', role: 'alert' }, 'Demo models cannot be saved.'));
+      return;
+    }
+    const g = groupKey(i.group!);
+    if (this.pendingLoose.has(g)) return;
+    const date = new Date().toISOString().slice(0, 10);
+    this.pendingLoose.set(g, { entry: { group: i.group!, reason: i.recommendation!.reason, approved: date }, parts: (i.refs ?? []).map((r) => r.part), where: i.refs?.[0]?.file });
+    this.undoStack.push({ loose: g });
+    this.setLeft(g, false);
+    draw();
+    this.drawSaveBar();
+  }
+
+  /** Take back one unsaved approval, wherever it is in the undo stack. */
+  private unapproveLoose(g: string) {
+    this.pendingLoose.delete(g);
+    this.undoStack = this.undoStack.filter((s) => !('loose' in s) || s.loose !== g);
+    this.looseDraws.get(g)?.();
+    this.drawSaveBar();
   }
 
   // ---- Diff tab -----------------------------------------------------------
@@ -1059,7 +1180,7 @@ export class ModelPage {
     const m = this.model!;
     const snap = refs.map((ref) => ({ ref, part: ref.file, matrix: ref.matrix, hidden: m.hidden.get(ref) ?? null }));
     for (const ref of refs) if (!this.edits.has(ref)) this.edits.set(ref, { file: this.fileOfRef(ref), part: ref.file, matrix: ref.matrix });
-    this.undoStack.push(snap);
+    this.undoStack.push({ lines: snap });
     const r = await change();
     m.invalidate();
     this.afterEdit();
@@ -1068,9 +1189,15 @@ export class ModelPage {
 
   /** Undo the last step. */
   private undo() {
-    const snap = this.undoStack.pop();
-    if (!snap || !this.model) return;
-    for (const s of snap) {
+    const step = this.undoStack.pop();
+    if (!step || !this.model) return;
+    if ('loose' in step) {
+      this.pendingLoose.delete(step.loose);
+      this.looseDraws.get(step.loose)?.();
+      this.drawSaveBar();
+      return;
+    }
+    for (const s of step.lines) {
       s.ref.file = s.ref.rawFile = s.part;
       s.ref.matrix = s.matrix;
       if (s.hidden) this.model.hidden.set(s.ref, s.hidden);
@@ -1083,6 +1210,8 @@ export class ModelPage {
   private undoAll() {
     while (this.undoStack.length) this.undo();
     this.edits.clear();
+    this.pendingLoose.clear();
+    for (const d of this.looseDraws.values()) d();
     this.closeTool();
     this.afterEdit();
   }
@@ -1128,6 +1257,9 @@ export class ModelPage {
       el.classList.add('inline');
       this.stage.after(el);
       this.el.classList.add('rp-open');
+      // opened from far down the Check tab: bring it up under the pinned view
+      const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
+      if (Math.abs(gap) > 1) window.scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;
   }
@@ -1151,7 +1283,7 @@ export class ModelPage {
     );
   }
 
-  private async openPicker(p: PartInstance) {
+  private async openPicker(p: PartInstance, fromCheck?: { picks: { part: string; note: string }[]; suggestFor: string | null }) {
     const m = this.model;
     const ref0 = this.refOf(p);
     if (!m || !ref0) return;
@@ -1168,6 +1300,7 @@ export class ModelPage {
       rbColour: typeof rb === 'number' ? rb : null,
       sameCount: same.length,
       picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
+      fromCheck,
       index: loadPartIndex(),
       preview: (part: string, scope: SwapScope) => this.act(scope === 'all' ? same : [ref0], () => m.setPart(scope === 'all' ? same : [ref0], part)) as Promise<boolean>,
       revert: () => this.undo(),
@@ -1345,13 +1478,20 @@ export class ModelPage {
   }
 
   private drawSaveBar(note?: Node) {
-    const n = this.edits.size;
+    const lines = this.edits.size;
+    const loose = [...this.pendingLoose.values()];
+    const n = lines + loose.length;
     if (!n && !note) {
       this.saveBar.hidden = true;
       return;
     }
     const canSave = this.source instanceof RepoSource;
-    const summary = n ? editSummary(this.pendingEdits(), (c) => this.model!.colours.get(c).name).replace(/ -> /g, ' → ') : '';
+    const summary = [
+      lines ? editSummary(this.pendingEdits(), (c) => this.model!.colours.get(c).name).replace(/ -> /g, ' → ') : '',
+      ...loose.map((a) => `approve loose ${a.parts.length || a.entry.group.length} part${(a.parts.length || a.entry.group.length) === 1 ? '' : 's'}${a.where ? ` in ${a.where}` : ''}`),
+    ]
+      .filter(Boolean)
+      .join('; ');
     replace(
       this.saveBar,
       n ? h('span', null, h('strong', null, `${n} unsaved ${n === 1 ? 'change' : 'changes'}: `), summary) : null,
@@ -1369,33 +1509,51 @@ export class ModelPage {
     this.saveBar.hidden = false;
   }
 
+  /** Commit every unsaved change (line edits and loose approvals) as one commit. */
   private async save() {
     if (!(this.source instanceof RepoSource) || !this.model || this.saving) return;
     const edits = this.pendingEdits();
+    const loose = [...this.pendingLoose.entries()];
     const yaml = await this.buildYaml();
+    const slug = this.route.slug;
     const mode = saveMode({ locked: yaml ? readBuildYaml(yaml).locked : false, sources: yaml ? readSources(yaml) : [] });
-    const ask =
-      mode.mode === 'in-place'
-        ? `Save to models/${this.route.slug}/model.mpd as a commit under your name? The check runs on it after.`
-        : `${mode.reason}. Save the changed model as a new draft model folder (${this.route.slug}-v2 or the next free number), with sources pointing at this one?`;
+    const groups = loose.length ? `${loose.length} floating group${loose.length === 1 ? '' : 's'} approved as loose (build.yaml loose_ok:; the check then reports ${loose.length === 1 ? 'it' : 'them'} as info)` : '';
+    const ask = !edits.length
+      ? `Save ${groups} to models/${slug}/build.yaml as a commit under your name?`
+      : mode.mode === 'in-place'
+        ? `Save to models/${slug}/model.mpd${groups ? `, with ${groups},` : ''} as a commit under your name? The check runs on it after.`
+        : `${mode.reason}. Save the changed model as a new draft model folder (${slug}-v2 or the next free number), with sources pointing at this one${groups ? ` and ${groups}` : ''}?`;
     if (!confirm(ask)) return;
     this.saving = true;
     this.drawSaveBar();
+    for (const d of this.looseDraws.values()) d();
     try {
-      const r = await saveEdits(this.source.client, this.route.slug, edits, (c) => this.model!.colours.get(c).name);
+      const r = await saveEdits(this.source.client, slug, edits, (c) => this.model!.colours.get(c).name, { loose: loose.map(([, a]) => a) });
       this.edits.clear();
+      this.pendingLoose.clear();
       this.undoStack = [];
       this.closeTool();
       this.saving = false;
       const short = r.commit.slice(0, 7);
+      const inPlace = r.mode === 'in-place';
+      // approvals made into a new version belong to it, not to this model
+      if (inPlace) for (const [g, a] of loose) this.looseOk.set(g, a.entry.approved);
+      for (const [g] of loose)
+        this.looseDraws.get(g)?.(
+          h('p', { class: 'muted rec-saved' }, !r.changed ? 'It was already in build.yaml loose_ok:.' : inPlace ? `Commit ${short} added it to build.yaml.` : `Commit ${short} added it to models/${r.slug}/build.yaml.`),
+        );
+      for (const [g, d] of this.looseDraws) if (!loose.some(([k]) => k === g)) d();
+      const what = [edits.length ? `changed models/${r.slug}/model.mpd` : '', r.loose ? `added ${r.loose} group${r.loose === 1 ? '' : 's'} to build.yaml loose_ok:` : ''].filter(Boolean).join(' and ');
       this.drawSaveBar(
         h(
           'span',
           null,
           h('strong', null, 'Saved. '),
-          r.mode === 'in-place'
-            ? `Commit ${short} changed models/${r.slug}/model.mpd. The check runs now; reload in a minute or two for its result. `
-            : `Commit ${short} made the new draft models/${r.slug}. `,
+          !r.changed
+            ? 'Nothing to commit: already in build.yaml loose_ok:. '
+            : inPlace
+              ? `Commit ${short} ${what}. The check runs now; reload in a minute or two for its result. `
+              : `Commit ${short} made the new draft models/${r.slug}. `,
           r.removed.length ? 'Reload before editing again (lines were removed). ' : null,
           r.mode === 'new-version' ? h('a', { class: 'button small', href: routeHash({ kind: 'repo', slug: r.slug, tab: 'view' }) }, `Open ${r.slug}`) : null,
           h('button', { type: 'button', class: 'small', onclick: () => (this.saveBar.hidden = true) }, 'OK'),
@@ -1403,6 +1561,7 @@ export class ModelPage {
       );
     } catch (e) {
       this.saving = false;
+      for (const d of this.looseDraws.values()) d();
       this.drawSaveBar(h('div', { class: 'error', role: 'alert' }, h('strong', null, 'Not saved. '), (e as Error).message, ' ', e instanceof GitHubError && e.kind === 'read-only' ? h('a', { href: '#/settings' }, 'Open settings') : null));
     }
   }

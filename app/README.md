@@ -9,8 +9,10 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 
 - **Open a model** from `models/<slug>/packed.mpd` in the builds repo through
   the GitHub contents API, with a per-device fine-grained token kept in
-  browser storage (read-only is enough to view; saving edits needs
-  Contents read and write). Falls back to `model.mpd` (library parts then show as
+  browser storage: Contents read and write on the builds repo only (plan D16,
+  amended), so the app can save part edits, loose-part approvals and new
+  versions as commits; an older read-only token still views, and saving
+  says it is read-only). Falls back to `model.mpd` (library parts then show as
   boxes) until the Action has written `packed.mpd`. Repeat opens send the
   cached ETag and reuse the cached text on `304`.
 - **Settings**: repo, optional branch, token, token expiry date, “Test
@@ -56,15 +58,21 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
 - **Save** makes one commit under the token owner's name for all unsaved
-  swaps, turns, moves and deletes: `model.mpd` changed in place (a deleted
-  part's line removed; reload before editing again), or, for a locked or imported model (a URL or a Studio/LDraw file in
-  `sources:`), a new draft folder `<slug>-v2` (next free number) with
+  changes: swaps, turns, connects and deletes, and loose approvals from the
+  Check tab. There is one undo stack for all of them. `model.mpd` is changed
+  in place (a deleted part's line removed; reload before editing again) and
+  approvals are added to `build.yaml` `loose_ok:`, renumbered past any lines
+  the same save removes. For a locked or imported model (a URL or a
+  Studio/LDraw file in `sources:`) with line edits, the save makes a new draft
+  folder `<slug>-v2` (next free number) with
   `sources:` pointing at the original (DECISIONS J2). Each line is re-found in
   `model.mpd` at the branch head and must still hold the same part, colour
   and placement, or nothing is saved. Saving needs a token with Contents read
   and write; a read-only token gets a message saying so. Commit messages read
   like `alphy: swap 2x 3023 -> 3004 (white)` or
-  `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`.
+  `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`,
+  and approvals go to that folder's `build.yaml`. Approvals alone on a locked
+  model are refused.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), colour by (colour / top-level submodel / step,
@@ -90,6 +98,38 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   fetched once per page. A folder with photos but no model yet shows them under
   its notes.
 - **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
+  Tap an issue to highlight its parts in red and zoom to them (with some of
+  their neighbours, so a single small part can be found). Issues carry part
+  refs; an L1 “unresolved file” issue names only the file, so it shows the
+  parts placed under that name, else the parts that use the missing file. A
+  Studio-only or unresolved part's issue has **Alternates…**, which opens the
+  picker on it directly, listing first the part the check used in its place
+  (“checked as 2431.dat”) and the official number without `bl_` or the print,
+  then 2–3 suggestions like it (DECISIONS J2).
+- **Loose review** (DECISIONS J3), on the Check tab: a floating group that
+  `check.json` gives a recommendation shows it (“Likely loose by design” or
+  “Likely a mistake”) with the checker's reason and **Approve** / **Leave**.
+  Approve is an unsaved change like any edit (the save bar lists it; Undo
+  there or beside it takes it back); **Save** adds the group to `build.yaml`
+  in the same commit as any other changes (read fresh at the branch head,
+  retried if the branch moves; a locked model is not changed), in the builds
+  repo's format
+  (`templates/build.yaml` there):
+
+  ```yaml
+  loose_ok:
+    - group: ["cargo:1593", "cargo:1595"]
+      reason: "fish lying in the cargo hold"
+      approved: 2026-12-13
+  ```
+
+  `group` is every part of the group as `"<file>:<line>"`, as `check.json`
+  names them. The checker then reports the group as info. Leave keeps it as it
+  is and is remembered on this device, with Undo. Fields read per floating
+  issue: `recommendation` (`loose` / `mistake`, or `{verdict, reason}`) and
+  `reason`; the group is `group` when the checker gives a list, else the
+  issue's part refs. Built against a fixture (`test/loose.test.ts`) until the
+  checker writes them.
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recoloured (purple).

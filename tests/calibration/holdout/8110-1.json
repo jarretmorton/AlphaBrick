@@ -1,0 +1,3414 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8110---mercedes-benz-unimog-u400.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 48,
+    "warnings": 206,
+    "parts": 4040,
+    "submodels": 77,
+    "steps": 735,
+    "ms": 18457
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32556.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 684,
+              "part": "32556.dat",
+              "color": 1,
+              "file": "8110 - axlerear.ldr",
+              "line": 7044
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32556.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 686,
+              "part": "32556.dat",
+              "color": 1,
+              "file": "8110 - axlerear.ldr",
+              "line": 7047
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2909.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 689,
+              "part": "2909.dat",
+              "color": 14,
+              "file": "8110 - shock-09_5l-extrahard-1.ldr",
+              "line": 7136
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2910.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 690,
+              "part": "2910.dat",
+              "color": 0,
+              "file": "8110 - shock-09_5l-extrahard-1.ldr",
+              "line": 7139
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2909.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 691,
+              "part": "2909.dat",
+              "color": 14,
+              "file": "8110 - shock-09_5l-extrahard-1.ldr",
+              "line": 7136
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2910.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 692,
+              "part": "2910.dat",
+              "color": 0,
+              "file": "8110 - shock-09_5l-extrahard-1.ldr",
+              "line": 7139
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "41239.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1812,
+              "part": "41239.dat",
+              "color": 25,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15729
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3673.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1813,
+              "part": "3673.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15730
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32556.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1814,
+              "part": "32556.dat",
+              "color": 1,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15731
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "6587.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1815,
+              "part": "6587.dat",
+              "color": 28,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15733
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1816,
+              "part": "32013.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15734
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32039.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1817,
+              "part": "32039.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15735
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3707.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1818,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15736
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1822,
+              "part": "32013.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15742
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3673.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1823,
+              "part": "3673.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15743
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1844,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15786
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32014.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1845,
+              "part": "32014.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15787
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32062.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1846,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15788
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32192.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1847,
+              "part": "32192.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15790
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32062.dat rotation is imprecise (error 0.0492); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1848,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15791
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32192.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1849,
+              "part": "32192.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15793
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1850,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15794
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1852,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15797
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32014.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1853,
+              "part": "32014.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15799
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1854,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15800
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1856,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15803
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32034.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1857,
+              "part": "32034.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15805
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32062.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1858,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15806
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4032a.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1859,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15808
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4032a.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1860,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15809
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3023.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1861,
+              "part": "3023.dat",
+              "color": 47,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15811
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3023.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1862,
+              "part": "3023.dat",
+              "color": 57,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15812
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2654.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1863,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "8110 - mirrorleft.ldr",
+              "line": 15814
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32014.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1864,
+              "part": "32014.dat",
+              "color": 0,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15822
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1866,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15824
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32192.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1867,
+              "part": "32192.dat",
+              "color": 0,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15826
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3749.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1876,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15839
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32034.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1877,
+              "part": "32034.dat",
+              "color": 0,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15841
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32062.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1878,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15842
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4032a.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1879,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15844
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4032a.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1880,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15845
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3023.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1881,
+              "part": "3023.dat",
+              "color": 47,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15847
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3023.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1882,
+              "part": "3023.dat",
+              "color": 57,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15848
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2654.dat rotation is imprecise (error 0.0037); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1883,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15850
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32073.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2625,
+              "part": "32073.dat",
+              "color": 71,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16373
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32449.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2626,
+              "part": "32449.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16374
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32449.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2627,
+              "part": "32449.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16376
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3139,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16435
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32449.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3140,
+              "part": "32449.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16437
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32449.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3141,
+              "part": "32449.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16438
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0021); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3930,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-13.ldr",
+              "line": 6543
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 58120.dat at the same place",
+          "parts": [
+            {
+              "id": 60,
+              "part": "58120.dat",
+              "color": 71,
+              "file": "8110 - motor.ldr",
+              "line": 6801
+            },
+            {
+              "id": 61,
+              "part": "58120.dat",
+              "color": 71,
+              "file": "8110 - powerfuncmotorm-1.ldr",
+              "line": 576
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 4040,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "92909.dat \"Technic Steering Wheel Hub for Portal Axle\" (line 10893 of 8110 - axlefront.ldr, instance at root line 454) intersects 44772.dat \"Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes\" (line 526)",
+          "parts": [
+            {
+              "id": 1005,
+              "part": "92909.dat",
+              "color": 72,
+              "file": "8110 - axlefront.ldr",
+              "line": 10893
+            },
+            {
+              "id": 1437,
+              "part": "44772.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 526
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "92909.dat \"Technic Steering Wheel Hub for Portal Axle\" (line 7075 of 8110 - rearhub.ldr, instance at root line 344) intersects 44772.dat \"Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes\" (line 527)",
+          "parts": [
+            {
+              "id": 626,
+              "part": "92909.dat",
+              "color": 72,
+              "file": "8110 - rearhub.ldr",
+              "line": 7075
+            },
+            {
+              "id": 1438,
+              "part": "44772.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 527
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "63869.dat \"Technic Cross Block 3 x 2 (Axle/Triple Pin)\" (line 233) intersects 32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 15913 of 8110 - fenderfrontleft.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 496,
+              "part": "63869.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 233
+            },
+            {
+              "id": 1951,
+              "part": "32271.dat",
+              "color": 0,
+              "file": "8110 - fenderfrontleft.ldr",
+              "line": 15913
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32316.dat \"Technic Beam 5\" (line 15193 of 8110 - crane.ldr, instance at root line 539) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 16227 of 8110 - cranearm-1.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2084,
+              "part": "32316.dat",
+              "color": 4,
+              "file": "8110 - crane.ldr",
+              "line": 15193
+            },
+            {
+              "id": 2590,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8110 - cranearm-1.ldr",
+              "line": 16227
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32316.dat \"Technic Beam 5\" (line 15193 of 8110 - crane.ldr, instance at root line 539) intersects 55013.dat \"Technic Axle 8 with Stop\" (line 16288 of 8110 - valve-2.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2084,
+              "part": "32316.dat",
+              "color": 4,
+              "file": "8110 - crane.ldr",
+              "line": 15193
+            },
+            {
+              "id": 2281,
+              "part": "55013.dat",
+              "color": 72,
+              "file": "8110 - valve-2.ldr",
+              "line": 16288
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "47223a-f1.dat \"Technic Pneumatic Valve with Pegholes (Complete - Neutral Position)\" (line 10759 of 8110 - valve-1.ldr, instance at root line 446) intersects 32013.dat \"Technic Angle Connector #1\" (line 10765 of 8110 - valve-1.ldr, instance at root line 446)",
+          "parts": [
+            {
+              "id": 826,
+              "part": "47223a-f1.dat",
+              "color": 72,
+              "file": "8110 - valve-1.ldr",
+              "line": 10759
+            },
+            {
+              "id": 830,
+              "part": "32013.dat",
+              "color": 0,
+              "file": "8110 - valve-1.ldr",
+              "line": 10765
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "64391.dat \"Technic Panel Fairing Smooth #4 (Medium)\" (line 15547 of 8110 - cableft.ldr, instance at root line 535) intersects 3021.dat \"Plate 2 x 3\" (line 15565 of 8110 - cabfront.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1675,
+              "part": "64391.dat",
+              "color": 25,
+              "file": "8110 - cableft.ldr",
+              "line": 15547
+            },
+            {
+              "id": 1687,
+              "part": "3021.dat",
+              "color": 0,
+              "file": "8110 - cabfront.ldr",
+              "line": 15565
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "8110 - 33299.dat \"33299\" (line 15071 of 8110 - cab.ldr, instance at root line 535) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15074 of 8110 - cab.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1899,
+              "part": "8110 - 33299.dat",
+              "color": 0,
+              "file": "8110 - cab.ldr",
+              "line": 15071
+            },
+            {
+              "id": 1902,
+              "part": "6536.dat",
+              "color": 0,
+              "file": "8110 - cab.ldr",
+              "line": 15074
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15739 of 8110 - submodel-14.ldr, instance at root line 535) intersects 3749.dat \"Technic Axle Pin\" (line 15740 of 8110 - submodel-14.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1820,
+              "part": "6536.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15739
+            },
+            {
+              "id": 1821,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15740
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2444.dat \"Plate 2 x 2 with Hole and Split Underside Ribs\" (line 14761 of 8110 - frontlightleft.ldr, instance at root line 507) intersects 99021.dat \"Technic Pneumatic Hose Connector with Bush\" (line 509)",
+          "parts": [
+            {
+              "id": 1252,
+              "part": "2444.dat",
+              "color": 71,
+              "file": "8110 - frontlightleft.ldr",
+              "line": 14761
+            },
+            {
+              "id": 1257,
+              "part": "99021.dat",
+              "color": 1,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 509
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2444.dat \"Plate 2 x 2 with Hole and Split Underside Ribs\" (line 14761 of 8110 - frontlightleft.ldr, instance at root line 507) intersects 165.dat \"Moved to 71533k01\" (line 1019 of 8110 - pneumatichoselq-3.ldr, instance at root line 510)",
+          "parts": [
+            {
+              "id": 1252,
+              "part": "2444.dat",
+              "color": 71,
+              "file": "8110 - frontlightleft.ldr",
+              "line": 14761
+            },
+            {
+              "id": 1259,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-3.ldr",
+              "line": 1019
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2958 of 8110 - pneumatichoselq-12.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2291,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-4.ldr",
+              "line": 1155
+            },
+            {
+              "id": 3929,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-12.ldr",
+              "line": 2958
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2863 of 8110 - pneumatichoselq-11.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2562,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-4.ldr",
+              "line": 1155
+            },
+            {
+              "id": 3885,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-11.ldr",
+              "line": 2863
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3673.dat \"Technic Pin\" (line 15743 of 8110 - submodel-14.ldr, instance at root line 535) intersects 32278.dat \"Technic Beam 15\" (line 15764 of 8110 - cabdashboard.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1823,
+              "part": "3673.dat",
+              "color": 0,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15743
+            },
+            {
+              "id": 1833,
+              "part": "32278.dat",
+              "color": 72,
+              "file": "8110 - cabdashboard.ldr",
+              "line": 15764
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 6543 of 8110 - pneumatichoselq-13.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2291,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-4.ldr",
+              "line": 1155
+            },
+            {
+              "id": 3930,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-13.ldr",
+              "line": 6543
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2955 of 8110 - pneumatichoselq-12.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2562,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-4.ldr",
+              "line": 1155
+            },
+            {
+              "id": 3928,
+              "part": "165.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-12.ldr",
+              "line": 2955
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "48168.dat \"Technic Turntable Type 2 Top\" (line 16152 of 8110 - cranearm-1.ldr, instance at root line 539) intersects 3647.dat \"Technic Gear 8 Tooth\" (line 15240 of 8110 - crane.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2216,
+              "part": "48168.dat",
+              "color": 0,
+              "file": "8110 - cranearm-1.ldr",
+              "line": 16152
+            },
+            {
+              "id": 3992,
+              "part": "3647.dat",
+              "color": 72,
+              "file": "8110 - crane.ldr",
+              "line": 15240
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2739a.dat \"Technic Steering Link 6L Type 1\" (line 10989 of 8110 - axlefront.ldr, instance at root line 454) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 14684 of 8110 - submodel-8.ldr, instance at root line 463)",
+          "parts": [
+            {
+              "id": 1076,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8110 - axlefront.ldr",
+              "line": 10989
+            },
+            {
+              "id": 1170,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "8110 - submodel-8.ldr",
+              "line": 14684
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6628.dat \"Technic Pin Towball with Friction\" (line 7066 of 8110 - axlerear.ldr, instance at root line 344) intersects 2739a.dat \"Technic Steering Link 6L Type 1\" (line 384)",
+          "parts": [
+            {
+              "id": 703,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "8110 - axlerear.ldr",
+              "line": 7066
+            },
+            {
+              "id": 750,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 384
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "62520.dat \"Technic Universal Joint 3L End\" (line 27) intersects 92910.dat \"Technic Ball Joint 2.25 Diameter with C-Shape Frame\" (line 10873 of 8110 - axlefront.ldr, instance at root line 454)",
+          "parts": [
+            {
+              "id": 14,
+              "part": "62520.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 27
+            },
+            {
+              "id": 990,
+              "part": "92910.dat",
+              "color": 71,
+              "file": "8110 - axlefront.ldr",
+              "line": 10873
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4519.dat \"Technic Axle 3\" (line 30) intersects 92910.dat \"Technic Ball Joint 2.25 Diameter with C-Shape Frame\" (line 10873 of 8110 - axlefront.ldr, instance at root line 454)",
+          "parts": [
+            {
+              "id": 17,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 30
+            },
+            {
+              "id": 990,
+              "part": "92910.dat",
+              "color": 71,
+              "file": "8110 - axlefront.ldr",
+              "line": 10873
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "8110 - 32269.dat \"32269\" (line 6977 of 8110 - axlerear.ldr, instance at root line 344) intersects 62821.dat \"Technic Differential with One Gear 28 Tooth Bevel\" (line 6979 of 8110 - axlerear.ldr, instance at root line 344)",
+          "parts": [
+            {
+              "id": 589,
+              "part": "8110 - 32269.dat",
+              "color": 19,
+              "file": "8110 - axlerear.ldr",
+              "line": 6977
+            },
+            {
+              "id": 590,
+              "part": "62821.dat",
+              "color": 72,
+              "file": "8110 - axlerear.ldr",
+              "line": 6979
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "8110 - 32269.dat \"32269\" (line 10834 of 8110 - axlefront.ldr, instance at root line 454) intersects 62821.dat \"Technic Differential with One Gear 28 Tooth Bevel\" (line 10848 of 8110 - axlefront.ldr, instance at root line 454)",
+          "parts": [
+            {
+              "id": 958,
+              "part": "8110 - 32269.dat",
+              "color": 19,
+              "file": "8110 - axlefront.ldr",
+              "line": 10834
+            },
+            {
+              "id": 969,
+              "part": "62821.dat",
+              "color": 72,
+              "file": "8110 - axlefront.ldr",
+              "line": 10848
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "47224.dat \"Technic Pneumatic Cylinder 2 x 2 x 5 with Curved Base\" (line 16378 of 8110 - cranearm-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 1810 of 8110 - pneumatichoselq-8.ldr, instance at root line 539)",
+          "parts": [
+            {
+              "id": 2628,
+              "part": "47224.dat",
+              "color": 14,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16378
+            },
+            {
+              "id": 2864,
+              "part": "165.dat",
+              "color": 256,
+              "file": "8110 - pneumatichoselq-8.ldr",
+              "line": 1810
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4519.dat \"Technic Axle 3\" (line 30) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 10837 of 8110 - axlefront.ldr, instance at root line 454)",
+          "parts": [
+            {
+              "id": 17,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 30
+            },
+            {
+              "id": 960,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "8110 - axlefront.ldr",
+              "line": 10837
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58120.dat \"Electric Power Functions Medium Motor\" (line 6801 of 8110 - motor.ldr, instance at root line 73) intersects 58120.dat \"Electric Power Functions Medium Motor\" (line 576 of 8110 - powerfuncmotorm-1.ldr, instance at root line 73)",
+          "parts": [
+            {
+              "id": 60,
+              "part": "58120.dat",
+              "color": 71,
+              "file": "8110 - motor.ldr",
+              "line": 6801
+            },
+            {
+              "id": 61,
+              "part": "58120.dat",
+              "color": 71,
+              "file": "8110 - powerfuncmotorm-1.ldr",
+              "line": 576
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "64683.dat \"Technic Panel Fairing Smooth #3 (Medium)\" (line 15409 of 8110 - cabright.ldr, instance at root line 535) intersects 3021.dat \"Plate 2 x 3\" (line 15564 of 8110 - cabfront.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1598,
+              "part": "64683.dat",
+              "color": 25,
+              "file": "8110 - cabright.ldr",
+              "line": 15409
+            },
+            {
+              "id": 1686,
+              "part": "3021.dat",
+              "color": 0,
+              "file": "8110 - cabfront.ldr",
+              "line": 15564
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "92909.dat \"Technic Steering Wheel Hub for Portal Axle\" (line 7075 of 8110 - rearhub.ldr, instance at root line 344) intersects 44772.dat \"Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes\" (line 528)",
+          "parts": [
+            {
+              "id": 648,
+              "part": "92909.dat",
+              "color": 72,
+              "file": "8110 - rearhub.ldr",
+              "line": 7075
+            },
+            {
+              "id": 1439,
+              "part": "44772.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 528
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "92909.dat \"Technic Steering Wheel Hub for Portal Axle\" (line 10926 of 8110 - axlefront.ldr, instance at root line 454) intersects 44772.dat \"Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes\" (line 529)",
+          "parts": [
+            {
+              "id": 1028,
+              "part": "92909.dat",
+              "color": 72,
+              "file": "8110 - axlefront.ldr",
+              "line": 10926
+            },
+            {
+              "id": 1440,
+              "part": "44772.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 529
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15717 of 8110 - submodel-13.ldr, instance at root line 535) intersects 3749.dat \"Technic Axle Pin\" (line 15718 of 8110 - submodel-13.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1808,
+              "part": "6536.dat",
+              "color": 0,
+              "file": "8110 - submodel-13.ldr",
+              "line": 15717
+            },
+            {
+              "id": 1809,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - submodel-13.ldr",
+              "line": 15718
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "64683.dat \"Technic Panel Fairing Smooth #3 (Medium)\" (line 15409 of 8110 - cabright.ldr, instance at root line 535) intersects 41239.dat \"Technic Beam 13\" (line 15707 of 8110 - submodel-13.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1598,
+              "part": "64683.dat",
+              "color": 25,
+              "file": "8110 - cabright.ldr",
+              "line": 15409
+            },
+            {
+              "id": 1800,
+              "part": "41239.dat",
+              "color": 25,
+              "file": "8110 - submodel-13.ldr",
+              "line": 15707
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "8110 - 33299.dat \"33299\" (line 15072 of 8110 - cab.ldr, instance at root line 535) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15073 of 8110 - cab.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 1900,
+              "part": "8110 - 33299.dat",
+              "color": 0,
+              "file": "8110 - cab.ldr",
+              "line": 15072
+            },
+            {
+              "id": 1901,
+              "part": "6536.dat",
+              "color": 0,
+              "file": "8110 - cab.ldr",
+              "line": 15073
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "63869.dat \"Technic Cross Block 3 x 2 (Axle/Triple Pin)\" (line 337) intersects 32271.dat \"Technic Beam 3 x 7 Liftarm Bent 53.13\" (line 15932 of 8110 - fenderfrontright.ldr, instance at root line 535)",
+          "parts": [
+            {
+              "id": 581,
+              "part": "63869.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 337
+            },
+            {
+              "id": 1960,
+              "part": "32271.dat",
+              "color": 0,
+              "file": "8110 - fenderfrontright.ldr",
+              "line": 15932
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 11008,
+        "testedPairs": 4525,
+        "fitPairs": 2636,
+        "meshingPairs": 45,
+        "collisions": 33,
+        "ms": 385,
+        "inset": 0.5,
+        "exempt": "u9190.dat 166.dat 4622303t.dat 4622303r.dat 4622303s.dat 4622303j.dat 4622303e.dat 4622303f.dat 4622303h.dat 92912.dat 4622303k.dat 4622303n.dat 4622303q.dat 4622303m.dat 4622303ac01.dat 4622303bc01.dat 4622303l.dat 4622303g.dat 4622303o.dat 4622303i.dat 4631649b.dat 4622303d.dat 4622303c.dat 4622303a.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "39 parts have no (or only generic) connection data and count as connected by contact: 4622303t.dat×1, 4622303r.dat×1, 4622303s.dat×1, 8110 - 32269.dat×3, 4622303j.dat×1, 4622303e.dat×1, 4622303f.dat×1, 4622303h.dat×2, 92912.dat×4, 4622303k.dat×2, 4622303n.dat×1, 4622303q.dat×2, 4622303m.dat×1, 4622303ac01.dat×1, 4622303bc01.dat×1, 4622303l.dat×1, 4622303g.dat×1, 4622303o.dat×2, 4622303i.dat×1, 4631649b.dat×1, 4622303d.dat×1, 4622303c.dat×1, 4622303a.dat×2, 2795.dat×2, 8110 - 4631649a.dat×2, 2941.dat×1, 8110 - ropelq-1.ldr×1",
+          "parts": [
+            {
+              "id": 487,
+              "part": "4622303t.dat",
+              "color": 0,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 222
+            },
+            {
+              "id": 501,
+              "part": "4622303r.dat",
+              "color": 0,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 239
+            },
+            {
+              "id": 553,
+              "part": "4622303s.dat",
+              "color": 0,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 303
+            },
+            {
+              "id": 589,
+              "part": "8110 - 32269.dat",
+              "color": 19,
+              "file": "8110 - axlerear.ldr",
+              "line": 6977
+            },
+            {
+              "id": 958,
+              "part": "8110 - 32269.dat",
+              "color": 19,
+              "file": "8110 - axlefront.ldr",
+              "line": 10834
+            },
+            {
+              "id": 1214,
+              "part": "4622303j.dat",
+              "color": 72,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 474
+            },
+            {
+              "id": 1244,
+              "part": "4622303e.dat",
+              "color": 0,
+              "file": "8110 - frontlightleft.ldr",
+              "line": 14750
+            },
+            {
+              "id": 1382,
+              "part": "4622303f.dat",
+              "color": 0,
+              "file": "8110 - frontlightright.ldr",
+              "line": 14807
+            },
+            {
+              "id": 1425,
+              "part": "4622303h.dat",
+              "color": 0,
+              "file": "8110 - rearbumper.ldr",
+              "line": 14875
+            },
+            {
+              "id": 1427,
+              "part": "4622303h.dat",
+              "color": 0,
+              "file": "8110 - rearbumper.ldr",
+              "line": 14877
+            },
+            {
+              "id": 1441,
+              "part": "92912.dat",
+              "color": 256,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 530
+            },
+            {
+              "id": 1442,
+              "part": "92912.dat",
+              "color": 256,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 531
+            },
+            {
+              "id": 1443,
+              "part": "92912.dat",
+              "color": 256,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 532
+            },
+            {
+              "id": 1444,
+              "part": "92912.dat",
+              "color": 256,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 533
+            },
+            {
+              "id": 1504,
+              "part": "8110 - 32269.dat",
+              "color": 0,
+              "file": "8110 - submodel-10.ldr",
+              "line": 15361
+            },
+            {
+              "id": 1602,
+              "part": "4622303k.dat",
+              "color": 25,
+              "file": "8110 - cabright.ldr",
+              "line": 15415
+            },
+            {
+              "id": 1603,
+              "part": "4622303n.dat",
+              "color": 25,
+              "file": "8110 - cabright.ldr",
+              "line": 15416
+            },
+            {
+              "id": 1604,
+              "part": "4622303q.dat",
+              "color": 25,
+              "file": "8110 - cabright.ldr",
+              "line": 15417
+            },
+            {
+              "id": 1679,
+              "part": "4622303k.dat",
+              "color": 25,
+              "file": "8110 - cableft.ldr",
+              "line": 15553
+            },
+            {
+              "id": 1680,
+              "part": "4622303m.dat",
+              "color": 25,
+              "file": "8110 - cableft.ldr",
+              "line": 15554
+            },
+            {
+              "id": 1681,
+              "part": "4622303q.dat",
+              "color": 25,
+              "file": "8110 - cableft.ldr",
+              "line": 15555
+            },
+            {
+              "id": 1749,
+              "part": "4622303ac01.dat",
+              "color": 25,
+              "file": "8110 - cabfront.ldr",
+              "line": 15641
+            },
+            {
+              "id": 1750,
+              "part": "4622303bc01.dat",
+              "color": 25,
+              "file": "8110 - cabfront.ldr",
+              "line": 15642
+            },
+            {
+              "id": 1751,
+              "part": "4622303l.dat",
+              "color": 25,
+              "file": "8110 - cabfront.ldr",
+              "line": 15643
+            },
+            {
+              "id": 1752,
+              "part": "4622303g.dat",
+              "color": 25,
+              "file": "8110 - cabfront.ldr",
+              "line": 15644
+            },
+            {
+              "id": 1756,
+              "part": "4622303o.dat",
+              "color": 25,
+              "file": "8110 - cab.ldr",
+              "line": 15035
+            },
+            {
+              "id": 1760,
+              "part": "4622303o.dat",
+              "color": 25,
+              "file": "8110 - cab.ldr",
+              "line": 15040
+            },
+            {
+              "id": 1832,
+              "part": "4622303i.dat",
+              "color": 0,
+              "file": "8110 - cabdashboard.ldr",
+              "line": 15763
+            },
+            {
+              "id": 1841,
+              "part": "4631649b.dat",
+              "color": 72,
+              "file": "8110 - cabdashboard.ldr",
+              "line": 15775
+            },
+            {
+              "id": 1994,
+              "part": "4622303d.dat",
+              "color": 71,
+              "file": "8110 - dumpbody.ldr",
+              "line": 15147
+            },
+            {
+              "id": 1995,
+              "part": "4622303c.dat",
+              "color": 71,
+              "file": "8110 - dumpbody.ldr",
+              "line": 15148
+            },
+            {
+              "id": 2113,
+              "part": "4622303a.dat",
+              "color": 0,
+              "file": "8110 - craneleg.ldr",
+              "line": 16021
+            },
+            {
+              "id": 2121,
+              "part": "4622303a.dat",
+              "color": 0,
+              "file": "8110 - craneleg.ldr",
+              "line": 16021
+            },
+            {
+              "id": 2320,
+              "part": "2795.dat",
+              "color": 0,
+              "file": "8110 - cranearm-3.ldr",
+              "line": 16311
+            },
+            {
+              "id": 2629,
+              "part": "2795.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16379
+            },
+            {
+              "id": 3122,
+              "part": "8110 - 4631649a.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16413
+            },
+            {
+              "id": 3124,
+              "part": "8110 - 4631649a.dat",
+              "color": 0,
+              "file": "8110 - cranearm-4.ldr",
+              "line": 16415
+            },
+            {
+              "id": 3165,
+              "part": "2941.dat",
+              "color": 0,
+              "file": "8110 - cranearm-6.ldr",
+              "line": 16525
+            },
+            {
+              "id": 4039,
+              "part": "8110 - ropelq-1.ldr",
+              "color": 256,
+              "file": "8110 - winch.ldr",
+              "line": 15315
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "flexible run of 1469 segments (166.dat) checked as one body: its ends connect 32526.dat (line 16044), 3673.dat (line 16046), 32526.dat (line 16047), 64178.dat (line 16145), …",
+          "parts": [
+            {
+              "id": 2292,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-4.ldr",
+              "line": 1158
+            },
+            {
+              "id": 3927,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-11.ldr",
+              "line": 2907
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "flexible run of 226 segments (166.dat) checked as one body: its ends connect 32278.dat (line 123), 165.dat (line 812), 165.dat (line 815), 32524.dat (line 200), …",
+          "parts": [
+            {
+              "id": 381,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-1.ldr",
+              "line": 818
+            },
+            {
+              "id": 1359,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-3.ldr",
+              "line": 1121
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "flexible run of 178 segments (u9190.dat) checked as one body: its ends connect 58120.dat (line 6801), 58120.dat (line 576), 58124c01.dat (line 579), 32278.dat (line 244)",
+          "parts": [
+            {
+              "id": 63,
+              "part": "u9190.dat",
+              "color": 0,
+              "file": "8110 - powerfuncmotorm-1_subpart1.ldr",
+              "line": 603
+            },
+            {
+              "id": 240,
+              "part": "u9190.dat",
+              "color": 0,
+              "file": "8110 - powerfuncmotorm-1_subpart1.ldr",
+              "line": 780
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "flexible run of 60 segments (166.dat) checked as one body: its ends connect 3705.dat (line 16068), 42003.dat (line 16105), 165.dat (line 6543), 165.dat (line 6546)",
+          "parts": [
+            {
+              "id": 3932,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-13.ldr",
+              "line": 6549
+            },
+            {
+              "id": 3991,
+              "part": "166.dat",
+              "color": 273,
+              "file": "8110 - pneumatichoselq-13.ldr",
+              "line": 6608
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "3 parts not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 62520.dat (line 349), 3707.dat (line 350), 32494.dat (line 392)",
+          "parts": [
+            {
+              "id": 706,
+              "part": "62520.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 349
+            },
+            {
+              "id": 707,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 350
+            },
+            {
+              "id": 756,
+              "part": "32494.dat",
+              "color": 71,
+              "file": "8110 - mercedes-benz unimog u 400.ldr",
+              "line": 392
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 59443.dat (line 10768)",
+          "parts": [
+            {
+              "id": 832,
+              "part": "59443.dat",
+              "color": 4,
+              "file": "8110 - valve-1.ldr",
+              "line": 10768
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 2654.dat (line 15082)",
+          "parts": [
+            {
+              "id": 1909,
+              "part": "2654.dat",
+              "color": 46,
+              "file": "8110 - cab.ldr",
+              "line": 15082
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 2654.dat (line 15085)",
+          "parts": [
+            {
+              "id": 1912,
+              "part": "2654.dat",
+              "color": 46,
+              "file": "8110 - cab.ldr",
+              "line": 15085
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 4622303d.dat (line 15147)",
+          "parts": [
+            {
+              "id": 1994,
+              "part": "4622303d.dat",
+              "color": 71,
+              "file": "8110 - dumpbody.ldr",
+              "line": 15147
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 4622303c.dat (line 15148)",
+          "parts": [
+            {
+              "id": 1995,
+              "part": "4622303c.dat",
+              "color": 71,
+              "file": "8110 - dumpbody.ldr",
+              "line": 15148
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "message": "1 part not connected to the main body in 8110 - mercedes-benz unimog u 400.ldr: 32278.dat (line 16238)",
+          "parts": [
+            {
+              "id": 3145,
+              "part": "32278.dat",
+              "color": 4,
+              "file": "8110 - cranearm-1.ldr",
+              "line": 16238
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - submodel-6.ldr",
+          "message": "1 part not connected to the main body in 8110 - submodel-6.ldr: 32013.dat (line 10741)",
+          "parts": [
+            {
+              "id": 21,
+              "part": "32013.dat",
+              "color": 0,
+              "file": "8110 - submodel-6.ldr",
+              "line": 10741
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - cabfront.ldr",
+          "message": "1 part not connected to the main body in 8110 - cabfront.ldr: 3021.dat (line 15572)",
+          "parts": [
+            {
+              "id": 7,
+              "part": "3021.dat",
+              "color": 0,
+              "file": "8110 - cabfront.ldr",
+              "line": 15572
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - submodel-13.ldr",
+          "message": "1 part not connected to the main body in 8110 - submodel-13.ldr: 3749.dat (line 15718)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - submodel-13.ldr",
+              "line": 15718
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - submodel-14.ldr",
+          "message": "1 part not connected to the main body in 8110 - submodel-14.ldr: 3749.dat (line 15740)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - submodel-14.ldr",
+              "line": 15740
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - mirrorright.ldr",
+          "message": "1 part not connected to the main body in 8110 - mirrorright.ldr: 3749.dat (line 15836)",
+          "parts": [
+            {
+              "id": 10,
+              "part": "3749.dat",
+              "color": 1,
+              "file": "8110 - mirrorright.ldr",
+              "line": 15836
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - pneumatichoselq-12.ldr",
+          "message": "1 part not connected to the main body in 8110 - pneumatichoselq-12.ldr: 165.dat (line 2958)",
+          "parts": [
+            {
+              "id": 1,
+              "part": "165.dat",
+              "color": 16,
+              "file": "8110 - pneumatichoselq-12.ldr",
+              "line": 2958
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8110 - cranearm-6.ldr",
+          "message": "3 parts not connected to the main body in 8110 - cranearm-6.ldr: 2947a.dat (line 16524), 2941.dat (line 16525), 2944.dat (line 16526)",
+          "parts": [
+            {
+              "id": 7,
+              "part": "2947a.dat",
+              "color": 14,
+              "file": "8110 - cranearm-6.ldr",
+              "line": 16524
+            },
+            {
+              "id": 8,
+              "part": "2941.dat",
+              "color": 0,
+              "file": "8110 - cranearm-6.ldr",
+              "line": 16525
+            },
+            {
+              "id": 9,
+              "part": "2944.dat",
+              "color": 0,
+              "file": "8110 - cranearm-6.ldr",
+              "line": 16526
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 8135,
+        "snapEdges": 2835,
+        "contactEdges": 8608,
+        "components": 8,
+        "floating": 9,
+        "flexibleRuns": 4,
+        "ms": 5490,
+        "submodelFloating": 16,
+        "repeatsDropped": 7
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 16,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 16: 31 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 65,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 65: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 66,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 66: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 67,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 67: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 68,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 68: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 69,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 69: 5 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 70,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 70: 6 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 71,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 71: 9 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 72,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 72: 13 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 73,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 73: 16 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 74,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 74: 19 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 75,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 75: 21 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 76,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 76: 23 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 77,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 77: 27 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 78,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 78: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 79,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 79: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 80,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 80: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 81,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 81: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 82,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 82: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 83,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 83: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 84,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 84: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 85,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 85: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 86,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 86: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 87,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 87: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 88,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 88: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 89,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 89: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 90,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 90: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 91,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 91: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 92,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 92: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 93,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 93: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 94,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 94: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 95,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 95: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 96,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 96: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 97,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 97: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 98,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 98: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 99,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 99: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 100,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 100: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 101,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 101: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 102,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 102: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 103,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 103: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 104,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 104: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 105,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 105: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 106,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 106: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 107,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 107: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 108,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 108: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 109,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 109: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 110,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 110: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 111,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 111: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 112,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 112: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 113,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 113: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 114,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 114: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 115,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 115: 6 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 116,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 116: 8 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mercedes-benz unimog u 400.ldr",
+          "step": 117,
+          "message": "8110 - mercedes-benz unimog u 400.ldr step 117: 9 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-6.ldr",
+          "step": 4,
+          "message": "8110 - submodel-6.ldr step 4: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-6.ldr",
+          "step": 5,
+          "message": "8110 - submodel-6.ldr step 5: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-6.ldr",
+          "step": 7,
+          "message": "8110 - submodel-6.ldr step 7: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-6.ldr",
+          "step": 8,
+          "message": "8110 - submodel-6.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-6.ldr",
+          "step": 9,
+          "message": "8110 - submodel-6.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 14,
+          "message": "8110 - axlefront.ldr step 14: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 15,
+          "message": "8110 - axlefront.ldr step 15: 4 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 16,
+          "message": "8110 - axlefront.ldr step 16: 6 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 17,
+          "message": "8110 - axlefront.ldr step 17: 8 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 18,
+          "message": "8110 - axlefront.ldr step 18: 11 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 19,
+          "message": "8110 - axlefront.ldr step 19: 14 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 20,
+          "message": "8110 - axlefront.ldr step 20: 16 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 21,
+          "message": "8110 - axlefront.ldr step 21: 18 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 22,
+          "message": "8110 - axlefront.ldr step 22: 20 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 23,
+          "message": "8110 - axlefront.ldr step 23: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 24,
+          "message": "8110 - axlefront.ldr step 24: 25 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 25,
+          "message": "8110 - axlefront.ldr step 25: 27 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 26,
+          "message": "8110 - axlefront.ldr step 26: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 27,
+          "message": "8110 - axlefront.ldr step 27: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 28,
+          "message": "8110 - axlefront.ldr step 28: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 29,
+          "message": "8110 - axlefront.ldr step 29: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 30,
+          "message": "8110 - axlefront.ldr step 30: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 31,
+          "message": "8110 - axlefront.ldr step 31: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 32,
+          "message": "8110 - axlefront.ldr step 32: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - axlefront.ldr",
+          "step": 33,
+          "message": "8110 - axlefront.ldr step 33: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 41,
+          "message": "8110 - cab.ldr step 41: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 42,
+          "message": "8110 - cab.ldr step 42: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 43,
+          "message": "8110 - cab.ldr step 43: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 44,
+          "message": "8110 - cab.ldr step 44: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 45,
+          "message": "8110 - cab.ldr step 45: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cab.ldr",
+          "step": 46,
+          "message": "8110 - cab.ldr step 46: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - dumpbody.ldr",
+          "step": 12,
+          "message": "8110 - dumpbody.ldr step 12: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - dumpbody.ldr",
+          "step": 13,
+          "message": "8110 - dumpbody.ldr step 13: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - dumpbody.ldr",
+          "step": 14,
+          "message": "8110 - dumpbody.ldr step 14: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - dumpbody.ldr",
+          "step": 15,
+          "message": "8110 - dumpbody.ldr step 15: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - dumpbody.ldr",
+          "step": 16,
+          "message": "8110 - dumpbody.ldr step 16: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - crane.ldr",
+          "step": 11,
+          "message": "8110 - crane.ldr step 11: 62 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - crane.ldr",
+          "step": 14,
+          "message": "8110 - crane.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - crane.ldr",
+          "step": 15,
+          "message": "8110 - crane.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - crane.ldr",
+          "step": 16,
+          "message": "8110 - crane.ldr step 16: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-10.ldr",
+          "step": 4,
+          "message": "8110 - submodel-10.ldr step 4: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-10.ldr",
+          "step": 5,
+          "message": "8110 - submodel-10.ldr step 5: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - seatright.ldr",
+          "step": 6,
+          "message": "8110 - seatright.ldr step 6: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - seatright.ldr",
+          "step": 7,
+          "message": "8110 - seatright.ldr step 7: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - seatleft.ldr",
+          "step": 6,
+          "message": "8110 - seatleft.ldr step 6: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - seatleft.ldr",
+          "step": 7,
+          "message": "8110 - seatleft.ldr step 7: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 3,
+          "message": "8110 - cabfront.ldr step 3: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 4,
+          "message": "8110 - cabfront.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 5,
+          "message": "8110 - cabfront.ldr step 5: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 6,
+          "message": "8110 - cabfront.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 7,
+          "message": "8110 - cabfront.ldr step 7: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 8,
+          "message": "8110 - cabfront.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 9,
+          "message": "8110 - cabfront.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 10,
+          "message": "8110 - cabfront.ldr step 10: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 11,
+          "message": "8110 - cabfront.ldr step 11: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 12,
+          "message": "8110 - cabfront.ldr step 12: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 13,
+          "message": "8110 - cabfront.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cabfront.ldr",
+          "step": 14,
+          "message": "8110 - cabfront.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-13.ldr",
+          "step": 3,
+          "message": "8110 - submodel-13.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - submodel-14.ldr",
+          "step": 3,
+          "message": "8110 - submodel-14.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mirrorright.ldr",
+          "step": 5,
+          "message": "8110 - mirrorright.ldr step 5: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mirrorright.ldr",
+          "step": 6,
+          "message": "8110 - mirrorright.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mirrorright.ldr",
+          "step": 7,
+          "message": "8110 - mirrorright.ldr step 7: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mirrorright.ldr",
+          "step": 8,
+          "message": "8110 - mirrorright.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - mirrorright.ldr",
+          "step": 9,
+          "message": "8110 - mirrorright.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranebase.ldr",
+          "step": 7,
+          "message": "8110 - cranebase.ldr step 7: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranebase.ldr",
+          "step": 15,
+          "message": "8110 - cranebase.ldr step 15: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranebase.ldr",
+          "step": 16,
+          "message": "8110 - cranebase.ldr step 16: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranebase.ldr",
+          "step": 27,
+          "message": "8110 - cranebase.ldr step 27: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 7,
+          "message": "8110 - cranearm-1.ldr step 7: 4 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 8,
+          "message": "8110 - cranearm-1.ldr step 8: 6 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 9,
+          "message": "8110 - cranearm-1.ldr step 9: 9 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 10,
+          "message": "8110 - cranearm-1.ldr step 10: 13 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 11,
+          "message": "8110 - cranearm-1.ldr step 11: 15 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 12,
+          "message": "8110 - cranearm-1.ldr step 12: 18 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 25,
+          "message": "8110 - cranearm-1.ldr step 25: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 26,
+          "message": "8110 - cranearm-1.ldr step 26: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 27,
+          "message": "8110 - cranearm-1.ldr step 27: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 28,
+          "message": "8110 - cranearm-1.ldr step 28: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-1.ldr",
+          "step": 29,
+          "message": "8110 - cranearm-1.ldr step 29: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 16,
+          "message": "8110 - cranearm-4.ldr step 16: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 17,
+          "message": "8110 - cranearm-4.ldr step 17: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 23,
+          "message": "8110 - cranearm-4.ldr step 23: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 24,
+          "message": "8110 - cranearm-4.ldr step 24: 6 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 25,
+          "message": "8110 - cranearm-4.ldr step 25: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 26,
+          "message": "8110 - cranearm-4.ldr step 26: 14 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 27,
+          "message": "8110 - cranearm-4.ldr step 27: 20 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 28,
+          "message": "8110 - cranearm-4.ldr step 28: 24 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 29,
+          "message": "8110 - cranearm-4.ldr step 29: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-4.ldr",
+          "step": 30,
+          "message": "8110 - cranearm-4.ldr step 30: 27 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-5.ldr",
+          "step": 9,
+          "message": "8110 - cranearm-5.ldr step 9: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-5.ldr",
+          "step": 10,
+          "message": "8110 - cranearm-5.ldr step 10: 4 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-5.ldr",
+          "step": 11,
+          "message": "8110 - cranearm-5.ldr step 11: 6 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-5.ldr",
+          "step": 18,
+          "message": "8110 - cranearm-5.ldr step 18: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-6.ldr",
+          "step": 4,
+          "message": "8110 - cranearm-6.ldr step 4: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8110 - cranearm-6.ldr",
+          "step": 5,
+          "message": "8110 - cranearm-6.ldr step 5: 3 parts in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

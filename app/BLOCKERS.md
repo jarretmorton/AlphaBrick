@@ -4,36 +4,32 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
 
 ## Open
 
-- **Real-phone open time not measured yet.** Needs Jarret's phone, a token and
-  a real `packed.mpd` in the builds repo. Emulated numbers are in the session
-  report; `npm run perf -w app` reproduces them. Unblock: open a model on the
-  phone and read the “Opened in …” line on the 3D tab.
-- **Serpent Island opens in 6.7 s on the emulated phone (target ≤3 s).**
-  Real `packed.mpd` from builds main 1f10ece: 4,171 KB, 1,293 parts, 186k
-  triangles. Pixel 7, 4× CPU, 150 ms / 9 Mbit/s, median of 3: fetch 4,152,
-  parse 551, meshes 713, first frame 1,079 → warm 6,661 ms, cold 7,621 ms
-  (unthrottled desktop: 1.55 s). The fetch is the cost: gzip takes the file
-  to 716 KB (6×), which would save about 3.5 s. See the suggestion below; it
-  is no longer optional for models this size.
+- **J3 loose review: check.json does not carry recommendations yet.** The
+  Check tab shows Approve / Leave on any floating issue that has them (app
+  0.8.0, built against the fixture in `test/loose.test.ts`). Fields the app
+  reads, per floating issue, beside `parts`: `recommendation` (`"loose"` or
+  `"mistake"`, or `{verdict, reason}`) and `reason` (one line). Approve writes
+  `loose_ok:` in the builds repo's format (lane C, `templates/build.yaml`):
+  `group: ["<file>:<line>", ...]` (every part of the group, from the issue's
+  part refs, or from a `group` list if the checker gives one), `reason`,
+  `approved: YYYY-MM-DD`. Groups the checker then reports as
+  `severity: "info"` show as approved when their parts match an entry. Needs
+  lane A (checker); the app needs no change if the fields arrive as above.
 - **Serpent Island: 7 parts missing from `packed.mpd`** (shown as boxes):
   `bl_2431pb848`, `bl_3626cpb1004`, `bl_28621pb0171`, `3626cpb2145`, `4790b`,
-  `bl_14769pb640`, `bl_973pb4839`. The `bl_` names are BrickLink Studio's own
-  printed-part IDs. They are 7 of the 8 L1 issues in its check.json (the 8th
-  is colour 100167, not in LDConfig).
-  Needs lane C (import) or lane A (name map); nothing to do in the viewer.
-- **Live site not seen from the cloud session.** `deploy` succeeds on main,
-  but the session's proxy blocks github.io, so nobody has looked at the
-  deployed page yet. Unblock: open https://jarretmorton.github.io/AlphaBrick/
-  once (the demo models need no token).
-- **Suggestion: smaller packed files.** The contents API does
-  not gzip raw file responses (checked: full `Content-Length`, no
-  `Content-Encoding`), so transfer time scales with `packed.mpd` size: a
-  rover-sized model packs to ~770 KB (132 KB gzipped), about 0.9 s of the
-  2.3 s emulated open time at 9 Mbit/s. If open time is tight on the real
-  phone, the Action could also write `packed.mpd.gz` and the viewer would read
-  it with `DecompressionStream`. Needs lane A (pack) and lane C (Action).
+  `bl_14769pb640`, `bl_973pb4839`. The checker now checks them as plain LDraw
+  parts with a warning (J2, J4 #10); from app 0.7.0 each L1 issue opens the
+  Alternates picker with the checker's stand-in first, so Jarret can swap
+  them and save a `serpent-island-v2` if it is imported.
 
 ## Resolved
+
+- 2026-12-13 (DECISIONS J5): real-phone open time measured: Serpent Island
+  opens fine on Jarret's phone, 1621-1 in 393 ms at v0.4.1. Closed.
+- 2026-12-13 (DECISIONS J5): smaller packed files (gzip): not now. The
+  emulated 6.7 s for Serpent Island is fetch on a throttled link; the real
+  phone is fine.
+- 2026-12-13 (DECISIONS): live-site check closed.
 
 - 2026-12-12: `main` exists; `deploy.yml` deploys from it (first deploy at
   cc3b06f, then 4578997).

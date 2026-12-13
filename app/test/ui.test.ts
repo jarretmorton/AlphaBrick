@@ -5,7 +5,8 @@ import { saveSettings } from '../src/lib/settings.ts';
 import { DEMO_NOTE, demoNotice } from '../src/source.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
-import { settingsPage, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
+import { settingsPage, TOKEN_SCOPE_HINT, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
+import { GitHubClient } from '../src/lib/github.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { failingReport, passingReport } from './check-reports.ts';
 import { SPIKE_NOTES, SPIKE_YAML } from './spike-rover-yaml.ts';
@@ -41,9 +42,36 @@ describe('settings: token test', () => {
     const status = page.querySelector('.status')!;
     await until(() => /Token works/.test(status.textContent ?? ''));
     expect(status.textContent).toContain(TOKEN_SCOPE_NOTE);
-    expect(TOKEN_SCOPE_NOTE).toBe("GitHub doesn't report a fine-grained token's scopes; make sure it has read-only Contents only.");
+    expect(TOKEN_SCOPE_NOTE).toBe("GitHub doesn't report a fine-grained token's scopes; make sure it has Contents read and write on the builds repo only, and nothing else.");
     expect(status.textContent).not.toMatch(/can push/i);
     expect(status.querySelector('.warn')).toBeNull();
+  });
+});
+
+describe('token text (plan D16 amended: Contents read and write on the builds repo only)', () => {
+  it('Settings: label, scope note and steps ask for read and write on the builds repo only', () => {
+    const page = settingsPage(() => {});
+    const text = page.textContent ?? '';
+    expect(page.querySelector('label[for="token"]')!.textContent).toBe('Token (Contents read and write, builds repo only)');
+    expect(page.querySelector('.token-hint')!.textContent).toBe(TOKEN_SCOPE_HINT);
+    const steps = [...page.querySelectorAll('.help li')].map((li) => li.textContent);
+    expect(steps).toContain('Permissions → Repository → Contents: Read and write. Nothing else (GitHub adds Metadata: Read-only by itself).');
+    expect(steps.some((x) => /Only select repositories → the builds repo \(AlphaBrick-Builds\) and no other/.test(x ?? ''))).toBe(true);
+    expect(text).not.toMatch(/Read-only token|Contents: Read-only\./);
+  });
+  it('home page asks for the same token', () => {
+    const text = homePage().textContent ?? '';
+    expect(text).toContain('Connect this device to the builds repo with a fine-grained token: Contents read and write on the builds repo only.');
+    expect(text).not.toMatch(/read-only token/i);
+  });
+  it('error messages ask for read and write; a write with an older read-only token still says it is read-only', async () => {
+    const client = new GitHubClient({ repo: 'me/builds', token: 't' }, { fetch: async () => json({ message: 'Bad credentials' }, 401) });
+    await expect(client.text('models')).rejects.toThrow(/Contents read and write on me\/builds only/);
+    await expect(new GitHubClient({ repo: 'me/builds', token: '' }).text('x')).rejects.toThrow(/Contents read and write/);
+    const ro = new GitHubClient({ repo: 'me/builds', token: 't' });
+    const err = await ro.toWriteError(json({ message: 'Resource not accessible by personal access token' }, 403), 'the swap');
+    expect(err.kind).toBe('read-only');
+    expect(err.message).toMatch(/^This token is read-only/);
   });
 });
 

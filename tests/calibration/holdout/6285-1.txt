@@ -1,0 +1,173 @@
+brick 0.1.0 (63dbb24db2de)
+brick check .cache/alphabrick/omr/6285---black-seas-barracuda.mpd
+  L1 file          warn     24 issues
+  L2 collisions    FAIL     40 issues
+  L3 connectivity  FAIL     68 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     19 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 106 blocking, 45 warnings; 1002 parts, 28 submodels, 64 steps, 3.2 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 1997 of 6285 - mastbar1.ldr, instance at root line 494) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 523)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2467 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 521)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2467 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9494p01c01.dat "u9494p01c01" (line 522)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2467 of 6285 - mastbar2.ldr, instance at root line 503) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 523)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2468 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 521)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2468 of 6285 - mastbar2.ldr, instance at root line 503) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 523)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 1996 of 6285 - mastbar1.ldr, instance at root line 494) intersects 6285 - u9495p01c01.dat "u9495p01c01" (line 523)
+  ✗ L2 collision: 6285 - u9496p01c01.dat "u9496p01c01" (line 516) intersects 6285 - u9494p01c01.dat "u9494p01c01" (line 522)
+  ✗ L2 collision: 3184.dat "Plate 1 x 4 with Towball" (line 2468 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9494p01c01.dat "u9494p01c01" (line 522)
+  ✗ L2 collision: 4286.dat "Slope Brick 33 3 x 1" (line 343) intersects 2541.dat "Boat Rigging 5 x 27 Trapezoid" (line 520)
+  ✗ L2 collision: 3935.dat "Wing 4 x 4 Right" (line 341) intersects 4475.dat "Wing 8 x 8 with 4 x 4 Cutout" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 3633.dat "Fence Lattice 1 x 4 x 1" (line 51) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 534)
+  ✗ L2 collision: 3633.dat "Fence Lattice 1 x 4 x 1" (line 52) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 533)
+  ✗ L2 collision: 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 533) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 537)
+  ✗ L2 collision: 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 533) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 538)
+  ✗ L2 collision: 4287a.dat "Slope Brick 33 3 x 1 Inverted with Notch and Thick Front" (line 390) intersects 4475.dat "Wing 8 x 8 with 4 x 4 Cutout" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 4287a.dat "Slope Brick 33 3 x 1 Inverted with Notch and Thick Front" (line 391) intersects 4475.dat "Wing 8 x 8 with 4 x 4 Cutout" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 3936.dat "Wing 4 x 4 Left" (line 340) intersects 4475.dat "Wing 8 x 8 with 4 x 4 Cutout" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 2539.dat "Plate 6 x 6 Open Center without 4 Corners with 4 Clips" (line 479) intersects 2541.dat "Boat Rigging 5 x 27 Trapezoid" (line 517)
+  ✗ L2 collision: 4589.dat "Cone 1 x 1" (line 1043 of 6285 - back2.ldr, instance at root line 326) intersects 3666.dat "Plate 1 x 6" (line 1055 of 6285 - back2.ldr, instance at root line 326)
+  ✗ L2 collision: 4589.dat "Cone 1 x 1" (line 1044 of 6285 - back2.ldr, instance at root line 326) intersects 3666.dat "Plate 1 x 6" (line 1055 of 6285 - back2.ldr, instance at root line 326)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 365) intersects 4507.dat "Hinge Plate 1 x 6 with 2 and 3 Fingers On Sides" (line 1867 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 4738b.dat "Container Treasure Chest without Slots" (line 175) intersects 4739.dat "Moved to 4739a" (line 176)
+  ✗ L2 collision: 4844b.dat "Boat Mast Base 4 x 4 x 9 with Top Notches" (line 302) intersects 2537.dat "Boat Mast 2 x 2 x 13 & 3/4 Middle" (line 477)
+  ✗ L2 collision: 4844b.dat "Boat Mast Base 4 x 4 x 9 with Top Notches" (line 1140 of 6285 - mast.ldr, instance at root line 380) intersects 2537.dat "Boat Mast 2 x 2 x 13 & 3/4 Middle" (line 478)
+  ✗ L2 collision: 6285 - 4208.dat "4208" (line 388) intersects 6285 - ropelq-2.ldr "ropeLQ-2" (line 389)
+  ✗ L2 collision: 4738b.dat "Container Treasure Chest without Slots" (line 3493 of 6285 - chest.ldr, instance at root line 527) intersects 4739.dat "Moved to 4739a" (line 3494 of 6285 - chest.ldr, instance at root line 527)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 365) intersects 4504.dat "Hinge Plate 1 x 6 with 2 and 3 Fingers On Ends" (line 1868 of 6285 - figurehead.ldr, instance at root line 440)
+  ✗ L2 collision: 6285 - 3937.dat "3937" (line 1918 of 6285 - backtop.ldr, instance at root line 459) intersects 3938.dat "Hinge 1 x 2 Top" (line 1919 of 6285 - backtop.ldr, instance at root line 459)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 1872 of 6285 - figurehead.ldr, instance at root line 440) intersects 2538a.dat "Boat Mast 2 x 2 x 16 Top without Bottom Nubs (Obsolete)" (line 483)
+  ✗ L2 collision: 3633.dat "Fence Lattice 1 x 4 x 1" (line 53) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 544)
+  ✗ L2 collision: 3633.dat "Fence Lattice 1 x 4 x 1" (line 54) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 543)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 304) intersects 2541.dat "Boat Rigging 5 x 27 Trapezoid" (line 518)
+  ✗ L2 collision: 4286.dat "Slope Brick 33 3 x 1" (line 344) intersects 2541.dat "Boat Rigging 5 x 27 Trapezoid" (line 518)
+  ✗ L2 collision: 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 543) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 548)
+  ✗ L2 collision: 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 543) intersects 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 547)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 308) intersects 3040b.dat "Slope Brick 45 2 x 1" (line 335)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 334) intersects 3040b.dat "Slope Brick 45 2 x 1" (line 335)
+  ✗ L2 collision: 3040b.dat "Slope Brick 45 2 x 1" (line 335) intersects 3008.dat "Brick 1 x 8" (line 374)
+  ✗ L2 collision: 3455.dat "Arch 1 x 6" (line 325) intersects 3040b.dat "Slope Brick 45 2 x 1" (line 335)
+  ✗ L3 floating: 11 parts not connected to the main body in 6285 - main.ldr: 3815b.dat (line 715), 3816b.dat (line 716), 3817b.dat (line 717), 973p31.dat (line 718), 3819.dat (line 719), 3818.dat (line 720), …
+  ✗ L3 floating: 2 parts not connected to the main body in 6285 - main.ldr: 3031.dat (line 239), 6285 - 2540.dat (line 276)
+  ✗ L3 floating: 2 parts not connected to the main body in 6285 - main.ldr: 3031.dat (line 241), 6285 - 2540.dat (line 275)
+  ✗ L3 floating: 2 parts not connected to the main body in 6285 - main.ldr: 3957a.dat (line 743), 2335p30.dat (line 744)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 944)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 945)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 4865a.dat (line 23)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 4865a.dat (line 26)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 4865a.dat (line 27)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 4865a.dat (line 30)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 213)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 215)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 229)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 231)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1015)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1019)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1021)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 306)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 313)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 4589.dat (line 1043)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 4589.dat (line 1044)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 4728.dat (line 1077)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 4728.dat (line 1078)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3040b.dat (line 335)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 1090)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3660a.dat (line 1142)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3660a.dat (line 1143)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1869)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3048a.dat (line 1877)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1918)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3460.dat (line 1930)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2541.dat (line 520)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 2561.dat (line 749)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 532)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 533)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 534)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 535)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 536)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 537)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 538)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 539)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 540)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 541)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 542)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 543)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 544)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 545)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 546)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 547)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 548)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 549)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 550)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 551)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - main.ldr: 3068bp30.dat (line 557)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - pirate5.ldr: 6285 - 2532.dat (line 676)
+  ✗ L3 floating: 5 parts not connected to the main body in 6285 - back.ldr: 4477.dat (line 1012), 3023.dat (line 1013), 3023.dat (line 1014), 3069b.dat (line 1022), 3069b.dat (line 1023)
+  ✗ L3 floating: 1 part not connected to the main body in 6285 - bowfront.ldr: 6285 - 3660a.dat (line 1123)
+  ✗ L3 floating: 2 parts not connected to the main body in 6285 - mast.ldr: 6285 - 3660a.dat (line 1144), 3003.dat (line 1145)
+  ✗ L3 floating: 2 parts not connected to the main body in 6285 - backtop.ldr: 3938.dat (line 1919), 3794a.dat (line 1920)
+  ! L1 rotation-rounded: 2343.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 2541.dat rotation is imprecise (error 0.0400); checked as the nearest rotation
+  ! L1 rotation-rounded: 2541.dat rotation is imprecise (error 0.0400); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0022); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 3626bp35.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 2543.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0035); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 2546p01.dat rotation is imprecise (error 0.0032); checked as the nearest rotation
+  ! L1 rotation-rounded: 2543.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 3815b.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 3817b.dat rotation is imprecise (error 0.0034); checked as the nearest rotation
+  ! L1 rotation-rounded: 3816b.dat rotation is imprecise (error 0.0080); checked as the nearest rotation
+  ! L1 rotation-rounded: 973p32.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0041); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0139); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0151); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0077); checked as the nearest rotation
+  ! L1 rotation-rounded: 3626bp35.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 2530.dat rotation is imprecise (error 0.0076); checked as the nearest rotation
+  ! L3 no-connection-data: 26 parts have no (or only generic) connection data and count as connected by contact: 70501c.dat×4, 70501b.dat×4, 70501d.dat×4, 70501a.dat×4, 6285 - 4208.dat×1, 6285 - ropelq-2.ldr×1, 6285 - ropelq-3.ldr×1, 6285 - ropelq-4.ldr×1, 6285 - u9496p01c01.dat×1, 6285 - u9495p01c01.dat×2, 6285 - u9494p01c01.dat×2, 6285 - ropelq-1.ldr×1
+  ! L3 flexible-run: flexible run of 44 segments (755.dat, 754.dat, 756.dat) checked as one body: its ends connect 3127a.dat (line 501), 752.dat (line 3538), 752.dat (line 3542)
+  ! step floating-at-step: 6285 - shipback.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - shipback.ldr step 2: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - bench.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6285 - back.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6285 - back.ldr step 2: 6 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6285 - back.ldr step 3: 8 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6285 - back2.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - back2.ldr step 2: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - back2.ldr step 3: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - back2.ldr step 4: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - back2.ldr step 5: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - door.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6285 - door.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6285 - mast.ldr step 1: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6285 - figurehead.ldr step 3: 6 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - figurehead.ldr step 4: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - backdeck.ldr step 1: 3 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6285 - backdeck.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6285 - backdeck.ldr step 3: 1 part in 1 separate group until a later step
+  · L3 separate-model: 6285 - back.ldr, 6285 - back2.ldr stand apart from the main body (separate model in this file); 12 of its parts are reported on their own
+  · L3 separate-model: 6285 - pirate6.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6285 - pirate4.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6285 - pirate7.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6285 - pirate2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6285 - canon.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6285 - canon.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6285 - canon.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6285 - canon.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6285 - lamp.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+wrote tests/calibration/holdout/6285-1.json
+exit 1

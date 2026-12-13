@@ -104,3 +104,73 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
     expect(blocking(r).filter((c) => c.startsWith('L3'))).toEqual([]);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('nominal fits (J4 #3)', () => {
+  // placements from OMR 10174-1, which collide at the 0.5 LDU inset
+  it('an axle in a round brick axle hole is a fit, not a collision', async () => {
+    const r = await check([`71 0 0 0 ${I} 3941.dat`, `0 0 78 0 0 0.866 0.5 1 0 0 0 0.5 -0.866 3707.dat`]);
+    expect(blocking(r)).toEqual([]);
+    expect(r.levels.L2.stats?.fitPairs).toBe(1);
+  });
+  it('a bar through a cone is a fit', async () => {
+    const r = await check([`71 0 0 0 0 0 -1 -1 0 0 0 1 0 4095.dat`, `72 0 0 16 0 0 1 -1 0 0 0 -1 0 4589.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('an axle through a liftarm hole is a fit', async () => {
+    const r = await check([`72 -20 0 -20 0 -1 0 -1 0 0 0 0 -1 32271.dat`, `71 0 -32 -164 1 0 0 0 0.111 0.994 0 -0.994 0.111 32073.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('the same axle 2 LDU off the hole axis still collides', async () => {
+    const r = await check([`71 0 0 0 ${I} 3941.dat`, `0 2 78 0 0 0.866 0.5 1 0 0 0 0.5 -0.866 3707.dat`]);
+    expect(blocking(r)).toContain('L2:collision');
+  });
+});
+
+describe.skipIf(!haveLibrary || !haveShadow)('meshing drive parts (J4 #2)', () => {
+  const rz = (deg: number) => {
+    const c = Math.cos((deg * Math.PI) / 180).toFixed(4);
+    const s = Math.sin((deg * Math.PI) / 180).toFixed(4);
+    return `${c} ${-s} 0 ${s} ${c} 0 0 0 1`;
+  };
+  it('two 16-tooth gears 2 studs apart mesh, in any tooth phase', async () => {
+    for (const d of [0, 5.625]) {
+      const r = await check([`7 0 0 0 ${I} 4019.dat`, `7 40 0 0 ${rz(d)} 4019.dat`]);
+      expect(blocking(r)).not.toContain('L2:collision');
+      expect(r.levels.L2.stats?.meshingPairs).toBe(1);
+    }
+  });
+  it('an 8-tooth gear on a 16-tooth gear 1.5 studs apart meshes', async () => {
+    const r = await check([`7 0 0 0 ${I} 4019.dat`, `7 30 0 0 ${I} 3647.dat`]);
+    expect(blocking(r)).not.toContain('L2:collision');
+  });
+  it('a gear sunk into a Technic brick still collides (only drive pairs are relaxed)', async () => {
+    const r = await check([`4 0 0 0 ${I} 3700.dat`, `7 0 10 6 ${I} 4019.dat`]);
+    expect(blocking(r)).toContain('L2:collision');
+  });
+});
+
+describe.skipIf(!haveLibrary || !haveShadow)('flexible segment runs (J4 #1)', () => {
+  // a pneumatic tube drawn as 1-LDU segments stretched 4x along x, lying on two bricks 20 LDU apart
+  const X4 = '0 4 0 -1 0 0 0 0 1'; // local y (segment length) -> world x, scaled 4
+  const hose = (skip = -1) =>
+    Array.from({ length: 25 }, (_, k) => k)
+      .filter((k) => k !== skip)
+      .map((k) => `0 ${k * 4} -5 0 ${X4} 71533k03.dat`);
+  it('a hose run joins two bricks: one warning, nothing blocks', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 100 0 0 ${I} 3001.dat`, ...hose()]);
+    expect(blocking(r)).toEqual([]);
+    const runs = r.levels.L3.issues.filter((i) => i.code === 'flexible-run');
+    expect(runs).toHaveLength(1);
+    expect(runs[0].severity).toBe('warn');
+    expect(runs[0].message).toContain('25 segments');
+  });
+  it('a hose with a segment missing leaves the bricks apart', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 100 0 0 ${I} 3001.dat`, ...hose(14)]);
+    expect(blocking(r)).toContain('L3:floating');
+    expect(r.levels.L3.issues.filter((i) => i.code === 'flexible-run')).toHaveLength(2);
+  });
+  it('a stretched part that is not a segment still blocks', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `4 0 -24 0 1 0 0 0 1.2 0 0 0 1 3001.dat`]);
+    expect(blocking(r)).toContain('L1:rotation');
+  });
+});
