@@ -99,4 +99,8 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
     const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 5 -8 0 ${I} 6141.dat`]);
     expect(r.summary.pass).toBe(false);
   });
+  it('a pin through a wall hole of 61904 connects (three-axis Shadow grid)', async () => {
+    const r = await check([`4 0 0 0 ${I} 61904.dat`, `1 25 0 -30 ${I} 2780.dat`]);
+    expect(blocking(r).filter((c) => c.startsWith('L3'))).toEqual([]);
+  });
 });
