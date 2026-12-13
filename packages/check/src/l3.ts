@@ -46,12 +46,13 @@ const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2
 function compatible(male: { shape: string; radius: number }, female: { shape: string; radius: number }, tol: number): boolean {
   // a bar (R 4) is held by the inner corners of an axle hole
   if (female.shape === 'A' && (male.shape === 'R' || male.shape === 'L') && Math.abs(male.radius - 4) <= tol) return true;
+  // a square socket takes any male that fits inside it (a stud in a 2 x 2 plate's centre socket, S16)
+  if (female.shape === 'S') return male.radius <= female.radius + tol;
   if (Math.abs(male.radius - female.radius) > tol) return false;
   const round = (s: string) => s === 'R' || s === 'L';
   // round holes take round pegs and axles; axle holes take axles; square holes take anything that fits
   if (round(female.shape)) return round(male.shape) || male.shape === 'A';
   if (female.shape === 'A') return male.shape === 'A';
-  if (female.shape === 'S') return true;
   return false;
 }
 
@@ -133,6 +134,17 @@ function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<num
   }
   for (const [top, n] of count) if (perTop.get(top) !== n) return false;
   return true;
+}
+
+/** Parts of the submodel instances (by root line) that a group touches. */
+function instanceParts(comp: number[], parts: PartInstance[], perTop: Map<number, number>): number {
+  return [...new Set(comp.map((i) => parts[i].topLine))].reduce((n, t) => n + (perTop.get(t) ?? 0), 0);
+}
+
+/** A group of submodel parts that holds more than half of the parts of the instances it touches. */
+function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
+  if (comp.some((i) => parts[i].path.length < 2)) return false;
+  return comp.length * 2 > instanceParts(comp, parts, perTop);
 }
 
 export class UnionFind {
@@ -266,13 +278,17 @@ export function checkL3(
   for (const comp of components.slice(1)) {
     // A set's main file often places several separate models (vehicle, robot,
     // minifig). A group made only of whole submodel instances is one of those.
-    if (opts.separateModels && isWholeSubmodels(comp, parts, perTop)) {
+    // A group holding most of the parts of the submodel instances it belongs to
+    // is that separate model, even when some of its parts float: those are
+    // reported on their own, not as the whole model.
+    if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
+      const missing = instanceParts(comp, parts, perTop) - comp.length;
       issues.push({
         level: 'L3',
         severity: 'info',
         code: 'separate-model',
         model,
-        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)`,
+        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)${missing ? `; ${missing} of its parts are reported on their own` : ''}`,
       });
       continue;
     }

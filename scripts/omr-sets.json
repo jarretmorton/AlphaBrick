@@ -8,6 +8,9 @@
     {"set": "8259-1", "title": "Mini Bulldozer", "technic": true, "file": "8259-1-MiniBulldozer.mpd", "livewire": "904:1060"},
     {"set": "8260-1", "title": "Tractor", "technic": true, "file": "8260-1-Tractor.mpd", "livewire": "905:1062"},
     {"set": "1972-1", "title": "Go-Cart", "technic": true, "file": "1972-1-GoCart.mpd", "livewire": "1157:1430"},
-    {"set": "8256-1", "title": "Go-Kart", "technic": true, "file": "8256-1-GoKart.mpd", "livewire": "903:1058"}
+    {"set": "8256-1", "title": "Go-Kart", "technic": true, "file": "8256-1-GoKart.mpd", "livewire": "903:1058"},
+    {"set": "8258-1", "title": "Crane Truck", "technic": true, "file": "8258-1-CraneTruck.mpd", "livewire": "847:964", "note": "held-out Dec 12; tuning data since J4"},
+    {"set": "374-1", "title": "Fire Station", "file": "374-1-FireStation.mpd", "livewire": "1171:1451", "note": "held-out Dec 12; tuning data since J4"},
+    {"set": "928-1", "title": "Space Cruiser and Moonbase", "file": "928-1-SpaceCruiserandMoonbase.mpd", "livewire": "715:784", "note": "held-out Dec 12; tuning data since J4"}
   ]
 }
