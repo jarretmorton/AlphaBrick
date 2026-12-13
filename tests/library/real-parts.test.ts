@@ -76,3 +76,15 @@ describe.skipIf(!haveLibrary || !haveShadow)('minifig hand clip 3820 (J4 #6)', (
     expect((await heldAt([0, -0.823 + 1.5 * 0.2504, -9.895 - 1.5 * 0.9681])).held).toBe(false);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9)', () => {
+  it('a stud in the centre tube of a 2 x 8 plate connects (tubes)', async () => {
+    // 1 x 1 plate under 3034, its stud in the tube at x = 20 (half a stud off the anti-studs)
+    const r = await check([`4 0 0 0 ${I} 3034.dat`, `1 20 8 0 ${I} 3024.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a 1 x 1 plate half a stud off the tube line still floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3034.dat`, `1 20 8 5 ${I} 3024.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});
