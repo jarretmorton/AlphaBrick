@@ -1,0 +1,9 @@
+# grip 374-1: parts held in 3820 hand clips (lateral = distance of the held snap's axis from the clip axis)
+3820 line 434 (374 - minifig firefighter 1.ldr): 3837.dat line 436 "Minifig Shovel" lateral 0.669 |cos| 1.0000; held axis point in hand coords 0.000 -0.985 -9.246; offset in hand coords 0.000 -0.168 0.648
+3820 line 435 (374 - minifig firefighter 1.ldr): nothing held within 3 LDU
+3820 line 462 (374 - minifig firefighter 2.ldr): 3835.dat line 464 "Minifig Tool Handaxe" lateral 0.669 |cos| 1.0000; held axis point in hand coords -0.000 -0.985 -9.246; offset in hand coords -0.000 -0.168 0.648
+3820 line 463 (374 - minifig firefighter 2.ldr): nothing held within 3 LDU
+3820 line 489 (374 - minifig firefighter 3.ldr): nothing held within 3 LDU
+3820 line 490 (374 - minifig firefighter 3.ldr): 3841.dat line 491 "Minifig Pickaxe" lateral 0.669 |cos| 1.0000; held axis point in hand coords 0.001 -0.985 -9.246; offset in hand coords 0.001 -0.168 0.648
+3820 line 518 (374 - minifig firefighter 4.ldr): nothing held within 3 LDU
+3820 line 519 (374 - minifig firefighter 4.ldr): nothing held within 3 LDU
