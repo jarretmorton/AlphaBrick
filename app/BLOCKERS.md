@@ -8,13 +8,13 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
   Check tab shows Approve / Leave on any floating issue that has them (app
   0.8.0, built against the fixture in `test/loose.test.ts`). Fields the app
   reads, per floating issue, beside `parts`: `recommendation` (`"loose"` or
-  `"mistake"`, or `{verdict, reason}`), `reason` (one line), and `group` (a
-  stable id; the app writes it verbatim to `loose_ok:` in build.yaml, so the
-  checker must recognise it on the next run). Without `group` the app makes
-  one from the first part, `<file>:<line> +<n-1>`, which moves when lines
-  move. Approved groups the checker reports as `severity: "info"`, with the
-  same `group`, show as approved. Needs lane A (checker); the app needs no
-  change if the fields arrive as above.
+  `"mistake"`, or `{verdict, reason}`) and `reason` (one line). Approve writes
+  `loose_ok:` in the builds repo's format (lane C, `templates/build.yaml`):
+  `group: ["<file>:<line>", ...]` (every part of the group, from the issue's
+  part refs, or from a `group` list if the checker gives one), `reason`,
+  `approved: YYYY-MM-DD`. Groups the checker then reports as
+  `severity: "info"` show as approved when their parts match an entry. Needs
+  lane A (checker); the app needs no change if the fields arrive as above.
 - **Serpent Island: 7 parts missing from `packed.mpd`** (shown as boxes):
   `bl_2431pb848`, `bl_3626cpb1004`, `bl_28621pb0171`, `3626cpb2145`, `4790b`,
   `bl_14769pb640`, `bl_973pb4839`. The checker now checks them as plain LDraw

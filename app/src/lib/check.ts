@@ -27,8 +27,8 @@ export interface CheckItem {
   /** 1-based step, when the issue is about a step. */
   step?: number;
   refs?: CheckPartRef[];
-  /** A floating group's id, as `loose_ok:` in build.yaml names it (DECISIONS J3). */
-  group?: string;
+  /** A floating group's parts as "<file>:<line>", as `loose_ok:` in build.yaml lists them (DECISIONS J3). */
+  group?: string[];
   /** The checker's view of a floating group: loose by design, or a mistake, and why (J3). */
   recommendation?: LooseRecommendation;
 }
@@ -41,8 +41,9 @@ export interface LooseRecommendation {
 /**
  * The J3 fields on a floating issue, read tolerantly until lane A's schema is
  * final: `recommendation` as a word ("loose", "loose-ok", "mistake", "fix") or
- * an object {verdict|kind|value, reason}; `reason` beside it; `group` as a
- * string id, else one made from the first part ("hut roof:2219 +61").
+ * an object {verdict|kind|value, reason}; `reason` beside it. The group is
+ * `group` when it is a list, else the parts' "<file>:<line>" (the builds
+ * repo's loose_ok: format).
  */
 export function readLoose(x: Record<string, unknown>, refs: CheckPartRef[] | undefined): Pick<CheckItem, 'group' | 'recommendation'> {
   const out: Pick<CheckItem, 'group' | 'recommendation'> = {};
@@ -57,9 +58,9 @@ export function readLoose(x: Record<string, unknown>, refs: CheckPartRef[] | und
   const w = word.toLowerCase();
   const kind: LooseRecommendation['kind'] = /mistake|fix|error|connect|bug/.test(w) ? 'mistake' : /loose|ok|approve|design|accessor|cargo/.test(w) ? 'loose' : 'unknown';
   out.recommendation = { kind, reason };
-  if (typeof x.group === 'string' && x.group) out.group = x.group;
-  else if (typeof x.group === 'number') out.group = String(x.group);
-  else if (refs?.length) out.group = `${refs[0].file ?? ''}:${refs[0].line ?? refs[0].id ?? ''}${refs.length > 1 ? ` +${refs.length - 1}` : ''}`;
+  if (Array.isArray(x.group) && x.group.length && x.group.every((g) => typeof g === 'string')) out.group = x.group as string[];
+  else if (refs?.length && refs.every((r) => r.file && r.line != null)) out.group = refs.map((r) => `${r.file}:${r.line}`);
+  else if (typeof x.group === 'string' && x.group) out.group = [x.group];
   return out;
 }
 
