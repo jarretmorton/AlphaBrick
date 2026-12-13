@@ -1,0 +1,10 @@
+# livewire set 715 model 784: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35885
+## downloadModel: HTTP 200, 46548 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 928 - Space Cruiser and Moonbase.mpd (22950 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"928 - Space Cruiser and Moonbase.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"9errYKw5JijF6Bl7GFHS","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/784/928-1.png?v=1795737653
+## viewModel: HTTP 200, 15983 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":784,"mainModelName":"928-1.mpd"}},{"name":"sync-action-modals","params":{"id":"9errYKw5JijF6Bl7GFHS","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/784/928-1.png?v=1795737653

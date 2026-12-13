@@ -1,0 +1,1258 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/928---space-cruiser-and-moonbase.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 16,
+    "warnings": 15,
+    "parts": 368,
+    "submodels": 11,
+    "steps": 67,
+    "ms": 520
+  },
+  "levels": {
+    "L1": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4006.dat rotation is imprecise (error 0.0021); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 367,
+              "part": "4006.dat",
+              "color": 0,
+              "file": "928 - red minifig2.ldr",
+              "line": 560
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 368,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 47 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat \"Moved to 3940b\" (line 225 of 928 - space ship.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 81,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 47
+            },
+            {
+              "id": 300,
+              "part": "3940.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 225
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3034.dat \"Plate 2 x 8\" (line 45 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat \"Moved to 3940b\" (line 225 of 928 - space ship.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 79,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 45
+            },
+            {
+              "id": 300,
+              "part": "3940.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 225
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1573,
+        "testedPairs": 1324,
+        "collisions": 2,
+        "ms": 278,
+        "inset": 0.5,
+        "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "928 - main model.ldr",
+          "message": "5 parts have no (or only generic) connection data and count as connected by contact: 313.dat×1, 3641.dat×4",
+          "parts": [
+            {
+              "id": 112,
+              "part": "313.dat",
+              "color": 4,
+              "file": "928 - space ship.ldr",
+              "line": 82
+            },
+            {
+              "id": 322,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 476
+            },
+            {
+              "id": 323,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 477
+            },
+            {
+              "id": 324,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 478
+            },
+            {
+              "id": 325,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 479
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "88 parts not connected to the main body in 928 - main model.ldr: 3947.dat (line 381), 3040b.dat (line 382), 3040b.dat (line 383), 3040b.dat (line 384), 3660.dat (line 385), 3660.dat (line 386), …",
+          "parts": [
+            {
+              "id": 0,
+              "part": "3947.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 381
+            },
+            {
+              "id": 1,
+              "part": "3040b.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 382
+            },
+            {
+              "id": 2,
+              "part": "3040b.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 383
+            },
+            {
+              "id": 3,
+              "part": "3040b.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 384
+            },
+            {
+              "id": 4,
+              "part": "3660.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 385
+            },
+            {
+              "id": 5,
+              "part": "3660.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 386
+            },
+            {
+              "id": 6,
+              "part": "3479.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 387
+            },
+            {
+              "id": 7,
+              "part": "3479.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 389
+            },
+            {
+              "id": 8,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 390
+            },
+            {
+              "id": 9,
+              "part": "3040b.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 391
+            },
+            {
+              "id": 10,
+              "part": "3665.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 392
+            },
+            {
+              "id": 11,
+              "part": "3665.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 393
+            },
+            {
+              "id": 12,
+              "part": "3660.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 394
+            },
+            {
+              "id": 13,
+              "part": "3479.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 396
+            },
+            {
+              "id": 14,
+              "part": "3479.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 397
+            },
+            {
+              "id": 15,
+              "part": "3020.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 398
+            },
+            {
+              "id": 16,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 399
+            },
+            {
+              "id": 17,
+              "part": "3032.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 401
+            },
+            {
+              "id": 18,
+              "part": "3622.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 402
+            },
+            {
+              "id": 19,
+              "part": "3622.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 403
+            },
+            {
+              "id": 20,
+              "part": "3010p04.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 404
+            },
+            {
+              "id": 21,
+              "part": "3009.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 405
+            },
+            {
+              "id": 22,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 407
+            },
+            {
+              "id": 23,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 408
+            },
+            {
+              "id": 24,
+              "part": "3039p34.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 409
+            },
+            {
+              "id": 25,
+              "part": "3039p23.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 410
+            },
+            {
+              "id": 26,
+              "part": "3066.dat",
+              "color": 46,
+              "file": "928 - base.ldr",
+              "line": 411
+            },
+            {
+              "id": 27,
+              "part": "3066.dat",
+              "color": 46,
+              "file": "928 - base.ldr",
+              "line": 413
+            },
+            {
+              "id": 28,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 414
+            },
+            {
+              "id": 29,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 415
+            },
+            {
+              "id": 30,
+              "part": "3005.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 416
+            },
+            {
+              "id": 31,
+              "part": "3005.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 417
+            },
+            {
+              "id": 32,
+              "part": "3005.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 418
+            },
+            {
+              "id": 33,
+              "part": "3005.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 419
+            },
+            {
+              "id": 34,
+              "part": "3004p90.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 420
+            },
+            {
+              "id": 35,
+              "part": "3004p90.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 421
+            },
+            {
+              "id": 36,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 423
+            },
+            {
+              "id": 37,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 424
+            },
+            {
+              "id": 38,
+              "part": "3066.dat",
+              "color": 46,
+              "file": "928 - base.ldr",
+              "line": 425
+            },
+            {
+              "id": 39,
+              "part": "3032.dat",
+              "color": 1,
+              "file": "928 - base.ldr",
+              "line": 427
+            },
+            {
+              "id": 40,
+              "part": "3144.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 428
+            },
+            {
+              "id": 42,
+              "part": "3956.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 430
+            },
+            {
+              "id": 43,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 431
+            },
+            {
+              "id": 44,
+              "part": "3832.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 433
+            },
+            {
+              "id": 45,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 435
+            },
+            {
+              "id": 46,
+              "part": "3460.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 436
+            },
+            {
+              "id": 47,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 438
+            },
+            {
+              "id": 48,
+              "part": "3839a.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 439
+            },
+            {
+              "id": 49,
+              "part": "3961.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 441
+            },
+            {
+              "id": 50,
+              "part": "3062b.dat",
+              "color": 34,
+              "file": "928 - base.ldr",
+              "line": 442
+            },
+            {
+              "id": 51,
+              "part": "6099p05.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 444
+            },
+            {
+              "id": 52,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 445
+            },
+            {
+              "id": 53,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "928 - base.ldr",
+              "line": 446
+            },
+            {
+              "id": 54,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 447
+            },
+            {
+              "id": 55,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 448
+            },
+            {
+              "id": 56,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 449
+            },
+            {
+              "id": 57,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 450
+            },
+            {
+              "id": 58,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 451
+            },
+            {
+              "id": 59,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 452
+            },
+            {
+              "id": 60,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 453
+            },
+            {
+              "id": 61,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 454
+            },
+            {
+              "id": 62,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 455
+            },
+            {
+              "id": 63,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 456
+            },
+            {
+              "id": 64,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 457
+            },
+            {
+              "id": 65,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 458
+            },
+            {
+              "id": 319,
+              "part": "3795.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 472
+            },
+            {
+              "id": 320,
+              "part": "122c01.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 474
+            },
+            {
+              "id": 321,
+              "part": "122c01.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 475
+            },
+            {
+              "id": 322,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 476
+            },
+            {
+              "id": 323,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 477
+            },
+            {
+              "id": 324,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 478
+            },
+            {
+              "id": 325,
+              "part": "3641.dat",
+              "color": 256,
+              "file": "928 - space buggy.ldr",
+              "line": 479
+            },
+            {
+              "id": 326,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 480
+            },
+            {
+              "id": 327,
+              "part": "3039.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 482
+            },
+            {
+              "id": 328,
+              "part": "3829c01.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 483
+            },
+            {
+              "id": 329,
+              "part": "3794a.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 484
+            },
+            {
+              "id": 330,
+              "part": "3838.dat",
+              "color": 7,
+              "file": "928 - space buggy.ldr",
+              "line": 486
+            },
+            {
+              "id": 331,
+              "part": "3842a.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 572
+            },
+            {
+              "id": 332,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "928 - white minifig2.ldr",
+              "line": 573
+            },
+            {
+              "id": 333,
+              "part": "3838.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 574
+            },
+            {
+              "id": 334,
+              "part": "973p90.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 575
+            },
+            {
+              "id": 335,
+              "part": "3815.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 576
+            },
+            {
+              "id": 336,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 577
+            },
+            {
+              "id": 337,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 578
+            },
+            {
+              "id": 338,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 579
+            },
+            {
+              "id": 339,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 580
+            },
+            {
+              "id": 341,
+              "part": "3816.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 582
+            },
+            {
+              "id": 342,
+              "part": "3817.dat",
+              "color": 15,
+              "file": "928 - white minifig2.ldr",
+              "line": 583
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "12 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 547), 3626bp01.dat (line 548), 3838.dat (line 549), 973p90.dat (line 550), 3815.dat (line 551), 3818.dat (line 552), …",
+          "parts": [
+            {
+              "id": 355,
+              "part": "3842a.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 547
+            },
+            {
+              "id": 356,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "928 - red minifig2.ldr",
+              "line": 548
+            },
+            {
+              "id": 357,
+              "part": "3838.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 549
+            },
+            {
+              "id": 358,
+              "part": "973p90.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 550
+            },
+            {
+              "id": 359,
+              "part": "3815.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 551
+            },
+            {
+              "id": 360,
+              "part": "3818.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 552
+            },
+            {
+              "id": 361,
+              "part": "3819.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 553
+            },
+            {
+              "id": 362,
+              "part": "3820.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 554
+            },
+            {
+              "id": 363,
+              "part": "3820.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 555
+            },
+            {
+              "id": 365,
+              "part": "3816.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 557
+            },
+            {
+              "id": 366,
+              "part": "3817.dat",
+              "color": 4,
+              "file": "928 - red minifig2.ldr",
+              "line": 558
+            },
+            {
+              "id": 367,
+              "part": "4006.dat",
+              "color": 0,
+              "file": "928 - red minifig2.ldr",
+              "line": 560
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "11 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 523), 3626bp01.dat (line 524), 3838.dat (line 525), 973p90.dat (line 526), 3815.dat (line 527), 3818.dat (line 528), …",
+          "parts": [
+            {
+              "id": 343,
+              "part": "3842a.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 523
+            },
+            {
+              "id": 344,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "928 - white minifig1.ldr",
+              "line": 524
+            },
+            {
+              "id": 345,
+              "part": "3838.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 525
+            },
+            {
+              "id": 346,
+              "part": "973p90.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 526
+            },
+            {
+              "id": 347,
+              "part": "3815.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 527
+            },
+            {
+              "id": 348,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 528
+            },
+            {
+              "id": 349,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 529
+            },
+            {
+              "id": 350,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 530
+            },
+            {
+              "id": 351,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 531
+            },
+            {
+              "id": 353,
+              "part": "3816.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 533
+            },
+            {
+              "id": 354,
+              "part": "3817.dat",
+              "color": 15,
+              "file": "928 - white minifig1.ldr",
+              "line": 534
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "1 part not connected to the main body in 928 - main model.ldr: 3062b.dat (line 429)",
+          "parts": [
+            {
+              "id": 41,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 429
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "1 part not connected to the main body in 928 - main model.ldr: 3940.dat (line 225)",
+          "parts": [
+            {
+              "id": 300,
+              "part": "3940.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 225
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "1 part not connected to the main body in 928 - main model.ldr: 3959.dat (line 581)",
+          "parts": [
+            {
+              "id": 340,
+              "part": "3959.dat",
+              "color": 7,
+              "file": "928 - white minifig2.ldr",
+              "line": 581
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "1 part not connected to the main body in 928 - main model.ldr: 3962a.dat (line 532)",
+          "parts": [
+            {
+              "id": 352,
+              "part": "3962a.dat",
+              "color": 0,
+              "file": "928 - white minifig1.ldr",
+              "line": 532
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - main model.ldr",
+          "message": "1 part not connected to the main body in 928 - main model.ldr: 3962a.dat (line 556)",
+          "parts": [
+            {
+              "id": 364,
+              "part": "3962a.dat",
+              "color": 0,
+              "file": "928 - red minifig2.ldr",
+              "line": 556
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - space ship.ldr",
+          "message": "1 part not connected to the main body in 928 - space ship.ldr: 3940.dat (line 225)",
+          "parts": [
+            {
+              "id": 234,
+              "part": "3940.dat",
+              "color": 7,
+              "file": "928 - space ship.ldr",
+              "line": 225
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - base.ldr",
+          "message": "1 part not connected to the main body in 928 - base.ldr: 3062b.dat (line 429)",
+          "parts": [
+            {
+              "id": 41,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "928 - base.ldr",
+              "line": 429
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - space buggy.ldr",
+          "message": "1 part not connected to the main body in 928 - space buggy.ldr: 3959.dat (line 581)",
+          "parts": [
+            {
+              "id": 21,
+              "part": "3959.dat",
+              "color": 7,
+              "file": "928 - white minifig2.ldr",
+              "line": 581
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - white minifig1.ldr",
+          "message": "1 part not connected to the main body in 928 - white minifig1.ldr: 3962a.dat (line 532)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3962a.dat",
+              "color": 0,
+              "file": "928 - white minifig1.ldr",
+              "line": 532
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - red minifig2.ldr",
+          "message": "1 part not connected to the main body in 928 - red minifig2.ldr: 3962a.dat (line 556)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3962a.dat",
+              "color": 0,
+              "file": "928 - red minifig2.ldr",
+              "line": 556
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "928 - white minifig2.ldr",
+          "message": "1 part not connected to the main body in 928 - white minifig2.ldr: 3959.dat (line 581)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "3959.dat",
+              "color": 7,
+              "file": "928 - white minifig2.ldr",
+              "line": 581
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 6179,
+        "snapEdges": 554,
+        "contactEdges": 8,
+        "components": 9,
+        "floating": 116,
+        "ms": 67,
+        "submodelFloating": 6
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship.ldr",
+          "step": 1,
+          "message": "928 - space ship.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship.ldr",
+          "step": 3,
+          "message": "928 - space ship.ldr step 3: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship.ldr",
+          "step": 4,
+          "message": "928 - space ship.ldr step 4: 4 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship.ldr",
+          "step": 5,
+          "message": "928 - space ship.ldr step 5: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship.ldr",
+          "step": 21,
+          "message": "928 - space ship.ldr step 21: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship - hatch left.ldr",
+          "step": 1,
+          "message": "928 - space ship - hatch left.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship - hatch right.ldr",
+          "step": 1,
+          "message": "928 - space ship - hatch right.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - space ship - cockpit hatch.ldr",
+          "step": 1,
+          "message": "928 - space ship - cockpit hatch.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - base.ldr",
+          "step": 8,
+          "message": "928 - base.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - base.ldr",
+          "step": 9,
+          "message": "928 - base.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - base.ldr",
+          "step": 10,
+          "message": "928 - base.ldr step 10: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - base.ldr",
+          "step": 11,
+          "message": "928 - base.ldr step 11: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "928 - base.ldr",
+          "step": 12,
+          "message": "928 - base.ldr step 12: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

@@ -1,17 +1,22 @@
 import { GitHubError } from '../lib/github.ts';
 import { loadSettings } from '../lib/settings.ts';
-import { DEMO_NOTE, DemoSource, RepoSource, type ModelSummary } from '../source.ts';
+import { DEMO_NOTE, DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
+import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { errorBox, h } from './dom.ts';
 
-function modelLink(kind: 'repo' | 'demo', m: ModelSummary) {
+/** One row: title, slug, state badge (repo models) and check badge, filled in when check.json arrives. */
+function modelLink(source: ModelSource, m: ModelSummary) {
+  const kind = source.kind;
+  const pending = pendingCheckBadge();
+  void loadCheckBadge(() => source.check(m.slug)).then(({ badge }) => pending.replaceWith(badge));
   return h(
     'li',
-    null,
+    { 'data-slug': m.slug },
     h(
       'a',
       { class: 'model-link', href: `#/${kind}/${encodeURIComponent(m.slug)}/view` },
       h('span', { class: 'title' }, m.title),
-      h('span', { class: 'meta' }, kind === 'repo' ? m.slug : '', m.status ? h('span', { class: `badge status-${m.status}` }, m.status) : null, m.locked ? h('span', { class: 'badge locked' }, 'locked') : null),
+      h('span', { class: 'meta' }, kind === 'repo' ? m.slug : '', kind === 'repo' ? stateBadge(m) : h('span', { class: 'badge status-demo' }, 'demo'), pending),
     ),
   );
 }
@@ -29,12 +34,13 @@ export function homePage(): HTMLElement {
     );
   } else {
     repoBox.append(h('h2', null, s.repo + (s.branch ? ` @ ${s.branch}` : '')), h('p', { class: 'muted' }, 'Loading models…'));
-    new RepoSource(s)
+    const repo = new RepoSource(s);
+    repo
       .list()
       .then((models) => {
         repoBox.lastElementChild!.remove();
         if (!models.length) repoBox.append(h('p', { class: 'muted' }, 'No folders under models/ yet.'));
-        else repoBox.append(h('ul', { class: 'models' }, models.map((m) => modelLink('repo', m))));
+        else repoBox.append(h('ul', { class: 'models' }, models.map((m) => modelLink(repo, m))));
       })
       .catch((err) => {
         repoBox.lastElementChild!.remove();
@@ -44,6 +50,7 @@ export function homePage(): HTMLElement {
   }
 
   const demos = DemoSource.list();
+  const demo = new DemoSource();
   page.append(
     h(
       'div',
@@ -51,7 +58,7 @@ export function homePage(): HTMLElement {
       h('h2', null, 'Demo models'),
       h('p', { class: 'demo-note' }, DEMO_NOTE),
       h('p', { class: 'muted' }, 'No token needed.'),
-      h('ul', { class: 'models' }, demos.map((m) => modelLink('demo', m))),
+      h('ul', { class: 'models' }, demos.map((m) => modelLink(demo, m))),
     ),
   );
   return page;

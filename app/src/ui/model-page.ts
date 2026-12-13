@@ -10,9 +10,11 @@ import { GitHubError, type CommitInfo } from '../lib/github.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { loadSettings } from '../lib/settings.ts';
+import { blockingLine, checkResult } from '../lib/state.ts';
 import { DemoSource, demoNotice, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, type InstanceState } from '../viewer/scene.ts';
 import { View3D } from '../viewer/view3d.ts';
+import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'check' | 'diff';
@@ -99,6 +101,9 @@ export class ModelPage {
   /** Parts of the check issue being shown (whole-build instance ids). */
   private issueIds: Set<number> | null = null;
   private keyHandler = (e: KeyboardEvent) => this.onKey(e);
+  /** State and check badges in the header; the failing-check line under them. */
+  private badgesEl: HTMLElement;
+  private checkLineEl: HTMLElement;
 
   constructor(route: ModelRoute) {
     this.route = route;
@@ -110,6 +115,8 @@ export class ModelPage {
     this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
+    this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
+    this.checkLineEl = h('p', { class: 'check-line', hidden: true });
     this.el = h(
       'section',
       { class: 'model-page' },
@@ -118,7 +125,9 @@ export class ModelPage {
         { class: 'model-bar' },
         h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'),
         h('h1', null, route.slug),
+        this.badgesEl,
         this.fileSelect,
+        this.checkLineEl,
         route.kind === 'demo' && demoNotice(route.slug) ? h('p', { class: 'demo-note model-note', role: 'note' }, demoNotice(route.slug)) : null,
       ),
       this.stage,
@@ -127,6 +136,33 @@ export class ModelPage {
     window.__alphabrick = { timing: this.timing };
     document.addEventListener('keydown', this.keyHandler);
     void this.load();
+    void this.loadBadges();
+  }
+
+  private checkSummary(): Promise<CheckSummary | null> {
+    if (!this.check) {
+      this.check = this.source.check(this.route.slug).then((j) => (j == null ? null : readCheck(j)));
+      this.check.catch(() => (this.check = null));
+    }
+    return this.check;
+  }
+
+  /** Header badges: D7 state from build.yaml (repo models) and the check.json result. */
+  private async loadBadges() {
+    const [build, check] = await Promise.allSettled([this.source.build(this.route.slug), this.checkSummary()]);
+    if (this.disposed) return;
+    const state = this.route.kind === 'repo' ? stateBadge(build.status === 'fulfilled' ? build.value : null) : null;
+    if (check.status === 'rejected') {
+      replace(this.badgesEl, state, h('span', { class: 'badge check check-unreadable', title: String(check.reason) }, 'check not loaded'));
+      return;
+    }
+    const r = checkResult(check.value);
+    replace(this.badgesEl, state, checkBadge(r));
+    const line = blockingLine(r);
+    if (line && !this.el.classList.contains('empty')) {
+      replace(this.checkLineEl, h('button', { class: 'link', title: 'Open the Check tab', onclick: () => this.go({ tab: 'check', step: undefined }) }, line));
+      this.checkLineEl.hidden = false;
+    }
   }
 
   private async load() {
@@ -183,6 +219,7 @@ export class ModelPage {
     this.el.querySelector('h1')!.textContent = title;
     document.title = `${title} · AlphaBrick`;
     this.el.classList.add('empty');
+    this.checkLineEl.hidden = true;
     document.body.classList.remove('on-model'); // let a long notes page scroll on desktop
     this.stage.remove();
     this.el.querySelector('.side')?.remove();
@@ -190,7 +227,7 @@ export class ModelPage {
       h(
         'div',
         { class: 'no-model card' },
-        h('h2', null, title, build.status ? h('span', { class: `badge status-${build.status}` }, build.status) : null, build.locked ? h('span', { class: 'badge locked' }, 'locked') : null),
+        h('h2', null, title),
         h('p', { class: 'no-model-label' }, h('strong', null, 'No model yet.'), ` models/${this.route.slug}/ has a build.yaml but no model.mpd.`),
         build.notes ? h('div', { class: 'notes' }, h('h3', null, 'Notes'), ...build.notes.split('\n').map((para) => h('p', null, para))) : null,
       ),
@@ -556,12 +593,10 @@ export class ModelPage {
 
   private async panelCheck(p: HTMLElement) {
     p.append(h('p', { class: 'muted' }, 'Loading check.json…'));
-    if (!this.check) this.check = this.source.check(this.route.slug).then((j) => (j == null ? null : readCheck(j)));
     let c: CheckSummary | null;
     try {
-      c = await this.check;
+      c = await this.checkSummary();
     } catch (err) {
-      this.check = null;
       if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
       return;
     }

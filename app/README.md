@@ -17,6 +17,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   expiry (the `Github-Authentication-Token-Expiration` header is not
   CORS-exposed), so the expiry is entered by hand and a banner warns 7 days
   ahead. 401/403/404/rate-limit responses each get their own message (plan R6).
+- **States** (plan D7): every repo model shows Draft, Ready or Locked from
+  `build.yaml` (no `status` or no file counts as Draft, no `locked` as
+  unlocked) and its `check.json` result: passing, failing (N blocking) or not
+  checked yet, in the model list and the model header. A failing model's
+  header adds a line like “158 blocking: L1 8, L2 14, L3 136” that opens the
+  Check tab.
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
