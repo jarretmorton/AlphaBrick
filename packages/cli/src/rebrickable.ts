@@ -246,3 +246,38 @@ export function poolData(sets: string[]): PoolData | undefined {
   }
   return { sets: sets.map(normaliseSet), counts, mapper: mapper(), canonical: canonicalOf, accent: isAccent };
 }
+
+/**
+ * Colours each LDraw part was produced in, as LDraw codes: the union over the
+ * part's mould variants of every colour Rebrickable's inventory_parts and
+ * elements list it in, the same evidence L4 uses. Each Rebrickable colour maps
+ * to its first LDraw code in the part map. Parts with no evidence are left
+ * out. undefined when the dumps are not fetched.
+ */
+export function producedColourTable(ldrawIds: Iterable<string>): Map<string, number[]> | undefined {
+  const m = mapper();
+  const back = reverseMapper();
+  const byPart = new Map<string, Set<number>>();
+  const add = (r: string[], col: (c: string) => number) => {
+    const part = r[col('part_num')];
+    let s = byPart.get(part);
+    if (!s) byPart.set(part, (s = new Set()));
+    s.add(Number(r[col('color_id')]));
+  };
+  if (!scanTable('inventory_parts', add)) return undefined;
+  scanTable('elements', add);
+  const out = new Map<string, number[]>();
+  for (const id of ldrawIds) {
+    const key = mapKey(id);
+    if (out.has(key)) continue;
+    const rb = m.part(key);
+    if (!rb) continue;
+    const codes = new Set<number>();
+    for (const v of variantsOf(rb)) for (const c of byPart.get(v) ?? []) {
+      const code = back.colour(c);
+      if (code != null) codes.add(code);
+    }
+    if (codes.size) out.set(key, [...codes].sort((a, b) => a - b));
+  }
+  return out;
+}
