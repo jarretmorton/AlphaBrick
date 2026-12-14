@@ -1,6 +1,6 @@
 /**
  * Line edits made in the app: swap a part (keeping color, position and
- * rotation), turn or move it (a new matrix), or delete it. The app shows
+ * rotation), rotate or move it (a new matrix), or delete it. The app shows
  * models from packed.mpd, but saves to model.mpd, so an edit remembers each
  * line by file and ordinal (packing keeps a model file's lines in order) and
  * is checked against model.mpd's own line before anything is written.
@@ -132,7 +132,7 @@ export function applySwaps(modelText: string, swaps: Swap[], name = 'model.mpd')
   return { text: r.text, lines: r.lines };
 }
 
-export type EditKind = 'delete' | 'swap' | 'move' | 'turn' | 'move+turn' | 'swap+move' | 'color' | 'none';
+export type EditKind = 'delete' | 'swap' | 'move' | 'rotate' | 'move+rotate' | 'swap+move' | 'color' | 'none';
 
 /** What an edit does, for the commit message and the save bar. */
 export function editKind(e: LineEdit): EditKind {
@@ -144,7 +144,7 @@ export function editKind(e: LineEdit): EditKind {
   if (!moved) return colorChanged(e) ? 'color' : 'none';
   const shifted = [0, 1, 2].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
   const rotated = [3, 4, 5, 6, 7, 8, 9, 10, 11].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
-  return rotated ? (shifted ? 'move+turn' : 'turn') : 'move';
+  return rotated ? (shifted ? 'move+rotate' : 'rotate') : 'move';
 }
 
 /**
@@ -172,7 +172,7 @@ export function editSummary(edits: LineEdit[], colorName: (code: number) => stri
       if (k === 'color') return `color ${id(from)} ${name(Number(to))} -> ${name(Number(key.split('|')[3]))}${list.length > 1 ? ` ×${list.length}` : ''}`;
       const n = list.length > 1 ? `${list.length}x ` : '';
       const cols = [...new Set(list.map((e) => colorName(e.target.color).toLowerCase()))].join(', ');
-      return `${k === 'swap+move' ? 'swap and move' : k === 'move+turn' ? 'move and turn' : k} ${n}${id(from)}${to ? ` -> ${id(to)}` : ''} (${cols})`;
+      return `${k === 'swap+move' ? 'swap and move' : k === 'move+rotate' ? 'move and rotate' : k} ${n}${id(from)}${to ? ` -> ${id(to)}` : ''} (${cols})`;
     })
     .join('; ');
 }

@@ -14,7 +14,7 @@ import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
-import { boxCentre, turn, type TurnAxis } from '../lib/edit.ts';
+import { boxCentre, rotate, type RotateAxis } from '../lib/edit.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { saveEdits } from '../lib/save.ts';
@@ -131,7 +131,7 @@ export class ModelPage {
   private looseDraws = new Map<string, (note?: Node) => void>();
   /** One entry per step, for Undo: the lines as they were before it, or a loose approval it added. */
   private undoStack: ({ lines: { ref: RefLine; part: string; matrix: Mat; color: number; hidden: string | null }[] } | { loose: string })[] = [];
-  /** The open tool panel (Alternates, Turn or Connect). */
+  /** The open tool panel (Alternates, Color, Rotate or Connect). */
   private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
   private saving = false;
@@ -491,7 +491,7 @@ export class ModelPage {
               { class: 'actions' },
               h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…'),
               h('button', { type: 'button', class: 'small', onclick: () => void this.openColor(p) }, 'Color…'),
-              h('button', { type: 'button', class: 'small', onclick: () => this.openTurn(p) }, 'Turn…'),
+              h('button', { type: 'button', class: 'small', onclick: () => this.openRotate(p) }, 'Rotate…'),
               h('button', { type: 'button', class: 'small', onclick: () => this.openConnect(p) }, 'Connect…'),
               h('button', { type: 'button', class: 'small danger', onclick: () => this.deletePart(p) }, 'Delete'),
             )
@@ -1158,7 +1158,7 @@ export class ModelPage {
     }
   }
 
-  // ---- editing: swap, turn, connect, delete ----------------------------------
+  // ---- editing: swap, rotate, connect, delete ----------------------------------
 
   /** The type 1 line that placed an instance, in a model file of the shown document. */
   private refOf(p: PartInstance): RefLine | null {
@@ -1258,7 +1258,7 @@ export class ModelPage {
     }));
   }
 
-  // ---- tool panel (Alternates, Turn, Connect): one at a time ----
+  // ---- tool panel (Alternates, Color, Rotate, Connect): one at a time ----
 
   private showTool(el: HTMLElement) {
     this.closeTool();
@@ -1334,20 +1334,20 @@ export class ModelPage {
     void this.act([ref], () => void this.model!.hidden.set(ref, this.fileOfRef(ref)));
   }
 
-  private openTurn(p: PartInstance) {
+  private openRotate(p: PartInstance) {
     const m = this.model;
     const ref = this.refOf(p);
     if (!m || !ref) return;
-    const status = h('p', { class: 'muted hint', 'aria-live': 'polite' }, 'Quarter turns about the part’s centre. Turning can leave it unconnected: use Connect after.');
-    const doTurn = (axis: TurnAxis, q: number) => {
+    const status = h('p', { class: 'muted hint', 'aria-live': 'polite' }, 'Rotates a quarter about the part’s center. Rotating can leave it unconnected: use Connect after.');
+    const doRotate = (axis: RotateAxis, q: number) => {
       const inst = this.picked;
       if (!inst) return;
       const g = partGeometry(m, ref.file);
       void this.act([ref], () => {
-        ref.matrix = turn(inst.matrix, ref.matrix, boxCentre({ min: g.min, max: g.max }), axis, q);
+        ref.matrix = rotate(inst.matrix, ref.matrix, boxCentre({ min: g.min, max: g.max }), axis, q);
       });
     };
-    const row = (label: string, axis: TurnAxis) =>
+    const row = (label: string, axis: RotateAxis) =>
       h(
         'div',
         { class: 'rp-row' },
@@ -1355,14 +1355,14 @@ export class ModelPage {
         h(
           'span',
           { class: 'actions' },
-          h('button', { type: 'button', class: 'small', 'aria-label': `${label} back a quarter`, onclick: () => doTurn(axis, -1) }, '↶ 90°'),
-          h('button', { type: 'button', class: 'small', 'aria-label': `${label} on a quarter`, onclick: () => doTurn(axis, 1) }, '↷ 90°'),
+          h('button', { type: 'button', class: 'small', 'aria-label': `${label} back a quarter`, onclick: () => doRotate(axis, -1) }, '↶ 90°'),
+          h('button', { type: 'button', class: 'small', 'aria-label': `${label} on a quarter`, onclick: () => doRotate(axis, 1) }, '↷ 90°'),
         ),
       );
     this.showTool(
       this.toolPanel(
-        'Turn',
-        `Turn ${m.partName(ref.file)}`,
+        'Rotate',
+        `Rotate ${m.partName(ref.file)}`,
         h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
         row('Spin (up axis)', 'y'),
         row('Tip (side axis)', 'x'),
@@ -1669,12 +1669,12 @@ export class ModelPage {
       h('button', {
         type: 'button',
         class: 'small',
-        disabled: !this.connectLib?.nextTurn(c.list, cand),
+        disabled: !this.connectLib?.nextRotation(c.list, cand),
         onclick: () => {
-          const t = this.connectLib?.nextTurn(c.list, c.list[c.at]);
+          const t = this.connectLib?.nextRotation(c.list, c.list[c.at]);
           if (t) void this.applyFit(c.list.indexOf(t));
         },
-      }, 'Turn 90°'),
+      }, 'Rotate 90°'),
       h('button', {
         type: 'button',
         class: 'small',

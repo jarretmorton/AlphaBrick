@@ -1,5 +1,5 @@
 /**
- * Save line edits (swaps, turns, moves, deletes) and loose approvals
+ * Save line edits (swaps, rotations, moves, deletes) and loose approvals
  * (build.yaml loose_ok:, DECISIONS J3) to the builds repo as one commit under
  * the token owner's name. Everything is read fresh at the branch head: model.mpd (the swaps are
  * re-applied and verified there) and build.yaml (locked or imported models

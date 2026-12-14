@@ -43,8 +43,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
-- **Delete, Turn and Connect**: the card also has **Turn…** (quarter turns
-  about the part's centre: spin about the up axis, tip about the side axis,
+- **Delete, Rotate and Connect**: the card also has **Rotate…** (quarter turns
+  about the part's center: spin about the up axis, tip about the side axis,
   roll about the front axis), **Connect…** and **Delete**. Connect: tap the
   part to connect to, at the spot where it should go. The app lines up a
   connection point of the moving part with one near the tap, using the LDCad
@@ -53,7 +53,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   connection test (`snapsConnect`). Fits are ranked by connections made, then
   by nearness to the tap, and each is tested for collisions against every
   other part with the checker's L2 test; a fit that collides says so. **Other
-  fit** and **Turn 90°** step through the rest. Only the tapped part moves:
+  fit** and **Rotate 90°** step through the rest. Only the tapped part moves:
   parts attached to it stay put. The connect code, connection data and
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
@@ -73,7 +73,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   shards: the tool loads the one for the part (about 4 KB gzipped) and the
   color list (3 KB) on first use.
 - **Save** makes one commit under the token owner's name for all unsaved
-  changes: swaps, colors, turns, connects and deletes, and loose approvals from the
+  changes: swaps, colors, rotations, connects and deletes, and loose approvals from the
   Check tab. There is one undo stack for all of them. `model.mpd` is changed
   in place (a deleted part's line removed; reload before editing again) and
   approvals are added to `build.yaml` `loose_ok:`, renumbered past any lines
@@ -86,7 +86,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   and write; a read-only token gets a message saying so. Commit messages read
   like `alphy: swap 2x 3023 -> 3004 (white)`,
   `alphy: color 3023 white -> dark bluish grey ×4` or
-  `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`,
+  `alphy: delete 26604 (black); move and rotate 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.
 - **3D view settings** (gear on the 3D view; kept per device): edges
@@ -194,7 +194,7 @@ Plan Section 11 target: ≤ 3 s.
 
 ```
 src/lib/       GitHub client, settings, colors, model loading, parts export, diff, check.json reader,
-               part index and suggestions, part edits (swap, turn, connect, delete) and
+               part index and suggestions, part edits (swap, rotate, connect, delete) and
                saving, library geometry, connection data, collision test
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
 src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)

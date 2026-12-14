@@ -1,5 +1,5 @@
 /**
- * Turning and connecting a placed part. Pure maths on LDraw transforms
+ * Rotating and connecting a placed part. Pure maths on LDraw transforms
  * (core's Mat: [x y z a b c d e f g h i], world = R * local + t, -Y up).
  *
  * A part's line holds its matrix in its own model file's coordinates; the
@@ -78,15 +78,15 @@ export function localAfter(world: Mat, local: Mat, t: Mat): Mat {
   return tidy(mul(invert(parentOf(world, local)), mul(t, world)));
 }
 
-export type TurnAxis = 'x' | 'y' | 'z';
-const AXES: Record<TurnAxis, Vec3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+export type RotateAxis = 'x' | 'y' | 'z';
+const AXES: Record<RotateAxis, Vec3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
 
 /**
- * Turn a part a quarter (quarters = ±1, ±2) about a model axis through its
+ * Rotate a part a quarter (quarters = ±1, ±2) about a model axis through its
  * centre (`centre` in the part's own coordinates, e.g. its bounding-box
  * middle). Returns the new line matrix.
  */
-export function turn(world: Mat, local: Mat, centre: Vec3, axis: TurnAxis, quarters: number): Mat {
+export function rotate(world: Mat, local: Mat, centre: Vec3, axis: RotateAxis, quarters: number): Mat {
   const c = apply(world, ...centre);
   const r = rotMat(axisAngle(AXES[axis], (quarters * Math.PI) / 2));
   const t = mul(translation(c), mul(r, translation(scale(c, -1))));

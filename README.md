@@ -17,7 +17,7 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Parts lists and ordering**: tick off the parts you already have, then export the rest as a BrickLink wanted list (XML) or as CSV.
 - **Check results**: see the result per level, from file errors to collisions to parts that aren't attached. Tap an issue to highlight its parts in red and zoom to them.
 - **Loose parts review**: some parts are loose by design, like treasure in a chest. The checker recommends which floating groups look deliberate and which look like mistakes. **Approve** records a group in `build.yaml`, and from then on it reports as info, not as a failure.
-- **Part edits**: swap a part for an alternate, turn it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
+- **Part edits**: swap a part for an alternate, recolor it, rotate it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
 - **Reference photos**: the photos a model was built from appear beside it, full screen with swipe.
 - **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
 - **Model states**: each model is Draft, Ready (it must pass the blocking checks) or Locked (nothing may change it), shown on every model in the list.

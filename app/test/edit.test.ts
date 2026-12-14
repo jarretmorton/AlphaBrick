@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { matFromLDraw, parseLDraw, type Mat, type Snap } from '@alphabrick/core';
 import { describe, expect, it } from 'vitest';
-import { connectCandidates, nextTurn } from '../src/lib/connect.ts';
-import { axisAngle, fmt, matrixText, rotationBetween, tidy, turn } from '../src/lib/edit.ts';
+import { connectCandidates, nextRotation } from '../src/lib/connect.ts';
+import { axisAngle, fmt, matrixText, rotationBetween, tidy, rotate } from '../src/lib/edit.ts';
 import { loadModel } from '../src/lib/model.ts';
 import { applyEdits, editKind, editMessage, setLine, targetsFor, type LineEdit } from '../src/lib/swap.ts';
 
@@ -25,21 +25,21 @@ describe('matrix text', () => {
 });
 
 describe('rotations', () => {
-  it('turns a quarter about a model axis through the part centre', () => {
+  it('rotates a quarter about a model axis through the part centre', () => {
     // a 2 x 4 brick at x = 10, centre (0, 12, 0) in its own coordinates; spin it about the up axis
-    const m = turn(M(10, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), M(10, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), [0, 12, 0], 'y', 1);
+    const m = rotate(M(10, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), M(10, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), [0, 12, 0], 'y', 1);
     expect(matrixText(m)).toBe('10 0 0 0 0 1 0 1 0 -1 0 0');
     // four quarters come back
     let x: Mat = M(10, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1);
-    for (let i = 0; i < 4; i++) x = turn(x, x, [5, 12, 3], 'x', 1);
+    for (let i = 0; i < 4; i++) x = rotate(x, x, [5, 12, 3], 'x', 1);
     expect(matrixText(x)).toBe('10 0 0 1 0 0 0 1 0 0 0 1');
   });
-  it('turns a part inside a submodel in model coordinates', () => {
+  it('rotates a part inside a submodel in model coordinates', () => {
     // submodel placed turned a quarter about y at (100, 0, 0); the part sits at (20, 0, 0) in it
     const parent = M(100, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0);
     const local = M(20, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1);
     const world = M(100, 0, -20, 0, 0, 1, 0, 1, 0, -1, 0, 0);
-    const out = turn(world, local, [0, 0, 0], 'x', 2);
+    const out = rotate(world, local, [0, 0, 0], 'x', 2);
     // half a turn about the model's x axis through the part: in the submodel that is about its z axis
     expect(matrixText(out)).toBe('20 0 0 -1 0 0 0 -1 0 0 0 1');
     void parent;
@@ -67,7 +67,7 @@ describe('connect', () => {
     expect(matrixText(best.local)).toMatch(/^0 -24 0 (1 0 0 0 1 0 0 0 1|-1 0 0 0 1 0 0 0 -1)$/);
     // an offset fit (one stud) and a turned fit exist too
     expect(list.some((c) => c.links === 1)).toBe(true);
-    expect(nextTurn(list, best)).not.toBeNull();
+    expect(nextRotation(list, best)).not.toBeNull();
   });
 
   it('never flips a stud, and puts colliding fits last', () => {
@@ -109,19 +109,19 @@ describe('line edits', () => {
     expect(out).not.toContain('1 71 -40 0 0 1 0 0 0 1 0 0 0 1 3001.dat');
     expect(out).toContain('1 4 40 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat');
     expect(out).toContain('1 47 -10 -8 0 1 0 0 0 1 0 0 0 1 3070b.dat');
-    expect(edits.map(editKind)).toEqual(['delete', 'move+turn', 'swap']);
+    expect(edits.map(editKind)).toEqual(['delete', 'move+rotate', 'swap']);
     expect(editMessage('cart', edits, (c) => ({ 71: 'Light_Bluish_Grey', 4: 'Red', 47: 'Trans_Clear' })[c] ?? '?')).toBe(
-      'cart: delete 3001 (light_bluish_grey); move and turn 3001 (red); swap 3024 -> 3070b (trans_clear)',
+      'cart: delete 3001 (light_bluish_grey); move and rotate 3001 (red); swap 3024 -> 3070b (trans_clear)',
     );
     // the result still parses with the right parts
     const d2 = parseLDraw(r.text);
     expect(d2.files.get('small-cart.ldr')!.refs.map((x) => x.file)).toEqual(['3001.dat', '3001.dat', '3001.dat', 'cab.ldr']);
   });
 
-  it('calls a turn in place a turn', () => {
+  it('calls a rotation in place a rotate', () => {
     const e: LineEdit = { target: t(doc.main, main.refs[0]), part: '3001.dat', matrix: M(-40, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0), deleted: false };
-    expect(editKind(e)).toBe('turn');
-    expect(editKind({ ...e, matrix: M(-30, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) })).toBe('move+turn');
+    expect(editKind(e)).toBe('rotate');
+    expect(editKind({ ...e, matrix: M(-30, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) })).toBe('move+rotate');
     expect(editKind({ ...e, matrix: main.refs[0].matrix })).toBe('none');
   });
 });

@@ -210,7 +210,7 @@ describe('Color tool in the page', () => {
   it('the card has Color… beside the other tools; the panel shows the current color and the "All 4" scope', async () => {
     const { page, p, at } = await open();
     p.onPick(at('cart.ldr', 3));
-    expect([...p.infoCard.querySelectorAll('.actions button')].map((b: Element) => b.textContent)).toEqual(['Alternates…', 'Color…', 'Turn…', 'Connect…', 'Delete']);
+    expect([...p.infoCard.querySelectorAll('.actions button')].map((b: Element) => b.textContent)).toEqual(['Alternates…', 'Color…', 'Rotate…', 'Connect…', 'Delete']);
     btn(p.infoCard, 'Color…').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     expect(panel().querySelector('.cl-current')!.textContent).toBe('Current White · LDraw 15');

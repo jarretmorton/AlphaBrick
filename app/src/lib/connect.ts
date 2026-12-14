@@ -129,7 +129,7 @@ function interval(w: WorldSnap, p: Vec3, d: Vec3): [number, number] {
 }
 
 /** The same joint a quarter turn further round, if that pose also connects. */
-export function nextTurn(list: ConnectCandidate[], cur: ConnectCandidate): ConnectCandidate | null {
+export function nextRotation(list: ConnectCandidate[], cur: ConnectCandidate): ConnectCandidate | null {
   for (let k = 1; k < 4; k++) {
     const hit = list.find((c) => c.key === cur.key && c.quarter === (cur.quarter + k) % 4);
     if (hit) return hit;
