@@ -48,6 +48,15 @@ export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
 export const COMPLIANT_INSET = 2;
 
 /**
+ * Soft parts (held-out 2 cluster 4, approved Dec 13 late night): pneumatic
+ * tube ends, rubber rigging, string, rope and sails deform where they press
+ * on other parts. Pairs with one are compared at COMPLIANT_INSET; everything
+ * else stays at the base inset. "Rope" also matches LSynth rope files
+ * ("ropeLQ-2").
+ */
+export const SOFT_DESCRIPTION = /\bPneumatic Tube End\b|\bRigging\b|\bString\b|\bSail\b|\bRope/i;
+
+/**
  * Flexible segments (J4 #1): pieces of hose or tubing placed scaled or
  * mirrored to draw a bent hose. LSynth-generated segment files that a model
  * defines for itself (e.g. `8258 - ls70.dat`) count too.
@@ -190,6 +199,10 @@ export async function checkModel(
   const exempt = opts.l2Exempt ?? ((part: string) => flexible(part) || segment(part));
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
 
+  // generated hose paths (LDCad PATH_CAP / PATH_POINT metas): their tube ends join the hose run (held-out 2 cluster 4)
+  const hosePaths = new Set([...doc.files.values()].filter((f) => f.lines.some((l) => l.kind === 0 && /^\s*!LDCAD\s+PATH_(CAP|POINT|SKIN)\b/.test(l.text))).map((f) => f.name));
+  const hosePath = (file: string) => hosePaths.has(file);
+
   // L3 on the main model and on each submodel on its own
   const l3Issues: Issue[] = [...embedded.issues];
   const stepIssues: Issue[] = [];
@@ -225,7 +238,7 @@ export async function checkModel(
   for (const f of models) {
     const own = flat(f.name).filter((p) => p.origin !== 'missing').map(pose);
     if (!own.length) continue;
-    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment });
+    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment, hosePath });
     const advise = floatingAdvisor(own, store, description);
     for (const i of r.issues) {
       // the main model covers every part: report missing connection data and flexible runs once, from it
@@ -280,7 +293,7 @@ export async function checkModel(
     });
   }
 
-  const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
+  const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)) || SOFT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
   const fitPairs = new Set((mainEdges ?? []).filter((e) => e.fit).map((e) => `${e.a},${e.b}`));
   const meshing = { test: (part: string) => DRIVE_DESCRIPTION.test(description(part)), store: compliant.store };

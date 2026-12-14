@@ -133,6 +133,10 @@ approved groups. An entry that matches no floating group warns
 
 ## Stats worth reading
 
+- Soft parts (pneumatic tube ends, rigging, string, rope, sails; by
+  description) are compared at 2 LDU against anything (held-out 2 cluster 4).
+  The tube ends and segments placed in an LDCad hose path file (`!LDCAD
+  PATH_CAP` / `PATH_POINT`) count as one body in L3.
 - `L2.stats`: `fitPairs` (axle, pin and bar fits at 2 LDU, J4 #3),
   `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
 - `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,

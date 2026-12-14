@@ -222,3 +222,33 @@ describe.skipIf(!haveLibrary || !haveShadow)('embedded copies of official parts 
     expect(l3(r, 'no-connection-data')[0].message).toContain('main - 3001.dat');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('soft parts at the compliant inset (held-out 2 cluster 4)', () => {
+  const collisions = (r: CheckReport) => r.levels.L2.issues.filter((i) => i.code === 'collision').length;
+  it('a pneumatic tube end pressed 1.5 LDU into a brick does not collide', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `0 44.5 0 0 ${I} 165.dat`]);
+    expect(collisions(r)).toBe(0);
+  });
+  it('a cone pressed 1.5 LDU into a brick still collides', async () => {
+    const r = await check([`4 0 0 0 ${I} 3001.dat`, `0 48.5 0 0 ${I} 4589.dat`]);
+    expect(collisions(r)).toBe(1);
+  });
+});
+
+describe.skipIf(!haveLibrary || !haveShadow)('generated hose paths (held-out 2 cluster 4)', () => {
+  const run = async (meta: string) => {
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 16 0 0 0 ${I} hose.ldr\n0 NOFILE\n`
+      + `0 FILE hose.ldr\n0 hose\n0 Name: hose.ldr\n${meta}\n1 16 0 0 0 ${I} 165.dat\n1 16 0 0 80 ${I} 165.dat\n0 NOFILE\n`;
+    const doc = parseLDraw(text);
+    return checkModel(doc, new Resolver(defaultLibrarySources(), doc), defaultShadowLibrary());
+  };
+  it('the tube ends of an LDCad path whose segments are not parts are one body', async () => {
+    const r = await run('0 !LDCAD PATH_CAP [group=start] [color=16] [part=165.dat]');
+    expect(blocking(r)).toEqual([]);
+    expect(r.levels.L3.stats?.components).toBe(1);
+  });
+  it('the same file without path metas: the tube ends are two bodies', async () => {
+    const r = await run('0 // not a path');
+    expect(r.levels.L3.stats?.components).toBe(2);
+  });
+});

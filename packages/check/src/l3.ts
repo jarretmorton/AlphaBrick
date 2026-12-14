@@ -29,7 +29,7 @@ export interface L3Tolerances {
 
 export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2 };
 
-export type EdgeKind = 'snap' | 'contact';
+export type EdgeKind = 'snap' | 'contact' | 'hose';
 export interface Edge {
   a: number;
   b: number;
@@ -307,10 +307,27 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { separateModels?: boolean; segment?: (part: string) => boolean } = {},
+  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
   const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment);
+  // a generated hose path file (LDCad PATH): its tube ends and segments are one
+  // flexible body, also where the segments are not separate parts
+  if (opts.hosePath) {
+    // one group per placement of the path file: parts come out in file order,
+    // so the n-th occurrence of a line belongs to the n-th placement
+    const byFile = new Map<string, number[]>();
+    const seen = new Map<string, number>();
+    parts.forEach((p, i) => {
+      if (!opts.hosePath!(p.file)) return;
+      const at = `${p.file}|${p.line}`;
+      const n = seen.get(at) ?? 0;
+      seen.set(at, n + 1);
+      const k = `${p.file}|${n}`;
+      byFile.set(k, [...(byFile.get(k) ?? []), i]);
+    });
+    for (const members of byFile.values()) for (let x = 1; x < members.length; x++) edges.push({ a: members[x - 1], b: members[x], kind: 'hose' });
+  }
   const isSeg = (i: number) => !!opts.segment?.(parts[i].part);
   // flexible segments are reported per run below, not as parts without data
   const noData = rawNoData.filter((i) => !isSeg(i));
