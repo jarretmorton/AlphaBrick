@@ -142,27 +142,6 @@ export interface L3Result {
   stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; flexibleRuns: number; ms: number };
 }
 
-function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
-  const count = new Map<number, number>();
-  for (const i of comp) {
-    if (parts[i].path.length < 2) return false;
-    count.set(parts[i].topLine, (count.get(parts[i].topLine) ?? 0) + 1);
-  }
-  for (const [top, n] of count) if (perTop.get(top) !== n) return false;
-  return true;
-}
-
-/** Parts of the submodel instances (by root line) that a group touches. */
-function instanceParts(comp: number[], parts: PartInstance[], perTop: Map<number, number>): number {
-  return [...new Set(comp.map((i) => parts[i].topLine))].reduce((n, t) => n + (perTop.get(t) ?? 0), 0);
-}
-
-/** A group of submodel parts that holds more than half of the parts of the instances it touches. */
-function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
-  if (comp.some((i) => parts[i].path.length < 2)) return false;
-  return comp.length * 2 > instanceParts(comp, parts, perTop);
-}
-
 export class UnionFind {
   parent: Int32Array;
   constructor(n: number) {
@@ -315,7 +294,7 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
+  opts: { segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
   const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment, opts.sticker);
@@ -371,25 +350,9 @@ export function checkL3(
     });
   }
   let floating = 0;
-  const perTop = new Map<number, number>();
-  for (const p of parts) perTop.set(p.topLine, (perTop.get(p.topLine) ?? 0) + 1);
+  // every group apart from the main body floats, whether its parts sit in the
+  // model's own file or in submodel instances: an instance is judged by its parts
   for (const comp of components.slice(1)) {
-    // A set's main file often places several separate models (vehicle, robot,
-    // minifig). A group made only of whole submodel instances is one of those.
-    // A group holding most of the parts of the submodel instances it belongs to
-    // is that separate model, even when some of its parts float: those are
-    // reported on their own, not as the whole model.
-    if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
-      const missing = instanceParts(comp, parts, perTop) - comp.length;
-      issues.push({
-        level: 'L3',
-        severity: 'info',
-        code: 'separate-model',
-        model,
-        message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)${missing ? `; ${missing} of its parts are reported on their own` : ''}`,
-      });
-      continue;
-    }
     floating += comp.length;
     const names = comp.slice(0, 6).map((i) => `${parts[i].part} (line ${parts[i].line})`).join(', ');
     issues.push({

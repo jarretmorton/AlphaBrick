@@ -70,17 +70,16 @@ describe('checkModel', () => {
     expect(msgs[1]).toContain('instance at root line 6');
   });
 
-  it('L3: a loose part in a separate model is reported once, not the whole model', async () => {
+  it('L3: a submodel instance standing apart floats like its parts would, and a loose part in it is reported once', async () => {
     const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n${[0, -24, -48].map((y) => `1 4 0 ${y} 0 ${I} testbrick.dat`).join('\n')}\n1 1 60 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
     const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
     const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 200 0 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
     const r = await check(text);
     const l3 = r.levels.L3.issues;
-    expect(l3.map((i) => `${i.severity}:${i.code}:${i.model}`)).toEqual(['info:separate-model:main.ldr', 'block:floating:main.ldr']);
-    expect(l3[0].message).toContain('1 of its parts are reported on their own');
-    expect(l3[1].parts).toHaveLength(1);
+    expect(l3.map((i) => `${i.severity}:${i.code}:${i.model}`)).toEqual(['block:floating:main.ldr', 'block:floating:main.ldr']);
+    expect(l3.map((i) => i.parts?.length).sort()).toEqual([1, 3]);
     expect(r.levels.L3.stats?.repeatsDropped).toBe(1);
-    expect(r.summary.blocking).toBe(1);
+    expect(r.summary.blocking).toBe(2);
   });
 
   it('L3: a brick not attached to anything is floating', async () => {
