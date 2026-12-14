@@ -119,6 +119,11 @@ export class ColourTable {
     }
     return { code, name: `Unknown colour ${code}`, value: '#FF00FF', edge: '#333333' };
   }
+  /** Define a colour the model does not (one picked in the Colour tool); its own definitions win. */
+  add(c: { code: number; name: string; value: string; edge?: string; alpha?: number }) {
+    if (this.own.has(c.code) || FALLBACK_COLOURS.has(c.code)) return;
+    this.own.set(c.code, { code: c.code, name: c.name, value: c.value, edge: c.edge ?? '#333333', ...(c.alpha ? { alpha: c.alpha } : {}) });
+  }
   isKnown(code: number): boolean {
     return this.own.has(code) || FALLBACK_COLOURS.has(code) || code >= 0x2000000;
   }

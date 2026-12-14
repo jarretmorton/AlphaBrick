@@ -15,8 +15,10 @@ import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
 import { boxCentre, turn, type TurnAxis } from '../lib/edit.ts';
+import { colourWarnings, groupColours, l4Warning, readOnlyColour, sameColourRefs, sharedSubmodels, type PickColour, type Produced } from '../lib/colour-edit.ts';
+import { EDGE_COLOUR, MAIN_COLOUR } from '../lib/colours.ts';
 import { saveEdits } from '../lib/save.ts';
-import { editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
+import { colourCode, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import type { Photo } from '../lib/photos.ts';
@@ -122,13 +124,13 @@ export class ModelPage {
   /** Library geometry for swapped-in parts; fetches nothing until a swap. */
   private library = new LibrarySource();
   /** Lines changed and not saved yet: their model file, and the part and matrix model.mpd has. */
-  private edits = new Map<RefLine, { file: string; part: string; matrix: Mat }>();
+  private edits = new Map<RefLine, { file: string; part: string; matrix: Mat; color: number }>();
   /** Floating groups approved on this page and not saved yet (build.yaml loose_ok:), by group key. */
   private pendingLoose = new Map<string, LooseApproval>();
   /** Redraw each loose-review box on the Check tab, by group key. */
   private looseDraws = new Map<string, (note?: Node) => void>();
   /** One entry per step, for Undo: the lines as they were before it, or a loose approval it added. */
-  private undoStack: ({ lines: { ref: RefLine; part: string; matrix: Mat; hidden: string | null }[] } | { loose: string })[] = [];
+  private undoStack: ({ lines: { ref: RefLine; part: string; matrix: Mat; color: number; hidden: string | null }[] } | { loose: string })[] = [];
   /** The open tool panel (Alternates, Turn or Connect). */
   private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
@@ -467,6 +469,10 @@ export class ModelPage {
       if (p) void this.connectTo(p);
       return;
     }
+    if (this.matching) {
+      if (p) this.matching.onSource(p);
+      return;
+    }
     this.picked = p;
     this.highlight = null;
     if (!p) {
@@ -484,6 +490,7 @@ export class ModelPage {
               'div',
               { class: 'actions' },
               h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…'),
+              h('button', { type: 'button', class: 'small', onclick: () => void this.openColour(p) }, 'Colour…'),
               h('button', { type: 'button', class: 'small', onclick: () => this.openTurn(p) }, 'Turn…'),
               h('button', { type: 'button', class: 'small', onclick: () => this.openConnect(p) }, 'Connect…'),
               h('button', { type: 'button', class: 'small danger', onclick: () => this.deletePart(p) }, 'Delete'),
@@ -496,6 +503,10 @@ export class ModelPage {
   }
 
   private onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' && this.matching) {
+      this.matching.cancel();
+      return;
+    }
     if (e.key === 'Escape' && this.toolEl) {
       this.closeTool();
       return;
@@ -1178,8 +1189,8 @@ export class ModelPage {
    */
   private async act(refs: RefLine[], change: () => void | Promise<unknown>) {
     const m = this.model!;
-    const snap = refs.map((ref) => ({ ref, part: ref.file, matrix: ref.matrix, hidden: m.hidden.get(ref) ?? null }));
-    for (const ref of refs) if (!this.edits.has(ref)) this.edits.set(ref, { file: this.fileOfRef(ref), part: ref.file, matrix: ref.matrix });
+    const snap = refs.map((ref) => ({ ref, part: ref.file, matrix: ref.matrix, color: ref.color, hidden: m.hidden.get(ref) ?? null }));
+    for (const ref of refs) if (!this.edits.has(ref)) this.edits.set(ref, { file: this.fileOfRef(ref), part: ref.file, matrix: ref.matrix, color: ref.color });
     this.undoStack.push({ lines: snap });
     const r = await change();
     m.invalidate();
@@ -1200,6 +1211,7 @@ export class ModelPage {
     for (const s of step.lines) {
       s.ref.file = s.ref.rawFile = s.part;
       s.ref.matrix = s.matrix;
+      s.ref.color = s.color;
       if (s.hidden) this.model.hidden.set(s.ref, s.hidden);
       else this.model.hidden.delete(s.ref);
     }
@@ -1219,7 +1231,7 @@ export class ModelPage {
   /** Rebuild the scenes after lines changed, keeping the picked part and the camera. */
   private afterEdit() {
     const m = this.model!;
-    for (const [r, e] of this.edits) if (r.file === e.part && r.matrix.every((v, i) => Math.abs(v - e.matrix[i]) < 1e-6) && !m.hidden.has(r)) this.edits.delete(r);
+    for (const [r, e] of this.edits) if (r.file === e.part && r.color === e.color && r.matrix.every((v, i) => Math.abs(v - e.matrix[i]) < 1e-6) && !m.hidden.has(r)) this.edits.delete(r);
     for (const s of this.scenes.values()) s.dispose();
     this.scenes.clear();
     const old = this.picked;
@@ -1231,16 +1243,18 @@ export class ModelPage {
     this.render();
     this.drawSaveBar();
     if (this.route.tab === 'parts') this.renderPanel();
+    this.toolRefresh?.();
   }
 
   /** Unsaved changes as line edits against model.mpd. */
   private pendingEdits(): LineEdit[] {
     const m = this.model!;
     return [...this.edits].map(([ref, e]) => ({
-      target: { file: e.file, main: e.file === m.doc.main, ordinal: m.doc.files.get(e.file)!.refs.indexOf(ref), color: ref.color, matrix: e.matrix, from: e.part },
+      target: { file: e.file, main: e.file === m.doc.main, ordinal: m.doc.files.get(e.file)!.refs.indexOf(ref), color: e.color, matrix: e.matrix, from: e.part },
       part: ref.file,
       matrix: ref.matrix,
       deleted: m.hidden.has(ref),
+      color: ref.color,
     }));
   }
 
@@ -1266,7 +1280,9 @@ export class ModelPage {
 
   private closeTool() {
     this.connecting = null;
-    this.stage.classList.remove('connecting');
+    this.matching = null;
+    this.toolRefresh = null;
+    this.stage.classList.remove('connecting', 'matching');
     if (!this.toolEl) return;
     this.toolEl.remove();
     this.toolEl = null;
@@ -1355,6 +1371,201 @@ export class ModelPage {
         status,
       ),
     );
+  }
+
+  // ---- Colour tool -----------------------------------------------------------
+
+  /** Match mode: the next tap names the part whose colour to copy. */
+  private matching: { onSource: (p: PartInstance) => void; cancel: () => void } | null = null;
+  /** Redraw the open tool after an edit or Undo (the Colour panel's current colour). */
+  private toolRefresh: (() => void) | null = null;
+  /** Names from the LDraw colour list, for colours the model does not define. */
+  private colourNames = new Map<number, string>();
+
+  private colourName(c: number): string {
+    const m = this.model!;
+    return m.colours.isKnown(c) ? m.colours.get(c).name : (this.colourNames.get(c) ?? `colour ${c}`);
+  }
+
+  private async openColour(p: PartInstance) {
+    const m = this.model;
+    const ref = this.refOf(p);
+    if (!m || !ref) return;
+    const id = canonicalName(ref.file).replace(/\.dat$/, '');
+    const startColour = ref.color;
+    // the "All N" scope is fixed when the tool opens, as in the Alternates picker
+    const same = sameColourRefs(this.modelRefs().map((x) => x.ref), ref, m.hidden);
+    let scope: 'one' | 'all' = 'one';
+    let query = '';
+    let list: PickColour[] = [];
+    let produced: Produced = { available: false, codes: null };
+    /** Warnings already accepted while this panel is open. */
+    const accepted = new Set<string>();
+    const current = h('div', { class: 'cl-current' });
+    const status = h('p', { class: 'muted hint', 'aria-live': 'polite' });
+    const matchBox = h('div', { class: 'cl-match' });
+    const lists = h('div', { class: 'cl-lists' }, h('p', { class: 'muted hint' }, 'Loading colours…'));
+    const name = (c: number) => this.colourName(c);
+
+    const drawCurrent = () => {
+      const c = m.colours.get(ref.color);
+      const shown = ref.color === MAIN_COLOUR ? (this.current?.parts.find((q) => this.refOf(q) === ref)?.color ?? p.color) : null;
+      replace(
+        current,
+        h('span', { class: 'cl-label' }, 'Current'),
+        swatch(shown != null ? m.colours.get(shown).value : c.value),
+        h('span', null, ref.color === MAIN_COLOUR ? ` Main colour · LDraw 16 (shows as ${name(shown!)})` : ` ${name(ref.color)} · LDraw ${colourCode(ref.color)}`),
+      );
+    };
+
+    const apply = async (code: number) => {
+      const refs = scope === 'all' ? same : [ref];
+      if (refs.every((r) => r.color === code)) {
+        replace(status, `Already ${name(code)}.`);
+        return;
+      }
+      const uses = sharedSubmodels(m.flatten(m.doc.main), refs.map((r) => ({ file: this.fileOfRef(r), line: r.line })), m.doc.main);
+      const warnings = colourWarnings({ from: ref.color, to: code, uses }).filter((w) => !accepted.has(w));
+      if (warnings.length && !confirm(`${warnings.join('\n\n')}\n\nChange the colour to ${name(code)}?`)) return;
+      for (const w of warnings) accepted.add(w);
+      const pick = list.find((c) => c.code === code);
+      if (pick) m.colours.add(pick);
+      await this.act(refs, () => {
+        for (const r of refs) r.color = code;
+      });
+      const n = refs.length;
+      replace(
+        status,
+        `Colour: ${name(code)}${n > 1 ? ` on all ${n}` : ''}. `,
+        l4Warning(ref.file, code, produced, name) ? h('strong', { class: 'cl-l4' }, l4Warning(ref.file, code, produced, name)) : null,
+      );
+      drawLists();
+    };
+
+    const drawLists = () => {
+      if (!list.length) return;
+      const groups = groupColours(list, produced, query);
+      const row = (c: PickColour & { produced: boolean }) =>
+        h(
+          'li',
+          null,
+          h(
+            'button',
+            { type: 'button', class: `pk-row cl-row${c.code === ref.color ? ' on' : ''}`, 'data-code': String(c.code), onclick: () => void apply(c.code) },
+            swatch(c.value),
+            h('span', { class: 'pk-text' }, h('span', { class: 'pk-name' }, c.name), h('small', null, `LDraw ${c.code}${c.produced ? ' · produced in this part' : ''}`)),
+            c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this colour' }, '✓') : null,
+          ),
+        );
+      replace(
+        lists,
+        produced.available
+          ? produced.codes
+            ? h('p', { class: 'muted hint' }, `✓ marks the ${produced.codes.length} colour${produced.codes.length === 1 ? '' : 's'} Rebrickable lists ${id} in, first in each group. Others get an L4 warning.`)
+            : h('p', { class: 'muted hint' }, `Rebrickable has no record of ${id}, so no colour is marked.`)
+          : h('p', { class: 'muted hint' }, 'Produced colours are not available yet, so none is marked.'),
+        ...(groups.length
+          ? groups.flatMap((g) => [h('h4', null, g.label), h('ul', { class: 'pk-list' }, ...g.rows.map(row))])
+          : [h('p', { class: 'muted hint' }, `No colour matches “${query}”.`)]),
+      );
+    };
+
+    const stopMatch = () => {
+      this.matching = null;
+      this.stage.classList.remove('matching');
+      replace(matchBox, h('button', { type: 'button', class: 'small', onclick: () => startMatch() }, 'Match a part'));
+    };
+    const startMatch = () => {
+      this.stage.classList.add('matching');
+      const cancel = h('button', { type: 'button', class: 'small', onclick: () => stopMatch() }, 'Cancel');
+      replace(matchBox, h('span', { class: 'cl-prompt' }, 'Tap the part whose colour to copy. '), cancel);
+      this.matching = {
+        cancel: stopMatch,
+        onSource: (src) => {
+          if (this.refOf(src) === ref) {
+            replace(matchBox, h('span', { class: 'cl-prompt' }, 'That is this part: tap another. '), cancel);
+            return;
+          }
+          const code = src.color;
+          if (readOnlyColour(code)) {
+            replace(matchBox, h('span', { class: 'cl-prompt' }, `${m.partName(src.part)} has ${code === EDGE_COLOUR ? 'the edge colour 24' : 'a direct colour'}, which is not copied: tap another. `), cancel);
+            return;
+          }
+          replace(
+            matchBox,
+            h('span', { class: 'cl-source' }, swatch(m.colours.get(code).value), ` Copy ${name(code)} (LDraw ${code}) from ${canonicalName(src.part).replace(/\.dat$/, '')}? `),
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'small primary',
+                onclick: () => {
+                  stopMatch();
+                  void apply(code);
+                },
+              },
+              'Apply',
+            ),
+            cancel,
+          );
+        },
+      };
+    };
+
+    drawCurrent();
+    const readOnly = readOnlyColour(startColour);
+    if (readOnly) {
+      replace(lists, h('p', { class: 'muted hint' }, `${startColour === EDGE_COLOUR ? 'Edge colour 24' : 'A direct colour'} is left as written: the Colour tool does not change it.`));
+    } else stopMatch();
+    const scopeEl =
+      !readOnly && same.length > 1
+        ? h(
+            'div',
+            { class: 'pk-scope', role: 'radiogroup', 'aria-label': 'Which parts to colour' },
+            ...(['one', 'all'] as const).map((s) =>
+              h(
+                'label',
+                { class: 'inline' },
+                h('input', { type: 'radio', name: 'cl-scope', checked: s === scope, onchange: () => (scope = s) }),
+                s === 'one' ? ' This one' : ` All ${same.length} ${name(startColour).toLowerCase()} ${id}`,
+              ),
+            ),
+          )
+        : null;
+    const search = readOnly
+      ? null
+      : h('input', {
+          type: 'search',
+          placeholder: 'Search colours by name or number',
+          'aria-label': 'Search colours',
+          oninput: (e: Event) => {
+            query = (e.target as HTMLInputElement).value;
+            drawLists();
+          },
+        });
+    this.showTool(
+      this.toolPanel(
+        'Colour',
+        `Colour of ${m.partName(ref.file)}`,
+        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${id}`),
+        current,
+        scopeEl,
+        readOnly ? null : matchBox,
+        status,
+        search,
+        lists,
+        readOnly ? null : h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.undo() }, 'Undo')),
+      ),
+    );
+    this.toolRefresh = () => {
+      drawCurrent();
+      drawLists();
+    };
+    if (readOnly) return;
+    const data = await import('../lib/colour-data.ts');
+    [list, produced] = await Promise.all([data.loadColourList(), data.producedColours(ref.file)]);
+    for (const c of list) if (!this.colourNames.has(c.code)) this.colourNames.set(c.code, c.name);
+    drawLists();
   }
 
   /** Connect mode: the next tap names the part (and the spot) to connect the picked part to. */
@@ -1487,7 +1698,7 @@ export class ModelPage {
     }
     const canSave = this.source instanceof RepoSource;
     const summary = [
-      lines ? editSummary(this.pendingEdits(), (c) => this.model!.colours.get(c).name).replace(/ -> /g, ' → ') : '',
+      lines ? editSummary(this.pendingEdits(), (c) => this.colourName(c)).replace(/ -> /g, ' → ') : '',
       ...loose.map((a) => `approve loose ${a.parts.length || a.entry.group.length} part${(a.parts.length || a.entry.group.length) === 1 ? '' : 's'}${a.where ? ` in ${a.where}` : ''}`),
     ]
       .filter(Boolean)
@@ -1528,7 +1739,7 @@ export class ModelPage {
     this.drawSaveBar();
     for (const d of this.looseDraws.values()) d();
     try {
-      const r = await saveEdits(this.source.client, slug, edits, (c) => this.model!.colours.get(c).name, { loose: loose.map(([, a]) => a) });
+      const r = await saveEdits(this.source.client, slug, edits, (c) => this.colourName(c), { loose: loose.map(([, a]) => a) });
       this.edits.clear();
       this.pendingLoose.clear();
       this.undoStack = [];

@@ -57,8 +57,23 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   parts attached to it stay put. The connect code, connection data and
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
+- **Colour…** (also on the card): the part's current colour (swatch, name,
+  LDraw number); **Match a part**, where the next tap on another part shows
+  that part's colour with **Apply** / **Cancel** (Esc leaves too); and every
+  LDraw colour (`data/ldraw-colours.json`), grouped solid / transparent /
+  chrome and metallic / other, searchable by name or number. In each group
+  the colours Rebrickable lists the part in come first, marked ✓; picking
+  another applies it and shows the L4 warning it will raise. Scope **This
+  one** or **All N <colour> <part>**, as in Alternates. Before applying, it
+  says when a line is in a submodel placed more than once ("changes all N
+  uses of wheel.ldr") and when the line has colour 16 (a fixed colour breaks
+  inheritance). Edge colour 24 and direct colours (`0x2RRGGBB`) are shown
+  and left as written. Produced colours come from `data/part-colours/`,
+  built in CI from Rebrickable's dumps (no key in the app) and split in 32
+  shards: the tool loads the one for the part (about 4 KB gzipped) and the
+  colour list (3 KB) on first use.
 - **Save** makes one commit under the token owner's name for all unsaved
-  changes: swaps, turns, connects and deletes, and loose approvals from the
+  changes: swaps, colours, turns, connects and deletes, and loose approvals from the
   Check tab. There is one undo stack for all of them. `model.mpd` is changed
   in place (a deleted part's line removed; reload before editing again) and
   approvals are added to `build.yaml` `loose_ok:`, renumbered past any lines
@@ -69,7 +84,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `model.mpd` at the branch head and must still hold the same part, colour
   and placement, or nothing is saved. Saving needs a token with Contents read
   and write; a read-only token gets a message saying so. Commit messages read
-  like `alphy: swap 2x 3023 -> 3004 (white)` or
+  like `alphy: swap 2x 3023 -> 3004 (white)`,
+  `alphy: colour 3023 white -> dark bluish grey ×4` or
   `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.

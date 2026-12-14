@@ -314,7 +314,16 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .save-bar { position: absolute; top: 8px; left: 8px; right: 56px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--float); border: 1px solid var(--accent); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
 .save-bar .actions { margin: 0; }
 .save-bar .error { margin: 0; flex: 1 1 100%; }
-.stage.connecting { outline: 3px solid var(--accent); outline-offset: -3px; cursor: crosshair; }
+.stage.connecting,
+.stage.matching { outline: 3px solid var(--accent); outline-offset: -3px; cursor: crosshair; }
+/* Colour tool */
+.cl-current { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.cl-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; margin-right: 4px; }
+.cl-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.cl-source { display: inline-flex; align-items: center; gap: 4px; }
+.cl-row .swatch { width: 28px; height: 28px; flex: none; border-radius: 6px; }
+.cl-made { margin-left: auto; }
+.cl-l4 { color: var(--warn, var(--err)); font-weight: 600; }
 button.danger { color: var(--err); border-color: var(--err-line); }
 
 /* Photos tab: refs/ thumbnails and the full-screen view */
