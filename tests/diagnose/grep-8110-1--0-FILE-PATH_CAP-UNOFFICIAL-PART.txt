@@ -1,0 +1,49 @@
+# 8110-1 /^0 FILE|PATH_CAP|UNOFFICIAL PART/: 48 lines
+563: 0 !LDCAD PATH_CAP [group=start] [color=71] [posOri=0 0 0 1 0 0 0 1 0 0 0 1] [part=58120.dat] [extraLen=0mm] [inlineRef=false]
+564: 0 !LDCAD PATH_CAP [group=end] [color=72] [posOri=20 326 50 -1 0 0 0 -1 0 0 0 1] [part=58124c01.dat] [extraLen=0mm] [inlineRef=false]
+572: 0 UNOFFICIAL PART
+599: 0 UNOFFICIAL PART
+799: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+800: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=234 99 -20 0 0 -1 0 -1 0 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+808: 0 UNOFFICIAL PART
+878: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=-1 0 -1 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+879: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=11 50 -307 0 0 -1 1 0 0 0 -1 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+887: 0 UNOFFICIAL PART
+1003: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1004: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=11 30 667 0 0 -1 -1 0 0 0 1 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1012: 0 UNOFFICIAL PART
+1139: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1140: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=12.511 -4.342 64.123 0.973 -0.23 0.004 0.23 0.973 -0.037 0.004 0.037 0.999] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1148: 0 UNOFFICIAL PART
+1203: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1204: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-77.873 202.556 -194.6 0.084 -0.994 0.063 0.795 0.105 0.596 -0.6 -0.001 0.8] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1212: 0 UNOFFICIAL PART
+1341: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1342: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-79.711 281.063 -181.4 0.084 -0.994 0.063 0.795 0.104 0.596 -0.6 0 0.8] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1350: 0 UNOFFICIAL PART
+1520: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0.515 0 -0.857 0.857 0 0.515] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1521: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-415.937 130.729 -305.577 0.686 -0.515 0.516 -0.045 -0.735 -0.676 0.726 0.441 -0.527] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1529: 0 UNOFFICIAL PART
+1797: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0.723 0.91 1.515 0 -1 -0.001 -0.515 0 0.857 -0.857 0 -0.514] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1798: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-400.851 -339.038 -212.046 0.686 -0.515 0.516 0.726 0.441 -0.527 0.045 0.735 0.676] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1806: 0 UNOFFICIAL PART
+2082: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2083: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-297.068 144.861 526.812 -0.573 0 0.819 -0.819 0 -0.573 0 -1 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2091: 0 UNOFFICIAL PART
+2476: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2477: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-279.054 182.253 526.812 0.819 0 0.573 -0.573 0 0.819 0 -1 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2485: 0 UNOFFICIAL PART
+2847: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=0 0 0 0 -1 0 0 0 1 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2848: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=-29.641 24.511 65.102 0.014 -0.973 0.229 -0.078 -0.23 -0.97 0.997 -0.004 -0.079] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2856: 0 UNOFFICIAL PART
+2925: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=-0.641 -5.511 0.102 0.008 -0.973 -0.23 0.046 0.23 -0.972 0.999 -0.004 0.046] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2926: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=12.641 5.511 -0.102 0.017 0.973 -0.229 0.052 -0.23 -0.972 -0.998 0.004 -0.055] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+2934: 0 UNOFFICIAL PART
+6530: 0 !LDCAD PATH_CAP [group=start] [color=16] [posOri=-2.38 8.845 -5.511 -0.367 -0.901 0.234 0.93 -0.369 0.037 0.054 0.23 0.972] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+6531: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=37.703 41.794 -51 0 0.924 0.383 0 0.383 -0.924 -1 0 0] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+6539: 0 UNOFFICIAL PART
+6657: 0 UNOFFICIAL PART
+7132: 0 UNOFFICIAL PART
+7157: 0 UNOFFICIAL PART
+11044: 0 UNOFFICIAL PART
+11069: 0 UNOFFICIAL PART

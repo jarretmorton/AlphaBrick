@@ -1,0 +1,186 @@
+# 6285-1 /FILE|LDCAD SNAP|LDRAW_ORG|UNOFFICIAL/: 185 lines
+1: 0 FILE 6285 - main.ldr
+5: 0 !LDRAW_ORG Model
+570: 0 FILE 6285 - pirate1.ldr
+574: 0 !LDRAW_ORG Model
+589: 0 FILE 6285 - pirate6.ldr
+593: 0 !LDRAW_ORG Model
+609: 0 FILE 6285 - pirate2.ldr
+613: 0 !LDRAW_ORG Model
+628: 0 FILE 6285 - pirate3.ldr
+632: 0 !LDRAW_ORG Model
+647: 0 FILE 6285 - pirate4.ldr
+651: 0 !LDRAW_ORG Model
+667: 0 FILE 6285 - pirate5.ldr
+671: 0 !LDRAW_ORG Model
+689: 0 FILE 6285 - pirate7.ldr
+693: 0 !LDRAW_ORG Model
+708: 0 FILE 6285 - pirate8.ldr
+712: 0 !LDRAW_ORG Model
+727: 0 FILE 6285 - jollyboat.ldr
+731: 0 !LDRAW_ORG Model
+752: 0 FILE 6285 - ropeLQ-1.ldr
+756: 0 !LDRAW_ORG Model
+779: 0 UNOFFICIAL PART
+782: 0 //Some of this content has been generated from other LDraw files, many thanks to all involved.
+931: 0 FILE 6285 - shipback.ldr
+935: 0 !LDRAW_ORG Model
+967: 0 FILE 6285 - bench.ldr
+971: 0 !LDRAW_ORG Model
+982: 0 FILE 6285 - rudder.ldr
+986: 0 !LDRAW_ORG Model
+1005: 0 FILE 6285 - back.ldr
+1009: 0 !LDRAW_ORG Model
+1033: 0 FILE 6285 - back2.ldr
+1037: 0 !LDRAW_ORG Model
+1081: 0 FILE 6285 - door.ldr
+1085: 0 !LDRAW_ORG Model
+1106: 0 FILE 6285 - bowfront.ldr
+1110: 0 !LDRAW_ORG Model
+1126: 0 FILE 6285 - mast.ldr
+1130: 0 !LDRAW_ORG Model
+1152: 0 FILE 6285 - ropeLQ-2.ldr
+1156: 0 !LDRAW_ORG Model
+1219: 0 UNOFFICIAL PART
+1222: 0 //Some of this content has been generated from other LDraw files, many thanks to all involved.
+1849: 0 FILE 6285 - figurehead.ldr
+1853: 0 !LDRAW_ORG Model
+1891: 0 FILE 6285 - backtop.ldr
+1895: 0 !LDRAW_ORG Model
+1923: 0 FILE 6285 - backdeck.ldr
+1927: 0 !LDRAW_ORG Model
+1950: 0 FILE 6285 - helm.ldr
+1954: 0 !LDRAW_ORG Model
+1972: 0 FILE 6285 - lamp.ldr
+1976: 0 !LDRAW_ORG Model
+1986: 0 FILE 6285 - mastbar1.ldr
+1990: 0 !LDRAW_ORG Model
+2005: 0 FILE 6285 - ropeLQ-3.ldr
+2009: 0 !LDRAW_ORG Model
+2034: 0 UNOFFICIAL PART
+2037: 0 //Some of this content has been generated from other LDraw files, many thanks to all involved.
+2457: 0 FILE 6285 - mastbar2.ldr
+2461: 0 !LDRAW_ORG Model
+2476: 0 FILE 6285 - ropeLQ-4.ldr
+2480: 0 !LDRAW_ORG Model
+2523: 0 UNOFFICIAL PART
+2526: 0 //Some of this content has been generated from other LDraw files, many thanks to all involved.
+3464: 0 FILE 6285 - mastbar3.ldr
+3468: 0 !LDRAW_ORG Model
+3482: 0 FILE 6285 - chest.ldr
+3486: 0 !LDRAW_ORG Model
+3505: 0 FILE 6285 - flexHoseWithNorEnds-1.ldr
+3509: 0 !LDRAW_ORG Model
+3534: 0 UNOFFICIAL PART
+3590: 0 FILE 6285 - canon.ldr
+3594: 0 !LDRAW_ORG Model
+3608: 0 FILE 6285 - 4865a.dat
+3612: 0 !LDRAW_ORG Unofficial_Part
+3617: 0 !HISTORY 2003-07-03 [Steffen] BFCed, subfiled
+3623: 0 !HISTORY 2020-08-01 [cwdee] Use renamed subfile
+3629: 0 FILE 6285 - 4081b.dat
+3633: 0 !LDRAW_ORG Unofficial_Part
+3647: 0 // One or more STUD references in this file have been purposely
+3720: 0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 4 16] [center=true]
+3723: 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4]
+3724: 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4]
+3727: 0 !LDCAD SNAP_INCL [ref=3024.dat]
+3730: 0 FILE 6285 - 2540.dat
+3734: 0 !LDRAW_ORG Unofficial_Part
+3812: 0 !LDCAD SNAP_INCL [ref=3023.dat]
+3815: 0 !LDCAD SNAP_CYL [gender=M] [caps=two] [secs=R 4 12] [center=true] [slide=true]
+3816: 0 !LDCAD SNAP_CYL [gender=M] [caps=A] [secs=R 4 8] [slide=true]
+3817: 0 !LDCAD SNAP_CYL [gender=M] [caps=B] [secs=R 4 8] [slide=true]
+3820: 0 FILE 6285 - 4209a.dat
+3824: 0 !LDRAW_ORG Unofficial_Part
+3831: 0 !HISTORY 2003-07-05 [Steffen] made use of subfile 4209s02.dat
+3843: 0 FILE 6285 - 4208.dat
+3847: 0 !LDRAW_ORG Unofficial_Part
+3863: 0 FILE 6285 - 4735.dat
+3867: 0 !LDRAW_ORG Unofficial_Part
+3997: 0 !LDCAD SNAP_CLP [radius=4] [length=8] [center=true]
+4000: 0 !LDCAD SNAP_CYL [gender=M] [caps=two] [secs=R 4 22] [slide=true]
+4003: 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4]
+4006: 0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 6 4   R 4 16] [slide=true]
+4009: 0 FILE 6285 - u9496p01c01.dat
+4013: 0 !LDRAW_ORG Unofficial_Part
+4034: 0 FILE 6285 - u9495p01c01.dat
+4038: 0 !LDRAW_ORG Unofficial_Part
+4067: 0 FILE 6285 - u9494p01c01.dat
+4071: 0 !LDRAW_ORG Unofficial_Part
+4100: 0 FILE 6285 - 2532.dat
+4104: 0 !LDRAW_ORG Unofficial_Part
+4302: 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 3 8]
+4305: 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 5]
+4308: 0 FILE 6285 - 2551.dat
+4312: 0 !LDRAW_ORG Unofficial_Part
+4318: 0 !HISTORY 2007-10-17 [tchang] File preparation for LDraw Parts Tracker
+4561: 0 FILE 6285 - ldcLQRopeSeg.dat
+4565: 0 !LDRAW_ORG Unofficial_Primitive
+4578: 0 FILE 6285 - 3937.dat
+4582: 0 !LDRAW_ORG Unofficial_Part
+4611: 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=S 6 4] [grid=C 2 1 20 0]
+4612: 0 !LDCAD SNAP_FGR [group=hgBrC] [genderOfs=F] [seq=18 4 18] [radius=4]
+4615: 0 FILE 6285 - 3660a.dat
+4619: 0 !LDRAW_ORG Unofficial_Part
+4635: 0 FILE 6285 - 4590.dat
+4639: 0 !LDRAW_ORG Unofficial_Part
+4774: 0 !LDCAD SNAP_INCL [ref=3023.dat]
+4777: 0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 6 4   R 4 16] [slide=true] [grid=2 1 60 0]
+4780: 0 FILE 6285 - 2566.dat
+4784: 0 !LDRAW_ORG Unofficial_Part
+4801: 0 // Note: One or more STUD references in this file have been purposely
+4911: 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 4 20] [grid=C 2 C 2 20 20]
+4912: 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 4 12]
+4915: 0 FILE s\6285 - 4865as01.dat
+4919: 0 !LDRAW_ORG Unofficial_Subpart
+4924: 0 !HISTORY 2003-07-03 [Steffen] BFCed, subfiled
+4965: 0 FILE s\6285 - 3937s01.dat
+4969: 0 !LDRAW_ORG Unofficial_Subpart
+5030: 0 FILE s\6285 - 3660as01.dat
+5034: 0 !LDRAW_ORG Unofficial_Subpart
+5085: 0 FILE s\6285 - 4209as02.dat
+5089: 0 !LDRAW_ORG Unofficial_Subpart
+5094: 0 !HISTORY 2003-07-06 [Steffen] subfiled
+5099: 0 !HISTORY 2012-09-08 [MagFors] reduced filesize
+5416: 0 FILE s\6285 - 4208s01.dat
+5420: 0 !LDRAW_ORG Unofficial_Subpart
+5454: 0 FILE s\6285 - 4208s03.dat
+5458: 0 !LDRAW_ORG Unofficial_Subpart
+5570: 0 FILE s\6285 - 4208s02.dat
+5574: 0 !LDRAW_ORG Unofficial_Subpart
+5746: 0 FILE 6285 - clip15.dat
+5750: 0 !LDRAW_ORG Unofficial_Primitive
+5783: 0 FILE s\6285 - u9496c01s01.dat
+5787: 0 !LDRAW_ORG Unofficial_Subpart
+6029: 0 FILE s\6285 - u9496c01s02.dat
+6033: 0 !LDRAW_ORG Unofficial_Subpart
+6151: 0 FILE s\6285 - u9496c01s03.dat
+6155: 0 !LDRAW_ORG Unofficial_Subpart
+6396: 0 FILE s\6285 - u9496c01s04.dat
+6400: 0 !LDRAW_ORG Unofficial_Subpart
+6491: 0 FILE s\6285 - u9495c01s01.dat
+6495: 0 !LDRAW_ORG Unofficial_Subpart
+6582: 0 FILE s\6285 - u9495c01s02.dat
+6586: 0 !LDRAW_ORG Unofficial_Subpart
+6661: 0 FILE s\6285 - u9495c01s03.dat
+6665: 0 !LDRAW_ORG Unofficial_Subpart
+6737: 0 FILE s\6285 - u9495c01s04.dat
+6741: 0 !LDRAW_ORG Unofficial_Subpart
+6814: 0 FILE s\6285 - u9494c01s01.dat
+6818: 0 !LDRAW_ORG Unofficial_Subpart
+6903: 0 FILE s\6285 - u9494c01s02.dat
+6907: 0 !LDRAW_ORG Unofficial_Subpart
+6974: 0 FILE s\6285 - u9494c01s03.dat
+6978: 0 !LDRAW_ORG Unofficial_Subpart
+7054: 0 FILE s\6285 - u9494c01s04.dat
+7058: 0 !LDRAW_ORG Unofficial_Subpart
+7116: 0 FILE s\6285 - 2551s01.dat
+7120: 0 !LDRAW_ORG Unofficial_Subpart
+7126: 0 !HISTORY 2007-10-17 [tchang] File preparation for LDraw Parts Tracker
+10156: 0 FILE 6285 - 2528p31.dat
+10160: 0 !LDRAW_ORG Unofficial_Part
+10634: 0 FILE s\6285 - 2528s01.dat
+10638: 0 !LDRAW_ORG Unofficial_Subpart
+11340: 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 9]
+11341: 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 2 8]
