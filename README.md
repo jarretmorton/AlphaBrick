@@ -12,14 +12,14 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 
 ## Features
 
-- **3D viewer**: orbit, pinch-zoom and pan, and tap a part for its number, colour, step and source line. It renders only when something changes, so it's light on a phone battery.
+- **3D viewer**: orbit, pinch-zoom and pan, and tap a part for its number, color, step and source line. It renders only when something changes, so it's light on a phone battery.
 - **Build steps**: walk through the `0 STEP`s, with new parts bright, earlier ones faded and later ones hidden. A submodel placed in a step gets its own **Build it**.
 - **Parts lists and ordering**: tick off the parts you already have, then export the rest as a BrickLink wanted list (XML) or as CSV.
 - **Check results**: see the result per level, from file errors to collisions to parts that aren't attached. Tap an issue to highlight its parts in red and zoom to them.
 - **Loose parts review**: some parts are loose by design, like treasure in a chest. The checker recommends which floating groups look deliberate and which look like mistakes. **Approve** records a group in `build.yaml`, and from then on it reports as info, not as a failure.
 - **Part edits**: swap a part for an alternate, turn it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
 - **Reference photos**: the photos a model was built from appear beside it, full screen with swipe.
-- **Diff**: compare two commits of a model, with parts marked added, removed, moved or recoloured.
+- **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
 - **Model states**: each model is Draft, Ready (it must pass the blocking checks) or Locked (nothing may change it), shown on every model in the list.
 - **Light and dark themes**: light, dark or follow the system, chosen per device.
 - **Add to Home Screen**: installs on a phone as an app, with its own icon.
@@ -49,10 +49,10 @@ There are two repos:
 
 | Level | Checks | Effect |
 |---|---|---|
-| L1 File | Parses; every part and colour exists; rotations are proper; no duplicates | Blocks |
+| L1 File | Parses; every part and color exists; rotations are proper; no duplicates | Blocks |
 | L2 Collisions | Part meshes don't intersect, allowing a small tolerance | Blocks |
 | L3 Connectivity | Each model and submodel is one connected body; floating parts are listed | Blocks |
-| L4 Real-world | The part and colour combination was actually produced; building from a set's parts doesn't go over its inventory | Warns |
+| L4 Real-world | The part and color combination was actually produced; building from a set's parts doesn't go over its inventory | Warns |
 | Steps | L2 and L3 hold at every step of the build | Warns |
 | L5 Visual | Renders compared with the source photo | Advisory |
 | L6 Physical | Built in real bricks, and logged | Logged |
@@ -108,7 +108,7 @@ The viewer has no server and no account. Your token and settings stay in that br
 
 - [LDraw](https://www.ldraw.org): the parts library and file format, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). “LDraw” is a trademark of the Estate of James Jessiman.
 - [LDCad Shadow Library](https://github.com/RolandMelkert/LDCadShadowLibrary) by Roland Melkert and contributors: connection data, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The overrides in `data/shadow-extra/` and `connections/` use the same licence.
-- [Rebrickable](https://rebrickable.com): part and colour cross-references, set inventories and part pictures.
+- [Rebrickable](https://rebrickable.com): part and color cross-references, set inventories and part pictures.
 - [three.js](https://threejs.org) (MIT) for 3D rendering.
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project. AlphaBrick is an independent, brick-compatible project.

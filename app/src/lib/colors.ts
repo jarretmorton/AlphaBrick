@@ -1,16 +1,16 @@
 /**
- * Fallback LDraw colour table, used when a packed model carries no !COLOUR
- * preamble. Values follow LDConfig.ldr (LDraw, CC BY 4.0); BrickLink colour
+ * Fallback LDraw color table, used when a packed model carries no !COLOUR
+ * preamble. Values follow LDConfig.ldr (LDraw, CC BY 4.0); BrickLink color
  * IDs are a built-in fallback that data/part-map.json overrides when present.
  */
-export interface Colour {
+export interface Color {
   code: number;
   name: string;
   /** #RRGGBB */
   value: string;
   edge: string;
   alpha?: number;
-  /** BrickLink colour ID, if known. */
+  /** BrickLink color ID, if known. */
   bricklink?: number;
 }
 
@@ -92,39 +92,39 @@ const TABLE: [number, string, string, number | undefined, number?][] = [
   [503, 'Very Light Grey', '#BCB4A5', 49],
 ];
 
-export const FALLBACK_COLOURS: Map<number, Colour> = new Map(
+export const FALLBACK_COLORS: Map<number, Color> = new Map(
   TABLE.map(([code, name, value, bricklink, alpha]) => [
     code,
     { code, name, value, edge: code === 0 ? '#808080' : '#333333', bricklink, ...(alpha ? { alpha } : {}) },
   ]),
 );
 
-export const MAIN_COLOUR = 16;
-export const EDGE_COLOUR = 24;
+export const MAIN_COLOR = 16;
+export const EDGE_COLOR = 24;
 
-/** Colour lookup: the model's own !COLOUR defs first, then the fallback table. */
-export class ColourTable {
-  private own: Map<number, Colour>;
+/** Color lookup: the model's own !COLOUR defs first, then the fallback table. */
+export class ColorTable {
+  private own: Map<number, Color>;
   constructor(own: Map<number, { code: number; name: string; value: string; edge: string; alpha?: number }> = new Map()) {
     this.own = new Map([...own].map(([k, c]) => [k, { ...c, name: c.name.replace(/_/g, ' ') }]));
   }
-  get(code: number): Colour {
+  get(code: number): Color {
     const own = this.own.get(code);
-    const fb = FALLBACK_COLOURS.get(code);
+    const fb = FALLBACK_COLORS.get(code);
     if (own) return { ...own, bricklink: fb?.bricklink };
     if (fb) return fb;
     if (code >= 0x2000000) {
       const hex = '#' + (code & 0xffffff).toString(16).padStart(6, '0').toUpperCase();
       return { code, name: `Direct ${hex}`, value: hex, edge: '#333333' };
     }
-    return { code, name: `Unknown colour ${code}`, value: '#FF00FF', edge: '#333333' };
+    return { code, name: `Unknown color ${code}`, value: '#FF00FF', edge: '#333333' };
   }
-  /** Define a colour the model does not (one picked in the Colour tool); its own definitions win. */
+  /** Define a color the model does not (one picked in the Color tool); its own definitions win. */
   add(c: { code: number; name: string; value: string; edge?: string; alpha?: number }) {
-    if (this.own.has(c.code) || FALLBACK_COLOURS.has(c.code)) return;
+    if (this.own.has(c.code) || FALLBACK_COLORS.has(c.code)) return;
     this.own.set(c.code, { code: c.code, name: c.name, value: c.value, edge: c.edge ?? '#333333', ...(c.alpha ? { alpha: c.alpha } : {}) });
   }
   isKnown(code: number): boolean {
-    return this.own.has(code) || FALLBACK_COLOURS.has(code) || code >= 0x2000000;
+    return this.own.has(code) || FALLBACK_COLORS.has(code) || code >= 0x2000000;
   }
 }

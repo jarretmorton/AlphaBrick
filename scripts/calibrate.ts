@@ -19,7 +19,7 @@ const insets = (arg('inset') ?? '0.5').split(',').map(Number);
 const only = arg('only')?.split(',');
 const out = arg('out') ?? 'tests/calibration/report.json';
 const ldconfig = readLDConfig();
-const libColours = ldconfig ? parseLDraw(ldconfig).colours : new Map();
+const libColors = ldconfig ? parseLDraw(ldconfig).colors : new Map();
 
 const results: Record<string, unknown>[] = [];
 for (const s of omrSets()) {
@@ -35,9 +35,9 @@ for (const s of omrSets()) {
     // Sets marked embedded are checked as `brick check` does, embedded copies first.
     const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !s.embedded && !process.argv.includes('--packed-parts') });
     const shadow = defaultShadowLibrary();
-    const colours = libColours.size ? new Set<number>([...libColours.keys(), ...doc.colours.keys()]) : new Set<number>();
+    const colors = libColors.size ? new Set<number>([...libColors.keys(), ...doc.colors.keys()]) : new Set<number>();
     const clearance = process.argv.includes('--clearance') ? [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4] : undefined;
-    const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colours, label: s.file, clearance });
+    const r: CheckReport = await checkModel(doc, resolver, shadow, { inset, colors, label: s.file, clearance });
     const byCode: Record<string, number> = {};
     for (const l of Object.values(r.levels)) for (const i of l.issues) byCode[`${i.level}:${i.code}:${i.severity}`] = (byCode[`${i.level}:${i.code}:${i.severity}`] ?? 0) + 1;
     const row = {

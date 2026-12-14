@@ -2,7 +2,7 @@
  * Read-only diagnostics that need the real data (run by the diagnose Action).
  *
  *   node scripts/diagnose.ts pool <set>        Rebrickable inventory of a set, step by step
- *   node scripts/diagnose.ts part <num>...     Rebrickable rows for parts (parts, elements, inventories, colours)
+ *   node scripts/diagnose.ts part <num>...     Rebrickable rows for parts (parts, elements, inventories, colors)
  *   node scripts/diagnose.ts ldraw <regex>     official library files whose name or description matches
  *   node scripts/diagnose.ts spike             connections/spike golden files vs the current libraries
  *   node scripts/diagnose.ts grip <set>        OMR set: where held parts sit relative to each 3820 hand clip
@@ -33,17 +33,17 @@ if (mode === 'pool') {
   p(`inventories rows for ${set}: ${JSON.stringify(mine)}`);
   const ids = new Set(mine.map((r) => r.id));
   const perInv = new Map<string, number>();
-  const colours = new Map<string, number>();
+  const colors = new Map<string, number>();
   let sample: string[] = [];
   scanTable('inventory_parts', (r, col) => {
     const id = r[col('inventory_id')];
     if (!ids.has(id)) return;
     perInv.set(id, (perInv.get(id) ?? 0) + 1);
-    colours.set(r[col('color_id')], (colours.get(r[col('color_id')]) ?? 0) + Number(r[col('quantity')]));
+    colors.set(r[col('color_id')], (colors.get(r[col('color_id')]) ?? 0) + Number(r[col('quantity')]));
     if (sample.length < 12) sample.push(r.join(','));
   });
   p(`inventory_parts rows per inventory id: ${JSON.stringify([...perInv])}`);
-  p(`quantity by colour id: ${JSON.stringify([...colours])}`);
+  p(`quantity by color id: ${JSON.stringify([...colors])}`);
   p(`sample rows:\n  ${sample.join('\n  ')}`);
   const subs = (table('inventory_sets') ?? []).filter((r) => ids.has(r.inventory_id));
   const figs = (table('inventory_minifigs') ?? []).filter((r) => ids.has(r.inventory_id));
@@ -61,27 +61,27 @@ if (mode === 'pool') {
   p(`poolData(): ${pool ? pool.counts.size : 'undefined'} keys; first: ${JSON.stringify([...(pool?.counts ?? [])].slice(0, 8))}`);
   const m = mapper();
   for (const [ld, c] of [['2780.dat', 0], ['32316.dat', 71], ['54696.dat', 15], ['45601.dat', 15], ['39367p02.dat', 71], ['54675.dat', 71]] as const) {
-    p(`mapper ${ld} c${c} -> ${m.part(ld)} c${m.colour(c)}; pool count ${pool?.counts.get(`${m.part(ld)}|${m.colour(c)}`) ?? 0}`);
+    p(`mapper ${ld} c${c} -> ${m.part(ld)} c${m.color(c)}; pool count ${pool?.counts.get(`${m.part(ld)}|${m.color(c)}`) ?? 0}`);
   }
 } else if (mode === 'part') {
   const want = new Set(rest);
   p(`# part ${rest.join(' ')}`);
   scanTable('parts', (r, col) => want.has(r[col('part_num')]) && p(`parts: ${r.join(',')}`));
   scanTable('part_relationships', (r, col) => (want.has(r[col('child_part_num')]) || want.has(r[col('parent_part_num')])) && p(`part_relationships: ${r.join(',')}`));
-  const byColour = new Map<string, number>();
+  const byColor = new Map<string, number>();
   scanTable('elements', (r, col) => {
     if (!want.has(r[col('part_num')])) return;
     const k = `${r[col('part_num')]} c${r[col('color_id')]}`;
-    byColour.set(`elements ${k}`, (byColour.get(`elements ${k}`) ?? 0) + 1);
+    byColor.set(`elements ${k}`, (byColor.get(`elements ${k}`) ?? 0) + 1);
   });
   scanTable('inventory_parts', (r, col) => {
     if (!want.has(r[col('part_num')])) return;
     const k = `inventory_parts ${r[col('part_num')]} c${r[col('color_id')]}`;
-    byColour.set(k, (byColour.get(k) ?? 0) + 1);
+    byColor.set(k, (byColor.get(k) ?? 0) + 1);
   });
-  for (const [k, n] of byColour) p(`${k}: ${n} rows`);
-  const colours = new Set([...byColour.keys()].map((k) => k.split(' c')[1]));
-  scanTable('colors', (r, col) => colours.has(r[col('id')]) && p(`colors: ${r.join(',')}`));
+  for (const [k, n] of byColor) p(`${k}: ${n} rows`);
+  const colors = new Set([...byColor.keys()].map((k) => k.split(' c')[1]));
+  scanTable('colors', (r, col) => colors.has(r[col('id')]) && p(`colors: ${r.join(',')}`));
   const map = JSON.parse(readFileSync(new URL('../data/part-map.json', import.meta.url), 'utf8'));
   for (const [ld, rb] of Object.entries(map.parts as Record<string, string[]>)) if (rb.some((x) => want.has(x)) || want.has(ld.replace(/\.dat$/, ''))) p(`part-map: ${ld} -> ${rb.join(' ')}`);
 } else if (mode === 'ldraw') {

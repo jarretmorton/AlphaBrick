@@ -7,7 +7,7 @@ export interface PartInstance {
   id: number;
   /** Normalised part name, e.g. "3001.dat". */
   part: string;
-  /** Effective colour (16 resolved against the parent). */
+  /** Effective color (16 resolved against the parent). */
   color: number;
   /** World transform. */
   matrix: Mat;
@@ -65,7 +65,7 @@ export function flattenModel(
       const step = topStep ?? ref.step;
       const topLine = top ?? ref.line;
       if (topStep == null && opts.maxStep != null && ref.step > opts.maxStep) continue;
-      const c = effectiveColour(ref, color);
+      const c = effectiveColor(ref, color);
       const wm = mul(m, ref.matrix);
       if (isSubmodel(doc, ref.file, resolver)) {
         const sub = doc.files.get(ref.file)!;
@@ -95,12 +95,12 @@ export function flattenModel(
   return { parts, cycles };
 }
 
-export function effectiveColour(ref: RefLine, parent: number): number {
+export function effectiveColor(ref: RefLine, parent: number): number {
   if (ref.color === 16) return parent;
   return ref.color;
 }
 
-/** Count parts by (part, colour). */
+/** Count parts by (part, color). */
 export function partCounts(parts: PartInstance[]): { part: string; color: number; count: number }[] {
   const m = new Map<string, { part: string; color: number; count: number }>();
   for (const p of parts) {

@@ -25,7 +25,7 @@ for (const f of readdirSync(dir)) {
   const head = readFileSync(join(dir, f), 'latin1').slice(0, 3000).split(/\r?\n/);
   const name = head[0].replace(/^0\s*/, '').replace(/\s+/g, ' ').trim();
   const cat = head.find((l) => /^0\s+!CATEGORY/.test(l))?.replace(/^0\s+!CATEGORY\s+/, '').trim() ?? name.replace(/^[~_=|]+/, '').split(' ')[0];
-  // ~ moved/obsolete/subpart, _ physical colour, = alias, | alias
+  // ~ moved/obsolete/subpart, _ physical color, = alias, | alias
   if (!name || /^[~_=|]/.test(name) || /^Moved to/i.test(name) || cat === 'Sticker' || / Pattern\b|Sticker/i.test(name)) {
     skipped++;
     continue;

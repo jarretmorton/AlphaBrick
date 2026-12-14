@@ -72,7 +72,7 @@ Each floating group carries:
 ```
 
 - `group` is `<file of its first part>: <n> part(s) #<hash>`, the hash being
-  over the group's file, parts and colours. It does not change when lines
+  over the group's file, parts and colors. It does not change when lines
   move or other parts change. It changes when the group's own parts change,
   so a changed group is reviewed again.
 - `verdict` is `loose` (likely loose by design: coins, food, tools, cargo,
@@ -107,10 +107,10 @@ approved groups. An entry that matches no floating group warns
 | L1 | `empty` | block | no model in the file |
 | L1 | `unresolved` | block | a file that resolves nowhere (has `subject`, `replacements` for parts) |
 | L1 | `studio-part` | warn | Studio/BrickLink part name, checked as an LDraw part (J2) |
-| L1 | `studio-colour` | warn | Studio colour code, checked as an LDraw colour (J2) |
+| L1 | `studio-color` | warn | Studio color code, checked as an LDraw color (J2) |
 | L1 | `cycle` | block | a submodel that references itself |
-| L1 | `colour` | block | colour not in LDConfig |
-| L1 | `no-colour-table` | warn | LDConfig not found; colours not checked |
+| L1 | `color` | block | color not in LDConfig |
+| L1 | `no-color-table` | warn | LDConfig not found; colors not checked |
 | L1 | `mirrored` | block (warn for flat stickers and flexible parts) | negative determinant |
 | L1 | `rotation` | block | scaled or skewed matrix |
 | L1 | `rotation-rounded` | warn | rotation written imprecisely; checked as the nearest rotation |
@@ -125,8 +125,8 @@ approved groups. An entry that matches no floating group warns
 | L3 | `no-connection-data` | warn | parts connected by contact only |
 | L3 | `embedded-official` | info | an embedded copy named for an official part (`<model> - 2540.dat`) whose bounding box agrees within 0.5 LDU: checked with the official part's connection data and description (has `subject`) |
 | L3 | `embedded-no-connection-data` | warn | an embedded part with no connection data of its own that could not be matched (no official part of that name, or boxes differ by more than 0.5 LDU; has `subject`) |
-| L4 | `not-produced` | warn | part/colour combination never produced (Rebrickable) |
-| L4 | `unknown-colour` | warn | colour with no Rebrickable equivalent |
+| L4 | `not-produced` | warn | part/color combination never produced (Rebrickable) |
+| L4 | `unknown-color` | warn | color with no Rebrickable equivalent |
 | L4 | `unmapped` | warn | part with no Rebrickable number |
 | step | `floating-at-step` | warn | parts held only by a later step |
 | pool | `overage` | warn | more parts than the pool's sets hold |

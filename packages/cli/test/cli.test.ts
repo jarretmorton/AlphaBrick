@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { flattenModel, parseLDraw, Resolver, type ColourDef } from '@alphabrick/core';
+import { flattenModel, parseLDraw, Resolver, type ColorDef } from '@alphabrick/core';
 import { parseArgs } from '../src/args.ts';
 import { diffParts } from '../src/commands/diff.ts';
 import { search } from '../src/commands/find.ts';
@@ -16,7 +16,7 @@ import { parseCsv } from '../src/rebrickable.ts';
 
 const fixturePath = new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url);
 const fixture = readFileSync(fixturePath, 'utf8');
-const colours = new Map<number, ColourDef>([
+const colors = new Map<number, ColorDef>([
   [1, { code: 1, name: 'Blue', value: '#0055BF', edge: '#333333' }],
   [4, { code: 4, name: 'Red', value: '#C91A09', edge: '#333333' }],
   [14, { code: 14, name: 'Yellow', value: '#F2CD37', edge: '#333333' }],
@@ -27,9 +27,9 @@ function load(text: string) {
 }
 
 describe('pack', () => {
-  it('round-trips: same parts, models first, library files after, colours embedded', async () => {
+  it('round-trips: same parts, models first, library files after, colors embedded', async () => {
     const { doc, resolver } = load(fixture);
-    const out = await pack(doc, resolver, colours);
+    const out = await pack(doc, resolver, colors);
     expect(out.missing).toEqual([]);
     const again = load(out.text);
     expect(again.doc.order.slice(0, 2)).toEqual(['main.ldr', 'sub.ldr']);
@@ -42,9 +42,9 @@ describe('pack', () => {
 
 describe('parts export', () => {
   const { doc, resolver } = load(fixture);
-  const rows = partRows(flattenModel(doc, resolver).parts, (p) => resolver.get(p)?.file.description ?? '', colours);
-  it('groups by part and colour', () => {
-    expect(rows.map((r) => [r.ldraw, r.colour, r.count])).toEqual([
+  const rows = partRows(flattenModel(doc, resolver).parts, (p) => resolver.get(p)?.file.description ?? '', colors);
+  it('groups by part and color', () => {
+    expect(rows.map((r) => [r.ldraw, r.color, r.count])).toEqual([
       ['testbrick', 1, 1],
       ['testbrick', 4, 1],
       ['testbrick', 14, 1],
@@ -52,8 +52,8 @@ describe('parts export', () => {
   });
   it('writes CSV with a header and quoted fields', () => {
     const csv = toCsv(rows).split('\n');
-    expect(csv[0]).toBe('quantity,ldraw_id,description,ldraw_colour,colour_name,rebrickable_id,bricklink_id,bricklink_colour');
-    expect(parseCsv(toCsv(rows))[0]).toMatchObject({ quantity: '1', ldraw_id: 'testbrick', colour_name: 'Blue' });
+    expect(csv[0]).toBe('quantity,ldraw_id,description,ldraw_color,color_name,rebrickable_id,bricklink_id,bricklink_color');
+    expect(parseCsv(toCsv(rows))[0]).toMatchObject({ quantity: '1', ldraw_id: 'testbrick', color_name: 'Blue' });
   });
   it('writes a BrickLink wanted list', () => {
     const xml = toBrickLinkXml(rows);
@@ -78,9 +78,9 @@ describe('diff', () => {
 });
 
 describe('render', () => {
-  it('writes a valid PNG with the model drawn in its colours', () => {
+  it('writes a valid PNG with the model drawn in its colors', () => {
     const { doc, resolver } = load(fixture);
-    const img = renderView(flattenModel(doc, resolver).parts, resolver, colours, VIEWS[2], { width: 64, height: 64 });
+    const img = renderView(flattenModel(doc, resolver).parts, resolver, colors, VIEWS[2], { width: 64, height: 64 });
     const png = encodePng(img.width, img.height, img.rgb);
     expect([...png.subarray(1, 4)].map((c) => String.fromCharCode(c)).join('')).toBe('PNG');
     const idat = png.indexOf('IDAT');

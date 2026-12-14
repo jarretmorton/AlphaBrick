@@ -9,7 +9,7 @@ import HTML from '../index.html?raw';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { loadModel } from '../src/lib/model.ts';
 import { backgroundFor } from '../src/lib/render-settings.ts';
-import { applyTheme, currentTheme, loadThemeMode, resolveTheme, saveThemeMode, SCENE_COLOURS, THEME_EVENT, THEME_KEY, type ThemeMode } from '../src/lib/theme.ts';
+import { applyTheme, currentTheme, loadThemeMode, resolveTheme, saveThemeMode, SCENE_COLORS, THEME_EVENT, THEME_KEY, type ThemeMode } from '../src/lib/theme.ts';
 import { settingsPage } from '../src/ui/settings.ts';
 import { ModelScene } from '../src/viewer/scene.ts';
 
@@ -106,7 +106,7 @@ describe('index.html sets the theme before first paint', () => {
 });
 
 describe('styles', () => {
-  it('the dark theme sets every colour variable the light theme sets', () => {
+  it('the dark theme sets every color variable the light theme sets', () => {
     const vars = (block: string) => new Set([...block.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
     const light = vars(/:root \{([\s\S]*?)\}/.exec(CSS)![1]);
     const dark = vars(/:root\[data-theme='dark'\] \{([\s\S]*?)\}/.exec(CSS)![1]);
@@ -120,17 +120,17 @@ describe('3D view: faded parts blend toward the theme background', () => {
     const model = await loadModel(CART, 'packed.mpd');
     const scene = new ModelScene(model, model.flatten(model.doc.main));
     const mesh = () => scene.root.getObjectsByProperty('isInstancedMesh', true)[0] as THREE.InstancedMesh;
-    const colourAt0 = (fade: number) => {
+    const colorAt0 = (fade: number) => {
       scene.apply(() => ({ visible: true, fade }));
       return mesh().getColorAt(0, new THREE.Color());
     };
     // fades are capped at 95% so parts never vanish into the background: compare with that blend
-    const fadedColour = () => colourAt0(0).lerp(new THREE.Color(scene.opts.fadeTo), 0.95).getHex() === colourAt0(1).getHex() && scene.opts.fadeTo;
-    // the page sets the fade colour from the background setting ("theme" by default) and the theme
+    const fadedColor = () => colorAt0(0).lerp(new THREE.Color(scene.opts.fadeTo), 0.95).getHex() === colorAt0(1).getHex() && scene.opts.fadeTo;
+    // the page sets the fade color from the background setting ("theme" by default) and the theme
     scene.opts = { ...scene.opts, fadeTo: backgroundFor('theme', 'light').fadeTo };
-    expect(fadedColour()).toBe(SCENE_COLOURS.light.fadeTo);
+    expect(fadedColor()).toBe(SCENE_COLORS.light.fadeTo);
     scene.opts = { ...scene.opts, fadeTo: backgroundFor('theme', 'dark').fadeTo };
-    expect(fadedColour()).toBe(SCENE_COLOURS.dark.fadeTo);
+    expect(fadedColor()).toBe(SCENE_COLORS.dark.fadeTo);
     scene.dispose();
   });
 });

@@ -1,5 +1,5 @@
 /**
- * Build data/part-map.json: LDraw part IDs and colour codes mapped to
+ * Build data/part-map.json: LDraw part IDs and color codes mapped to
  * Rebrickable and BrickLink IDs, from the Rebrickable API v3.
  * Needs REBRICKABLE_API_KEY (an Actions secret in jarretmorton/AlphaBrick).
  * Usage: REBRICKABLE_API_KEY=... node scripts/build-part-map.ts [--out data/part-map.json]
@@ -95,4 +95,4 @@ const lines = [
   '}',
 ];
 writeFileSync(out, lines.join('\n') + '\n');
-notice(`wrote ${out}: ${Object.keys(parts).length} parts, ${Object.keys(colors).length} colours`);
+notice(`wrote ${out}: ${Object.keys(parts).length} parts, ${Object.keys(colors).length} colors`);

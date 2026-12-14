@@ -16,7 +16,7 @@ export function aboutPage(): HTMLElement {
       null,
       h('li', null, h('a', { href: 'https://www.ldraw.org' }, 'LDraw'), ': the parts library and file format. LDraw parts are licensed under ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/' }, 'CC BY 4.0'), ' (authors are named in each part file). “LDraw” is a trademark of the Estate of James Jessiman.'),
       h('li', null, h('a', { href: 'https://github.com/RolandMelkert/LDCadShadowLibrary' }, 'LDCad Shadow Library'), ' by Roland Melkert and contributors: connection data, licensed under ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/' }, 'CC BY-SA 4.0'), '.'),
-      h('li', null, h('a', { href: 'https://rebrickable.com' }, 'Rebrickable'), ': part and colour cross-references, set inventories and the part pictures in the Alternates picker.'),
+      h('li', null, h('a', { href: 'https://rebrickable.com' }, 'Rebrickable'), ': part and color cross-references, set inventories and the part pictures in the Alternates picker.'),
       h('li', null, h('a', { href: 'https://threejs.org' }, 'three.js'), ' (MIT) for 3D rendering.'),
     ),
     h('h2', null, 'Trademarks'),

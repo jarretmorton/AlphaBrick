@@ -1,4 +1,4 @@
-/** A parsed packed model: document, resolver, colours, and cached flattenings. */
+/** A parsed packed model: document, resolver, colors, and cached flattenings. */
 import {
   flattenModel,
   modelFiles,
@@ -10,7 +10,7 @@ import {
   type PartInstance,
   type RefLine,
 } from '@alphabrick/core';
-import { ColourTable } from './colours.ts';
+import { ColorTable } from './colors.ts';
 import type { LibrarySource } from './library.ts';
 
 export interface ModelFileInfo {
@@ -24,7 +24,7 @@ export interface ModelFileInfo {
 export interface LoadedModel {
   doc: LDrawDocument;
   resolver: Resolver;
-  colours: ColourTable;
+  colors: ColorTable;
   /** Main model first, then submodels in file order. */
   files: ModelFileInfo[];
   /** Part names that could not be resolved from the packed file, with who referenced them. */
@@ -79,8 +79,8 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
   // searched last, and only once a swap enables it
   if (opts.library) sources.push(opts.library);
   const resolver = new Resolver(sources, doc);
-  // colours defined in a fallback (packed) document apply too
-  for (const d of opts.fallback ?? []) for (const [k, c] of d.colours) if (!doc.colours.has(k)) doc.colours.set(k, c);
+  // colors defined in a fallback (packed) document apply too
+  for (const d of opts.fallback ?? []) for (const [k, c] of d.colors) if (!doc.colors.has(k)) doc.colors.set(k, c);
   const { missing } = await resolver.loadTree(doc.main);
   const cache = new Map<string, PartInstance[]>();
   const hidden = new Map<RefLine, string>();
@@ -104,7 +104,7 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
   return {
     doc,
     resolver,
-    colours: new ColourTable(doc.colours),
+    colors: new ColorTable(doc.colors),
     files,
     missing,
     flatten(root = doc.main) {

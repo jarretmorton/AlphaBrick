@@ -22,7 +22,7 @@ import {
 } from '../src/lib/swap.ts';
 
 const fx = (n: string) => readFileSync(new URL(`../test-fixtures/${n}`, import.meta.url), 'utf8');
-/** small-cart.mpd is packed (colour lines, parts inline); model.mpd is just its two model files. */
+/** small-cart.mpd is packed (color lines, parts inline); model.mpd is just its two model files. */
 const packed = fx('small-cart.mpd');
 const modelText = packed.slice(packed.indexOf('0 FILE small-cart.ldr'), packed.indexOf('0 FILE parts/3001.dat'));
 

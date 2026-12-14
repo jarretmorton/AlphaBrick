@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, fixedColours, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
+import { checkModel, fixedColors, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
 const library = fixture.slice(fixture.indexOf('0 FILE parts/testbrick.dat'));
 
 const I = '1 0 0 0 1 0 0 0 1';
-/** A model from "colour x y z [matrix] [step]" lines, with the fixture brick. */
+/** A model from "color x y z [matrix] [step]" lines, with the fixture brick. */
 function model(lines: string[]): string {
   const body = lines.map((l) => (l === 'STEP' ? '0 STEP' : `1 ${l.includes('|') ? l.replace('|', '') : `${l} ${I}`} testbrick.dat`));
   return `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body.join('\n')}\n0 NOFILE\n${library}`;
@@ -16,7 +16,7 @@ function model(lines: string[]): string {
 
 async function check(text: string, opts = {}): Promise<CheckReport> {
   const doc = parseLDraw(text);
-  return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colours: new Set([1, 4, 14, 16, 24]), ...opts });
+  return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colors: new Set([1, 4, 14, 16, 24]), ...opts });
 }
 const codes = (r: CheckReport, level: keyof CheckReport['levels']) => r.levels[level].issues.map((i) => `${i.severity}:${i.code}`);
 
@@ -31,9 +31,9 @@ describe('checkModel', () => {
     expect(r.levels.L3.status).toBe('pass');
   });
 
-  it('L1: unknown colour and missing part block', async () => {
+  it('L1: unknown color and missing part block', async () => {
     const r = await check(model(['4 0 0 0', '99 0 -24 0']).replace('testbrick.dat\n0 NOFILE', 'nosuchpart.dat\n0 NOFILE'));
-    expect(codes(r, 'L1')).toEqual(expect.arrayContaining(['block:colour', 'block:unresolved']));
+    expect(codes(r, 'L1')).toEqual(expect.arrayContaining(['block:color', 'block:unresolved']));
     expect(r.summary.pass).toBe(false);
   });
 
@@ -98,7 +98,7 @@ describe('checkModel', () => {
     const pool: PoolData = {
       sets: ['1-1'],
       counts: new Map([['testbrick|4', 1]]),
-      mapper: { part: (p) => p.replace(/\.dat$/, ''), colour: (c) => c },
+      mapper: { part: (p) => p.replace(/\.dat$/, ''), color: (c) => c },
     };
     const r = await check(model(['4 0 0 0', '4 0 -24 0']), { pool });
     expect(r.levels.pool.issues.length).toBeGreaterThan(0);
@@ -140,25 +140,25 @@ describe('L3 square sockets (J4 #5)', () => {
   });
 });
 
-describe('Studio names and colours (J2, J4 #10)', () => {
+describe('Studio names and colors (J2, J4 #10)', () => {
   it('lists LDraw candidates for Studio and BrickLink names', () => {
     expect(studioPartCandidates('bl_2431pb848.dat')).toEqual(['2431pb848.dat', '2431.dat']);
     expect(studioPartCandidates('3626cpb2145.dat')).toEqual(['3626c.dat']);
     expect(studioPartCandidates('4790b.dat')).toEqual(['52395.dat']);
     expect(studioPartCandidates('3001.dat')).toEqual([]);
   });
-  it('checks a Studio-only part and colour as the plain LDraw ones, with warnings', async () => {
+  it('checks a Studio-only part and color as the plain LDraw ones, with warnings', async () => {
     const text = model(['4 0 0 0', '100005 0 -24 0']).replace(/(1 100005 .*)testbrick\.dat/, '$1bl_testbrickpb12.dat');
-    const r = await check(text, { brickLinkColour: (bl: number) => (bl === 5 ? 4 : null) });
-    expect(codes(r, 'L1')).toEqual(['warn:studio-part', 'warn:studio-colour']);
+    const r = await check(text, { brickLinkColor: (bl: number) => (bl === 5 ? 4 : null) });
+    expect(codes(r, 'L1')).toEqual(['warn:studio-part', 'warn:studio-color']);
     expect(r.levels.L1.issues[0].message).toContain('bl_testbrickpb12.dat is not an LDraw part');
     expect(r.levels.L1.issues[0].message).toContain('checked as testbrick.dat');
-    expect(r.levels.L1.issues[1].message).toContain('checked as LDraw colour 4');
+    expect(r.levels.L1.issues[1].message).toContain('checked as LDraw color 4');
     expect(r.summary.blocking).toBe(0);
   });
-  it('an unknown Studio colour without a BrickLink match still blocks', async () => {
-    const r = await check(model(['4 0 0 0', '100099 0 -24 0']), { brickLinkColour: () => null });
-    expect(codes(r, 'L1')).toEqual(['block:colour']);
+  it('an unknown Studio color without a BrickLink match still blocks', async () => {
+    const r = await check(model(['4 0 0 0', '100099 0 -24 0']), { brickLinkColor: () => null });
+    expect(codes(r, 'L1')).toEqual(['block:color']);
   });
 });
 
@@ -185,8 +185,8 @@ describe('Studio submodels (J4 #7)', () => {
   });
 });
 
-describe('fixedColours', () => {
-  it('lists colours a part hard-codes, through its subparts, without 16 and 24', () => {
+describe('fixedColors', () => {
+  it('lists colors a part hard-codes, through its subparts, without 16 and 24', () => {
     const doc = parseLDraw(
       [
         '0 FILE hub.dat', '0 Hub', '0 !LDRAW_ORG Part', '1 16 0 0 0 1 0 0 0 1 0 0 0 1 body.dat', '1 14 0 10 0 1 0 0 0 1 0 0 0 1 bottom.dat', '2 24 0 0 0 1 1 1',
@@ -195,7 +195,7 @@ describe('fixedColours', () => {
       ].join('\n'),
     );
     const resolver = new Resolver([], doc);
-    expect(fixedColours(resolver)('hub.dat')).toEqual([71, 14]);
-    expect(fixedColours(resolver)('body.dat')).toEqual([71]);
+    expect(fixedColors(resolver)('hub.dat')).toEqual([71, 14]);
+    expect(fixedColors(resolver)('body.dat')).toEqual([71]);
   });
 });

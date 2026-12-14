@@ -48,10 +48,10 @@ describe('parser', () => {
   });
   it('reads !COLOUR definitions anywhere, including a packed preamble', () => {
     const d = parseLDraw('0 !COLOUR Red CODE 4 VALUE #C91A09 EDGE #333333\n0 FILE a.ldr\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 x.dat\n');
-    expect(d.colours.get(4)?.name).toBe('Red');
+    expect(d.colors.get(4)?.name).toBe('Red');
     expect(d.main).toBe('a.ldr');
   });
-  it('parses direct colours', () => {
+  it('parses direct colors', () => {
     const d = parseLDraw('1 0x2FF0000 0 0 0 1 0 0 0 1 0 0 0 1 x.dat\n');
     expect(d.files.get('main.ldr')!.refs[0].color).toBe(0x2ff0000);
   });
@@ -64,7 +64,7 @@ describe('flatten and resolve', () => {
     expect(resolver.get('testbrick.dat')?.path).toBe('parts/testbrick.dat');
     expect(resolver.get('box.dat')?.path).toBe('p/box.dat');
   });
-  it('expands submodels with world transforms, colours and top-level steps', () => {
+  it('expands submodels with world transforms, colors and top-level steps', () => {
     const { parts } = flattenModel(doc, resolver);
     expect(parts.map((p) => [p.part, p.color, p.matrix[1], p.step])).toEqual([
       ['testbrick.dat', 4, 0, 0],
@@ -77,7 +77,7 @@ describe('flatten and resolve', () => {
   it('limits to a cumulative step', () => {
     expect(flattenModel(doc, resolver, 'main.ldr', { maxStep: 1 }).parts).toHaveLength(2);
   });
-  it('counts parts by colour', () => {
+  it('counts parts by color', () => {
     expect(partCounts(flattenModel(doc, resolver).parts)).toHaveLength(3);
   });
   it('marks unresolved parts as missing', () => {

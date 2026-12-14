@@ -1,7 +1,7 @@
 {
   "source": "LDConfig.ldr, LDraw.org (CC BY 4.0)",
-  "format": "colours: [code, name, value, group (solid | transparent | chrome-metallic | other), alpha if transparent]",
-  "colours": [
+  "format": "colors: [code, name, value, group (solid | transparent | chrome-metallic | other), alpha if transparent]",
+  "colors": [
     [0,"Black","#1B2A34","solid"],
     [1,"Blue","#1E5AA8","solid"],
     [2,"Green","#00852B","solid"],

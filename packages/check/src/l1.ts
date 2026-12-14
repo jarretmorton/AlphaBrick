@@ -1,5 +1,5 @@
 /**
- * L1 File: parses; every part resolves; colours exist; rotation matrices are
+ * L1 File: parses; every part resolves; colors exist; rotation matrices are
  * proper rotations; no duplicate part at the same place.
  */
 import { flattenModel, rotationError, type LDrawDocument, type PartInstance, type Resolver } from '@alphabrick/core';
@@ -8,8 +8,8 @@ import type { Issue, PartRef } from './report.ts';
 export const ref = (p: PartInstance): PartRef => ({ id: p.id, part: p.part, color: p.color, file: p.file, line: p.line });
 
 export interface L1Options {
-  /** Valid colour codes (from LDConfig). If empty, colour checks are skipped. */
-  colours: Set<number>;
+  /** Valid color codes (from LDConfig). If empty, color checks are skipped. */
+  colors: Set<number>;
   /** Max |M^T M - I| element error that passes silently. */
   rotationTolerance?: number;
   /**
@@ -53,18 +53,18 @@ export function checkL1(
   const cycles = flattenModel(doc, resolver).cycles;
   for (const c of new Set(cycles)) issues.push({ level: 'L1', severity: 'block', code: 'cycle', message: `submodel ${c} references itself` });
 
-  // colours
-  if (opts.colours.size) {
+  // colors
+  if (opts.colors.size) {
     const bad = new Map<number, PartInstance[]>();
     for (const p of parts) {
       const c = p.color;
-      const ok = c === 16 || c === 24 || opts.colours.has(c) || (c >= 0x2000000 && c <= 0x2ffffff);
+      const ok = c === 16 || c === 24 || opts.colors.has(c) || (c >= 0x2000000 && c <= 0x2ffffff);
       if (!ok) bad.set(c, [...(bad.get(c) ?? []), p]);
     }
     for (const [c, ps] of bad)
-      issues.push({ level: 'L1', severity: 'block', code: 'colour', message: `colour ${c} is not defined in LDConfig (${ps.length} parts)`, parts: ps.map(ref) });
+      issues.push({ level: 'L1', severity: 'block', code: 'color', message: `color ${c} is not defined in LDConfig (${ps.length} parts)`, parts: ps.map(ref) });
   } else {
-    issues.push({ level: 'L1', severity: 'warn', code: 'no-colour-table', message: 'LDConfig.ldr not found: colours were not checked (run scripts/fetch-ldraw.ts)' });
+    issues.push({ level: 'L1', severity: 'warn', code: 'no-color-table', message: 'LDConfig.ldr not found: colors were not checked (run scripts/fetch-ldraw.ts)' });
   }
 
   // proper rotations (world matrices of placed parts)

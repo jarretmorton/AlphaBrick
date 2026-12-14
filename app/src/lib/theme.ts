@@ -17,12 +17,12 @@ export const THEME_MODES: { id: ThemeMode; label: string }[] = [
 /** Fired on window when the resolved theme changes; detail is the Theme. */
 export const THEME_EVENT = 'alphabrick:theme';
 
-/** 3D view colours per theme: background, and the colour faded parts blend toward. */
-export const SCENE_COLOURS: Record<Theme, { clear: number; fadeTo: number }> = {
+/** 3D view colors per theme: background, and the color faded parts blend toward. */
+export const SCENE_COLORS: Record<Theme, { clear: number; fadeTo: number }> = {
   light: { clear: 0xf3f4f6, fadeTo: 0xffffff },
   dark: { clear: 0x1c2027, fadeTo: 0x2b313b },
 };
-/** Browser chrome colour (meta theme-color), matching the top bar. */
+/** Browser chrome color (meta theme-color), matching the top bar. */
 const CHROME: Record<Theme, string> = { light: '#1f2937', dark: '#0b0d12' };
 
 export function loadThemeMode(storage: Pick<Storage, 'getItem'> = localStorage): ThemeMode {

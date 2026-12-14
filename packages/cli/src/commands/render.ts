@@ -19,7 +19,7 @@ export async function run(a: Args): Promise<number> {
   const out = str(a, 'out') ?? join(ctx.dir, 'renders');
   mkdirSync(out, { recursive: true });
   for (const v of VIEWS) {
-    const img = renderView(parts, ctx.resolver, ctx.colours, v, { width: w, height: h });
+    const img = renderView(parts, ctx.resolver, ctx.colors, v, { width: w, height: h });
     writeFileSync(join(out, `${v.name}.png`), encodePng(img.width, img.height, img.rgb));
   }
   console.log(`wrote ${VIEWS.map((v) => join(out, v.name + '.png')).join(', ')} (${parts.length} parts)`);

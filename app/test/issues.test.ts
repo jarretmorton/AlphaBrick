@@ -148,7 +148,7 @@ describe('Check tab', () => {
     const first = picker.querySelector('.pk-list .pk-row') as HTMLElement;
     expect(first.dataset.part).toBe('2431');
     expect(first.textContent).toMatch(/what the check used for it/);
-    // both tiles share part and colour: "all 2" is offered
+    // both tiles share part and color: "all 2" is offered
     expect(picker.textContent).toMatch(/All 2 /);
     page.dispose();
   });

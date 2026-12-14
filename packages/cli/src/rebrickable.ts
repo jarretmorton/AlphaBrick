@@ -95,7 +95,7 @@ export function mapper(): PartMapper {
   const map = partMap();
   return {
     part: (ldraw) => map.parts[mapKey(ldraw)]?.[0] ?? mapKey(ldraw),
-    colour: (code) => map.colors[String(code)]?.[0] ?? null,
+    color: (code) => map.colors[String(code)]?.[0] ?? null,
   };
 }
 
@@ -104,9 +104,9 @@ export function reverseMapper() {
   const map = partMap();
   const parts = new Map<string, string>();
   for (const [ld, [rb]] of Object.entries(map.parts)) if (!parts.has(rb)) parts.set(rb, ld);
-  const colours = new Map<number, number>();
-  for (const [ld, [rb]] of Object.entries(map.colors)) if (!colours.has(rb)) colours.set(rb, Number(ld));
-  return { part: (rb: string) => parts.get(rb) ?? rb, colour: (rb: number) => colours.get(rb) ?? null };
+  const colors = new Map<number, number>();
+  for (const [ld, [rb]] of Object.entries(map.colors)) if (!colors.has(rb)) colors.set(rb, Number(ld));
+  return { part: (rb: string) => parts.get(rb) ?? rb, color: (rb: number) => colors.get(rb) ?? null };
 }
 
 /**
@@ -156,8 +156,8 @@ const variantsOf = (p: string) => {
 const canonicalOf = (p: string) => partGroups().get(p)?.[0] ?? p;
 
 /**
- * Parts in Rebrickable's Electronics categories: filed under an accent colour
- * (hub 45601 in 14, motors in 322), see FixedColours in the checker.
+ * Parts in Rebrickable's Electronics categories: filed under an accent color
+ * (hub 45601 in 14, motors in 322), see FixedColors in the checker.
  */
 let accentCache: Set<string> | null = null;
 export function accentParts(): Set<string> {
@@ -248,15 +248,15 @@ export function poolData(sets: string[]): PoolData | undefined {
 }
 
 /**
- * Colours each LDraw part was produced in, as LDraw codes: the union over the
- * part's mould variants of every colour Rebrickable's inventory_parts and
- * elements list it in, the same evidence L4 uses. Each Rebrickable colour maps
+ * Colors each LDraw part was produced in, as LDraw codes: the union over the
+ * part's mould variants of every color Rebrickable's inventory_parts and
+ * elements list it in, the same evidence L4 uses. Each Rebrickable color maps
  * to its first LDraw code in the part map. Parts with no evidence are left
  * out. undefined when the dumps are not fetched. movedTo maps a moved LDraw
- * file ("3023" → "3023b") to its target: it gets the colours of both numbers,
+ * file ("3023" → "3023b") to its target: it gets the colors of both numbers,
  * since models keep using the old name.
  */
-export function producedColourTable(ldrawIds: Iterable<string>, movedTo: Map<string, string> = new Map()): Map<string, number[]> | undefined {
+export function producedColorTable(ldrawIds: Iterable<string>, movedTo: Map<string, string> = new Map()): Map<string, number[]> | undefined {
   const m = mapper();
   const back = reverseMapper();
   const byPart = new Map<string, Set<number>>();
@@ -276,7 +276,7 @@ export function producedColourTable(ldrawIds: Iterable<string>, movedTo: Map<str
     const rbs = [...new Set([m.part(key), target ? m.part(target) : null].filter((x): x is string => !!x))];
     const codes = new Set<number>();
     for (const v of rbs.flatMap(variantsOf)) for (const c of byPart.get(v) ?? []) {
-      const code = back.colour(c);
+      const code = back.color(c);
       if (code != null) codes.add(code);
     }
     if (codes.size) out.set(key, [...codes].sort((a, b) => a - b));

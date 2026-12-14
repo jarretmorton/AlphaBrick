@@ -240,7 +240,7 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .kind-added { background: #16a34a; }
 .kind-removed { background: #dc2626; }
 .kind-moved { background: #d97706; }
-.kind-recoloured { background: #7c3aed; }
+.kind-recolored { background: #7c3aed; }
 
 /* model folder without a model yet */
 .no-model { margin: 16px auto; max-width: 720px; width: calc(100% - 24px); }
@@ -316,7 +316,7 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .save-bar .error { margin: 0; flex: 1 1 100%; }
 .stage.connecting,
 .stage.matching { outline: 3px solid var(--accent); outline-offset: -3px; cursor: crosshair; }
-/* Colour tool */
+/* Color tool */
 .cl-current { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
 .cl-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; margin-right: 4px; }
 .cl-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }

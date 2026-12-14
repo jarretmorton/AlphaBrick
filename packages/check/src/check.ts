@@ -17,9 +17,9 @@ import { checkL2, clearanceInset, partBounds } from './l2.ts';
 import { groupId, legacyGroupId, partSetKey, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
-import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
+import { checkL4, checkPool, type FixedColors, type PoolData, type RealWorldData } from './realworld.ts';
 import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
-import { studioBrickLinkColour, studioPartCandidates } from './studio.ts';
+import { studioBrickLinkColor, studioPartCandidates } from './studio.ts';
 
 export const DEFAULT_INSET = 0.5;
 
@@ -78,8 +78,8 @@ export const DRIVE_DESCRIPTION = /^~?Technic (Gear|Worm|Differential|Transmissio
 export interface CheckOptions {
   /** Collision inset in LDU (Plan Section 8: start 0.5 LDU = 0.2 mm). */
   inset?: number;
-  /** Valid LDConfig colour codes; empty skips the colour check. */
-  colours?: Set<number>;
+  /** Valid LDConfig color codes; empty skips the color check. */
+  colors?: Set<number>;
   tolerances?: Partial<L3Tolerances>;
   realWorld?: RealWorldData;
   pool?: PoolData;
@@ -92,10 +92,10 @@ export interface CheckOptions {
   /** Calibration: also measure the inset needed to clear each collision. */
   clearance?: number[];
   /**
-   * LDraw colour code for a BrickLink colour id (from the part map), so a
-   * Studio colour (100000 + BrickLink id) is checked as its LDraw colour (J2).
+   * LDraw color code for a BrickLink color id (from the part map), so a
+   * Studio color (100000 + BrickLink id) is checked as its LDraw color (J2).
    */
-  brickLinkColour?: (bl: number) => number | null;
+  brickLinkColor?: (bl: number) => number | null;
   /** Library parts (file, description) for replacement suggestions (J2); read only when needed. */
   catalog?: () => CatalogPart[];
   /** build.yaml `loose_ok:`: floating groups approved as loose by design; reported as info (J3). */
@@ -172,8 +172,8 @@ export async function checkModel(
     const r = await resolver.loadTree(f.name);
     for (const [k, v] of r.missing) missing.set(k, [...(missing.get(k) ?? []), ...v]);
   }
-  // Studio-only part names and colours (J2, J4 #10): checked as the plain LDraw
-  // part or colour, with a warning; the file itself is untouched
+  // Studio-only part names and colors (J2, J4 #10): checked as the plain LDraw
+  // part or color, with a warning; the file itself is untouched
   const studio = await studioSubstitutes(doc, resolver, missing, opts);
   const flat = (root?: string) => studio.apply(flattenModel(doc, resolver, root).parts);
   const parts = flat();
@@ -189,7 +189,7 @@ export async function checkModel(
   // rotation; flexible segments keep their scale (it is their length)
   const pose = (p: PartInstance) => (segment(p.part) ? p : proper(p));
   const l1 = checkL1(doc, resolver, parts, missing, {
-    colours: opts.colours ?? new Set(),
+    colors: opts.colors ?? new Set(),
     // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
     mirrorOk: (part) => FLEXIBLE_DESCRIPTION.test(description(part)),
     scaleOk: segment,
@@ -311,7 +311,7 @@ export async function checkModel(
     }
   }
 
-  const fixed = fixedColours(resolver);
+  const fixed = fixedColors(resolver);
   const l4Issues = opts.realWorld ? checkL4(usable, opts.realWorld, fixed) : [];
   const pool = opts.pool ? checkPool(usable, opts.pool, fixed) : null;
 
@@ -354,7 +354,7 @@ export async function checkModel(
 
 /**
  * Find stand-ins for Studio-only names placed in the model (bl_2431pb848 →
- * 2431, 4790b → 52395) and Studio colour codes (100167 → BrickLink 167 →
+ * 2431, 4790b → 52395) and Studio color codes (100167 → BrickLink 167 →
  * LDraw 402). Stand-ins are aliased in the resolver and removed from missing.
  */
 async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing: Map<string, string[]>, opts: CheckOptions) {
@@ -370,22 +370,22 @@ async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing
       }
     }
   }
-  const colourSubs = new Map<number, number>();
-  const known = opts.colours ?? new Set<number>();
-  if (known.size && opts.brickLinkColour) {
+  const colorSubs = new Map<number, number>();
+  const known = opts.colors ?? new Set<number>();
+  if (known.size && opts.brickLinkColor) {
     for (const c of new Set(placed.map((p) => p.color))) {
       if (known.has(c) || c === 16 || c === 24) continue;
-      const bl = studioBrickLinkColour(c);
-      const ld = bl == null ? null : opts.brickLinkColour(bl);
-      if (ld != null && known.has(ld)) colourSubs.set(c, ld);
+      const bl = studioBrickLinkColor(c);
+      const ld = bl == null ? null : opts.brickLinkColor(bl);
+      if (ld != null && known.has(ld)) colorSubs.set(c, ld);
     }
   }
   return {
     apply(ps: PartInstance[]): PartInstance[] {
-      if (!partSubs.size && !colourSubs.size) return ps;
+      if (!partSubs.size && !colorSubs.size) return ps;
       return ps.map((p) => {
-        if (!partSubs.has(p.part) && !colourSubs.has(p.color)) return p;
-        return { ...p, part: partSubs.get(p.part) ?? p.part, color: colourSubs.get(p.color) ?? p.color };
+        if (!partSubs.has(p.part) && !colorSubs.has(p.color)) return p;
+        return { ...p, part: partSubs.get(p.part) ?? p.part, color: colorSubs.get(p.color) ?? p.color };
       });
     },
     /** The LDraw part a Studio-only name was checked as. */
@@ -403,13 +403,13 @@ async function studioSubstitutes(doc: LDrawDocument, resolver: Resolver, missing
           parts: at.map(ref),
         });
       }
-      for (const [code, sub] of colourSubs) {
+      for (const [code, sub] of colorSubs) {
         const at = placed.filter((p) => p.color === code);
         out.push({
           level: 'L1',
           severity: 'warn',
-          code: 'studio-colour',
-          message: `colour ${code} is a Studio code (BrickLink colour ${studioBrickLinkColour(code)}); checked as LDraw colour ${sub} ×${at.length}`,
+          code: 'studio-color',
+          message: `color ${code} is a Studio code (BrickLink color ${studioBrickLinkColor(code)}); checked as LDraw color ${sub} ×${at.length}`,
           parts: at.map(ref),
         });
       }
@@ -536,8 +536,8 @@ export function stepCheck(parts: PartInstance[], l3: L3Result, model: string): I
  * A part's LDraw description, following "~Moved to X" aliases (the alias file
  * holds one reference to its new name) so rules match the part it became.
  */
-/** Colours a part hard-codes anywhere in its geometry (16 and 24 excluded), first seen first. */
-export function fixedColours(resolver: Resolver): FixedColours {
+/** Colors a part hard-codes anywhere in its geometry (16 and 24 excluded), first seen first. */
+export function fixedColors(resolver: Resolver): FixedColors {
   const memo = new Map<string, number[]>();
   return (part) => {
     if (memo.has(part)) return memo.get(part)!;

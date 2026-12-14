@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readCheck } from '../src/lib/check.ts';
-import { ColourTable } from '../src/lib/colours.ts';
+import { ColorTable } from '../src/lib/colors.ts';
 import { diffParts } from '../src/lib/diff.ts';
 import { GitHubClient, GitHubError, MemoryTextCache } from '../src/lib/github.ts';
 import { loadModel, partsByStep } from '../src/lib/model.ts';
@@ -28,11 +28,11 @@ describe('loadModel', async () => {
   it('groups parts by top-level step; a submodel lands in the step that places it', () => {
     expect(partsByStep(m.flatten(), 3).map((s) => s.length)).toEqual([2, 2, 5]);
   });
-  it('names parts from their description and reads colours from the preamble', () => {
+  it('names parts from their description and reads colors from the preamble', () => {
     expect(m.partName('3001.dat')).toBe('Brick  2 x  4');
-    expect(m.colours.get(71).value).toBe('#A0A5A9');
-    expect(m.colours.get(71).bricklink).toBe(86);
-    expect(m.colours.get(47).alpha).toBe(128);
+    expect(m.colors.get(71).value).toBe('#A0A5A9');
+    expect(m.colors.get(71).bricklink).toBe(86);
+    expect(m.colors.get(47).alpha).toBe(128);
   });
   it('follows "~Moved to" aliases for names and the parts list', async () => {
     const mv = await loadModel(
@@ -42,7 +42,7 @@ describe('loadModel', async () => {
     );
     expect(mv.canonical('old.dat')).toBe('new.dat');
     expect(mv.partName('old.dat')).toBe('Technic Bush 1/2 Smooth');
-    const rows = buildPartRows(mv.flatten(), { colours: mv.colours, partName: mv.partName, canonical: mv.canonical });
+    const rows = buildPartRows(mv.flatten(), { colors: mv.colors, partName: mv.partName, canonical: mv.canonical });
     expect(rows.map((r) => [r.ldrawId, r.qty])).toEqual([['new', 2]]);
   });
   it('reports parts missing from the packed file', async () => {
@@ -51,9 +51,9 @@ describe('loadModel', async () => {
   });
 });
 
-describe('colours', () => {
-  it('falls back to the built-in table, direct colours and an unknown marker', () => {
-    const c = new ColourTable();
+describe('colors', () => {
+  it('falls back to the built-in table, direct colors and an unknown marker', () => {
+    const c = new ColorTable();
     expect(c.get(4).name).toBe('Red');
     expect(c.get(0x2ff0000).value).toBe('#FF0000');
     expect(c.get(99999).name).toMatch(/Unknown/);
@@ -62,9 +62,9 @@ describe('colours', () => {
 
 describe('parts list and export', async () => {
   const m = await loadModel(fx('small-cart.mpd'));
-  const rows = buildPartRows(m.flatten(), { colours: m.colours, partName: m.partName });
-  it('counts by part and colour', () => {
-    expect(rows.map((r) => [r.ldrawId, r.colour, r.qty])).toEqual([
+  const rows = buildPartRows(m.flatten(), { colors: m.colors, partName: m.partName });
+  it('counts by part and color', () => {
+    expect(rows.map((r) => [r.ldrawId, r.color, r.qty])).toEqual([
       ['3001', 4, 2],
       ['3001', 71, 2],
       ['3003', 15, 2],
@@ -78,18 +78,18 @@ describe('parts list and export', async () => {
       '<INVENTORY>\n  <ITEM>\n    <ITEMTYPE>P</ITEMTYPE>\n    <ITEMID>3001</ITEMID>\n    <COLOR>5</COLOR>\n    <MINQTY>2</MINQTY>\n  </ITEM>\n</INVENTORY>\n',
     );
   });
-  it('omits COLOR and notes it when there is no BrickLink colour', () => {
-    const xml = toBrickLinkXml([{ ...rows[0], bricklinkColour: null, colourName: 'Odd <colour>' }]);
+  it('omits COLOR and notes it when there is no BrickLink color', () => {
+    const xml = toBrickLinkXml([{ ...rows[0], bricklinkColor: null, colorName: 'Odd <color>' }]);
     expect(xml).not.toContain('<COLOR>');
-    expect(xml).toContain('<REMARKS>LDraw colour 4 Odd &lt;colour&gt;: no BrickLink colour</REMARKS>');
+    expect(xml).toContain('<REMARKS>LDraw color 4 Odd &lt;color&gt;: no BrickLink color</REMARKS>');
   });
   it('uses data/part-map.json when given', () => {
     const r = buildPartRows(m.flatten(), {
-      colours: m.colours,
+      colors: m.colors,
       partName: m.partName,
       partMap: { parts: { '3024': ['3024', '3024x'] }, colors: { '47': [32, 12, 'Trans-Clear'] } },
     }).find((x) => x.ldrawId === '3024')!;
-    expect([r.bricklinkId, r.bricklinkColour, r.colourName, r.partMapped, r.colourMapped]).toEqual(['3024x', 12, 'Trans-Clear', true, true]);
+    expect([r.bricklinkId, r.bricklinkColor, r.colorName, r.partMapped, r.colorMapped]).toEqual(['3024x', 12, 'Trans-Clear', true, true]);
   });
   it('writes CSV with quoting', () => {
     const csv = toCsv([{ ...rows[0], name: 'Brick, "big"' }]);
@@ -101,12 +101,12 @@ describe('diff', async () => {
   const a = await loadModel(fx('small-cart.mpd'));
   const b = await loadModel(fx('small-cart-v2.mpd'));
   const d = diffParts(a.flatten(), b.flatten());
-  it('finds added, removed, moved and recoloured parts', () => {
-    expect(d.counts).toEqual({ same: 6, added: 1, removed: 1, moved: 1, recoloured: 1 });
+  it('finds added, removed, moved and recolored parts', () => {
+    expect(d.counts).toEqual({ same: 6, added: 1, removed: 1, moved: 1, recolored: 1 });
     const moved = d.entries.find((e) => e.kind === 'moved')!;
     expect(moved.b!.part).toBe('3001.dat');
     expect(moved.distance).toBeCloseTo(20);
-    expect(d.entries.find((e) => e.kind === 'recoloured')!.b!.color).toBe(1);
+    expect(d.entries.find((e) => e.kind === 'recolored')!.b!.color).toBe(1);
     expect(d.entries.find((e) => e.kind === 'added')!.b!.matrix[1]).toBe(-72);
   });
   it('is empty for identical models', () => {

@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkModel, DEFAULT_INSET, type CheckReport, type Issue } from '@alphabrick/check';
 import { str, type Args } from '../args.ts';
-import { brickLinkColour, libraryColours, loadModel, partMap } from '../context.ts';
+import { brickLinkColor, libraryColors, loadModel, partMap } from '../context.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
 import { ldrawCatalog } from './find.ts';
 
@@ -20,10 +20,10 @@ export async function run(a: Args): Promise<number> {
   const report = await checkModel(ctx.doc, ctx.resolver, ctx.shadow, {
     inset,
     // without the library's LDConfig, the model's own !COLOUR lines are not a full table
-    colours: libraryColours().size ? new Set(ctx.colours.keys()) : new Set(),
+    colors: libraryColors().size ? new Set(ctx.colors.keys()) : new Set(),
     realWorld: haveMap ? realWorld([...ctx.doc.files.values()].flatMap((f) => f.refs.map((r) => r.file))) : undefined,
     pool,
-    brickLinkColour: brickLinkColour(),
+    brickLinkColor: brickLinkColor(),
     catalog: ldrawCatalog,
     looseOk: ctx.build.loose_ok,
     label: relative(ctx.buildsRoot ?? process.cwd(), ctx.file).replace(/\\/g, '/'),

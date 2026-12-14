@@ -2,8 +2,8 @@
  * Pool and L4 against a known set: 45678-1 (SPIKE Prime), as the Rebrickable
  * dumps hold it (diagnose run, Dec 13): two inventory versions; version 2
  * lists the mould variant 61332 where version 1 and LDraw have 2780; the hub
- * and motors are filed under the colour LDraw hard-codes (hub bottom 14,
- * motor back 322), not under the white main colour.
+ * and motors are filed under the color LDraw hard-codes (hub bottom 14,
+ * motor back 322), not under the white main color.
  */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -62,26 +62,26 @@ describe('pool 45678-1', () => {
     expect(pool.counts.get('3626cpr0893|14')).toBe(1);
     expect(pool.counts.has('61332|0')).toBe(false);
   });
-  it('matches mould variants and hard-coded colours; a wrong colour still warns', () => {
+  it('matches mould variants and hard-coded colors; a wrong color still warns', () => {
     const r = checkPool(model, poolData(['45678-1'])!, fixed);
-    expect(r.issues.map((i) => i.message)).toEqual(['4519.dat colour 71: need 2, pool has 0 (over by 2)']);
+    expect(r.issues.map((i) => i.message)).toEqual(['4519.dat color 71: need 2, pool has 0 (over by 2)']);
     expect(r.overage).toBe(2);
   });
-  it('without hard-coded colours the electronics are over (the bug as reported)', () => {
+  it('without hard-coded colors the electronics are over (the bug as reported)', () => {
     expect(checkPool(model, poolData(['45678-1'])!).overage).toBe(5);
   });
 });
 
-describe('L4 with mould variants and hard-coded colours', () => {
-  it('accepts the white hub and motor, keeps the 4519 colour check', () => {
+describe('L4 with mould variants and hard-coded colors', () => {
+  it('accepts the white hub and motor, keeps the 4519 color check', () => {
     const data = realWorld(['2780.dat', '45601.dat', '54696.dat', '4519.dat'])!;
     expect(checkL4(model, data, fixed)).toEqual([]);
     expect(checkL4(model, data).map((i) => i.message)).toEqual([
-      '45601.dat (Rebrickable 45601) was never produced in colour 15 (Rebrickable 15) ×1',
-      '54696.dat (Rebrickable 54696) was never produced in colour 15 (Rebrickable 15) ×2',
+      '45601.dat (Rebrickable 45601) was never produced in color 15 (Rebrickable 15) ×1',
+      '54696.dat (Rebrickable 54696) was never produced in color 15 (Rebrickable 15) ×2',
     ]);
   });
-  it('hard-coded colours count only for electronics: a black tyre does not make a grey hub produced', () => {
+  it('hard-coded colors count only for electronics: a black tyre does not make a grey hub produced', () => {
     const data = realWorld(['39367p02.dat'])!;
     expect(checkL4(inst('39367p02.dat', 71, 1), data, fixed).map((i) => i.code)).toEqual(['not-produced']);
     expect(checkPool(inst('39367p02.dat', 71, 1), poolData(['45678-1'])!, fixed).overage).toBe(1);

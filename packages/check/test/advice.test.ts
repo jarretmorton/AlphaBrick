@@ -72,7 +72,7 @@ describe('check.json advice', () => {
   const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 200 0 0 ${I} testbrick.dat\n0 NOFILE\n${box}`;
   const run = (looseOk?: { group: string | string[]; reason?: string }[]) => {
     const doc = parseLDraw(text);
-    return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colours: new Set([1, 4, 16]), looseOk });
+    return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colors: new Set([1, 4, 16]), looseOk });
   };
   it('a floating group carries a group id and a recommendation', async () => {
     const r = await run();

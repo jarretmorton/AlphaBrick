@@ -1,11 +1,11 @@
 /**
  * Part-level diff between two versions of a model (plan U4, M1): which parts
- * were added, removed, moved (same part and colour, new place) or recoloured
- * (same part and place, new colour).
+ * were added, removed, moved (same part and color, new place) or recolored
+ * (same part and place, new color).
  */
 import type { PartInstance } from '@alphabrick/core';
 
-export type DiffKind = 'same' | 'added' | 'removed' | 'moved' | 'recoloured';
+export type DiffKind = 'same' | 'added' | 'removed' | 'moved' | 'recolored';
 
 export interface DiffEntry {
   kind: DiffKind;
@@ -48,7 +48,7 @@ export function diffParts(oldParts: PartInstance[], newParts: PartInstance[]): D
   const usedA = new Set<number>();
   const usedB = new Set<number>();
 
-  // 1. unchanged: same part, colour and transform
+  // 1. unchanged: same part, color and transform
   const index = new Map<string, PartInstance[]>();
   for (const a of oldParts) {
     const k = `${a.part}|${a.color}|${placeKey(a.matrix)}`;
@@ -77,17 +77,17 @@ export function diffParts(oldParts: PartInstance[], newParts: PartInstance[]): D
     }
   }
 
-  // 2. recoloured: same part and transform, different colour
+  // 2. recolored: same part and transform, different color
   for (const b of restB()) {
     const a = restA().find((x) => x.part === b.part && sameTransform(x.matrix, b.matrix));
     if (a) {
       usedA.add(a.id);
       usedB.add(b.id);
-      entries.push({ kind: 'recoloured', a, b });
+      entries.push({ kind: 'recolored', a, b });
     }
   }
 
-  // 3. moved: same part and colour, paired greedily by shortest distance
+  // 3. moved: same part and color, paired greedily by shortest distance
   const pairs: { a: PartInstance; b: PartInstance; d: number }[] = [];
   const ra = restA();
   for (const b of restB()) for (const a of ra) if (a.part === b.part && a.color === b.color) pairs.push({ a, b, d: dist(a, b) });
@@ -103,7 +103,7 @@ export function diffParts(oldParts: PartInstance[], newParts: PartInstance[]): D
   for (const a of restA()) entries.push({ kind: 'removed', a });
   for (const b of restB()) entries.push({ kind: 'added', b });
 
-  const counts: Record<DiffKind, number> = { same: 0, added: 0, removed: 0, moved: 0, recoloured: 0 };
+  const counts: Record<DiffKind, number> = { same: 0, added: 0, removed: 0, moved: 0, recolored: 0 };
   for (const e of entries) counts[e.kind]++;
   return { entries, counts };
 }

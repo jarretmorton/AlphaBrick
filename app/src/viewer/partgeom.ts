@@ -7,9 +7,9 @@ import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export interface PartGeometry {
-  /** Triangles in the instance's colour (LDraw colour 16). */
+  /** Triangles in the instance's color (LDraw color 16). */
   main: THREE.BufferGeometry | null;
-  /** Triangles with a fixed colour (prints, two-colour parts). */
+  /** Triangles with a fixed color (prints, two-color parts). */
   fixed: { color: number; geometry: THREE.BufferGeometry }[];
   /** Edge segments (two points per segment). */
   edges: THREE.BufferGeometry | null;
@@ -45,11 +45,11 @@ export function buildPartGeometry(resolver: Resolver, part: string): PartGeometr
     return { main: box, fixed: [], edges: null, min: [-10, 0, -10], max: [10, 24, 10], triangles: 12, missing: [part], placeholder: true };
   }
   const mesh = partMesh(resolver, part);
-  const byColour = new Map<number, number[]>();
+  const byColor = new Map<number, number[]>();
   for (let t = 0; t < mesh.triangleCount; t++) {
     const c = mesh.colors[t];
-    let l = byColour.get(c);
-    if (!l) byColour.set(c, (l = []));
+    let l = byColor.get(c);
+    if (!l) byColor.set(c, (l = []));
     l.push(t);
   }
   const extract = (tris: number[]) => {
@@ -59,9 +59,9 @@ export function buildPartGeometry(resolver: Resolver, part: string): PartGeometr
   };
   let main: THREE.BufferGeometry | null = null;
   const fixed: PartGeometry['fixed'] = [];
-  if (byColour.size === 1 && byColour.has(16)) main = trianglesToGeometry(mesh.positions);
+  if (byColor.size === 1 && byColor.has(16)) main = trianglesToGeometry(mesh.positions);
   else
-    for (const [c, tris] of byColour) {
+    for (const [c, tris] of byColor) {
       const g = trianglesToGeometry(extract(tris));
       if (c === 16 || c === 24) main = g;
       else fixed.push({ color: c, geometry: g });

@@ -11,7 +11,7 @@ export interface PartMesh {
   positions: Float32Array;
   /** 1 if the triangle's winding is known (BFC certified chain), else 0. */
   certified: Uint8Array;
-  /** Colour code per triangle (16 = main colour). */
+  /** Color code per triangle (16 = main color). */
   colors: Int32Array;
   min: [number, number, number];
   max: [number, number, number];

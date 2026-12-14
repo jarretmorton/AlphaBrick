@@ -18,7 +18,7 @@ export function refInstanceIds(refs: CheckPartRef[], parts: PartInstance[]): num
       out.add(byId.id);
       continue;
     }
-    // fallback: every instance of that part (and colour) placed by that file
+    // fallback: every instance of that part (and color) placed by that file
     for (const p of parts) if (canonicalName(p.part) === name && (r.color == null || p.color === r.color) && (!r.file || p.file === normalizeName(r.file))) out.add(p.id);
   }
   return [...out];

@@ -111,7 +111,7 @@ function hash(s: string): string {
 
 /**
  * Stable id of a floating group: the file of its first part, its size and a
- * hash of its parts and colours. Moving lines or editing other parts keeps it;
+ * hash of its parts and colors. Moving lines or editing other parts keeps it;
  * changing the group itself makes a new id (to be reviewed again).
  * Example: "rock door.ldr: 10 parts #3f9a2c1d".
  */

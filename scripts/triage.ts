@@ -12,7 +12,7 @@
  * Per group it prints:
  *   L1 unresolved  whether the file is in the model, the library, or nowhere
  *   L1 rotation    column lengths and skew of the 3x3 (a scaled part vs a broken matrix)
- *   L1 colour      colour code and what uses it
+ *   L1 color      color code and what uses it
  *   L2 collision   smallest inset at which the pair clears, overlap box, origins
  *   L3 floating    gap from the group to the rest (mesh distance), snap data
  *                  per part, and the closest snap pair that did not connect
@@ -49,9 +49,9 @@ const sources = defaultLibrarySources(buildsRoot ? { buildsRoot } : {});
 const resolver = new Resolver(sources, doc, { libraryFirst });
 const shadow = defaultShadowLibrary();
 const ldconfig = readLDConfig();
-const libColours = ldconfig ? parseLDraw(ldconfig).colours : new Map();
-const colours = libColours.size ? new Set<number>([...libColours.keys(), ...doc.colours.keys()]) : new Set<number>();
-const report = await checkModel(doc, resolver, shadow, { inset: 0.5, colours, label, clearance: CLEAR });
+const libColors = ldconfig ? parseLDraw(ldconfig).colors : new Map();
+const colors = libColors.size ? new Set<number>([...libColors.keys(), ...doc.colors.keys()]) : new Set<number>();
+const report = await checkModel(doc, resolver, shadow, { inset: 0.5, colors, label, clearance: CLEAR });
 
 const out: string[] = [];
 const p = (s = '') => out.push(s);
@@ -63,7 +63,7 @@ const f3 = (x: number) => (Math.abs(x) < 5e-4 ? '0' : x.toFixed(3));
 const modelFile = [...doc.files.values()].find((f) => !/ldconfig/i.test(f.name) && !/\.dat$/i.test(f.name));
 const header = (modelFile?.source ?? text).split(/\r?\n/).slice(0, 40).filter((l) => /^0 (Name|Author|!LDRAW_ORG|!LICENSE|!LEOCAD|!LDCAD|Exported|BrickLink|Studio|!STUDIO)/i.test(l) || /studio|bricklink/i.test(l));
 p(`# Triage evidence: ${label}`);
-p(`resolution: ${libraryFirst ? 'library first (calibrate.ts)' : 'embedded first (brick check)'}; inset 0.5; library colours ${libColours.size ? 'loaded' : 'missing'}`);
+p(`resolution: ${libraryFirst ? 'library first (calibrate.ts)' : 'embedded first (brick check)'}; inset 0.5; library colors ${libColors.size ? 'loaded' : 'missing'}`);
 p(`summary: ${report.summary.pass ? 'PASS' : 'FAIL'} ${report.summary.blocking} blocking, ${report.summary.parts} parts, ${report.summary.submodels} submodels`);
 for (const h of header.slice(0, 8)) p(`header: ${h.trim().slice(0, 160)}`);
 const embedded = [...doc.files.values()].filter((f) => /\.dat$/i.test(f.name) || /part/i.test(f.orgType ?? ''));
@@ -85,7 +85,7 @@ for (const i of l1.filter((x) => x.code === 'unresolved')) {
   const inModel = [...doc.files.keys()].some((k) => k.toLowerCase() === name.toLowerCase());
   p(`- unresolved ${name}: in model file ${inModel ? 'yes' : 'no'}; ${i.message}`);
 }
-for (const i of l1.filter((x) => x.code === 'colour')) p(`- ${i.message}; parts: ${[...new Set((i.parts ?? []).map((r) => r.part))].join(', ')}`);
+for (const i of l1.filter((x) => x.code === 'color')) p(`- ${i.message}; parts: ${[...new Set((i.parts ?? []).map((r) => r.part))].join(', ')}`);
 const rot = new Map<string, { n: number; i: Issue; m: Mat }>();
 for (const i of l1.filter((x) => x.code === 'rotation' || x.code === 'mirrored' || x.code === 'duplicate')) {
   const r = i.parts?.[0];

@@ -6,7 +6,7 @@
  *
  * The models are synthetic (generated here, not physically valid): a
  * SPIKE-rover-sized Technic model and a 1,500-part stress model. Parts are
- * fetched from an LDraw library mirror and written in packed form (colour
+ * fetched from an LDraw library mirror and written in packed form (color
  * preamble, model files, then every part, subpart and primitive) to
  * test-fixtures/packed/, which is gitignored: LDraw library data is never
  * committed (plan Section 5). Library: LDraw, CC BY 4.0.
@@ -83,14 +83,14 @@ function roverLike(): string {
 /** 1,500 parts of 25 kinds in 25 steps: an upper bound for the rover-scale models v1 targets. */
 function stress(): string {
   const kinds = ['3001', '3003', '3020', '3023', '3068b', '3024', '32523', '32524', '32525', '32316', '40490', '2780', '6558', '3705', '3706', '3713', '43093', '32062', '64179', '32140', '32526', '3647', '3648', '32270', '87083'];
-  const colours = [0, 1, 2, 4, 14, 15, 25, 71, 72, 19, 70, 27, 73, 320, 47];
+  const colors = [0, 1, 2, 4, 14, 15, 25, 71, 72, 19, 70, 27, 73, 320, 47];
   const L = header('stress-1500.ldr', 'Stress model, 1,500 parts (synthetic perf fixture)');
   let n = 0;
   for (let y = 0; y < 10; y++)
     for (let z = 0; z < 10; z++)
       for (let x = 0; x < 15; x++) {
         const k = kinds[(x * 7 + y * 3 + z * 11) % kinds.length];
-        const c = colours[(x + y * 2 + z * 5) % colours.length];
+        const c = colors[(x + y * 2 + z * 5) % colors.length];
         L.push(line(c, x * 80 - 560, -y * 48, z * 80 - 360, (x + z) % 2 ? RY : I, `${k}.dat`));
         if (++n % 60 === 0) L.push('0 STEP');
       }

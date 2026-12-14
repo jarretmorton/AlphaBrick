@@ -5,10 +5,10 @@ import * as THREE from 'three';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { loadModel } from '../src/lib/model.ts';
 import {
-  backgroundFor, DEFAULT_RENDER, effectiveEdges, loadRender, normalizeRender, NO_SUBMODEL_COLOUR, orthoHalfHeight, PALETTE,
+  backgroundFor, DEFAULT_RENDER, effectiveEdges, loadRender, normalizeRender, NO_SUBMODEL_COLOR, orthoHalfHeight, PALETTE,
   perspectiveDistance, pixelRatioFor, RENDER_KEY, saveRender, SAVER_EDGE_LIMIT, type RenderSettings,
 } from '../src/lib/render-settings.ts';
-import { SCENE_COLOURS } from '../src/lib/theme.ts';
+import { SCENE_COLORS } from '../src/lib/theme.ts';
 import { renderPanel } from '../src/ui/render-panel.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import { readFileSync } from 'node:fs';
@@ -33,13 +33,18 @@ describe('render settings', () => {
       camera: 'ortho',
     });
   });
+  it('reads settings stored with the old colourBy spelling', () => {
+    expect(normalizeRender({ colourBy: 'colour' }).colorBy).toBe('color');
+    expect(normalizeRender({ colourBy: 'step' }).colorBy).toBe('step');
+    expect(normalizeRender({ colourBy: 'step', colorBy: 'submodel' }).colorBy).toBe('submodel');
+  });
   it('round-trips through storage', () => {
-    const s: RenderSettings = { edges: 'soft', lighting: 'bright', background: 'gradient', colourBy: 'submodel', camera: 'ortho', shadow: true, smooth: false, transOpacity: 0.3, fade: 0.5, quality: 'saver' };
+    const s: RenderSettings = { edges: 'soft', lighting: 'bright', background: 'gradient', colorBy: 'submodel', camera: 'ortho', shadow: true, smooth: false, transOpacity: 0.3, fade: 0.5, quality: 'saver' };
     saveRender(s);
     expect(loadRender()).toEqual(s);
   });
-  it('background: "theme" follows the theme; faded parts blend toward a colour near the background', () => {
-    for (const t of ['light', 'dark'] as const) expect(backgroundFor('theme', t)).toEqual({ clear: SCENE_COLOURS[t].clear, gradient: null, fadeTo: SCENE_COLOURS[t].fadeTo });
+  it('background: "theme" follows the theme; faded parts blend toward a color near the background', () => {
+    for (const t of ['light', 'dark'] as const) expect(backgroundFor('theme', t)).toEqual({ clear: SCENE_COLORS[t].clear, gradient: null, fadeTo: SCENE_COLORS[t].fadeTo });
     expect(backgroundFor('white', 'dark').clear).toBe(0xffffff);
     expect(backgroundFor('gradient', 'light').gradient).not.toEqual(backgroundFor('gradient', 'dark').gradient);
   });
@@ -59,8 +64,8 @@ describe('render settings', () => {
 describe('scene options', async () => {
   const model = await loadModel(CART, 'packed.mpd');
   const make = () => new ModelScene(model, model.flatten(model.doc.main));
-  /** Instance colour of part id `id` (sRGB hex), and the edge colours (sRGB triples) drawn. */
-  const colourOf = (s: ModelScene, id: number) => {
+  /** Instance color of part id `id` (sRGB hex), and the edge colors (sRGB triples) drawn. */
+  const colorOf = (s: ModelScene, id: number) => {
     for (const m of s.root.getObjectsByProperty('isInstancedMesh', true) as THREE.InstancedMesh[]) {
       const ids = m.userData.ids as Int32Array;
       for (let i = 0; i < m.count; i++) if (ids[i] === id) return m.getColorAt(i, new THREE.Color()).getHex();
@@ -70,7 +75,7 @@ describe('scene options', async () => {
   const edges = (s: ModelScene) => (s.root.children.filter((o) => (o as THREE.LineSegments).isLineSegments) as THREE.LineSegments[]);
   const drawnEdges = (s: ModelScene) => edges(s).reduce((n, l) => n + (l.visible ? (l.geometry as THREE.InstancedBufferGeometry).instanceCount : 0), 0);
 
-  it('edges: on draws one set per part, off draws none, soft moves edge colours toward the part colour', () => {
+  it('edges: on draws one set per part, off draws none, soft moves edge colors toward the part color', () => {
     const s = make();
     s.apply(() => ({ visible: true }));
     expect(drawnEdges(s)).toBe(9);
@@ -83,28 +88,28 @@ describe('scene options', async () => {
     s.apply(() => ({ visible: true }));
     expect(drawnEdges(s)).toBe(0);
   });
-  it('colour by step and by submodel; tints (highlights, diff) still win', () => {
+  it('color by step and by submodel; tints (highlights, diff) still win', () => {
     const s = make();
-    s.opts = { ...s.opts, colourBy: 'step' };
+    s.opts = { ...s.opts, colorBy: 'step' };
     s.apply(() => ({ visible: true }));
-    for (const p of s.parts) expect(colourOf(s, p.id)).toBe(new THREE.Color(PALETTE[p.step % 12]).getHex());
-    s.opts = { ...s.opts, colourBy: 'submodel' };
+    for (const p of s.parts) expect(colorOf(s, p.id)).toBe(new THREE.Color(PALETTE[p.step % 12]).getHex());
+    s.opts = { ...s.opts, colorBy: 'submodel' };
     s.apply((p) => (p.id === 0 ? { visible: true, tint: 0xef4444 } : { visible: true }));
-    expect(colourOf(s, 0)).toBe(new THREE.Color(0xef4444).getHex());
-    expect(colourOf(s, 1)).toBe(new THREE.Color(NO_SUBMODEL_COLOUR).getHex()); // placed directly in the main model
-    expect(colourOf(s, 4)).toBe(new THREE.Color(PALETTE[0]).getHex()); // in cab.ldr
-    expect(s.submodelLegend()).toEqual([{ name: 'cab.ldr', colour: PALETTE[0] }]);
+    expect(colorOf(s, 0)).toBe(new THREE.Color(0xef4444).getHex());
+    expect(colorOf(s, 1)).toBe(new THREE.Color(NO_SUBMODEL_COLOR).getHex()); // placed directly in the main model
+    expect(colorOf(s, 4)).toBe(new THREE.Color(PALETTE[0]).getHex()); // in cab.ldr
+    expect(s.submodelLegend()).toEqual([{ name: 'cab.ldr', color: PALETTE[0] }]);
   });
   it('fade strength scales fading; 0 turns it off', () => {
     const s = make();
     s.apply(() => ({ visible: true }));
-    const natural = colourOf(s, 0);
+    const natural = colorOf(s, 0);
     s.apply(() => ({ visible: true, fade: 0.6 }));
-    const faded = colourOf(s, 0);
+    const faded = colorOf(s, 0);
     expect(faded).not.toBe(natural);
     s.opts = { ...s.opts, fadeStrength: 0 };
     s.apply(() => ({ visible: true, fade: 0.6 }));
-    expect(colourOf(s, 0)).toBe(natural);
+    expect(colorOf(s, 0)).toBe(natural);
   });
   it('see-through opacity and flat shading reach the materials; apply bumps the version (shadow redraw)', () => {
     const s = make();
@@ -127,7 +132,7 @@ describe('render panel', () => {
     let s: RenderSettings = { ...DEFAULT_RENDER };
     const set = vi.fn((next: RenderSettings) => (s = next));
     const close = vi.fn();
-    const p = renderPanel({ get: () => s, set, legend: () => [{ name: 'cab.ldr', colour: PALETTE[0] }], close });
+    const p = renderPanel({ get: () => s, set, legend: () => [{ name: 'cab.ldr', color: PALETTE[0] }], close });
     document.body.append(p.el);
     const btn = (key: string, value: string) => p.el.querySelector(`button[data-key="${key}"][data-value="${value}"]`) as HTMLButtonElement;
     return { get: () => s, set, close, p, btn };
@@ -135,7 +140,7 @@ describe('render panel', () => {
   it('shows every setting with the current value pressed', () => {
     const { p, btn } = setup();
     expect([...p.el.querySelectorAll('.rp-label')].map((l) => l.textContent)).toEqual([
-      'Edges', 'Lighting', 'Background', 'Colour by', 'Camera', 'Ground shadow', 'Smooth shading', 'See-through parts', 'Fade strength', 'Quality',
+      'Edges', 'Lighting', 'Background', 'Color by', 'Camera', 'Ground shadow', 'Smooth shading', 'See-through parts', 'Fade strength', 'Quality',
     ]);
     expect(btn('edges', 'on').getAttribute('aria-pressed')).toBe('true');
     expect(btn('shadow', 'false').getAttribute('aria-pressed')).toBe('true');
@@ -156,12 +161,12 @@ describe('render panel', () => {
     [...t.p.el.querySelectorAll('button')].find((b) => b.textContent === 'Reset')!.click();
     expect(t.get()).toEqual(DEFAULT_RENDER);
   });
-  it('colour by submodel shows a legend; close calls back', () => {
+  it('color by submodel shows a legend; close calls back', () => {
     const t = setup();
     expect(t.p.el.querySelector('.rp-legend')).toBeNull();
-    t.btn('colourBy', 'submodel').click();
+    t.btn('colorBy', 'submodel').click();
     expect(t.p.el.querySelector('.rp-legend')?.textContent).toBe('cab');
-    t.btn('colourBy', 'step').click();
+    t.btn('colorBy', 'step').click();
     expect(t.p.el.querySelector('.rp-legend')?.textContent).toMatch(/repeat every 12 steps/);
     (t.p.el.querySelector('.rp-close') as HTMLButtonElement).click();
     expect(t.close).toHaveBeenCalled();

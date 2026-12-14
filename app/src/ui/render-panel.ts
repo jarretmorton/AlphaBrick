@@ -8,8 +8,8 @@ import { h, replace } from './dom.ts';
 export interface RenderPanelOptions {
   get: () => RenderSettings;
   set: (next: RenderSettings) => void;
-  /** Submodel colours for "colour by submodel", or null when there are none. */
-  legend: () => { name: string; colour: number }[] | null;
+  /** Submodel colors for "color by submodel", or null when there are none. */
+  legend: () => { name: string; color: number }[] | null;
   close: () => void;
 }
 
@@ -18,7 +18,7 @@ const LABELS: Record<Choice, string> = {
   edges: 'Edges',
   lighting: 'Lighting',
   background: 'Background',
-  colourBy: 'Colour by',
+  colorBy: 'Color by',
   camera: 'Camera',
   quality: 'Quality',
 };
@@ -85,15 +85,15 @@ export function renderPanel(o: RenderPanelOptions): { el: HTMLElement; redraw: (
 
   function legendEl() {
     const s = o.get();
-    if (s.colourBy === 'step') return h('p', { class: 'hint rp-legend' }, 'Colours repeat every 12 steps.');
-    if (s.colourBy !== 'submodel') return null;
+    if (s.colorBy === 'step') return h('p', { class: 'hint rp-legend' }, 'Colors repeat every 12 steps.');
+    if (s.colorBy !== 'submodel') return null;
     const l = o.legend();
     if (!l?.length) return h('p', { class: 'hint rp-legend' }, 'No submodels in this view: all parts are grey.');
     return h(
       'ul',
       { class: 'rp-legend' },
-      l.slice(0, LEGEND_MAX).map((x) => h('li', null, h('span', { class: 'swatch', style: { background: hex(x.colour) } }), x.name.replace(/\.(ldr|dat|mpd)$/i, ''))),
-      l.length > LEGEND_MAX ? h('li', { class: 'muted' }, `+${l.length - LEGEND_MAX} more (colours repeat every 12)`) : null,
+      l.slice(0, LEGEND_MAX).map((x) => h('li', null, h('span', { class: 'swatch', style: { background: hex(x.color) } }), x.name.replace(/\.(ldr|dat|mpd)$/i, ''))),
+      l.length > LEGEND_MAX ? h('li', { class: 'muted' }, `+${l.length - LEGEND_MAX} more (colors repeat every 12)`) : null,
     );
   }
 
@@ -111,7 +111,7 @@ export function renderPanel(o: RenderPanelOptions): { el: HTMLElement; redraw: (
       segmented('edges'),
       segmented('lighting'),
       segmented('background'),
-      segmented('colourBy'),
+      segmented('colorBy'),
       legendEl(),
       segmented('camera'),
       toggle('shadow', 'Ground shadow'),

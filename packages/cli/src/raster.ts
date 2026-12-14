@@ -2,7 +2,7 @@
  * Software renderer for brick render: orthographic views, z-buffer, flat
  * shading, 2x supersampling. No browser or GPU needed.
  */
-import { apply, partMesh, type ColourDef, type PartInstance, type Resolver } from '@alphabrick/core';
+import { apply, partMesh, type ColorDef, type PartInstance, type Resolver } from '@alphabrick/core';
 
 export interface View {
   name: string;
@@ -46,7 +46,7 @@ export interface RenderOptions {
 export function renderView(
   parts: PartInstance[],
   resolver: Resolver,
-  colours: Map<number, ColourDef>,
+  colors: Map<number, ColorDef>,
   view: View,
   opts: RenderOptions = {},
 ): { width: number; height: number; rgb: Uint8Array } {
@@ -56,7 +56,7 @@ export function renderView(
   const [rx, ry, rz] = view.rot;
   const project = (p: number[]) => [rx[0] * p[0] + rx[1] * p[1] + rx[2] * p[2], ry[0] * p[0] + ry[1] * p[1] + ry[2] * p[2], rz[0] * p[0] + rz[1] * p[1] + rz[2] * p[2]];
 
-  // gather projected triangles with colours
+  // gather projected triangles with colors
   const tris: number[] = [];
   const cols: number[] = [];
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -66,7 +66,7 @@ export function renderView(
     for (let t = 0; t < mesh.triangleCount; t++) {
       const code = mesh.colors[t] === 16 ? p.color : mesh.colors[t];
       if (code === 24) continue;
-      const def = colours.get(code);
+      const def = colors.get(code);
       let rgb: [number, number, number] = code >= 0x2000000 ? [(code >> 16) & 255, (code >> 8) & 255, code & 255] : def ? hexToRgb(def.value) : [160, 160, 160];
       if (tint) rgb = [(rgb[0] + tint[0] * 2) / 3, (rgb[1] + tint[1] * 2) / 3, (rgb[2] + tint[2] * 2) / 3];
       for (let k = 0; k < 3; k++) {

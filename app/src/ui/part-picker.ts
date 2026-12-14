@@ -1,7 +1,7 @@
 /**
  * Alternates for a tapped part: the builder's picks from build.yaml, the
  * app's suggestions, and a search over every official part. Tapping one
- * swaps it in place (same colour, position and rotation) so it can be judged
+ * swaps it in place (same color, position and rotation) so it can be judged
  * in 3D; the model page keeps the change until it is saved or undone.
  */
 import { indexName, partId, searchParts, suggestAlternates, type PartEntry, type PartIndex } from '../lib/part-index.ts';
@@ -13,10 +13,10 @@ export interface PickerOptions {
   /** Part shown now on the tapped line, e.g. "3023.dat", and its name. */
   part: string;
   partName: string;
-  colourName: string;
-  /** Rebrickable colour id, for thumbnails (null: no picture). */
-  rbColour: number | null;
-  /** How many lines share this part and colour across the model (scope "all"). */
+  colorName: string;
+  /** Rebrickable color id, for thumbnails (null: no picture). */
+  rbColor: number | null;
+  /** How many lines share this part and color across the model (scope "all"). */
   sameCount: number;
   /** Picks for this part from build.yaml `alternates:`. */
   picks: { part: string; note: string }[];
@@ -49,9 +49,9 @@ export function partPicker(o: PickerOptions): { el: HTMLElement } {
   let index: PartIndex | null = null;
 
   const thumb = (id: string) =>
-    o.rbColour == null
+    o.rbColor == null
       ? null
-      : h('img', { class: 'pk-thumb', src: THUMB(o.rbColour, id), alt: '', loading: 'lazy', width: 44, height: 44, onerror: (e: Event) => (e.target as HTMLElement).replaceWith(h('span', { class: 'pk-thumb none' })) });
+      : h('img', { class: 'pk-thumb', src: THUMB(o.rbColor, id), alt: '', loading: 'lazy', width: 44, height: 44, onerror: (e: Event) => (e.target as HTMLElement).replaceWith(h('span', { class: 'pk-thumb none' })) });
 
   const row = (id: string, name: string, why: string) =>
     h(
@@ -162,7 +162,7 @@ export function partPicker(o: PickerOptions): { el: HTMLElement } {
                   if (previewing) void pick(previewing).catch(() => {});
                 },
               }),
-              s === 'one' ? ' This one' : ` All ${o.sameCount} ${o.colourName.toLowerCase()} ${partId(o.part)}`,
+              s === 'one' ? ' This one' : ` All ${o.sameCount} ${o.colorName.toLowerCase()} ${partId(o.part)}`,
             ),
           ),
         )
@@ -176,8 +176,8 @@ export function partPicker(o: PickerOptions): { el: HTMLElement } {
       undoBtn,
       h('button', { type: 'button', class: 'small', onclick: () => o.close() }, 'Done'),
     ),
-    h('p', { class: 'pk-current' }, `${o.partName} · ${partId(o.part)} · ${o.colourName}`),
-    h('p', { class: 'muted hint' }, 'Tap a part to swap it in: same colour, position and rotation. Nothing is saved until you press Save.'),
+    h('p', { class: 'pk-current' }, `${o.partName} · ${partId(o.part)} · ${o.colorName}`),
+    h('p', { class: 'muted hint' }, 'Tap a part to swap it in: same color, position and rotation. Nothing is saved until you press Save.'),
     scopeEl,
     status,
     lists,

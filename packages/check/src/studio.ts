@@ -1,8 +1,8 @@
 /**
- * Studio-only part names and colour codes (J2, J4 #10). BrickLink Studio
+ * Studio-only part names and color codes (J2, J4 #10). BrickLink Studio
  * writes some parts under BrickLink numbers (bl_2431pb848, 3626cpb2145, 4790b)
- * and some colours under its own codes (100000 + BrickLink colour id). The
- * checker resolves each to the plain LDraw part or colour and warns; the
+ * and some colors under its own codes (100000 + BrickLink color id). The
+ * checker resolves each to the plain LDraw part or color and warns; the
  * imported file is never changed.
  */
 
@@ -32,7 +32,7 @@ export function studioPartCandidates(name: string): string[] {
   return out;
 }
 
-/** Studio colour codes are 100000 + a BrickLink colour id. */
-export function studioBrickLinkColour(code: number): number | null {
+/** Studio color codes are 100000 + a BrickLink color id. */
+export function studioBrickLinkColor(code: number): number | null {
   return code >= 100000 && code < 200000 ? code - 100000 : null;
 }

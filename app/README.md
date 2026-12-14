@@ -29,7 +29,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Theme**: System (default; follows the device), Light or Dark, picked in
   Settings and kept on this device. `index.html` applies it before first
   paint; the 3D background and faded parts follow it.
-- **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, colour,
+- **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, color,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
 - **Alternates and part swaps**: a tapped part's card has **Alternates…**. It
@@ -38,8 +38,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   size in the same category or as a plate, tile or brick, nearby sizes, the
   same category), and a search over every official LDraw part by number or
   name (`data/part-index.json`). Tapping one swaps it in at once, keeping
-  colour, position and rotation, for this part or all parts of that part and
-  colour in the model; its geometry comes from a GitHub copy of the LDraw
+  color, position and rotation, for this part or all parts of that part and
+  color in the model; its geometry comes from a GitHub copy of the LDraw
   library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
@@ -57,23 +57,23 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   parts attached to it stay put. The connect code, connection data and
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
-- **Colour…** (also on the card): the part's current colour (swatch, name,
+- **Color…** (also on the card): the part's current color (swatch, name,
   LDraw number); **Match a part**, where the next tap on another part shows
-  that part's colour with **Apply** / **Cancel** (Esc leaves too); and every
-  LDraw colour (`data/ldraw-colours.json`), grouped solid / transparent /
+  that part's color with **Apply** / **Cancel** (Esc leaves too); and every
+  LDraw color (`data/ldraw-colors.json`), grouped solid / transparent /
   chrome and metallic / other, searchable by name or number. In each group
-  the colours Rebrickable lists the part in come first, marked ✓; picking
+  the colors Rebrickable lists the part in come first, marked ✓; picking
   another applies it and shows the L4 warning it will raise. Scope **This
-  one** or **All N <colour> <part>**, as in Alternates. Before applying, it
+  one** or **All N <color> <part>**, as in Alternates. Before applying, it
   says when a line is in a submodel placed more than once ("changes all N
-  uses of wheel.ldr") and when the line has colour 16 (a fixed colour breaks
-  inheritance). Edge colour 24 and direct colours (`0x2RRGGBB`) are shown
-  and left as written. Produced colours come from `data/part-colours/`,
+  uses of wheel.ldr") and when the line has color 16 (a fixed color breaks
+  inheritance). Edge color 24 and direct colors (`0x2RRGGBB`) are shown
+  and left as written. Produced colors come from `data/part-colors/`,
   built in CI from Rebrickable's dumps (no key in the app) and split in 32
   shards: the tool loads the one for the part (about 4 KB gzipped) and the
-  colour list (3 KB) on first use.
+  color list (3 KB) on first use.
 - **Save** makes one commit under the token owner's name for all unsaved
-  changes: swaps, colours, turns, connects and deletes, and loose approvals from the
+  changes: swaps, colors, turns, connects and deletes, and loose approvals from the
   Check tab. There is one undo stack for all of them. `model.mpd` is changed
   in place (a deleted part's line removed; reload before editing again) and
   approvals are added to `build.yaml` `loose_ok:`, renumbered past any lines
@@ -81,17 +81,17 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   Studio/LDraw file in `sources:`) with line edits, the save makes a new draft
   folder `<slug>-v2` (next free number) with
   `sources:` pointing at the original (DECISIONS J2). Each line is re-found in
-  `model.mpd` at the branch head and must still hold the same part, colour
+  `model.mpd` at the branch head and must still hold the same part, color
   and placement, or nothing is saved. Saving needs a token with Contents read
   and write; a read-only token gets a message saying so. Commit messages read
   like `alphy: swap 2x 3023 -> 3004 (white)`,
-  `alphy: colour 3023 white -> dark bluish grey ×4` or
+  `alphy: color 3023 white -> dark bluish grey ×4` or
   `alphy: delete 26604 (black); move and turn 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
-  white / grey / gradient), colour by (colour / top-level submodel / step,
+  white / grey / gradient), color by (color / top-level submodel / step,
   with a legend), camera (perspective / orthographic), ground shadow (a soft
   contact shadow, redrawn only when the shown parts change), smooth shading,
   see-through opacity, fade strength, quality (auto / high / saver: saver
@@ -103,8 +103,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   button. The file picker shows any submodel on its own, with its own steps.
 - **Parts**: whole-build list with a checkbox per row (remembered per model),
   BrickLink wanted-list XML (download or copy) and CSV of the checked rows.
-  IDs and colours come from `data/part-map.json` when it exists at build time;
-  otherwise they fall back to LDraw IDs and a built-in colour table, and the
+  IDs and colors come from `data/part-map.json` when it exists at build time;
+  otherwise they fall back to LDraw IDs and a built-in color table, and the
   rows say so. `~Moved to` alias parts are counted under their target.
 - **Photos**: the images in the model's `refs/` folder (jpg, png, webp, gif,
   avif, heic), in the order `build.yaml` `sources:` lists them, then by name,
@@ -148,7 +148,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   checker writes them.
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
-  the new place and see-through at the old) and recoloured (purple).
+  the new place and see-through at the old) and recolored (purple).
 - **About**: credits for LDraw (CC BY 4.0), the LDCad Shadow Library (CC BY-SA
   4.0) and Rebrickable, and the LEGO Group trademark disclaimer.
 
@@ -193,7 +193,7 @@ Plan Section 11 target: ≤ 3 s.
 ## Layout
 
 ```
-src/lib/       GitHub client, settings, colours, model loading, parts export, diff, check.json reader,
+src/lib/       GitHub client, settings, colors, model loading, parts export, diff, check.json reader,
                part index and suggestions, part edits (swap, turn, connect, delete) and
                saving, library geometry, connection data, collision test
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls

@@ -19,7 +19,7 @@ describe('matrix text', () => {
     expect(fmt(0.7071067811865476)).toBe('0.707107');
     expect(matrixText(tidy(M(10, -24.00001, 0, 6e-17, 0, 1, 0, 1, 0, -1, 0, 6e-17)))).toBe('10 -24 0 0 0 1 0 1 0 -1 0 0');
   });
-  it('rewrites a type 1 line keeping colour and line ending', () => {
+  it('rewrites a type 1 line keeping color and line ending', () => {
     expect(setLine('  1 71 -40 0 0 1 0 0 0 1 0 0 0 1 3001.dat\r', '3002.dat', M(0, -24, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0))).toBe('  1 71 0 -24 0 0 0 1 0 1 0 -1 0 0 3002.dat\r');
   });
 });

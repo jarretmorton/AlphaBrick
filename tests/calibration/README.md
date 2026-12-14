@@ -32,7 +32,7 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 ## Result: target met (calibrate Action, official library, inset 0.5)
 
 Run on commit 38f79a9 (2026-12-12): current LDraw official library (with
-LDConfig, so the L1 colour check is active), Shadow library, per-triangle
+LDConfig, so the L1 color check is active), Shadow library, per-triangle
 shrink:
 
 | Set | Technic | Parts | Result | Time |

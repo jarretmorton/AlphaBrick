@@ -37,11 +37,11 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
   version 1). The Check tab reads it, including issue part refs (matched by
   flatten id; all 514 refs of a real report on a 140-part model matched).
 - 2026-12-12: `packed.mpd` layout confirmed against `brick pack` output
-  (colours after the main header, models first, library files under canonical
+  (colors after the main header, models first, library files under canonical
   names such as `3001.dat`, `s/…`, `48/…`); the viewer opens it unchanged.
 - 2026-12-12: `data/part-map.json` is built; the Parts tab bundles it as a
-  lazy chunk (122 KB gzipped, loaded only on that tab) and its BrickLink colour
-  IDs agree with the built-in fallback table for the colours checked.
+  lazy chunk (122 KB gzipped, loaded only on that tab) and its BrickLink color
+  IDs agree with the built-in fallback table for the colors checked.
 
 ## Notes for lane A (no action needed now)
 
@@ -49,7 +49,7 @@ Each entry: what is blocked or assumed, why, and what unblocks it. Newest first.
   walks them itself (`src/viewer/partgeom.ts`, `partEdges`). If core gains an
   edge emitter, the viewer can switch to it.
 - The part-level diff lives in `src/lib/diff.ts` (matching: same place →
-  recoloured → nearest same part and colour → added/removed). If `brick diff`
+  recolored → nearest same part and color → added/removed). If `brick diff`
   should give the same answers, it could move to packages/core and both use it.
 - Mesh building for the rover-sized fixture takes ~145 ms unthrottled
   (partMesh 71 ms, crease normals 48 ms, edges 24 ms); `partMesh` builds plain

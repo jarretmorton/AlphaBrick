@@ -36,8 +36,8 @@ export interface SaveOptions {
 }
 
 /** Part swaps only (kept for callers that make nothing else). */
-export function saveSwaps(client: GitHubClient, slug: string, swaps: Swap[], colourName: (code: number) => string, opts: SaveOptions = {}): Promise<SaveResult> {
-  return saveEdits(client, slug, swaps.flatMap((s) => s.targets.map((t) => ({ target: t, part: s.to, matrix: t.matrix, deleted: false }))), colourName, opts);
+export function saveSwaps(client: GitHubClient, slug: string, swaps: Swap[], colorName: (code: number) => string, opts: SaveOptions = {}): Promise<SaveResult> {
+  return saveEdits(client, slug, swaps.flatMap((s) => s.targets.map((t) => ({ target: t, part: s.to, matrix: t.matrix, deleted: false }))), colorName, opts);
 }
 
 const LOOSE_NOTE = 'Loose groups approved in the AlphaBrick app as loose by design (DECISIONS J3); added to build.yaml loose_ok:.';
@@ -46,7 +46,7 @@ export async function saveEdits(
   client: GitHubClient,
   slug: string,
   edits: LineEdit[],
-  colourName: (code: number) => string,
+  colorName: (code: number) => string,
   opts: SaveOptions = {},
 ): Promise<SaveResult> {
   const loose = opts.loose ?? [];
@@ -70,7 +70,7 @@ export async function saveEdits(
     const withLoose = (y: string) => entries.reduce((acc, e) => addLooseOk(acc, e), y);
     const list = (n: number[], verb: string) => (n.length ? `line${n.length > 1 ? 's' : ''} ${n.join(', ')} ${verb}` : '');
     const where = `model.mpd ${[list(edited.lines, 'changed'), list(edited.removed, 'removed')].filter(Boolean).join(', ')}`;
-    const parts = [edits.length ? editSummary(edits, colourName) : '', ...loose.map(looseSummary)].filter(Boolean);
+    const parts = [edits.length ? editSummary(edits, colorName) : '', ...loose.map(looseSummary)].filter(Boolean);
     let target = slug;
     let files: { path: string; bytes: Uint8Array }[] = [];
     let message: string;
@@ -91,7 +91,7 @@ export async function saveEdits(
     } else {
       const existing = ((await client.list('models', head)) ?? []).map((e) => e.name);
       target = nextVersionSlug(slug, existing);
-      const summary = editSummary(edits, colourName);
+      const summary = editSummary(edits, colorName);
       message = `${target}: new version of ${slug}; ${parts.join('; ')}\n\n${mode.reason}, so it was not changed. Saved from the AlphaBrick app (${where} of the original).${loose.length ? ` ${LOOSE_NOTE.replace('build.yaml', `${target}/build.yaml`)}` : ''}`;
       added = entries.length;
       files = [

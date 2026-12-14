@@ -1,9 +1,9 @@
-/** Shared loading for CLI commands: model paths, build.yaml, library, colours, part map. */
+/** Shared loading for CLI commands: model paths, build.yaml, library, colors, part map. */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import { parseLDraw, Resolver, ShadowLibrary, type ColourDef, type LDrawDocument } from '@alphabrick/core';
+import { parseLDraw, Resolver, ShadowLibrary, type ColorDef, type LDrawDocument } from '@alphabrick/core';
 import { defaultLibrarySources, defaultShadowLibrary, readLDConfig } from '@alphabrick/core/node';
 
 export interface BuildYaml {
@@ -30,7 +30,7 @@ export interface ModelContext {
   doc: LDrawDocument;
   resolver: Resolver;
   shadow: ShadowLibrary;
-  colours: Map<number, ColourDef>;
+  colors: Map<number, ColorDef>;
 }
 
 /** Find the builds-repo root: the nearest ancestor containing models/ or parts/custom/. */
@@ -70,12 +70,12 @@ export function readBuildYaml(dir: string): BuildYaml {
   return y;
 }
 
-let ldconfigCache: Map<number, ColourDef> | undefined;
-/** Colours from the fetched LDConfig.ldr (if any). */
-export function libraryColours(): Map<number, ColourDef> {
+let ldconfigCache: Map<number, ColorDef> | undefined;
+/** Colors from the fetched LDConfig.ldr (if any). */
+export function libraryColors(): Map<number, ColorDef> {
   if (!ldconfigCache) {
     const text = readLDConfig();
-    ldconfigCache = text ? parseLDraw(text).colours : new Map();
+    ldconfigCache = text ? parseLDraw(text).colors : new Map();
   }
   return ldconfigCache;
 }
@@ -83,14 +83,14 @@ export function libraryColours(): Map<number, ColourDef> {
 export function parseModelText(text: string, name: string, buildsRoot?: string) {
   const doc = parseLDraw(text, name);
   const resolver = new Resolver(defaultLibrarySources({ buildsRoot }), doc);
-  const colours = new Map([...libraryColours(), ...doc.colours]);
-  return { doc, resolver, colours };
+  const colors = new Map([...libraryColors(), ...doc.colors]);
+  return { doc, resolver, colors };
 }
 
 export function loadModel(arg: string): ModelContext {
   const { file, dir, isBuildFolder } = resolveModelPath(arg);
   const buildsRoot = findBuildsRoot(dir);
-  const { doc, resolver, colours } = parseModelText(readFileSync(file, 'utf8'), file.split(/[\\/]/).pop()!, buildsRoot);
+  const { doc, resolver, colors } = parseModelText(readFileSync(file, 'utf8'), file.split(/[\\/]/).pop()!, buildsRoot);
   return {
     file,
     dir,
@@ -100,7 +100,7 @@ export function loadModel(arg: string): ModelContext {
     doc,
     resolver,
     shadow: defaultShadowLibrary(),
-    colours,
+    colors,
   };
 }
 
@@ -122,8 +122,8 @@ export function partMap(): PartMap {
 }
 
 /** LDraw part name ("3001.dat", "3001") to its map key. */
-/** LDraw colour code for a BrickLink colour id, from the part map (lowest code wins). */
-export function brickLinkColour(): (bl: number) => number | null {
+/** LDraw color code for a BrickLink color id, from the part map (lowest code wins). */
+export function brickLinkColor(): (bl: number) => number | null {
   const byBl = new Map<number, number>();
   for (const [code, v] of Object.entries(partMap().colors)) {
     const bl = (v as unknown[])[1];

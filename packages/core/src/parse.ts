@@ -54,7 +54,7 @@ export interface LDrawFile {
   source: string;
 }
 
-export interface ColourDef {
+export interface ColorDef {
   code: number;
   name: string;
   value: string;
@@ -68,7 +68,7 @@ export interface LDrawDocument {
   /** Order of 0 FILE entries; first is the main model. */
   order: string[];
   main: string;
-  colours: Map<number, ColourDef>;
+  colors: Map<number, ColorDef>;
   issues: ParseIssue[];
 }
 
@@ -84,18 +84,18 @@ export function canonicalName(name: string): string {
   return normalizeName(name).replace(/^(parts|p)\//, '');
 }
 
-export function parseColourCode(tok: string): number {
+export function parseColorCode(tok: string): number {
   if (/^0x/i.test(tok)) return parseInt(tok.slice(2), 16);
   if (/^#/.test(tok)) return parseInt(tok.slice(1), 16) | 0x2000000;
   return Number(tok);
 }
 
-const COLOUR_RE = /^!COLOUR\s+(\S+)\s+CODE\s+(\d+)\s+VALUE\s+(#[0-9A-Fa-f]{6})\s+EDGE\s+(\S+)(.*)$/;
+const COLOR_RE = /^!COLOUR\s+(\S+)\s+CODE\s+(\d+)\s+VALUE\s+(#[0-9A-Fa-f]{6})\s+EDGE\s+(\S+)(.*)$/;
 
-export function parseColourMeta(text: string): ColourDef | null {
-  const m = COLOUR_RE.exec(text.trim());
+export function parseColorMeta(text: string): ColorDef | null {
+  const m = COLOR_RE.exec(text.trim());
   if (!m) return null;
-  const def: ColourDef = { code: Number(m[2]), name: m[1], value: m[3], edge: m[4] };
+  const def: ColorDef = { code: Number(m[2]), name: m[1], value: m[3], edge: m[4] };
   const alpha = /ALPHA\s+(\d+)/.exec(m[5]);
   if (alpha) def.alpha = Number(alpha[1]);
   const mat = /\b(CHROME|PEARLESCENT|RUBBER|MATTE_METALLIC|METAL|MATERIAL)\b/.exec(m[5]);
@@ -137,7 +137,7 @@ function newBuilder(rawName: string): Builder {
  */
 export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocument {
   const rawLines = text.replace(/^﻿/, '').split(/\r?\n/);
-  const doc: LDrawDocument = { files: new Map(), order: [], main: '', colours: new Map(), issues: [] };
+  const doc: LDrawDocument = { files: new Map(), order: [], main: '', colors: new Map(), issues: [] };
   const hasFileMeta = rawLines.some((l) => /^\s*0\s+FILE\s+/.test(l));
 
   // Content before the first 0 FILE is the main model when it has geometry
@@ -194,8 +194,8 @@ export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocumen
     if (type === '0') {
       const meta = t.slice(1).trim();
       if (meta.startsWith('!COLOUR')) {
-        const c = parseColourMeta(meta);
-        if (c) doc.colours.set(c.code, c);
+        const c = parseColorMeta(meta);
+        if (c) doc.colors.set(c.code, c);
       }
       if (!cur) continue; // between 0 NOFILE and the next 0 FILE
       curSource.push(raw);
@@ -215,7 +215,7 @@ export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocumen
         continue;
       }
       const nums = toks.slice(2, 14).map(Number);
-      const color = parseColourCode(toks[1]);
+      const color = parseColorCode(toks[1]);
       if (nums.some((n) => !Number.isFinite(n)) || !Number.isFinite(color)) {
         doc.issues.push({ file: f.name, line: lineNo, message: 'type 1 line has non-numeric fields' });
         continue;
@@ -240,7 +240,7 @@ export function parseLDraw(text: string, defaultName = 'main.ldr'): LDrawDocumen
       const kind = Number(type) as 2 | 3 | 4 | 5;
       const need = { 2: 8, 3: 11, 4: 14, 5: 14 }[kind];
       const nums = toks.slice(2, need).map(Number);
-      const color = parseColourCode(toks[1]);
+      const color = parseColorCode(toks[1]);
       if (toks.length < need || nums.some((n) => !Number.isFinite(n))) {
         doc.issues.push({ file: f.name, line: lineNo, message: `type ${type} line malformed` });
         continue;

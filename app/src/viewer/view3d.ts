@@ -42,7 +42,7 @@ export class View3D {
   onPick: ((p: PartInstance | null) => void) | null = null;
   /** Called after each rendered frame (used for timing). */
   onFrame: (() => void) | null = null;
-  /** Called after the theme changed and the background was updated (the page re-applies part colours). */
+  /** Called after the theme changed and the background was updated (the page re-applies part colors). */
   onTheme: ((t: Theme) => void) | null = null;
   private themeListener = (e: Event) => {
     const t = (e as CustomEvent<Theme>).detail;

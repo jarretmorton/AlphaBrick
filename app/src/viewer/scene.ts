@@ -8,15 +8,15 @@ import type { PartInstance } from '@alphabrick/core';
 import { toMatrix4Elements } from '@alphabrick/core';
 import * as THREE from 'three';
 import type { LoadedModel } from '../lib/model.ts';
-import { NO_SUBMODEL_COLOUR, PALETTE, type ColourBy, type EdgeMode } from '../lib/render-settings.ts';
-import { currentTheme, SCENE_COLOURS } from '../lib/theme.ts';
+import { NO_SUBMODEL_COLOR, PALETTE, type ColorBy, type EdgeMode } from '../lib/render-settings.ts';
+import { currentTheme, SCENE_COLORS } from '../lib/theme.ts';
 import { buildPartGeometry, type PartGeometry } from './partgeom.ts';
 
 export interface InstanceState {
   visible: boolean;
-  /** Replace the part's colours with this one (0xRRGGBB, sRGB). */
+  /** Replace the part's colors with this one (0xRRGGBB, sRGB). */
   tint?: number | null;
-  /** 0..1: blend the colour toward white (dims earlier steps). */
+  /** 0..1: blend the color toward white (dims earlier steps). */
   fade?: number;
   /** Draw see-through (removed parts in a diff, context parts). */
   ghost?: boolean;
@@ -25,10 +25,10 @@ export interface InstanceState {
 /** How apply() draws: set by the page from the render settings. */
 export interface SceneOptions {
   edges: EdgeMode;
-  colourBy: ColourBy;
+  colorBy: ColorBy;
   /** Multiplier on InstanceState.fade. */
   fadeStrength: number;
-  /** Colour faded parts blend toward (sRGB hex), near the background. */
+  /** Color faded parts blend toward (sRGB hex), near the background. */
   fadeTo: number;
 }
 
@@ -69,7 +69,7 @@ function makeMaterials() {
 
 interface SubMesh {
   mesh: THREE.InstancedMesh;
-  /** Fixed colour of this sub-geometry, or null for the instance colour. */
+  /** Fixed color of this sub-geometry, or null for the instance color. */
   fixed: number | null;
 }
 
@@ -91,14 +91,14 @@ export class ModelScene {
   readonly root = new THREE.Group();
   private sets: PartSet[] = [];
   private mats = makeMaterials();
-  private colourCache = new Map<number, { rgb: THREE.Color; edge: THREE.Color; trans: boolean }>();
+  private colorCache = new Map<number, { rgb: THREE.Color; edge: THREE.Color; trans: boolean }>();
   /** Total triangles uploaded (one copy per distinct part). */
   readonly triangles: number;
-  opts: SceneOptions = { edges: 'on', colourBy: 'colour', fadeStrength: 1, fadeTo: SCENE_COLOURS[currentTheme()].fadeTo };
+  opts: SceneOptions = { edges: 'on', colorBy: 'color', fadeStrength: 1, fadeTo: SCENE_COLORS[currentTheme()].fadeTo };
   /** Bumped by every apply(), so the view knows when to redraw the ground shadow. */
   version = 0;
-  /** Top-level submodel name -> palette colour, in first-seen order (for "colour by submodel"). */
-  private submodelColours = new Map<string, number>();
+  /** Top-level submodel name -> palette color, in first-seen order (for "color by submodel"). */
+  private submodelColors = new Map<string, number>();
 
   constructor(model: LoadedModel, parts: PartInstance[]) {
     this.model = model;
@@ -106,7 +106,7 @@ export class ModelScene {
     this.root.rotation.x = Math.PI;
     for (const p of parts) {
       const sub = p.path[1];
-      if (sub != null && !this.submodelColours.has(sub)) this.submodelColours.set(sub, PALETTE[this.submodelColours.size % PALETTE.length]);
+      if (sub != null && !this.submodelColors.has(sub)) this.submodelColors.set(sub, PALETTE[this.submodelColors.size % PALETTE.length]);
     }
     const byPart = new Map<string, PartInstance[]>();
     for (const p of parts) {
@@ -138,12 +138,12 @@ export class ModelScene {
     this.triangles = tris;
   }
 
-  private colour(code: number) {
-    let c = this.colourCache.get(code);
+  private color(code: number) {
+    let c = this.colorCache.get(code);
     if (!c) {
-      const def = this.model.colours.get(code);
+      const def = this.model.colors.get(code);
       c = { rgb: new THREE.Color(def.value), edge: new THREE.Color(def.edge), trans: def.alpha != null && def.alpha < 255 };
-      this.colourCache.set(code, c);
+      this.colorCache.set(code, c);
     }
     return c;
   }
@@ -174,7 +174,7 @@ export class ModelScene {
   apply(state: (p: PartInstance) => InstanceState) {
     const tmp = new THREE.Color();
     const o = this.opts;
-    // faded parts blend toward a colour near the background (white in light mode, dark grey in dark mode)
+    // faded parts blend toward a color near the background (white in light mode, dark grey in dark mode)
     const fadeTo = new THREE.Color(o.fadeTo);
     const fadeToEdge = new THREE.Color().setHex(o.fadeTo, THREE.LinearSRGBColorSpace);
     const faceSrgb = new THREE.Color();
@@ -186,16 +186,16 @@ export class ModelScene {
       for (const p of set.instances) {
         const s = state(p);
         if (!s.visible) continue;
-        const natural = this.colour(p.color);
+        const natural = this.color(p.color);
         const cat: Category = s.ghost ? 'ghost' : natural.trans ? 'trans' : 'opaque';
         const el = toMatrix4Elements(p.matrix);
         const i = counts[cat]++;
         for (const sub of this.meshesFor(set, cat)) {
           sub.mesh.instanceMatrix.array.set(el, i * 16);
-          const by = s.tint == null ? this.byColour(p) : null;
+          const by = s.tint == null ? this.byColor(p) : null;
           if (s.tint != null) tmp.setHex(s.tint);
           else if (by != null) tmp.setHex(by);
-          else if (sub.fixed != null) tmp.copy(this.colour(sub.fixed).rgb);
+          else if (sub.fixed != null) tmp.copy(this.color(sub.fixed).rgb);
           else tmp.copy(natural.rgb);
           if (s.fade) tmp.lerp(fadeTo, fade(s.fade));
           sub.mesh.instanceColor!.setXYZ(i, tmp.r, tmp.g, tmp.b);
@@ -203,12 +203,12 @@ export class ModelScene {
         }
         if (set.edges && cat !== 'ghost' && o.edges !== 'off') {
           set.edgeMatrix!.array.set(el, edgeN * 16);
-          // edge colours go straight to the framebuffer: keep them in sRGB
-          const by = s.tint == null ? this.byColour(p) : null;
+          // edge colors go straight to the framebuffer: keep them in sRGB
+          const by = s.tint == null ? this.byColor(p) : null;
           const e = s.tint != null || by != null ? 0x202020 : natural.edge.getHex(THREE.SRGBColorSpace);
           tmp.setHex(e, THREE.LinearSRGBColorSpace);
           if (o.edges === 'soft') {
-            // soft: most of the way toward the face colour, so lines only hint at the shape
+            // soft: most of the way toward the face color, so lines only hint at the shape
             faceSrgb.setHex(s.tint ?? by ?? natural.rgb.getHex(THREE.SRGBColorSpace), THREE.LinearSRGBColorSpace);
             tmp.lerp(faceSrgb, 0.6);
           }
@@ -236,19 +236,19 @@ export class ModelScene {
     }
   }
 
-  /** Colour for "colour by submodel / step", or null for the part's own colour. */
-  private byColour(p: PartInstance): number | null {
-    if (this.opts.colourBy === 'step') return PALETTE[p.step % PALETTE.length];
-    if (this.opts.colourBy === 'submodel') {
+  /** Color for "color by submodel / step", or null for the part's own color. */
+  private byColor(p: PartInstance): number | null {
+    if (this.opts.colorBy === 'step') return PALETTE[p.step % PALETTE.length];
+    if (this.opts.colorBy === 'submodel') {
       const sub = p.path[1];
-      return sub == null ? NO_SUBMODEL_COLOUR : (this.submodelColours.get(sub) ?? NO_SUBMODEL_COLOUR);
+      return sub == null ? NO_SUBMODEL_COLOR : (this.submodelColors.get(sub) ?? NO_SUBMODEL_COLOR);
     }
     return null;
   }
 
-  /** Top-level submodels of this scene with their "colour by submodel" colour, in build order. */
-  submodelLegend(): { name: string; colour: number }[] {
-    return [...this.submodelColours].map(([name, colour]) => ({ name, colour }));
+  /** Top-level submodels of this scene with their "color by submodel" color, in build order. */
+  submodelLegend(): { name: string; color: number }[] {
+    return [...this.submodelColors].map(([name, color]) => ({ name, color }));
   }
 
   /** Opacity of see-through parts. */

@@ -15,10 +15,10 @@ import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
 import { boxCentre, turn, type TurnAxis } from '../lib/edit.ts';
-import { colourWarnings, groupColours, l4Warning, readOnlyColour, sameColourRefs, sharedSubmodels, type PickColour, type Produced } from '../lib/colour-edit.ts';
-import { EDGE_COLOUR, MAIN_COLOUR } from '../lib/colours.ts';
+import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
+import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { saveEdits } from '../lib/save.ts';
-import { colourCode, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
+import { colorCode, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import type { Photo } from '../lib/photos.ts';
@@ -81,8 +81,8 @@ declare global {
 }
 
 const FADE = 0.6;
-const DIFF_COLOURS: Record<DiffKind, number> = { same: 0xb0b4ba, added: 0x16a34a, removed: 0xdc2626, moved: 0xf59e0b, recoloured: 0x7c3aed };
-const DIFF_LABELS: Record<DiffKind, string> = { same: 'unchanged', added: 'added', removed: 'removed', moved: 'moved', recoloured: 'recoloured' };
+const DIFF_COLORS: Record<DiffKind, number> = { same: 0xb0b4ba, added: 0x16a34a, removed: 0xdc2626, moved: 0xf59e0b, recolored: 0x7c3aed };
+const DIFF_LABELS: Record<DiffKind, string> = { same: 'unchanged', added: 'added', removed: 'removed', moved: 'moved', recolored: 'recolored' };
 
 let partMapPromise: Promise<PartMap | null> | null = null;
 /** data/part-map.json is bundled when it exists in the repo at build time. */
@@ -110,7 +110,7 @@ export class ModelPage {
   private packedFile: 'packed.mpd' | 'model.mpd' = 'packed.mpd';
   private scenes = new Map<string, ModelScene>();
   private diffScene: ModelScene | null = null;
-  /** Re-applies the diff colours (after a theme change). */
+  /** Re-applies the diff colors (after a theme change). */
   private diffApply: (() => void) | null = null;
   /** 3D view settings (per device) and their panel, opened from the gear on the 3D view. */
   private renderSettings: RenderSettings = loadRender();
@@ -331,10 +331,10 @@ export class ModelPage {
 
   // ---- 3D view settings -----------------------------------------------------
 
-  /** Render settings that belong to a scene: edges, colours, fade, see-through, shading. */
+  /** Render settings that belong to a scene: edges, colors, fade, see-through, shading. */
   private configureScene(s: ModelScene) {
     const r = this.renderSettings;
-    s.opts = { edges: effectiveEdges(r, s.triangles), colourBy: r.colourBy, fadeStrength: r.fade, fadeTo: backgroundFor(r.background, currentTheme()).fadeTo };
+    s.opts = { edges: effectiveEdges(r, s.triangles), colorBy: r.colorBy, fadeStrength: r.fade, fadeTo: backgroundFor(r.background, currentTheme()).fadeTo };
     s.setTransOpacity(r.transOpacity);
     s.setFlat(!r.smooth);
   }
@@ -478,7 +478,7 @@ export class ModelPage {
     if (!p) {
       this.infoCard.hidden = true;
     } else {
-      const c = this.model.colours.get(p.color);
+      const c = this.model.colors.get(p.color);
       replace(
         this.infoCard,
         h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
@@ -490,7 +490,7 @@ export class ModelPage {
               'div',
               { class: 'actions' },
               h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…'),
-              h('button', { type: 'button', class: 'small', onclick: () => void this.openColour(p) }, 'Colour…'),
+              h('button', { type: 'button', class: 'small', onclick: () => void this.openColor(p) }, 'Color…'),
               h('button', { type: 'button', class: 'small', onclick: () => this.openTurn(p) }, 'Turn…'),
               h('button', { type: 'button', class: 'small', onclick: () => this.openConnect(p) }, 'Connect…'),
               h('button', { type: 'button', class: 'small danger', onclick: () => this.deletePart(p) }, 'Delete'),
@@ -639,7 +639,7 @@ export class ModelPage {
       );
     }
     for (const r of [...rows.values()].sort((a, b) => a.part.localeCompare(b.part))) {
-      const c = m.colours.get(r.color);
+      const c = m.colors.get(r.color);
       list.append(h('li', null, h('span', { class: 'qty' }, `${r.qty}×`), swatch(c.value, c.name), h('span', { class: 'pname' }, m.partName(r.part), h('small', null, ` ${r.part.replace(/\.dat$/, '')} · ${c.name}`))));
     }
     if (!here.length) list.append(h('li', { class: 'muted' }, 'No parts in this step.'));
@@ -665,7 +665,7 @@ export class ModelPage {
     p.append(body);
     void loadPartMap().then((partMap) => {
       if (this.route.tab !== 'parts') return;
-      const rows = buildPartRows(m.flatten(m.doc.main), { colours: m.colours, partName: (x) => m.partName(x), canonical: (x) => m.canonical(x), partMap });
+      const rows = buildPartRows(m.flatten(m.doc.main), { colors: m.colors, partName: (x) => m.partName(x), canonical: (x) => m.canonical(x), partMap });
       let unchecked = new Set<string>();
       try {
         unchecked = new Set(JSON.parse(localStorage.getItem(this.uncheckedKey()) ?? '[]') as string[]);
@@ -685,7 +685,7 @@ export class ModelPage {
         const cb = h('input', {
           type: 'checkbox',
           checked: !unchecked.has(r.key),
-          'aria-label': `Include ${r.name} in ${r.colourName}`,
+          'aria-label': `Include ${r.name} in ${r.colorName}`,
           onchange: () => {
             if (cb.checked) unchecked.delete(r.key);
             else unchecked.add(r.key);
@@ -694,19 +694,19 @@ export class ModelPage {
           },
         });
         boxes.push(cb);
-        const flags = [!r.partMapped ? 'ID from LDraw' : '', r.bricklinkColour == null ? 'no BrickLink colour' : !r.colourMapped ? 'colour from built-in table' : ''].filter(Boolean);
+        const flags = [!r.partMapped ? 'ID from LDraw' : '', r.bricklinkColor == null ? 'no BrickLink color' : !r.colorMapped ? 'color from built-in table' : ''].filter(Boolean);
         tbody.append(
           h(
             'tr',
             { class: this.highlight?.has(r.key) ? 'hl' : '' },
             h('td', null, cb),
             h('td', { class: 'num' }, r.qty),
-            h('td', null, swatch(r.colourValue, r.colourName)),
+            h('td', null, swatch(r.colorValue, r.colorName)),
             h(
               'td',
               null,
               h('button', { class: 'link', title: 'Highlight in 3D', onclick: () => this.toggleHighlight(r) }, r.name),
-              h('small', null, ` ${r.bricklinkId}${r.bricklinkId !== r.ldrawId ? ` (LDraw ${r.ldrawId})` : ''} · ${r.colourName}`),
+              h('small', null, ` ${r.bricklinkId}${r.bricklinkId !== r.ldrawId ? ` (LDraw ${r.ldrawId})` : ''} · ${r.colorName}`),
               flags.length ? h('small', { class: 'flag' }, ` · ${flags.join(', ')}`) : null,
             ),
           ),
@@ -740,7 +740,7 @@ export class ModelPage {
           h('button', { onclick: () => download(`${this.route.slug}-parts.csv`, toCsv(selected()), 'text/csv') }, 'CSV'),
         ),
         note,
-        partMap ? null : h('p', { class: 'muted' }, 'data/part-map.json is not built yet: BrickLink IDs fall back to LDraw IDs and colours to a built-in table. Check flagged rows before ordering.'),
+        partMap ? null : h('p', { class: 'muted' }, 'data/part-map.json is not built yet: BrickLink IDs fall back to LDraw IDs and colors to a built-in table. Check flagged rows before ordering.'),
         h('table', { class: 'parts' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Qty'), h('th', null, ''), h('th', null, 'Part'))), tbody),
       );
     });
@@ -755,7 +755,7 @@ export class ModelPage {
     }
     this.render();
     this.panel.querySelectorAll('tr.hl').forEach((x) => x.classList.remove('hl'));
-    if (this.highlight) [...this.panel.querySelectorAll('tbody tr')].find((tr) => tr.textContent?.includes(r.name) && tr.innerHTML.includes(r.colourName))?.classList.add('hl');
+    if (this.highlight) [...this.panel.querySelectorAll('tbody tr')].find((tr) => tr.textContent?.includes(r.name) && tr.innerHTML.includes(r.colorName))?.classList.add('hl');
   }
 
   // ---- Photos tab ---------------------------------------------------------
@@ -1092,8 +1092,8 @@ export class ModelPage {
         this.diffScene!.apply((p) => {
           const it = kindOf[p.id];
           if (it.kind === 'same') return this.diffShowSame ? { visible: true, fade: 0.75 } : { visible: false };
-          if (it.old) return { visible: true, ghost: true, tint: DIFF_COLOURS[it.kind] };
-          return { visible: true, tint: DIFF_COLOURS[it.kind] };
+          if (it.old) return { visible: true, ghost: true, tint: DIFF_COLORS[it.kind] };
+          return { visible: true, tint: DIFF_COLORS[it.kind] };
         });
       applyStates();
       this.diffApply = applyStates;
@@ -1102,7 +1102,7 @@ export class ModelPage {
         this.view?.setModel(this.diffScene, true);
       }
 
-      // change list grouped by kind, part and colour
+      // change list grouped by kind, part and color
       const groups = new Map<string, { kind: DiffKind; part: string; color: number; qty: number; dist: number }>();
       for (const e of d.entries) {
         if (e.kind === 'same') continue;
@@ -1125,7 +1125,7 @@ export class ModelPage {
       const legend = h(
         'ul',
         { class: 'legend' },
-        (['added', 'removed', 'moved', 'recoloured', 'same'] as DiffKind[]).map((k) => h('li', null, swatch('#' + DIFF_COLOURS[k].toString(16).padStart(6, '0')), ` ${d.counts[k]} ${DIFF_LABELS[k]}`)),
+        (['added', 'removed', 'moved', 'recolored', 'same'] as DiffKind[]).map((k) => h('li', null, swatch('#' + DIFF_COLORS[k].toString(16).padStart(6, '0')), ` ${d.counts[k]} ${DIFF_LABELS[k]}`)),
       );
       const changes = [...groups.values()].sort((x, y) => x.kind.localeCompare(y.kind) || x.part.localeCompare(y.part));
       this.diffResultEl = h(
@@ -1138,7 +1138,7 @@ export class ModelPage {
               'ul',
               { class: 'changes' },
               changes.map((g) => {
-                const c = lb.colours.get(g.color);
+                const c = lb.colors.get(g.color);
                 return h(
                   'li',
                   null,
@@ -1312,8 +1312,8 @@ export class ModelPage {
     const { el } = partPicker({
       part: ref0.file,
       partName: m.partName(ref0.file),
-      colourName: m.colours.get(p.color).name,
-      rbColour: typeof rb === 'number' ? rb : null,
+      colorName: m.colors.get(p.color).name,
+      rbColor: typeof rb === 'number' ? rb : null,
       sameCount: same.length,
       picks: yaml ? readAlternates(yaml).get(id) ?? [] : [],
       fromCheck,
@@ -1373,48 +1373,48 @@ export class ModelPage {
     );
   }
 
-  // ---- Colour tool -----------------------------------------------------------
+  // ---- Color tool -----------------------------------------------------------
 
-  /** Match mode: the next tap names the part whose colour to copy. */
+  /** Match mode: the next tap names the part whose color to copy. */
   private matching: { onSource: (p: PartInstance) => void; cancel: () => void } | null = null;
-  /** Redraw the open tool after an edit or Undo (the Colour panel's current colour). */
+  /** Redraw the open tool after an edit or Undo (the Color panel's current color). */
   private toolRefresh: (() => void) | null = null;
-  /** Names from the LDraw colour list, for colours the model does not define. */
-  private colourNames = new Map<number, string>();
+  /** Names from the LDraw color list, for colors the model does not define. */
+  private colorNames = new Map<number, string>();
 
-  private colourName(c: number): string {
+  private colorName(c: number): string {
     const m = this.model!;
-    return m.colours.isKnown(c) ? m.colours.get(c).name : (this.colourNames.get(c) ?? `colour ${c}`);
+    return m.colors.isKnown(c) ? m.colors.get(c).name : (this.colorNames.get(c) ?? `color ${c}`);
   }
 
-  private async openColour(p: PartInstance) {
+  private async openColor(p: PartInstance) {
     const m = this.model;
     const ref = this.refOf(p);
     if (!m || !ref) return;
     const id = canonicalName(ref.file).replace(/\.dat$/, '');
-    const startColour = ref.color;
+    const startColor = ref.color;
     // the "All N" scope is fixed when the tool opens, as in the Alternates picker
-    const same = sameColourRefs(this.modelRefs().map((x) => x.ref), ref, m.hidden);
+    const same = sameColorRefs(this.modelRefs().map((x) => x.ref), ref, m.hidden);
     let scope: 'one' | 'all' = 'one';
     let query = '';
-    let list: PickColour[] = [];
+    let list: PickColor[] = [];
     let produced: Produced = { available: false, codes: null };
     /** Warnings already accepted while this panel is open. */
     const accepted = new Set<string>();
     const current = h('div', { class: 'cl-current' });
     const status = h('p', { class: 'muted hint', 'aria-live': 'polite' });
     const matchBox = h('div', { class: 'cl-match' });
-    const lists = h('div', { class: 'cl-lists' }, h('p', { class: 'muted hint' }, 'Loading colours…'));
-    const name = (c: number) => this.colourName(c);
+    const lists = h('div', { class: 'cl-lists' }, h('p', { class: 'muted hint' }, 'Loading colors…'));
+    const name = (c: number) => this.colorName(c);
 
     const drawCurrent = () => {
-      const c = m.colours.get(ref.color);
-      const shown = ref.color === MAIN_COLOUR ? (this.current?.parts.find((q) => this.refOf(q) === ref)?.color ?? p.color) : null;
+      const c = m.colors.get(ref.color);
+      const shown = ref.color === MAIN_COLOR ? (this.current?.parts.find((q) => this.refOf(q) === ref)?.color ?? p.color) : null;
       replace(
         current,
         h('span', { class: 'cl-label' }, 'Current'),
-        swatch(shown != null ? m.colours.get(shown).value : c.value),
-        h('span', null, ref.color === MAIN_COLOUR ? ` Main colour · LDraw 16 (shows as ${name(shown!)})` : ` ${name(ref.color)} · LDraw ${colourCode(ref.color)}`),
+        swatch(shown != null ? m.colors.get(shown).value : c.value),
+        h('span', null, ref.color === MAIN_COLOR ? ` Main color · LDraw 16 (shows as ${name(shown!)})` : ` ${name(ref.color)} · LDraw ${colorCode(ref.color)}`),
       );
     };
 
@@ -1425,18 +1425,18 @@ export class ModelPage {
         return;
       }
       const uses = sharedSubmodels(m.flatten(m.doc.main), refs.map((r) => ({ file: this.fileOfRef(r), line: r.line })), m.doc.main);
-      const warnings = colourWarnings({ from: ref.color, to: code, uses }).filter((w) => !accepted.has(w));
-      if (warnings.length && !confirm(`${warnings.join('\n\n')}\n\nChange the colour to ${name(code)}?`)) return;
+      const warnings = colorWarnings({ from: ref.color, to: code, uses }).filter((w) => !accepted.has(w));
+      if (warnings.length && !confirm(`${warnings.join('\n\n')}\n\nChange the color to ${name(code)}?`)) return;
       for (const w of warnings) accepted.add(w);
       const pick = list.find((c) => c.code === code);
-      if (pick) m.colours.add(pick);
+      if (pick) m.colors.add(pick);
       await this.act(refs, () => {
         for (const r of refs) r.color = code;
       });
       const n = refs.length;
       replace(
         status,
-        `Colour: ${name(code)}${n > 1 ? ` on all ${n}` : ''}. `,
+        `Color: ${name(code)}${n > 1 ? ` on all ${n}` : ''}. `,
         l4Warning(ref.file, code, produced, name) ? h('strong', { class: 'cl-l4' }, l4Warning(ref.file, code, produced, name)) : null,
       );
       drawLists();
@@ -1444,8 +1444,8 @@ export class ModelPage {
 
     const drawLists = () => {
       if (!list.length) return;
-      const groups = groupColours(list, produced, query);
-      const row = (c: PickColour & { produced: boolean }) =>
+      const groups = groupColors(list, produced, query);
+      const row = (c: PickColor & { produced: boolean }) =>
         h(
           'li',
           null,
@@ -1454,19 +1454,19 @@ export class ModelPage {
             { type: 'button', class: `pk-row cl-row${c.code === ref.color ? ' on' : ''}`, 'data-code': String(c.code), onclick: () => void apply(c.code) },
             swatch(c.value),
             h('span', { class: 'pk-text' }, h('span', { class: 'pk-name' }, c.name), h('small', null, `LDraw ${c.code}${c.produced ? ' · produced in this part' : ''}`)),
-            c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this colour' }, '✓') : null,
+            c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this color' }, '✓') : null,
           ),
         );
       replace(
         lists,
         produced.available
           ? produced.codes
-            ? h('p', { class: 'muted hint' }, `✓ marks the ${produced.codes.length} colour${produced.codes.length === 1 ? '' : 's'} Rebrickable lists ${id} in, first in each group. Others get an L4 warning.`)
-            : h('p', { class: 'muted hint' }, `Rebrickable has no record of ${id}, so no colour is marked.`)
-          : h('p', { class: 'muted hint' }, 'Produced colours are not available yet, so none is marked.'),
+            ? h('p', { class: 'muted hint' }, `✓ marks the ${produced.codes.length} color${produced.codes.length === 1 ? '' : 's'} Rebrickable lists ${id} in, first in each group. Others get an L4 warning.`)
+            : h('p', { class: 'muted hint' }, `Rebrickable has no record of ${id}, so no color is marked.`)
+          : h('p', { class: 'muted hint' }, 'Produced colors are not available yet, so none is marked.'),
         ...(groups.length
           ? groups.flatMap((g) => [h('h4', null, g.label), h('ul', { class: 'pk-list' }, ...g.rows.map(row))])
-          : [h('p', { class: 'muted hint' }, `No colour matches “${query}”.`)]),
+          : [h('p', { class: 'muted hint' }, `No color matches “${query}”.`)]),
       );
     };
 
@@ -1478,7 +1478,7 @@ export class ModelPage {
     const startMatch = () => {
       this.stage.classList.add('matching');
       const cancel = h('button', { type: 'button', class: 'small', onclick: () => stopMatch() }, 'Cancel');
-      replace(matchBox, h('span', { class: 'cl-prompt' }, 'Tap the part whose colour to copy. '), cancel);
+      replace(matchBox, h('span', { class: 'cl-prompt' }, 'Tap the part whose color to copy. '), cancel);
       this.matching = {
         cancel: stopMatch,
         onSource: (src) => {
@@ -1487,13 +1487,13 @@ export class ModelPage {
             return;
           }
           const code = src.color;
-          if (readOnlyColour(code)) {
-            replace(matchBox, h('span', { class: 'cl-prompt' }, `${m.partName(src.part)} has ${code === EDGE_COLOUR ? 'the edge colour 24' : 'a direct colour'}, which is not copied: tap another. `), cancel);
+          if (readOnlyColor(code)) {
+            replace(matchBox, h('span', { class: 'cl-prompt' }, `${m.partName(src.part)} has ${code === EDGE_COLOR ? 'the edge color 24' : 'a direct color'}, which is not copied: tap another. `), cancel);
             return;
           }
           replace(
             matchBox,
-            h('span', { class: 'cl-source' }, swatch(m.colours.get(code).value), ` Copy ${name(code)} (LDraw ${code}) from ${canonicalName(src.part).replace(/\.dat$/, '')}? `),
+            h('span', { class: 'cl-source' }, swatch(m.colors.get(code).value), ` Copy ${name(code)} (LDraw ${code}) from ${canonicalName(src.part).replace(/\.dat$/, '')}? `),
             h(
               'button',
               {
@@ -1513,21 +1513,21 @@ export class ModelPage {
     };
 
     drawCurrent();
-    const readOnly = readOnlyColour(startColour);
+    const readOnly = readOnlyColor(startColor);
     if (readOnly) {
-      replace(lists, h('p', { class: 'muted hint' }, `${startColour === EDGE_COLOUR ? 'Edge colour 24' : 'A direct colour'} is left as written: the Colour tool does not change it.`));
+      replace(lists, h('p', { class: 'muted hint' }, `${startColor === EDGE_COLOR ? 'Edge color 24' : 'A direct color'} is left as written: the Color tool does not change it.`));
     } else stopMatch();
     const scopeEl =
       !readOnly && same.length > 1
         ? h(
             'div',
-            { class: 'pk-scope', role: 'radiogroup', 'aria-label': 'Which parts to colour' },
+            { class: 'pk-scope', role: 'radiogroup', 'aria-label': 'Which parts to color' },
             ...(['one', 'all'] as const).map((s) =>
               h(
                 'label',
                 { class: 'inline' },
                 h('input', { type: 'radio', name: 'cl-scope', checked: s === scope, onchange: () => (scope = s) }),
-                s === 'one' ? ' This one' : ` All ${same.length} ${name(startColour).toLowerCase()} ${id}`,
+                s === 'one' ? ' This one' : ` All ${same.length} ${name(startColor).toLowerCase()} ${id}`,
               ),
             ),
           )
@@ -1536,8 +1536,8 @@ export class ModelPage {
       ? null
       : h('input', {
           type: 'search',
-          placeholder: 'Search colours by name or number',
-          'aria-label': 'Search colours',
+          placeholder: 'Search colors by name or number',
+          'aria-label': 'Search colors',
           oninput: (e: Event) => {
             query = (e.target as HTMLInputElement).value;
             drawLists();
@@ -1545,8 +1545,8 @@ export class ModelPage {
         });
     this.showTool(
       this.toolPanel(
-        'Colour',
-        `Colour of ${m.partName(ref.file)}`,
+        'Color',
+        `Color of ${m.partName(ref.file)}`,
         h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${id}`),
         current,
         scopeEl,
@@ -1562,9 +1562,9 @@ export class ModelPage {
       drawLists();
     };
     if (readOnly) return;
-    const data = await import('../lib/colour-data.ts');
-    [list, produced] = await Promise.all([data.loadColourList(), data.producedColours(ref.file)]);
-    for (const c of list) if (!this.colourNames.has(c.code)) this.colourNames.set(c.code, c.name);
+    const data = await import('../lib/color-data.ts');
+    [list, produced] = await Promise.all([data.loadColorList(), data.producedColors(ref.file)]);
+    for (const c of list) if (!this.colorNames.has(c.code)) this.colorNames.set(c.code, c.name);
     drawLists();
   }
 
@@ -1698,7 +1698,7 @@ export class ModelPage {
     }
     const canSave = this.source instanceof RepoSource;
     const summary = [
-      lines ? editSummary(this.pendingEdits(), (c) => this.colourName(c)).replace(/ -> /g, ' → ') : '',
+      lines ? editSummary(this.pendingEdits(), (c) => this.colorName(c)).replace(/ -> /g, ' → ') : '',
       ...loose.map((a) => `approve loose ${a.parts.length || a.entry.group.length} part${(a.parts.length || a.entry.group.length) === 1 ? '' : 's'}${a.where ? ` in ${a.where}` : ''}`),
     ]
       .filter(Boolean)
@@ -1739,7 +1739,7 @@ export class ModelPage {
     this.drawSaveBar();
     for (const d of this.looseDraws.values()) d();
     try {
-      const r = await saveEdits(this.source.client, slug, edits, (c) => this.colourName(c), { loose: loose.map(([, a]) => a) });
+      const r = await saveEdits(this.source.client, slug, edits, (c) => this.colorName(c), { loose: loose.map(([, a]) => a) });
       this.edits.clear();
       this.pendingLoose.clear();
       this.undoStack = [];

@@ -23,8 +23,8 @@
     "fetch:omr": "node scripts/fetch-omr.ts",
     "build:part-map": "node scripts/build-part-map.ts",
     "build:part-index": "node scripts/build-part-index.ts",
-    "build:colour-list": "node scripts/build-colour-list.ts",
-    "build:part-colours": "node scripts/build-part-colours.ts"
+    "build:color-list": "node scripts/build-color-list.ts",
+    "build:part-colors": "node scripts/build-part-colors.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

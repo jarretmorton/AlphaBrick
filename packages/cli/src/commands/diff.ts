@@ -7,8 +7,8 @@ import { findBuildsRoot, parseModelText, resolveModelPath } from '../context.ts'
 
 export const help = `brick diff <rev1> <rev2> <model> [--json]
   Added, removed and moved parts between two git revisions of a model.
-  Use "." as rev2 for the working tree. Parts match by part and colour;
-  moved = same part and colour, different position or rotation.`;
+  Use "." as rev2 for the working tree. Parts match by part and color;
+  moved = same part and color, different position or rotation.`;
 
 export interface DiffEntry {
   part: string;
@@ -28,7 +28,7 @@ function show(rev: string, file: string): string {
 const pos = (p: PartInstance) => [p.matrix[0], p.matrix[1], p.matrix[2]];
 const close = (a: PartInstance, b: PartInstance, eps = 0.01) => a.matrix.every((v, i) => Math.abs(v - b.matrix[i]) <= (i < 3 ? eps : 1e-3));
 
-/** Match parts by part+colour: exact pose first, then nearest remaining. */
+/** Match parts by part+color: exact pose first, then nearest remaining. */
 export function diffParts(before: PartInstance[], after: PartInstance[]): DiffEntry[] {
   const key = (p: PartInstance) => `${p.part}|${p.color}`;
   const groups = new Map<string, { a: PartInstance[]; b: PartInstance[] }>();
@@ -80,7 +80,7 @@ export async function run(a: Args): Promise<number> {
   else {
     const fmt = (v?: number[]) => (v ? `(${v.map((n) => Math.round(n * 100) / 100).join(' ')})` : '');
     const sign = { added: '+', removed: '-', moved: '~' };
-    for (const e of d) console.log(`${sign[e.kind]} ${e.part} colour ${e.color} ${e.kind === 'moved' ? `${fmt(e.from)} → ${fmt(e.to)}` : fmt(e.from ?? e.to)}`);
+    for (const e of d) console.log(`${sign[e.kind]} ${e.part} color ${e.color} ${e.kind === 'moved' ? `${fmt(e.from)} → ${fmt(e.to)}` : fmt(e.from ?? e.to)}`);
     const n = (k: string) => d.filter((e) => e.kind === k).length;
     console.log(`${n('added')} added, ${n('removed')} removed, ${n('moved')} moved`);
   }
