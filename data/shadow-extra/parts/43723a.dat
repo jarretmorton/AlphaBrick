@@ -1,0 +1,15 @@
+0 AlphaBrick shadow supplement for "Wing  2 x  3 Left"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Underside. Since Update 2026-05 (43722/43723 moved to 43722a/43723a) the
+0 // underside is drawn without stud-tube primitives and has no Shadow file, so
+0 // the part has no underside data. Checked against s\43722s01.dat (2025-04):
+0 // cavity y 4..8; a stud fits under each top stud (inner walls 6 from x=-10,
+0 // z=-26 and z=26, tubes R8 at 0 0 +-10 clear by 0.14), at the wide end
+0 // 10 20 (0.33 inside the slanted side, touching the rib at z=14), and
+0 // inside the full R6 tube at 0 10. 10 0 is cut by the slanted side.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=-10 8 -20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=-10 8 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=-10 8 20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=10 8 20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 8 10]

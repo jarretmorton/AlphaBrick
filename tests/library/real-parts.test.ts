@@ -185,3 +185,14 @@ describe.skipIf(!haveLibrary || !haveShadow)('control stick pivot (J4 #9)', () =
     expect(blocking(r)).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('wing 2 x 3 undersides (J4 #9)', () => {
+  it('a 1 x 2 brick under the studded side of 43722 connects', async () => {
+    const r = await check([`4 10 8 -10 ${Z} 3004.dat`, `14 0 0 0 ${I} 43722.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a 1 x 1 brick under the wide end of 43723 connects', async () => {
+    const r = await check([`4 10 8 20 ${I} 3005.dat`, `14 0 0 0 ${I} 43723.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+});
