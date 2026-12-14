@@ -13,7 +13,7 @@ and is meant to be offered upstream.
 |---|---|---|
 | parts/3023.dat | underside holes of Plate 1 x 2 | OMR 1621-1, 7140-1, 889-1, 10174-1 |
 | parts/4871.dat | stud in the centre tube of Slope 45 4 x 2 Double Inverted | OMR 1621-1 |
-| parts/4592.dat | Hinge Control Stick Base: finger run moved to the drawn pivot (0 -2 0) | OMR 7140-1 |
+| parts/4592.dat | Hinge Control Stick Base: a finger run at the drawn pivot (0 -2 0); the Shadow run at the origin stays as the legacy position | OMR 7140-1 (drawn pivot), 1621-1 (legacy) |
 | parts/43722a.dat, 43723a.dat | underside of Wing 2 x 3 Right/Left: since Update 2026-05 drawn without stud-tube primitives, so no underside data | OMR 10174-1 |
 | parts/3820.dat | second hand clip at the pre-2018 grip position, where OMR models hold tools (0.669 LDU from the current one) | OMR 374-1, 928-1 |
 

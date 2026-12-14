@@ -180,8 +180,12 @@ describe.skipIf(!haveLibrary || !haveShadow)('control stick pivot (J4 #9)', () =
     const r = await check([`0 0 0 0 ${I} 4592.dat`, `14 0 -2 0 ${I} 4593.dat`]);
     expect(blocking(r)).toEqual([]);
   });
-  it('a stick at the base origin, 2 LDU off the pivot, floats', async () => {
+  it('a stick at the legacy (Shadow) position, the base origin, connects', async () => {
     const r = await check([`0 0 0 0 ${I} 4592.dat`, `14 0 0 0 ${I} 4593.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a stick 1 LDU above the drawn pivot floats', async () => {
+    const r = await check([`0 0 0 0 ${I} 4592.dat`, `14 0 -3 0 ${I} 4593.dat`]);
     expect(blocking(r)).toContain('L3:floating');
   });
 });
