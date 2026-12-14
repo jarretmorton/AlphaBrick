@@ -10,6 +10,11 @@ describe('replacement suggestions (J2)', () => {
     '24310.dat': 'Technic Something Else',
     '973.dat': 'Minifig Torso',
     '973c01.dat': 'Minifig Torso with Arms',
+    '3626ap01.dat': 'Minifig Head (old mould) with print',
+    '3626c.dat': 'Minifig Head',
+    '3626cp01.dat': 'Minifig Head with print',
+    '52395.dat': 'Boat Ship Wheel with Pin',
+    '4790.dat': 'Boat Ship Wheel with Unslotted Pin',
   };
   const known = (p: string) => lib[p.toLowerCase()] ?? null;
   const catalog = Object.entries(lib).map(([part, name]) => ({ part, name }));
@@ -25,6 +30,10 @@ describe('replacement suggestions (J2)', () => {
     expect(r[0].part).toBe('973.dat');
     expect(r.length).toBeGreaterThanOrEqual(2);
     expect(r.length).toBeLessThanOrEqual(3);
+  });
+  it('prefers the same mould, and searches the original number too', () => {
+    expect(suggestReplacements('bl_3626cpb1004.dat', '3626c.dat', known, catalog).map((x) => x.part)).toEqual(['3626c.dat', '3626cp01.dat', '3626ap01.dat']);
+    expect(suggestReplacements('4790b.dat', '52395.dat', known, catalog).map((x) => x.part)).toEqual(['52395.dat', '4790.dat']);
   });
   it('returns nothing it cannot find', () => {
     expect(suggestReplacements('zz9999.dat', null, known, catalog)).toEqual([]);
