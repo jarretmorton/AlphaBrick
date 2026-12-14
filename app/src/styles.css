@@ -86,10 +86,12 @@ header.top {
   padding: 0 12px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--top-bg); color: #fff;
 }
+header.top .logo { display: flex; flex: none; }
+header.top .logo img { display: block; border-radius: 7px; }
 header.top .brand { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
 header.top .brand small { color: #9ca3af; font-weight: 400; }
 /* app version under the name, small and muted */
-header.top .brand-block { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+header.top .brand-block { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; margin-right: auto; }
 header.top .app-version { color: #9ca3af; font-size: 0.68rem; white-space: nowrap; }
 header.top .app-version a { color: inherit; }
 header.top nav { display: flex; gap: 2px; }
