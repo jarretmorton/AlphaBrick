@@ -1,11 +1,11 @@
 # pagination ended at page 61 (1494 sets)
-# 5 of 1494 sets match ^(8110-1|6285-1|6086-1|6276-1|4559-1|4558-1|7898-1|10020-1|6399-1) 
-## sets/590: 4558-1 Metroliner Train &gt; 9V 1991 2
-   href https://library.ldraw.org/omr/sets/590
+# 7 of 1494 sets match ^(1592-1|6080-1|6081-1|6762-1|6769-1|6074-1|6397-1|6392-1|6399-1|8270-1) 
+## sets/1304: 6074-1 Black Falcon's Fortress Castle &gt; Black Falcons 1986 1
+   href https://library.ldraw.org/omr/sets/1304
    href https://library.ldraw.org/images/LDraw_Green_64x64.png
    href https://library.ldraw.org/images/LDraw_Black_64x64.png
    href https://library.ldraw.org/fonts/filament/filament/inter/index.css?v=5.12.5.0
-   href https://library.ldraw.org/build/assets/app-CQH1DNoI.css
+   href https://library.ldraw.org/build/assets/app-cFICI-Sg.css
    href https://library.ldraw.org
    href $dispatch('open-modal', { id: 'site-search' })
    href $dispatch(&#039;close-modal&#039;, { id: &#039;site-search&#039; })
@@ -24,12 +24,9 @@
    href https://library.ldraw.org/documentation
    href https://library.ldraw.org/omr/sets
    href https://library.ldraw.org/omr/make-compliant
-   href openModal(650)
-   href openModal(753)
-   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
-   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
-   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
-   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
+   href openModal(1618)
+   href mountAction('viewModel', JSON.parse('{\u0022model\u0022:1618}'), JSON.parse('{\u0022recordKey\u0022:\u00221618\u0022}'))
+   href mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1618}'), JSON.parse('{\u0022recordKey\u0022:\u00221618\u0022}'))
    href $dispatch(&#039;close-modal&#039;, { id: &#039;ldbi&#039; })
    href $dispatch('ldbi-default-mode')
    href $dispatch('ldbi-stud-logos')
@@ -37,13 +34,17 @@
    href https://www.ldraw.org/docs-main/licenses/legal-info.html
    href https://www.lego.com
    href https://library.ldraw.org/build/assets/app-Chv5QODT.js
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:650}'), JSON.parse('{\u0022recordKey\u0022:\u0022650\u0022}'))
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:753}'), JSON.parse('{\u0022recordKey\u0022:\u0022753\u0022}'))
-## sets/1209: 6285-1 Black Seas Barracuda Pirates &gt; Pirates I 1989 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1512}'), JSON.parse('{\u0022recordKey\u0022:\u00221512\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1618}'), JSON.parse('{\u0022recordKey\u0022:\u00221618\u0022}'))
+## sets/1034: 6080-1 King's Castle Castle &gt; Lion Knights 1984 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1233}'), JSON.parse('{\u0022recordKey\u0022:\u00221233\u0022}'))
+## sets/438: 6392-1 Airport Town &gt; Classic Town 1985 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:470}'), JSON.parse('{\u0022recordKey\u0022:\u0022470\u0022}'))
+## sets/602: 6397-1 Gas N' Wash Express Town &gt; Classic Town 1992 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:663}'), JSON.parse('{\u0022recordKey\u0022:\u0022663\u0022}'))
 ## sets/382: 6399-1 Airport Shuttle Town &gt; Classic Town 1990 1
    mountAction('downloadModel', JSON.parse('{\u0022model\u0022:414}'), JSON.parse('{\u0022recordKey\u0022:\u0022414\u0022}'))
-## sets/1097: 8110-1 Mercedes-Benz Unimog U400 Technic 2011 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1464}'), JSON.parse('{\u0022recordKey\u0022:\u00221464\u0022}'))
-## sets/1419: 10020-1 Santa Fe Super Chief Train &gt; 9V 2002 1
-   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1755}'), JSON.parse('{\u0022recordKey\u0022:\u00221755\u0022}'))
+## sets/296: 6769-1 Fort Legoredo Western 1996 1
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:324}'), JSON.parse('{\u0022recordKey\u0022:\u0022324\u0022}'))
+## sets/1149: 8270-1 Rough Terrain Crane Technic 2007 2
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1416}'), JSON.parse('{\u0022recordKey\u0022:\u00221416\u0022}'))
+   mountAction('downloadModel', JSON.parse('{\u0022model\u0022:1417}'), JSON.parse('{\u0022recordKey\u0022:\u00221417\u0022}'))
