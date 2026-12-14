@@ -143,3 +143,12 @@ approved groups. An entry that matches no floating group warns
   `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
 - `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,
   `flexibleRuns`, `studioSubmodelWarnings`, `looseApproved`.
+
+## Known limits
+
+- **Gear blind spot (accepted, DECISIONS 2026-12-13 late night).**
+  Overlapping thin gears may pass L2 at insets of 1.5 LDU and up: drive
+  parts are compared at the compliant inset (J4 #2), and two thin gears
+  pushed too far into each other can still clear it. L2 does not check gear
+  spacing. Revisit with a gear-spacing check (axle positions and pitch
+  radii) if the SPIKE rover uses gear trains.
