@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T06:35:54.395Z",
+  "generated": "2026-12-14T06:37:56.706Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 7,
       "parts": 340,
-      "ms": 1073,
+      "ms": 1367,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -31,7 +31,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 6,
-        "ms": 144,
+        "ms": 176,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -42,7 +42,7 @@
         "components": 6,
         "floating": 2,
         "flexibleRuns": 1,
-        "ms": 283,
+        "ms": 375,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
@@ -59,7 +59,8 @@
         "flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 4854.dat (line 519), 4070.dat (line 531), 2555.dat (line 533), 750.dat (line 950), …",
         "7140 - ship.ldr step 2: 2 parts in 2 separate groups until a later step",
         "7140 - landing gear tail.ldr step 1: 1 part in 1 separate group until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "889-1",
@@ -69,7 +70,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 84,
+      "ms": 105,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -88,7 +89,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 9,
+        "ms": 11,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -99,7 +100,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 18,
+        "ms": 21,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -107,7 +108,8 @@
       "warnings": [
         "4 parts have no (or only generic) connection data and count as connected by contact: 3641.dat×4",
         "889 - truck.ldr step 1: 1 part in 1 separate group until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "1621-1",
@@ -117,7 +119,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 160,
+      "ms": 206,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -136,7 +138,7 @@
         "fitPairs": 13,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 34,
+        "ms": 43,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -147,14 +149,15 @@
         "components": 2,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 30,
+        "ms": 29,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
         "4 parts have no (or only generic) connection data and count as connected by contact: 2346.dat×4"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "10174-1",
@@ -164,7 +167,7 @@
       "pass": false,
       "blocking": 35,
       "parts": 1216,
-      "ms": 1756,
+      "ms": 2081,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -190,7 +193,7 @@
         "fitPairs": 443,
         "meshingPairs": 0,
         "collisions": 26,
-        "ms": 521,
+        "ms": 571,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -201,7 +204,7 @@
         "components": 12,
         "floating": 15,
         "flexibleRuns": 3,
-        "ms": 387,
+        "ms": 478,
         "submodelFloating": 18,
         "repeatsDropped": 9
       },
@@ -263,6 +266,10 @@
         "44567.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
         "47457.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
         "4477.dat rotation is imprecise (error 0.0071); checked as the nearest rotation"
+      ],
+      "embedded": [
+        "embedded 10174 - 30658.dat checked with the connection data and description of official 30658.dat (bounding boxes agree within 0 LDU)",
+        "embedded part without connection data: 10174 - submodel-81.ldr (not named for an official part); it connects only by its studs and by contact"
       ]
     },
     {
@@ -273,7 +280,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 165,
-      "ms": 118,
+      "ms": 129,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -292,7 +299,7 @@
         "fitPairs": 137,
         "meshingPairs": 93,
         "collisions": 0,
-        "ms": 38,
+        "ms": 44,
         "inset": 0.5,
         "exempt": ""
       },
@@ -303,7 +310,7 @@
         "components": 3,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 4,
+        "ms": 5,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -313,7 +320,8 @@
         "8259 - mini bulldozer.ldr step 29: 52 parts in 2 separate groups until a later step",
         "8259 - mini bulldozer.ldr step 30: 52 parts in 2 separate groups until a later step",
         "8259 - blade-2.ldr step 1: 1 part in 1 separate group until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "8260-1",
@@ -323,7 +331,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 144,
+      "ms": 179,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -341,7 +349,7 @@
         "fitPairs": 131,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 29,
+        "ms": 36,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -352,14 +360,15 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 34,
+        "ms": 43,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
         "5 parts have no (or only generic) connection data and count as connected by contact: 47508.dat×1, 56898.dat×2, 56897.dat×2"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "1972-1",
@@ -369,7 +378,7 @@
       "pass": false,
       "blocking": 1,
       "parts": 228,
-      "ms": 667,
+      "ms": 848,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -390,7 +399,7 @@
         "fitPairs": 56,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 29,
+        "ms": 34,
         "inset": 0.5,
         "exempt": "3959.dat 71533k03.dat 3483.dat"
       },
@@ -401,7 +410,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 2,
-        "ms": 238,
+        "ms": 297,
         "submodelFloating": 2,
         "repeatsDropped": 0
       },
@@ -416,7 +425,8 @@
         "1972 - go kart.ldr step 4: 1 part in 1 separate group until a later step",
         "1972 - go kart.ldr step 8: 2 parts in 2 separate groups until a later step",
         "1972 - seat.ldr step 2: 4 parts in 4 separate groups until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "8256-1",
@@ -426,7 +436,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 157,
+      "ms": 201,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -444,7 +454,7 @@
         "fitPairs": 165,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 32,
+        "ms": 40,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -455,14 +465,15 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 38,
+        "ms": 50,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
       "blockingIssues": [],
       "warnings": [
         "4 parts have no (or only generic) connection data and count as connected by contact: 58090.dat×4"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "8258-1",
@@ -472,7 +483,7 @@
       "pass": false,
       "blocking": 47,
       "parts": 2196,
-      "ms": 13403,
+      "ms": 17555,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -496,7 +507,7 @@
         "fitPairs": 2200,
         "meshingPairs": 56,
         "collisions": 32,
-        "ms": 173,
+        "ms": 205,
         "inset": 0.5,
         "exempt": "8258 - ls70.dat 8258 - ls40.dat 8258 - ls41.dat"
       },
@@ -507,7 +518,7 @@
         "components": 12,
         "floating": 57,
         "flexibleRuns": 4,
-        "ms": 1380,
+        "ms": 1743,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -581,6 +592,11 @@
         "8258 - m-1.ldr step 55: 132 parts in 2 separate groups until a later step",
         "8258 - m-1.ldr step 56: 132 parts in 2 separate groups until a later step",
         "8258 - m-1.ldr step 57: 132 parts in 2 separate groups until a later step"
+      ],
+      "embedded": [
+        "embedded part without connection data: 8258 - ls40.dat (no official part of that name); it connects only by its studs and by contact",
+        "embedded part without connection data: 8258 - ls41.dat (no official part of that name); it connects only by its studs and by contact",
+        "embedded part without connection data: 8258 - ls70.dat (no official part of that name); it connects only by its studs and by contact"
       ]
     },
     {
@@ -591,7 +607,7 @@
       "pass": false,
       "blocking": 8,
       "parts": 363,
-      "ms": 378,
+      "ms": 459,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -612,7 +628,7 @@
         "fitPairs": 5,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 146,
+        "ms": 156,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -623,7 +639,7 @@
         "components": 15,
         "floating": 8,
         "flexibleRuns": 0,
-        "ms": 99,
+        "ms": 129,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
@@ -653,7 +669,8 @@
         "374 - building.ldr step 10: 4 parts in 4 separate groups until a later step",
         "374 - building.ldr step 11: 4 parts in 4 separate groups until a later step",
         "374 - building.ldr step 12: 4 parts in 4 separate groups until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "928-1",
@@ -663,7 +680,7 @@
       "pass": false,
       "blocking": 3,
       "parts": 368,
-      "ms": 453,
+      "ms": 566,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -686,7 +703,7 @@
         "fitPairs": 4,
         "meshingPairs": 0,
         "collisions": 2,
-        "ms": 234,
+        "ms": 268,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -697,7 +714,7 @@
         "components": 5,
         "floating": 1,
         "flexibleRuns": 0,
-        "ms": 76,
+        "ms": 107,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
@@ -717,7 +734,8 @@
         "928 - space ship - hatch left.ldr step 1: 2 parts in 2 separate groups until a later step",
         "928 - space ship - hatch right.ldr step 1: 2 parts in 2 separate groups until a later step",
         "928 - space ship - cockpit hatch.ldr step 1: 1 part in 1 separate group until a later step"
-      ]
+      ],
+      "embedded": []
     },
     {
       "set": "8110-1",
@@ -727,7 +745,7 @@
       "pass": false,
       "blocking": 44,
       "parts": 4040,
-      "ms": 12264,
+      "ms": 15855,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -753,7 +771,7 @@
         "fitPairs": 2639,
         "meshingPairs": 47,
         "collisions": 31,
-        "ms": 258,
+        "ms": 300,
         "inset": 0.5,
         "exempt": "u9190.dat 166.dat 4622303t.dat 4622303r.dat 4622303s.dat 4622303j.dat 4622303e.dat 4622303f.dat 4622303h.dat 92912.dat 4622303k.dat 4622303n.dat 4622303q.dat 4622303m.dat 4622303ac01.dat 4622303bc01.dat 4622303l.dat 4622303g.dat 4622303o.dat 4622303i.dat 4631649b.dat 4622303d.dat 4622303c.dat 4622303a.dat 8110 - 4631649a.dat"
       },
@@ -764,7 +782,7 @@
         "components": 6,
         "floating": 7,
         "flexibleRuns": 4,
-        "ms": 3538,
+        "ms": 4578,
         "submodelFloating": 14,
         "repeatsDropped": 5
       },
@@ -835,6 +853,13 @@
         "32062.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
         "32192.dat rotation is imprecise (error 0.0049); checked as the nearest rotation",
         "32062.dat rotation is imprecise (error 0.0492); checked as the nearest rotation"
+      ],
+      "embedded": [
+        "embedded 8110 - 32269.dat checked with the connection data and description of official 32269.dat (bounding boxes agree within 0 LDU)",
+        "embedded 8110 - 33299.dat checked with the connection data and description of official 33299.dat (bounding boxes agree within 0 LDU)",
+        "embedded 8110 - 3941.dat checked with the connection data and description of official 3941.dat (bounding boxes agree within 0 LDU)",
+        "embedded 8110 - 4631649a.dat checked with the connection data and description of official 4631649a.dat (bounding boxes agree within 0 LDU)",
+        "embedded part without connection data: 8110 - ropelq-1.ldr (not named for an official part); it connects only by its studs and by contact"
       ]
     },
     {
@@ -845,7 +870,7 @@
       "pass": false,
       "blocking": 97,
       "parts": 1002,
-      "ms": 1855,
+      "ms": 2337,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -871,7 +896,7 @@
         "fitPairs": 27,
         "meshingPairs": 0,
         "collisions": 40,
-        "ms": 387,
+        "ms": 413,
         "inset": 0.5,
         "exempt": "70501c.dat 70501b.dat 70501d.dat 70501a.dat 2343.dat 3848.dat 2530.dat 2561.dat 973.dat 3818.dat 3819.dat 3820.dat 3626bp40.dat 2543.dat 3959.dat 2562.dat 3849.dat 3815b.dat 3816b.dat 3817b.dat 973p32.dat 3626bp35.dat 2542.dat 752.dat 755.dat 754.dat 756.dat 2527.dat 2533c01.dat 973p38.dat 973p31.dat 973p36.dat 2531.dat 3626bp47.dat 2526.dat 6285 - 2528p31.dat 973p34.dat 3626bp49.dat 2544.dat"
       },
@@ -882,7 +907,7 @@
         "components": 65,
         "floating": 66,
         "flexibleRuns": 1,
-        "ms": 1000,
+        "ms": 1282,
         "submodelFloating": 25,
         "repeatsDropped": 17
       },
@@ -969,6 +994,21 @@
         "973p32.dat rotation is imprecise (error 0.0050); checked as the nearest rotation",
         "3818.dat rotation is imprecise (error 0.0041); checked as the nearest rotation",
         "3819.dat rotation is imprecise (error 0.0139); checked as the nearest rotation"
+      ],
+      "embedded": [
+        "embedded part without connection data: 6285 - 2528p31.dat (no official part of that name); it connects only by its studs and by contact",
+        "embedded 6285 - 2551.dat checked with the connection data and description of official 2551.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - 3660a.dat checked with the connection data and description of official 3660a.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - 4208.dat checked with the connection data and description of official 4208.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - 4209a.dat checked with the connection data and description of official 4209a.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - 4865a.dat checked with the connection data and description of official 4865a.dat (bounding boxes agree within 0 LDU)",
+        "embedded part without connection data: 6285 - ropelq-1.ldr (not named for an official part); it connects only by its studs and by contact",
+        "embedded part without connection data: 6285 - ropelq-2.ldr (not named for an official part); it connects only by its studs and by contact",
+        "embedded part without connection data: 6285 - ropelq-3.ldr (not named for an official part); it connects only by its studs and by contact",
+        "embedded part without connection data: 6285 - ropelq-4.ldr (not named for an official part); it connects only by its studs and by contact",
+        "embedded 6285 - u9494p01c01.dat checked with the connection data and description of official u9494p01c01.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - u9495p01c01.dat checked with the connection data and description of official u9495p01c01.dat (bounding boxes agree within 0 LDU)",
+        "embedded 6285 - u9496p01c01.dat checked with the connection data and description of official u9496p01c01.dat (bounding boxes agree within 0 LDU)"
       ]
     },
     {
@@ -979,7 +1019,7 @@
       "pass": false,
       "blocking": 28,
       "parts": 444,
-      "ms": 876,
+      "ms": 1055,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -1001,7 +1041,7 @@
         "fitPairs": 8,
         "meshingPairs": 0,
         "collisions": 13,
-        "ms": 163,
+        "ms": 179,
         "inset": 0.5,
         "exempt": "4174735a.dat 4006.dat 4328.dat 4079.dat 4188571b.dat 3624.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3626bp04.dat 973p82.dat 3626bp03.dat 3833.dat"
       },
@@ -1012,7 +1052,7 @@
         "components": 18,
         "floating": 114,
         "flexibleRuns": 0,
-        "ms": 313,
+        "ms": 384,
         "submodelFloating": 114,
         "repeatsDropped": 15
       },
@@ -1056,7 +1096,8 @@
         "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
         "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
         "7 parts have no (or only generic) connection data and count as connected by contact: 4174735a.dat×4, 4862.dat×1, 4188571b.dat×2"
-      ]
+      ],
+      "embedded": []
     }
   ]
 }
