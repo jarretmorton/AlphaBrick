@@ -1,0 +1,74 @@
+3581.dat line 275 (374 - building.ldr) "Brick  1 x  1 x  2 with Shutter Holder" origin -190.000 -96.000 30.000
+  cylM [R6x4] start -190.000 -96.000 30.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start -190.000 -48.000 17.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start -190.000 -48.000 30.000 axis 0.000 -1.000 0.000
+3581.dat line 276 (374 - building.ldr) "Brick  1 x  1 x  2 with Shutter Holder" origin -50.000 -96.000 30.000
+  cylM [R6x4] start -50.000 -96.000 30.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start -50.000 -48.000 17.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start -50.000 -48.000 30.000 axis 0.000 -1.000 0.000
+3581.dat line 277 (374 - building.ldr) "Brick  1 x  1 x  2 with Shutter Holder" origin -30.000 -96.000 30.000
+  cylM [R6x4] start -30.000 -96.000 30.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start -30.000 -48.000 17.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start -30.000 -48.000 30.000 axis 0.000 -1.000 0.000
+3581.dat line 278 (374 - building.ldr) "Brick  1 x  1 x  2 with Shutter Holder" origin 110.000 -96.000 30.000
+  cylM [R6x4] start 110.000 -96.000 30.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start 110.000 -48.000 17.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start 110.000 -48.000 30.000 axis 0.000 -1.000 0.000
+3853.dat line 299 (374 - building.ldr) "Window  1 x  4 x  3" origin 260.000 -120.000 30.000
+  cylM [R4x4] start 240.000 -52.000 30.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 260.000 -52.000 30.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 280.000 -52.000 30.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 250.000 -120.000 30.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 250.000 -124.000 30.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 270.000 -120.000 30.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 270.000 -124.000 30.000 axis 0.000 1.000 0.000
+  cylF [S6x4] start 230.000 -48.000 30.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 250.000 -48.000 30.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 270.000 -48.000 30.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 290.000 -48.000 30.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 230.000 -120.000 30.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 290.000 -120.000 30.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start 220.000 -52.000 18.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start 300.000 -52.000 18.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 226.000 -56.000 26.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 226.000 -56.000 34.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 294.000 -56.000 26.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 294.000 -56.000 34.000 axis 0.000 -1.000 0.000
+  fgrF [R2x72] start 224.000 -86.000 26.000 axis 1.000 0.000 0.000
+3853.dat line 300 (374 - building.ldr) "Window  1 x  4 x  3" origin 220.000 -120.000 290.000
+  cylM [R4x4] start 240.000 -52.000 290.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 220.000 -52.000 290.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 200.000 -52.000 290.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 230.000 -120.000 290.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 230.000 -124.000 290.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 210.000 -120.000 290.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 210.000 -124.000 290.000 axis 0.000 1.000 0.000
+  cylF [S6x4] start 250.000 -48.000 290.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 230.000 -48.000 290.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 210.000 -48.000 290.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 190.000 -48.000 290.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 250.000 -120.000 290.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 190.000 -120.000 290.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start 260.000 -52.000 302.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start 180.000 -52.000 302.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 254.000 -56.000 294.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 254.000 -56.000 286.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 186.000 -56.000 294.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 186.000 -56.000 286.000 axis 0.000 -1.000 0.000
+  fgrF [R2x72] start 256.000 -86.000 294.000 axis -1.000 0.000 0.000
+3854.dat line 301 (374 - building.ldr) "Window  1 x  2 x  3 Pane" origin 225.000 -116.000 25.000
+  fgrM [R2x60] start 225.000 -56.000 25.000 axis 0.000 -1.000 0.000
+3854.dat line 302 (374 - building.ldr) "Window  1 x  2 x  3 Pane" origin 255.000 -116.000 295.000
+  fgrM [R2x60] start 255.000 -56.000 295.000 axis 0.000 -1.000 0.000
+3854.dat line 303 (374 - building.ldr) "Window  1 x  2 x  3 Pane" origin 294.000 -116.000 25.000
+  fgrM [R2x60] start 294.000 -56.000 25.000 axis 0.000 -1.000 0.000
+3854.dat line 304 (374 - building.ldr) "Window  1 x  2 x  3 Pane" origin 185.000 -116.000 295.000
+  fgrM [R2x60] start 185.000 -56.000 295.000 axis 0.000 -1.000 0.000
+3644.dat line 403 (374 - building.ldr) "Door  1 x  4 x  6 Grooved" origin -190.000 -144.000 16.000
+  fgrM [R2x40] start -190.000 -52.000 16.000 axis 0.000 -1.000 0.000
+3644.dat line 404 (374 - building.ldr) "Door  1 x  4 x  6 Grooved" origin -30.000 -144.000 16.000
+  fgrM [R2x40] start -30.000 -52.000 16.000 axis 0.000 -1.000 0.000
+3644.dat line 405 (374 - building.ldr) "Door  1 x  4 x  6 Grooved" origin -50.000 -144.000 16.000
+  fgrM [R2x40] start -50.000 -52.000 16.000 axis 0.000 -1.000 0.000
+3644.dat line 406 (374 - building.ldr) "Door  1 x  4 x  6 Grooved" origin 110.000 -144.000 16.000
+  fgrM [R2x40] start 110.000 -52.000 16.000 axis 0.000 -1.000 0.000
