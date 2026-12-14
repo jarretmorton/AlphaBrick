@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T00:05:30.226Z",
+  "generated": "2026-12-14T00:13:41.992Z",
   "results": [
     {
       "set": "7140-1",
@@ -7,9 +7,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 9,
+      "blocking": 7,
       "parts": 340,
-      "ms": 1592,
+      "ms": 1629,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -22,8 +22,8 @@
         "L2:collision:block": 6,
         "L3:flexible-run:warn": 1,
         "L3:separate-model:info": 4,
-        "L3:floating:block": 3,
-        "step:floating-at-step:warn": 3
+        "L3:floating:block": 1,
+        "step:floating-at-step:warn": 2
       },
       "l2": {
         "candidatePairs": 701,
@@ -31,20 +31,20 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 6,
-        "ms": 194,
+        "ms": 210,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
       "l3": {
         "snaps": 3149,
-        "snapEdges": 392,
+        "snapEdges": 394,
         "contactEdges": 217,
-        "components": 8,
-        "floating": 4,
+        "components": 6,
+        "floating": 2,
         "flexibleRuns": 1,
-        "ms": 430,
-        "submodelFloating": 8,
-        "repeatsDropped": 6
+        "ms": 428,
+        "submodelFloating": 4,
+        "repeatsDropped": 2
       },
       "blockingIssues": [
         "3298.dat \"Slope Brick 33 3 x 2\" (line 868 of 7140 - upper right wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 891 of 7140 - upper right wing engine.ldr, instance at root line 353)",
@@ -53,14 +53,11 @@
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 824 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 825 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "3298.dat \"Slope Brick 33 3 x 2\" (line 827 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
-        "2 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3003.dat (line 467), 3003.dat (line 468)",
-        "1 part not connected to the main body in 7140-1-x-wingfighter.mpd: 4593.dat (line 463)",
-        "1 part not connected to the main body in 7140-1-x-wingfighter.mpd: 4593.dat (line 465)"
+        "2 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3003.dat (line 467), 3003.dat (line 468)"
       ],
       "warnings": [
         "flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 4854.dat (line 519), 4070.dat (line 531), 2555.dat (line 533), 750.dat (line 950), …",
         "7140 - ship.ldr step 2: 2 parts in 2 separate groups until a later step",
-        "7140 - support vehicle section 1.ldr step 8: 2 parts in 2 separate groups until a later step",
         "7140 - landing gear tail.ldr step 1: 1 part in 1 separate group until a later step"
       ]
     },
@@ -72,7 +69,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 145,
+      "ms": 149,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -91,7 +88,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 12,
+        "ms": 13,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -117,21 +114,22 @@
       "title": "Lunar MPV Vehicle",
       "technic": false,
       "inset": 0.5,
-      "pass": true,
-      "blocking": 0,
+      "pass": false,
+      "blocking": 3,
       "parts": 104,
-      "ms": 230,
+      "ms": 234,
       "levels": {
         "L1": "pass",
         "L2": "pass",
-        "L3": "warn",
+        "L3": "fail",
         "L4": "skipped",
         "step": "pass",
         "pool": "skipped"
       },
       "byCode": {
         "L3:no-connection-data:warn": 1,
-        "L3:separate-model:info": 1
+        "L3:separate-model:info": 1,
+        "L3:floating:block": 3
       },
       "l2": {
         "candidatePairs": 255,
@@ -139,22 +137,26 @@
         "fitPairs": 13,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 44,
+        "ms": 47,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
       "l3": {
         "snaps": 677,
-        "snapEdges": 113,
+        "snapEdges": 110,
         "contactEdges": 24,
-        "components": 2,
-        "floating": 0,
+        "components": 5,
+        "floating": 3,
         "flexibleRuns": 0,
-        "ms": 32,
-        "submodelFloating": 0,
-        "repeatsDropped": 0
+        "ms": 33,
+        "submodelFloating": 7,
+        "repeatsDropped": 7
       },
-      "blockingIssues": [],
+      "blockingIssues": [
+        "1 part not connected to the main body in 1621-1-lunarmpvvehicle.mpd: 4593.dat (line 400)",
+        "1 part not connected to the main body in 1621-1-lunarmpvvehicle.mpd: 4593.dat (line 402)",
+        "1 part not connected to the main body in 1621-1-lunarmpvvehicle.mpd: 4593.dat (line 561)"
+      ],
       "warnings": [
         "4 parts have no (or only generic) connection data and count as connected by contact: 2346.dat×4"
       ]
@@ -167,7 +169,7 @@
       "pass": false,
       "blocking": 48,
       "parts": 1216,
-      "ms": 2416,
+      "ms": 2475,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -191,7 +193,7 @@
         "fitPairs": 429,
         "meshingPairs": 0,
         "collisions": 26,
-        "ms": 632,
+        "ms": 712,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -202,7 +204,7 @@
         "components": 23,
         "floating": 49,
         "flexibleRuns": 3,
-        "ms": 559,
+        "ms": 564,
         "submodelFloating": 93,
         "repeatsDropped": 27
       },
@@ -287,7 +289,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 165,
-      "ms": 170,
+      "ms": 169,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -306,7 +308,7 @@
         "fitPairs": 137,
         "meshingPairs": 93,
         "collisions": 0,
-        "ms": 63,
+        "ms": 61,
         "inset": 0.5,
         "exempt": ""
       },
@@ -337,7 +339,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 215,
+      "ms": 207,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -355,7 +357,7 @@
         "fitPairs": 131,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 45,
+        "ms": 34,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -404,7 +406,7 @@
         "fitPairs": 56,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 36,
+        "ms": 38,
         "inset": 0.5,
         "exempt": "3959.dat 71533k03.dat 3483.dat"
       },
@@ -415,7 +417,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 2,
-        "ms": 342,
+        "ms": 337,
         "submodelFloating": 2,
         "repeatsDropped": 0
       },
@@ -440,7 +442,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 236,
+      "ms": 227,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -458,7 +460,7 @@
         "fitPairs": 165,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 48,
+        "ms": 46,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -469,7 +471,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 47,
+        "ms": 43,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -486,7 +488,7 @@
       "pass": false,
       "blocking": 47,
       "parts": 2196,
-      "ms": 19943,
+      "ms": 20050,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -509,7 +511,7 @@
         "fitPairs": 2200,
         "meshingPairs": 56,
         "collisions": 32,
-        "ms": 237,
+        "ms": 240,
         "inset": 0.5,
         "exempt": "8258 - ls70.dat 8258 - ls40.dat 8258 - ls41.dat"
       },
@@ -520,7 +522,7 @@
         "components": 12,
         "floating": 57,
         "flexibleRuns": 4,
-        "ms": 2014,
+        "ms": 2051,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -604,7 +606,7 @@
       "pass": false,
       "blocking": 8,
       "parts": 363,
-      "ms": 560,
+      "ms": 581,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -625,7 +627,7 @@
         "fitPairs": 5,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 198,
+        "ms": 210,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -636,7 +638,7 @@
         "components": 15,
         "floating": 8,
         "flexibleRuns": 0,
-        "ms": 147,
+        "ms": 151,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
@@ -676,7 +678,7 @@
       "pass": false,
       "blocking": 3,
       "parts": 368,
-      "ms": 626,
+      "ms": 630,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -699,7 +701,7 @@
         "fitPairs": 4,
         "meshingPairs": 0,
         "collisions": 2,
-        "ms": 295,
+        "ms": 330,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -710,7 +712,7 @@
         "components": 5,
         "floating": 1,
         "flexibleRuns": 0,
-        "ms": 106,
+        "ms": 84,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
