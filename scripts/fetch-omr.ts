@@ -22,6 +22,8 @@ export interface OmrSet {
   url?: string;
   /** "setId:modelId" on library.ldraw.org/omr: fetched via the page's download action. */
   livewire?: string;
+  /** Check embedded part files first, as `brick check` does (held-out sets were measured so). */
+  embedded?: boolean;
 }
 
 export const OMR_BASE = 'https://library.ldraw.org/library/omr/';

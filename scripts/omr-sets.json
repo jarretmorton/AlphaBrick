@@ -1,5 +1,5 @@
 {
-  "note": "Checker calibration sets from the LDraw Official Model Repository (Plan Section 8). OMR models are CC BY; they are fetched into the cache, never committed.",
+  "note": "Checker calibration sets (embedded: resolve the file's own part copies first, as brick check does, as these sets were measured when held out) from the LDraw Official Model Repository (Plan Section 8). OMR models are CC BY; they are fetched into the cache, never committed.",
   "sets": [
     {"set": "7140-1", "title": "X-wing Fighter", "file": "7140-1-X-wingFighter.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/7140-1-X-wingFighter.mpd_Packed.mpd"},
     {"set": "889-1", "title": "Radar Truck", "file": "889-1-RadarTruck.mpd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ldraw/officialLibrary/models/889-1-RadarTruck.mpd_Packed.mpd"},
@@ -11,6 +11,9 @@
     {"set": "8256-1", "title": "Go-Kart", "technic": true, "file": "8256-1-GoKart.mpd", "livewire": "903:1058"},
     {"set": "8258-1", "title": "Crane Truck", "technic": true, "file": "8258-1-CraneTruck.mpd", "livewire": "847:964", "note": "held-out Dec 12; tuning data since J4"},
     {"set": "374-1", "title": "Fire Station", "file": "374-1-FireStation.mpd", "livewire": "1171:1451", "note": "held-out Dec 12; tuning data since J4"},
-    {"set": "928-1", "title": "Space Cruiser and Moonbase", "file": "928-1-SpaceCruiserandMoonbase.mpd", "livewire": "715:784", "note": "held-out Dec 12; tuning data since J4"}
+    {"set": "928-1", "title": "Space Cruiser and Moonbase", "file": "928-1-SpaceCruiserandMoonbase.mpd", "livewire": "715:784", "note": "held-out Dec 12; tuning data since J4"},
+    {"set": "8110-1", "title": "Mercedes-Benz Unimog U400", "technic": true, "embedded": true, "file": "8110-1-MercedesBenzUnimogU400.mpd", "livewire": "1097:1464", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"},
+    {"set": "6285-1", "title": "Black Seas Barracuda", "embedded": true, "file": "6285-1-BlackSeasBarracuda.mpd", "livewire": "1209:1512", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"},
+    {"set": "10020-1", "title": "Santa Fe Super Chief", "embedded": true, "file": "10020-1-SantaFeSuperChief.mpd", "livewire": "1419:1755", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"}
   ]
 }

@@ -31,8 +31,9 @@ for (const s of omrSets()) {
   }
   for (const inset of insets) {
     const doc = parseLDraw(readFileSync(path, 'utf8'), s.file);
-    // resolve parts from the current library: packed files embed old part versions
-    const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !process.argv.includes('--packed-parts') });
+    // resolve parts from the current library: packed files embed old part versions.
+    // Sets marked embedded are checked as `brick check` does, embedded copies first.
+    const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !s.embedded && !process.argv.includes('--packed-parts') });
     const shadow = defaultShadowLibrary();
     const colours = libColours.size ? new Set<number>([...libColours.keys(), ...doc.colours.keys()]) : new Set<number>();
     const clearance = process.argv.includes('--clearance') ? [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4] : undefined;
