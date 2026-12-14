@@ -3,6 +3,16 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-13 (night)
+
+- **J4 #8, fingers 1 LDU off: fix the data, not a tolerance (B).** For each
+  affected part family (doors in shutter holders, panes, chest lids), check
+  the part geometry against the Shadow FGR positions. Where the data is off,
+  add a corrected override in `data/shadow-extra/`, one commit per family,
+  with a full calibration re-run. Where the geometry shows the data is right,
+  write no override, leave the issues blocking, and report the part. No FGR
+  tolerance.
+
 ## 2026-12-13 (later)
 
 - **J2, Studio-only parts: approved as lane A's #10 plus a picker.** The
