@@ -1,0 +1,12 @@
+# livewire set 1149 model 1416: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 36928
+## downloadModel: HTTP 200, 36799 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8270 - Rough Terrain Crane.mpd (10857 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8270 - Rough Terrain Crane.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"QVkCUgUWCPH3Iqz8m03p","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1416/8270-1.png?v=1795740006
+   url https://library.ldraw.org/media/omr_models/1417/8270-1_Tower-Crane.png?v=1795740010
+## viewModel: HTTP 200, 22368 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1416,"mainModelName":"8270-1.mpd"}},{"name":"sync-action-modals","params":{"id":"QVkCUgUWCPH3Iqz8m03p","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1416/8270-1.png?v=1795740006
+   url https://library.ldraw.org/media/omr_models/1417/8270-1_Tower-Crane.png?v=1795740010

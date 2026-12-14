@@ -1,0 +1,10 @@
+# livewire set 1034 model 1233: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35860
+## downloadModel: HTTP 200, 103260 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6080 - King's Castle.mpd (65503 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6080 - King's Castle.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"L1QpbjojBbnNNVycUKHm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1233/6080-1.png?v=1795739094
+## viewModel: HTTP 200, 15971 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1233,"mainModelName":"6080-1.mpd"}},{"name":"sync-action-modals","params":{"id":"L1QpbjojBbnNNVycUKHm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1233/6080-1.png?v=1795739094

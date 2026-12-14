@@ -1,0 +1,20 @@
+brick 0.1.0 (d7ff9907ae9a)
+brick check .cache/alphabrick/omr/8270---rough-terrain-crane.mpd
+  L1 file          pass     
+  L2 collisions    pass     
+  L3 connectivity  FAIL     5 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     3 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 2 blocking, 6 warnings; 105 parts, 6 submodels, 51 steps, 0.4 s (inset 0.5 LDU)
+
+  ✗ L3 floating: 40 parts not connected to the main body in 8270 - main.ldr: 32184.dat (line 16), 3706.dat (line 17), 3706.dat (line 19), 32523.dat (line 21), 32523.dat (line 22), 6558.dat (line 23), …
+  ✗ L3 floating: 2 parts not connected to the main body in 8270 - main.ldr: 3702.dat (line 140), 2432.dat (line 141)
+  ! L3 embedded-no-connection-data: embedded part without connection data: 8270 - string h.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 8270 - string v.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 no-connection-data: 6 parts have no (or only generic) connection data and count as connected by contact: 30391.dat×4, 8270 - string h.ldr×1, 8270 - string v.ldr×1
+  ! step floating-at-step: 8270 - crane.ldr step 18: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8270 - crane.ldr step 19: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 8270 - crane.ldr step 20: 41 parts in 2 separate groups until a later step
+wrote tests/calibration/holdout/8270-1.json
+exit 1

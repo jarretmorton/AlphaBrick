@@ -1,0 +1,202 @@
+brick 0.1.0 (d7ff9907ae9a)
+brick check .cache/alphabrick/omr/6399---airport-shuttle.mpd
+  L1 file          FAIL     33 issues
+  L2 collisions    FAIL     40 issues
+  L3 connectivity  FAIL     79 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     27 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 119 blocking, 60 warnings; 788 parts, 17 submodels, 72 steps, 1.0 s (inset 0.5 LDU)
+
+  ✗ L1 duplicate: duplicate 2362b.dat at the same place
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 47) intersects 2670.dat "Monorail Track Straight 4 x 8" (line 71)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 47) intersects 2672.dat "Monorail Track Curve Quarter" (line 72)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 46) intersects 2670.dat "Monorail Track Straight 4 x 8" (line 71)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 46) intersects 2672.dat "Monorail Track Curve Quarter" (line 72)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 48) intersects 2672.dat "Monorail Track Curve Quarter" (line 72)
+  ✗ L2 collision: 2671.dat "Monorail Track Straight 4 x 32" (line 873 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 2672.dat "Monorail Track Curve Quarter" (line 72)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 57) intersects 2671.dat "Monorail Track Straight 4 x 32" (line 59)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 58) intersects 2671.dat "Monorail Track Straight 4 x 32" (line 59)
+  ✗ L2 collision: 2678.dat "Monorail Track Ramp Upper Section" (line 29) intersects 3710.dat "Plate 1 x 4" (line 82)
+  ✗ L2 collision: 2678.dat "Monorail Track Ramp Upper Section" (line 29) intersects 3710.dat "Plate 1 x 4" (line 81)
+  ✗ L2 collision: 2670.dat "Monorail Track Straight 4 x 8" (line 56) intersects 3710.dat "Plate 1 x 4" (line 57)
+  ✗ L2 collision: 2670.dat "Monorail Track Straight 4 x 8" (line 56) intersects 3710.dat "Plate 1 x 4" (line 58)
+  ✗ L2 collision: 2348b.dat "Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges" (line 646 of 6399 - train a.ldr, instance at root line 11) intersects 2349a.dat "Hinge Car Roof 4 x 4 Sunroof without Ledges" (line 647 of 6399 - train a.ldr, instance at root line 11)
+  ✗ L2 collision: 2677.dat "Monorail Track Ramp Lower Section" (line 30) intersects 3710.dat "Plate 1 x 4" (line 82)
+  ✗ L2 collision: 2677.dat "Monorail Track Ramp Lower Section" (line 30) intersects 3710.dat "Plate 1 x 4" (line 81)
+  ✗ L2 collision: 4761.dat "Electric 9V Battery Box 4 x 8 x 2 1/3 Lid" (line 616 of 6399 - train a.ldr, instance at root line 11) intersects 4760.dat "Electric 9V Battery Box 4 x 8 x 2.333 Cover" (line 617 of 6399 - train a.ldr, instance at root line 11)
+  ✗ L2 collision: 2677.dat "Monorail Track Ramp Lower Section" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 3710.dat "Plate 1 x 4" (line 79)
+  ✗ L2 collision: 2677.dat "Monorail Track Ramp Lower Section" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 3710.dat "Plate 1 x 4" (line 80)
+  ✗ L2 collision: 2677.dat "Monorail Track Ramp Lower Section" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 2680.dat "Moved to 2680a" (line 84)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 38) intersects 2671.dat "Monorail Track Straight 4 x 32" (line 50)
+  ✗ L2 collision: 2672.dat "Monorail Track Curve Quarter" (line 37) intersects 2671.dat "Monorail Track Straight 4 x 32" (line 50)
+  ✗ L2 collision: 3857.dat "Baseplate 16 x 32 with Square Corners" (line 117 of 6399 - station 1.ldr, instance at root line 14) intersects 2672.dat "Monorail Track Curve Quarter" (line 37)
+  ✗ L2 collision: 2684c01.dat "Monorail Motor with White Motor Unit (Complete)" (line 667 of 6399 - train b.ldr, instance at root line 13) intersects 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2362b.dat "Panel 1 x 2 x 3 with Hollow Studs" (line 251 of 6399 - station 1.ldr, instance at root line 14) intersects 2362b.dat "Panel 1 x 2 x 3 with Hollow Studs" (line 252 of 6399 - station 1.ldr, instance at root line 14)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2431.dat "Tile 1 x 4 with Groove" (line 671 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2431.dat "Tile 1 x 4 with Groove" (line 672 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat "Tile 1 x 2 Grille with Groove" (line 674 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat "Tile 1 x 2 Grille with Groove" (line 676 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat "Tile 1 x 2 Grille with Groove" (line 673 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2619.dat "Monorail Motor Box" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat "Tile 1 x 2 Grille with Groove" (line 675 of 6399 - train b.ldr, instance at root line 13)
+  ✗ L2 collision: 2349a.dat "Hinge Car Roof 4 x 4 Sunroof without Ledges" (line 789 of 6399 - train c.ldr, instance at root line 12) intersects 2348b.dat "Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges" (line 790 of 6399 - train c.ldr, instance at root line 12)
+  ✗ L2 collision: 3666.dat "Plate 1 x 6" (line 716 of 6399 - train c.ldr, instance at root line 12) intersects 3176.dat "Plate 3 x 2 with Hole" (line 284 of 6399 - station 1.ldr, instance at root line 14)
+  ✗ L2 collision: 2678.dat "Monorail Track Ramp Upper Section" (line 60) intersects 3710.dat "Plate 1 x 4" (line 77)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 35) intersects 2672.dat "Monorail Track Curve Quarter" (line 37)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 36) intersects 2672.dat "Monorail Track Curve Quarter" (line 37)
+  ✗ L2 collision: 2672.dat "Monorail Track Curve Quarter" (line 34) intersects 3710.dat "Plate 1 x 4" (line 35)
+  ✗ L2 collision: 2672.dat "Monorail Track Curve Quarter" (line 34) intersects 3710.dat "Plate 1 x 4" (line 36)
+  ✗ L2 collision: 2672.dat "Monorail Track Curve Quarter" (line 74) intersects 3710.dat "Plate 1 x 4" (line 77)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 66) intersects 2672.dat "Monorail Track Curve Quarter" (line 73)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 66) intersects 2670.dat "Monorail Track Straight 4 x 8" (line 76)
+  ✗ L3 floating: 138 parts not connected to the main body in 6399 - main.ldr: 309p04.dat (line 402), 3865.dat (line 403), 3865.dat (line 404), 3002.dat (line 405), 3002.dat (line 406), 3003.dat (line 407), …
+  ✗ L3 floating: 5 parts not connected to the main body in 6399 - main.ldr: 3665.dat (line 439), 3024.dat (line 443), 3070a.dat (line 446), 3024.dat (line 464), 3069bp12.dat (line 477)
+  ✗ L3 floating: 5 parts not connected to the main body in 6399 - main.ldr: 3665.dat (line 440), 3024.dat (line 444), 3070a.dat (line 445), 3024.dat (line 465), 3069bp12.dat (line 478)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 2684c01.dat (line 667), 2619.dat (line 669)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 6141.dat (line 312), 6141.dat (line 317)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 6141.dat (line 313), 6141.dat (line 318)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 958), 3820.dat (line 960)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 959), 3820.dat (line 961)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 892), 3820.dat (line 894)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 893), 3820.dat (line 895)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3820.dat (line 934), 3818.dat (line 936)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3820.dat (line 935), 3819.dat (line 937)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 914), 3820.dat (line 916)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 915), 3820.dat (line 917)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1024), 3820.dat (line 1026)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1025), 3820.dat (line 1027)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1002), 3820.dat (line 1004)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1003), 3820.dat (line 1005)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1046), 3820.dat (line 1048)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1047), 3820.dat (line 1049)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1068), 3820.dat (line 1070)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1069), 3820.dat (line 1071)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 980), 3820.dat (line 982)
+  ✗ L3 floating: 2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 981), 3820.dat (line 983)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 606)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 608)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 4762.dat (line 618)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 622)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 624)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2348b.dat (line 646)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2620.dat (line 649)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 726)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 727)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 728)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 729)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 741)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 743)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 745)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 747)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 749)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 759)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 761)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 763)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2348b.dat (line 790)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2620.dat (line 791)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2431.dat (line 671)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2431.dat (line 672)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 673)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 674)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 675)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 676)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 677)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 678)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 679)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 680)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 381)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 382)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 383)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 384)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741ac01.dat (line 544)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3741ac01.dat (line 547)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 46)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 47)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 57)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 58)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2678.dat (line 60)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 66)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 67)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 68)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 77)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 78)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 79)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 80)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 81)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 82)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2680.dat (line 84)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2681.dat (line 85)
+  ✗ L3 floating: 1 part not connected to the main body in 6399 - main.ldr: 2681.dat (line 90)
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation
+  ! L3 no-connection-data: 2 parts have no (or only generic) connection data and count as connected by contact: 4862.dat×2
+  ! step floating-at-step: 6399 - station 1.ldr step 14: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 1.ldr step 15: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 1.ldr step 16: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 1.ldr step 17: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 1.ldr step 18: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 3: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 4: 6 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 5: 8 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 6: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 7: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 8: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 9: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - station 2.ldr step 10: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 6: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 7: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 8: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 9: 11 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 10: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 11: 10 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6399 - train a.ldr step 12: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 6: 6 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 7: 6 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 8: 11 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 9: 17 parts in 13 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 10: 19 parts in 13 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 11: 21 parts in 13 separate groups until a later step
+  ! step floating-at-step: 6399 - train c.ldr step 12: 14 parts in 14 separate groups until a later step
+  · L3 separate-model: 6399 - train c.ldr stand apart from the main body (separate model in this file); 14 of its parts are reported on their own
+  · L3 separate-model: 6399 - train a.ldr stand apart from the main body (separate model in this file); 7 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 4.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 1.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 3.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 2.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 7.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 6.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 8.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 9.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+  · L3 separate-model: 6399 - minifig 5.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+wrote tests/calibration/holdout/6399-1.json
+exit 1

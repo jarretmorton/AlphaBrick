@@ -1,0 +1,551 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6080---king's-castle.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 2,
+    "warnings": 30,
+    "parts": 741,
+    "submodels": 18,
+    "steps": 89,
+    "ms": 1060
+  },
+  "levels": {
+    "L1": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4497.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 10,
+              "part": "4497.dat",
+              "color": 6,
+              "file": "6080 - minifig9-10.ldr",
+              "line": 46
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4497.dat rotation is imprecise (error 0.0029); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 450,
+              "part": "4497.dat",
+              "color": 6,
+              "file": "6080 - minifig9-10.ldr",
+              "line": 46
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0036); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 455,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 527
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3848.dat rotation is imprecise (error 0.0102); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 461,
+              "part": "3848.dat",
+              "color": 0,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 533
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3846p4g.dat rotation is imprecise (error 0.0031); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 462,
+              "part": "3846p4g.dat",
+              "color": 7,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 534
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0036); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 467,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 527
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3848.dat rotation is imprecise (error 0.0102); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 473,
+              "part": "3848.dat",
+              "color": 0,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 533
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3846p4g.dat rotation is imprecise (error 0.0031); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 474,
+              "part": "3846p4g.dat",
+              "color": 7,
+              "file": "6080 - minifig11-12.ldr",
+              "line": 534
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 741,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "candidatePairs": 1539,
+        "testedPairs": 1126,
+        "fitPairs": 18,
+        "meshingPairs": 0,
+        "collisions": 0,
+        "ms": 257,
+        "inset": 0.5,
+        "exempt": "3815.dat 3817.dat 3816.dat 973p42.dat 3819.dat 3818.dat 3820.dat 3626ap01.dat 3844.dat 4497.dat 973p4f.dat 3896.dat 4498.dat 4499.dat 3847.dat 3848.dat 3849.dat 3846p4h.dat 3846p4g.dat 973p40.dat 4503.dat 87692.dat 4524.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6080 - rope drawbridge.ldr",
+          "message": "embedded part without connection data: 6080 - rope drawbridge.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6080 - rope sarrasin.ldr",
+          "message": "embedded part without connection data: 6080 - rope sarrasin.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6080 - main.ldr",
+          "message": "2 parts have no (or only generic) connection data and count as connected by contact: 6080 - rope drawbridge.ldr×1, 6080 - rope sarrasin.ldr×1",
+          "parts": [
+            {
+              "id": 322,
+              "part": "6080 - rope drawbridge.ldr",
+              "color": 0,
+              "file": "6080 - front.ldr",
+              "line": 360
+            },
+            {
+              "id": 330,
+              "part": "6080 - rope sarrasin.ldr",
+              "color": 0,
+              "file": "6080 - front.ldr",
+              "line": 368
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig4.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig11-12.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig11-12.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig9-10.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - minifig9-10.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - horse1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - horse2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - horse3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6080 - main.ldr",
+          "message": "6080 - horse4.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6080 - main.ldr",
+          "message": "3 parts not connected to the main body in 6080 - main.ldr: 4162.dat (line 861), 3023.dat (line 862), 3023.dat (line 863)",
+          "parts": [
+            {
+              "id": 527,
+              "part": "4162.dat",
+              "color": 0,
+              "file": "6080 - prison bar.ldr",
+              "line": 861
+            },
+            {
+              "id": 528,
+              "part": "3023.dat",
+              "color": 0,
+              "file": "6080 - prison bar.ldr",
+              "line": 862
+            },
+            {
+              "id": 529,
+              "part": "3023.dat",
+              "color": 0,
+              "file": "6080 - prison bar.ldr",
+              "line": 863
+            }
+          ],
+          "group": "6080 - prison bar.ldr: 3 parts #fcfbf847",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 8, 2 × Plate 1 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6080 - main.ldr",
+          "message": "1 part not connected to the main body in 6080 - main.ldr: 3644.dat (line 740)",
+          "parts": [
+            {
+              "id": 515,
+              "part": "3644.dat",
+              "color": 0,
+              "file": "6080 - back right.ldr",
+              "line": 740
+            }
+          ],
+          "group": "6080 - back right.ldr: 1 part #c2405044",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Door 1 x 4 x 6 Grooved)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 6778,
+        "snapEdges": 1060,
+        "contactEdges": 12,
+        "components": 19,
+        "floating": 4,
+        "flexibleRuns": 0,
+        "ms": 377,
+        "submodelFloating": 4,
+        "repeatsDropped": 2
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - front.ldr",
+          "step": 22,
+          "message": "6080 - front.ldr step 22: 31 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - front.ldr",
+          "step": 23,
+          "message": "6080 - front.ldr step 23: 31 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - front.ldr",
+          "step": 24,
+          "message": "6080 - front.ldr step 24: 31 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - front.ldr",
+          "step": 25,
+          "message": "6080 - front.ldr step 25: 31 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 5,
+          "message": "6080 - back right.ldr step 5: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 6,
+          "message": "6080 - back right.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 7,
+          "message": "6080 - back right.ldr step 7: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 8,
+          "message": "6080 - back right.ldr step 8: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 9,
+          "message": "6080 - back right.ldr step 9: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 10,
+          "message": "6080 - back right.ldr step 10: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 11,
+          "message": "6080 - back right.ldr step 11: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 12,
+          "message": "6080 - back right.ldr step 12: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 13,
+          "message": "6080 - back right.ldr step 13: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 14,
+          "message": "6080 - back right.ldr step 14: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 15,
+          "message": "6080 - back right.ldr step 15: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 16,
+          "message": "6080 - back right.ldr step 16: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 17,
+          "message": "6080 - back right.ldr step 17: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - back right.ldr",
+          "step": 18,
+          "message": "6080 - back right.ldr step 18: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6080 - sarrasin.ldr",
+          "step": 1,
+          "message": "6080 - sarrasin.ldr step 1: 3 parts in 3 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

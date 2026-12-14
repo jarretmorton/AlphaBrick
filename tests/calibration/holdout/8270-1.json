@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8270---rough-terrain-crane.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 2,
+    "warnings": 6,
+    "parts": 105,
+    "submodels": 6,
+    "steps": 51,
+    "ms": 443
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 105,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "candidatePairs": 173,
+        "testedPairs": 157,
+        "fitPairs": 113,
+        "meshingPairs": 2,
+        "collisions": 0,
+        "ms": 43,
+        "inset": 0.5,
+        "exempt": "30391.dat 8270 - string h.ldr 8270 - string v.ldr"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "8270 - string h.ldr",
+          "message": "embedded part without connection data: 8270 - string h.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "8270 - string v.ldr",
+          "message": "embedded part without connection data: 8270 - string v.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8270 - main.ldr",
+          "message": "6 parts have no (or only generic) connection data and count as connected by contact: 30391.dat×4, 8270 - string h.ldr×1, 8270 - string v.ldr×1",
+          "parts": [
+            {
+              "id": 97,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 66
+            },
+            {
+              "id": 98,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 67
+            },
+            {
+              "id": 99,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 68
+            },
+            {
+              "id": 100,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 69
+            },
+            {
+              "id": 103,
+              "part": "8270 - string h.ldr",
+              "color": 0,
+              "file": "8270 - crane.ldr",
+              "line": 142
+            },
+            {
+              "id": 104,
+              "part": "8270 - string v.ldr",
+              "color": 0,
+              "file": "8270 - crane.ldr",
+              "line": 143
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8270 - main.ldr",
+          "message": "40 parts not connected to the main body in 8270 - main.ldr: 32184.dat (line 16), 3706.dat (line 17), 3706.dat (line 19), 32523.dat (line 21), 32523.dat (line 22), 6558.dat (line 23), …",
+          "parts": [
+            {
+              "id": 61,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 16
+            },
+            {
+              "id": 62,
+              "part": "3706.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 17
+            },
+            {
+              "id": 63,
+              "part": "3706.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 19
+            },
+            {
+              "id": 64,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 21
+            },
+            {
+              "id": 65,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 22
+            },
+            {
+              "id": 66,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 23
+            },
+            {
+              "id": 67,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 24
+            },
+            {
+              "id": 68,
+              "part": "32316.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 26
+            },
+            {
+              "id": 69,
+              "part": "32316.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 27
+            },
+            {
+              "id": 70,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 29
+            },
+            {
+              "id": 71,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 30
+            },
+            {
+              "id": 72,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 32
+            },
+            {
+              "id": 73,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 33
+            },
+            {
+              "id": 74,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 35
+            },
+            {
+              "id": 75,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 36
+            },
+            {
+              "id": 76,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 38
+            },
+            {
+              "id": 77,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "8270 - chassis.ldr",
+              "line": 39
+            },
+            {
+              "id": 78,
+              "part": "32140.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 41
+            },
+            {
+              "id": 79,
+              "part": "32140.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 42
+            },
+            {
+              "id": 80,
+              "part": "32140.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 43
+            },
+            {
+              "id": 81,
+              "part": "32140.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 44
+            },
+            {
+              "id": 82,
+              "part": "6632.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 46
+            },
+            {
+              "id": 83,
+              "part": "6632.dat",
+              "color": 14,
+              "file": "8270 - chassis.ldr",
+              "line": 47
+            },
+            {
+              "id": 84,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 49
+            },
+            {
+              "id": 85,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 50
+            },
+            {
+              "id": 86,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 51
+            },
+            {
+              "id": 87,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 52
+            },
+            {
+              "id": 88,
+              "part": "32556.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 55
+            },
+            {
+              "id": 89,
+              "part": "32556.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 56
+            },
+            {
+              "id": 90,
+              "part": "32556.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 57
+            },
+            {
+              "id": 91,
+              "part": "32556.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 58
+            },
+            {
+              "id": 92,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8270 - chassis.ldr",
+              "line": 60
+            },
+            {
+              "id": 93,
+              "part": "55981.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 62
+            },
+            {
+              "id": 94,
+              "part": "55981.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 63
+            },
+            {
+              "id": 95,
+              "part": "55981.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 64
+            },
+            {
+              "id": 96,
+              "part": "55981.dat",
+              "color": 71,
+              "file": "8270 - chassis.ldr",
+              "line": 65
+            },
+            {
+              "id": 97,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 66
+            },
+            {
+              "id": 98,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 67
+            },
+            {
+              "id": 99,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 68
+            },
+            {
+              "id": 100,
+              "part": "30391.dat",
+              "color": 256,
+              "file": "8270 - chassis.ldr",
+              "line": 69
+            }
+          ],
+          "group": "8270 - chassis.ldr: 40 parts #34c38f01",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "40 parts, 2 × Technic Axle 6, 4 × Technic Beam 3 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8270 - main.ldr",
+          "message": "2 parts not connected to the main body in 8270 - main.ldr: 3702.dat (line 140), 2432.dat (line 141)",
+          "parts": [
+            {
+              "id": 101,
+              "part": "3702.dat",
+              "color": 4,
+              "file": "8270 - crane.ldr",
+              "line": 140
+            },
+            {
+              "id": 102,
+              "part": "2432.dat",
+              "color": 71,
+              "file": "8270 - crane.ldr",
+              "line": 141
+            }
+          ],
+          "group": "8270 - crane.ldr: 2 parts #5b3d3175",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Brick 1 x 8 with Holes, Tile 1 x 2 with Handle)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 356,
+        "snapEdges": 117,
+        "contactEdges": 14,
+        "components": 3,
+        "floating": 42,
+        "flexibleRuns": 0,
+        "ms": 182,
+        "submodelFloating": 42,
+        "repeatsDropped": 2
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8270 - crane.ldr",
+          "step": 18,
+          "message": "8270 - crane.ldr step 18: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8270 - crane.ldr",
+          "step": 19,
+          "message": "8270 - crane.ldr step 19: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8270 - crane.ldr",
+          "step": 20,
+          "message": "8270 - crane.ldr step 20: 41 parts in 2 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

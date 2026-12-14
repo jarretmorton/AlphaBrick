@@ -1,0 +1,4573 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6399---airport-shuttle.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 119,
+    "warnings": 60,
+    "parts": 788,
+    "submodels": 17,
+    "steps": 72,
+    "ms": 961
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 702,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "6399 - minifig 4.ldr",
+              "line": 958
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 703,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "6399 - minifig 4.ldr",
+              "line": 959
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 704,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 4.ldr",
+              "line": 960
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 705,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 4.ldr",
+              "line": 961
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 712,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "6399 - minifig 1.ldr",
+              "line": 892
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 713,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "6399 - minifig 1.ldr",
+              "line": 893
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 714,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 1.ldr",
+              "line": 894
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 715,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 1.ldr",
+              "line": 895
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 732,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 2.ldr",
+              "line": 914
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 733,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 2.ldr",
+              "line": 915
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 734,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 2.ldr",
+              "line": 916
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 735,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 2.ldr",
+              "line": 917
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 742,
+              "part": "3819.dat",
+              "color": 4,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1024
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 743,
+              "part": "3818.dat",
+              "color": 4,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1025
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 744,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1026
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 745,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1027
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 752,
+              "part": "3819.dat",
+              "color": 4,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1002
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 753,
+              "part": "3818.dat",
+              "color": 4,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1003
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 754,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1004
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 755,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1005
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 762,
+              "part": "3819.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1046
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 763,
+              "part": "3818.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1047
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 764,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1048
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 765,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1049
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 772,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1068
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 773,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1069
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 774,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1070
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 775,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1071
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 782,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 5.ldr",
+              "line": 980
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 783,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 5.ldr",
+              "line": 981
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 784,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 5.ldr",
+              "line": 982
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0090); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 785,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 5.ldr",
+              "line": 983
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 2362b.dat at the same place",
+          "parts": [
+            {
+              "id": 310,
+              "part": "2362b.dat",
+              "color": 0,
+              "file": "6399 - station 1.ldr",
+              "line": 251
+            },
+            {
+              "id": 311,
+              "part": "2362b.dat",
+              "color": 0,
+              "file": "6399 - station 1.ldr",
+              "line": 252
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 788,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 47) intersects 2670.dat \"Monorail Track Straight 4 x 8\" (line 71)",
+          "parts": [
+            {
+              "id": 650,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 47
+            },
+            {
+              "id": 674,
+              "part": "2670.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 71
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 47) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 72)",
+          "parts": [
+            {
+              "id": 650,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 47
+            },
+            {
+              "id": 675,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 46) intersects 2670.dat \"Monorail Track Straight 4 x 8\" (line 71)",
+          "parts": [
+            {
+              "id": 649,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 46
+            },
+            {
+              "id": 674,
+              "part": "2670.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 71
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 46) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 72)",
+          "parts": [
+            {
+              "id": 649,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 46
+            },
+            {
+              "id": 675,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 48) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 72)",
+          "parts": [
+            {
+              "id": 651,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 48
+            },
+            {
+              "id": 675,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2671.dat \"Monorail Track Straight 4 x 32\" (line 873 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 72)",
+          "parts": [
+            {
+              "id": 596,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 873
+            },
+            {
+              "id": 675,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 57) intersects 2671.dat \"Monorail Track Straight 4 x 32\" (line 59)",
+          "parts": [
+            {
+              "id": 660,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 57
+            },
+            {
+              "id": 662,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 59
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 58) intersects 2671.dat \"Monorail Track Straight 4 x 32\" (line 59)",
+          "parts": [
+            {
+              "id": 661,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 58
+            },
+            {
+              "id": 662,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 59
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2678.dat \"Monorail Track Ramp Upper Section\" (line 29) intersects 3710.dat \"Plate 1 x 4\" (line 82)",
+          "parts": [
+            {
+              "id": 610,
+              "part": "2678.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 29
+            },
+            {
+              "id": 685,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 82
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2678.dat \"Monorail Track Ramp Upper Section\" (line 29) intersects 3710.dat \"Plate 1 x 4\" (line 81)",
+          "parts": [
+            {
+              "id": 610,
+              "part": "2678.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 29
+            },
+            {
+              "id": 684,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 81
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2670.dat \"Monorail Track Straight 4 x 8\" (line 56) intersects 3710.dat \"Plate 1 x 4\" (line 57)",
+          "parts": [
+            {
+              "id": 659,
+              "part": "2670.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 56
+            },
+            {
+              "id": 660,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 57
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2670.dat \"Monorail Track Straight 4 x 8\" (line 56) intersects 3710.dat \"Plate 1 x 4\" (line 58)",
+          "parts": [
+            {
+              "id": 659,
+              "part": "2670.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 56
+            },
+            {
+              "id": 661,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 58
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2348b.dat \"Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges\" (line 646 of 6399 - train a.ldr, instance at root line 11) intersects 2349a.dat \"Hinge Car Roof 4 x 4 Sunroof without Ledges\" (line 647 of 6399 - train a.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 73,
+              "part": "2348b.dat",
+              "color": 43,
+              "file": "6399 - train a.ldr",
+              "line": 646
+            },
+            {
+              "id": 74,
+              "part": "2349a.dat",
+              "color": 4,
+              "file": "6399 - train a.ldr",
+              "line": 647
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2677.dat \"Monorail Track Ramp Lower Section\" (line 30) intersects 3710.dat \"Plate 1 x 4\" (line 82)",
+          "parts": [
+            {
+              "id": 611,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 30
+            },
+            {
+              "id": 685,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 82
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2677.dat \"Monorail Track Ramp Lower Section\" (line 30) intersects 3710.dat \"Plate 1 x 4\" (line 81)",
+          "parts": [
+            {
+              "id": 611,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 30
+            },
+            {
+              "id": 684,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 81
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4761.dat \"Electric 9V Battery Box 4 x 8 x 2 1/3 Lid\" (line 616 of 6399 - train a.ldr, instance at root line 11) intersects 4760.dat \"Electric 9V Battery Box 4 x 8 x 2.333 Cover\" (line 617 of 6399 - train a.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 47,
+              "part": "4761.dat",
+              "color": 4,
+              "file": "6399 - train a.ldr",
+              "line": 616
+            },
+            {
+              "id": 48,
+              "part": "4760.dat",
+              "color": 4,
+              "file": "6399 - train a.ldr",
+              "line": 617
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2677.dat \"Monorail Track Ramp Lower Section\" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 3710.dat \"Plate 1 x 4\" (line 79)",
+          "parts": [
+            {
+              "id": 598,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 875
+            },
+            {
+              "id": 682,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 79
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2677.dat \"Monorail Track Ramp Lower Section\" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 3710.dat \"Plate 1 x 4\" (line 80)",
+          "parts": [
+            {
+              "id": 598,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 875
+            },
+            {
+              "id": 683,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 80
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2677.dat \"Monorail Track Ramp Lower Section\" (line 875 of 6399 - station 2 tracks.ldr, instance at root line 17) intersects 2680.dat \"Moved to 2680a\" (line 84)",
+          "parts": [
+            {
+              "id": 598,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 875
+            },
+            {
+              "id": 687,
+              "part": "2680.dat",
+              "color": 0,
+              "file": "6399 - main.ldr",
+              "line": 84
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 38) intersects 2671.dat \"Monorail Track Straight 4 x 32\" (line 50)",
+          "parts": [
+            {
+              "id": 641,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 38
+            },
+            {
+              "id": 653,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 50
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2672.dat \"Monorail Track Curve Quarter\" (line 37) intersects 2671.dat \"Monorail Track Straight 4 x 32\" (line 50)",
+          "parts": [
+            {
+              "id": 640,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 37
+            },
+            {
+              "id": 653,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 50
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3857.dat \"Baseplate 16 x 32 with Square Corners\" (line 117 of 6399 - station 1.ldr, instance at root line 14) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 37)",
+          "parts": [
+            {
+              "id": 185,
+              "part": "3857.dat",
+              "color": 7,
+              "file": "6399 - station 1.ldr",
+              "line": 117
+            },
+            {
+              "id": 640,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 37
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2684c01.dat \"Monorail Motor with White Motor Unit (Complete)\" (line 667 of 6399 - train b.ldr, instance at root line 13) intersects 2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 172,
+              "part": "2684c01.dat",
+              "color": 0,
+              "file": "6399 - train b.ldr",
+              "line": 667
+            },
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2362b.dat \"Panel 1 x 2 x 3 with Hollow Studs\" (line 251 of 6399 - station 1.ldr, instance at root line 14) intersects 2362b.dat \"Panel 1 x 2 x 3 with Hollow Studs\" (line 252 of 6399 - station 1.ldr, instance at root line 14)",
+          "parts": [
+            {
+              "id": 310,
+              "part": "2362b.dat",
+              "color": 0,
+              "file": "6399 - station 1.ldr",
+              "line": 251
+            },
+            {
+              "id": 311,
+              "part": "2362b.dat",
+              "color": 0,
+              "file": "6399 - station 1.ldr",
+              "line": 252
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2431.dat \"Tile 1 x 4 with Groove\" (line 671 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 174,
+              "part": "2431.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 671
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2431.dat \"Tile 1 x 4 with Groove\" (line 672 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 175,
+              "part": "2431.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 672
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 674 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 177,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 674
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 676 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 179,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 676
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 673 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 176,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 673
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2619.dat \"Monorail Motor Box\" (line 669 of 6399 - train b.ldr, instance at root line 13) intersects 2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 675 of 6399 - train b.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            },
+            {
+              "id": 178,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 675
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2349a.dat \"Hinge Car Roof 4 x 4 Sunroof without Ledges\" (line 789 of 6399 - train c.ldr, instance at root line 12) intersects 2348b.dat \"Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges\" (line 790 of 6399 - train c.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 166,
+              "part": "2349a.dat",
+              "color": 4,
+              "file": "6399 - train c.ldr",
+              "line": 789
+            },
+            {
+              "id": 167,
+              "part": "2348b.dat",
+              "color": 43,
+              "file": "6399 - train c.ldr",
+              "line": 790
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3666.dat \"Plate 1 x 6\" (line 716 of 6399 - train c.ldr, instance at root line 12) intersects 3176.dat \"Plate 3 x 2 with Hole\" (line 284 of 6399 - station 1.ldr, instance at root line 14)",
+          "parts": [
+            {
+              "id": 100,
+              "part": "3666.dat",
+              "color": 15,
+              "file": "6399 - train c.ldr",
+              "line": 716
+            },
+            {
+              "id": 341,
+              "part": "3176.dat",
+              "color": 7,
+              "file": "6399 - station 1.ldr",
+              "line": 284
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2678.dat \"Monorail Track Ramp Upper Section\" (line 60) intersects 3710.dat \"Plate 1 x 4\" (line 77)",
+          "parts": [
+            {
+              "id": 663,
+              "part": "2678.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 60
+            },
+            {
+              "id": 680,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 77
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 35) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 37)",
+          "parts": [
+            {
+              "id": 638,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 35
+            },
+            {
+              "id": 640,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 37
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 36) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 37)",
+          "parts": [
+            {
+              "id": 639,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 36
+            },
+            {
+              "id": 640,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 37
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2672.dat \"Monorail Track Curve Quarter\" (line 34) intersects 3710.dat \"Plate 1 x 4\" (line 35)",
+          "parts": [
+            {
+              "id": 637,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 34
+            },
+            {
+              "id": 638,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 35
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2672.dat \"Monorail Track Curve Quarter\" (line 34) intersects 3710.dat \"Plate 1 x 4\" (line 36)",
+          "parts": [
+            {
+              "id": 637,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 34
+            },
+            {
+              "id": 639,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 36
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2672.dat \"Monorail Track Curve Quarter\" (line 74) intersects 3710.dat \"Plate 1 x 4\" (line 77)",
+          "parts": [
+            {
+              "id": 677,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 74
+            },
+            {
+              "id": 680,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 77
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 66) intersects 2672.dat \"Monorail Track Curve Quarter\" (line 73)",
+          "parts": [
+            {
+              "id": 669,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 66
+            },
+            {
+              "id": 676,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 73
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 66) intersects 2670.dat \"Monorail Track Straight 4 x 8\" (line 76)",
+          "parts": [
+            {
+              "id": 669,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 66
+            },
+            {
+              "id": 679,
+              "part": "2670.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 76
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1321,
+        "testedPairs": 1124,
+        "fitPairs": 24,
+        "meshingPairs": 0,
+        "collisions": 40,
+        "ms": 430,
+        "inset": 0.5,
+        "exempt": "4079.dat 3898.dat 3626bp01.dat 973p22.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3624.dat 973p18.dat 973p04.dat 4530.dat 973p71.dat 3901.dat 973p1e.dat 973p12.dat 4485.dat 973p1t.dat 973p16.dat 973p01.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6399 - main.ldr",
+          "message": "2 parts have no (or only generic) connection data and count as connected by contact: 4862.dat×2",
+          "parts": [
+            {
+              "id": 256,
+              "part": "4862.dat",
+              "color": 41,
+              "file": "6399 - station 1.ldr",
+              "line": 193
+            },
+            {
+              "id": 258,
+              "part": "4862.dat",
+              "color": 41,
+              "file": "6399 - station 1.ldr",
+              "line": 195
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "138 parts not connected to the main body in 6399 - main.ldr: 309p04.dat (line 402), 3865.dat (line 403), 3865.dat (line 404), 3002.dat (line 405), 3002.dat (line 406), 3003.dat (line 407), …",
+          "parts": [
+            {
+              "id": 452,
+              "part": "309p04.dat",
+              "color": 2,
+              "file": "6399 - station 2.ldr",
+              "line": 402
+            },
+            {
+              "id": 453,
+              "part": "3865.dat",
+              "color": 2,
+              "file": "6399 - station 2.ldr",
+              "line": 403
+            },
+            {
+              "id": 454,
+              "part": "3865.dat",
+              "color": 2,
+              "file": "6399 - station 2.ldr",
+              "line": 404
+            },
+            {
+              "id": 455,
+              "part": "3002.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 405
+            },
+            {
+              "id": 456,
+              "part": "3002.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 406
+            },
+            {
+              "id": 457,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 407
+            },
+            {
+              "id": 458,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 408
+            },
+            {
+              "id": 459,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 409
+            },
+            {
+              "id": 460,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 410
+            },
+            {
+              "id": 461,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 411
+            },
+            {
+              "id": 462,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 412
+            },
+            {
+              "id": 463,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 413
+            },
+            {
+              "id": 464,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 414
+            },
+            {
+              "id": 465,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 415
+            },
+            {
+              "id": 466,
+              "part": "3665.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 417
+            },
+            {
+              "id": 467,
+              "part": "3665.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 418
+            },
+            {
+              "id": 468,
+              "part": "3022.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 419
+            },
+            {
+              "id": 469,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 420
+            },
+            {
+              "id": 470,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 421
+            },
+            {
+              "id": 471,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 422
+            },
+            {
+              "id": 472,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 423
+            },
+            {
+              "id": 473,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 424
+            },
+            {
+              "id": 474,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 425
+            },
+            {
+              "id": 475,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 426
+            },
+            {
+              "id": 476,
+              "part": "2362b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 427
+            },
+            {
+              "id": 477,
+              "part": "2362b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 428
+            },
+            {
+              "id": 478,
+              "part": "2362b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 430
+            },
+            {
+              "id": 479,
+              "part": "2362b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 431
+            },
+            {
+              "id": 480,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 432
+            },
+            {
+              "id": 481,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 433
+            },
+            {
+              "id": 482,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 434
+            },
+            {
+              "id": 483,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 435
+            },
+            {
+              "id": 484,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 436
+            },
+            {
+              "id": 485,
+              "part": "3004.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 437
+            },
+            {
+              "id": 486,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 438
+            },
+            {
+              "id": 489,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 441
+            },
+            {
+              "id": 494,
+              "part": "3003.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 447
+            },
+            {
+              "id": 495,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 448
+            },
+            {
+              "id": 496,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 449
+            },
+            {
+              "id": 497,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 450
+            },
+            {
+              "id": 498,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 451
+            },
+            {
+              "id": 499,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 452
+            },
+            {
+              "id": 500,
+              "part": "3660.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 453
+            },
+            {
+              "id": 501,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 454
+            },
+            {
+              "id": 502,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 455
+            },
+            {
+              "id": 503,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 456
+            },
+            {
+              "id": 504,
+              "part": "3005.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 457
+            },
+            {
+              "id": 505,
+              "part": "3176.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 458
+            },
+            {
+              "id": 506,
+              "part": "3176.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 459
+            },
+            {
+              "id": 507,
+              "part": "3032.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 461
+            },
+            {
+              "id": 508,
+              "part": "3032.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 462
+            },
+            {
+              "id": 509,
+              "part": "3029.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 463
+            },
+            {
+              "id": 512,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 466
+            },
+            {
+              "id": 513,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 467
+            },
+            {
+              "id": 514,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 468
+            },
+            {
+              "id": 515,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 469
+            },
+            {
+              "id": 516,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 471
+            },
+            {
+              "id": 517,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 472
+            },
+            {
+              "id": 518,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 473
+            },
+            {
+              "id": 519,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 474
+            },
+            {
+              "id": 520,
+              "part": "2413.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 475
+            },
+            {
+              "id": 521,
+              "part": "2413.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 476
+            },
+            {
+              "id": 524,
+              "part": "4032a.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 479
+            },
+            {
+              "id": 525,
+              "part": "4032a.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 480
+            },
+            {
+              "id": 526,
+              "part": "2572.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 481
+            },
+            {
+              "id": 527,
+              "part": "2454.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 483
+            },
+            {
+              "id": 528,
+              "part": "3022.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 484
+            },
+            {
+              "id": 529,
+              "part": "2454.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 485
+            },
+            {
+              "id": 530,
+              "part": "4345b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 486
+            },
+            {
+              "id": 531,
+              "part": "4345b.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 487
+            },
+            {
+              "id": 532,
+              "part": "4346.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 488
+            },
+            {
+              "id": 533,
+              "part": "4346.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 489
+            },
+            {
+              "id": 534,
+              "part": "4079.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 490
+            },
+            {
+              "id": 535,
+              "part": "4079.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 491
+            },
+            {
+              "id": 536,
+              "part": "6141.dat",
+              "color": 36,
+              "file": "6399 - station 2.ldr",
+              "line": 492
+            },
+            {
+              "id": 537,
+              "part": "6141.dat",
+              "color": 34,
+              "file": "6399 - station 2.ldr",
+              "line": 493
+            },
+            {
+              "id": 538,
+              "part": "6141.dat",
+              "color": 36,
+              "file": "6399 - station 2.ldr",
+              "line": 494
+            },
+            {
+              "id": 539,
+              "part": "6141.dat",
+              "color": 34,
+              "file": "6399 - station 2.ldr",
+              "line": 495
+            },
+            {
+              "id": 540,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 497
+            },
+            {
+              "id": 541,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6399 - station 2.ldr",
+              "line": 498
+            },
+            {
+              "id": 542,
+              "part": "3004.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 499
+            },
+            {
+              "id": 543,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 500
+            },
+            {
+              "id": 544,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 501
+            },
+            {
+              "id": 545,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 502
+            },
+            {
+              "id": 546,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 503
+            },
+            {
+              "id": 547,
+              "part": "3004.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 504
+            },
+            {
+              "id": 548,
+              "part": "3062b.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 505
+            },
+            {
+              "id": 549,
+              "part": "3062b.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 506
+            },
+            {
+              "id": 550,
+              "part": "2339.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 507
+            },
+            {
+              "id": 551,
+              "part": "2339.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 508
+            },
+            {
+              "id": 552,
+              "part": "2339.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 509
+            },
+            {
+              "id": 553,
+              "part": "2339.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 510
+            },
+            {
+              "id": 554,
+              "part": "4095.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 511
+            },
+            {
+              "id": 555,
+              "part": "4095.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 512
+            },
+            {
+              "id": 556,
+              "part": "4589.dat",
+              "color": 46,
+              "file": "6399 - station 2.ldr",
+              "line": 514
+            },
+            {
+              "id": 557,
+              "part": "4589.dat",
+              "color": 46,
+              "file": "6399 - station 2.ldr",
+              "line": 515
+            },
+            {
+              "id": 558,
+              "part": "2572.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 516
+            },
+            {
+              "id": 559,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 517
+            },
+            {
+              "id": 560,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 518
+            },
+            {
+              "id": 561,
+              "part": "3020.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 519
+            },
+            {
+              "id": 562,
+              "part": "3039p12.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 520
+            },
+            {
+              "id": 563,
+              "part": "4079.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 521
+            },
+            {
+              "id": 564,
+              "part": "4079.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 522
+            },
+            {
+              "id": 565,
+              "part": "3003.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 523
+            },
+            {
+              "id": 566,
+              "part": "3001.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 524
+            },
+            {
+              "id": 567,
+              "part": "3794a.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 526
+            },
+            {
+              "id": 568,
+              "part": "3794a.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 527
+            },
+            {
+              "id": 569,
+              "part": "4864b.dat",
+              "color": 41,
+              "file": "6399 - station 2.ldr",
+              "line": 528
+            },
+            {
+              "id": 570,
+              "part": "4864b.dat",
+              "color": 41,
+              "file": "6399 - station 2.ldr",
+              "line": 529
+            },
+            {
+              "id": 571,
+              "part": "4861.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 530
+            },
+            {
+              "id": 572,
+              "part": "4740.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 531
+            },
+            {
+              "id": 573,
+              "part": "4740.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 532
+            },
+            {
+              "id": 574,
+              "part": "2486.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 533
+            },
+            {
+              "id": 575,
+              "part": "3958.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 534
+            },
+            {
+              "id": 576,
+              "part": "3958.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 535
+            },
+            {
+              "id": 577,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 536
+            },
+            {
+              "id": 578,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 537
+            },
+            {
+              "id": 579,
+              "part": "3034.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 539
+            },
+            {
+              "id": 580,
+              "part": "3010.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 540
+            },
+            {
+              "id": 581,
+              "part": "3010.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 541
+            },
+            {
+              "id": 582,
+              "part": "3010.dat",
+              "color": 15,
+              "file": "6399 - station 2.ldr",
+              "line": 542
+            },
+            {
+              "id": 583,
+              "part": "3034.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 543
+            },
+            {
+              "id": 585,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 545
+            },
+            {
+              "id": 586,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 546
+            },
+            {
+              "id": 588,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 548
+            },
+            {
+              "id": 589,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 549
+            },
+            {
+              "id": 590,
+              "part": "2774c01.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 867
+            },
+            {
+              "id": 591,
+              "part": "3941.dat",
+              "color": 14,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 868
+            },
+            {
+              "id": 592,
+              "part": "3068bp18.dat",
+              "color": 4,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 869
+            },
+            {
+              "id": 593,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 870
+            },
+            {
+              "id": 594,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 871
+            },
+            {
+              "id": 595,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 872
+            },
+            {
+              "id": 596,
+              "part": "2671.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 873
+            },
+            {
+              "id": 597,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 874
+            },
+            {
+              "id": 598,
+              "part": "2677.dat",
+              "color": 7,
+              "file": "6399 - station 2 tracks.ldr",
+              "line": 875
+            },
+            {
+              "id": 651,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 48
+            },
+            {
+              "id": 652,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 49
+            },
+            {
+              "id": 675,
+              "part": "2672.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 72
+            }
+          ],
+          "group": "6399 - station 2.ldr: 138 parts #2a9aa989",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "138 parts, Baseplate 32 x 32 Road 7-Stud Refuge with Green & White Lines, 2 × Baseplate 8 x 16 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - train c.ldr stand apart from the main body (separate model in this file); 14 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - train a.ldr stand apart from the main body (separate model in this file); 7 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 4.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 1.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 3.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 2.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 7.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 6.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 8.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 9.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6399 - main.ldr",
+          "message": "6399 - minifig 5.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "5 parts not connected to the main body in 6399 - main.ldr: 3665.dat (line 439), 3024.dat (line 443), 3070a.dat (line 446), 3024.dat (line 464), 3069bp12.dat (line 477)",
+          "parts": [
+            {
+              "id": 487,
+              "part": "3665.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 439
+            },
+            {
+              "id": 490,
+              "part": "3024.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 443
+            },
+            {
+              "id": 493,
+              "part": "3070a.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 446
+            },
+            {
+              "id": 510,
+              "part": "3024.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 464
+            },
+            {
+              "id": 522,
+              "part": "3069bp12.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 477
+            }
+          ],
+          "group": "6399 - station 2.ldr: 5 parts #c9e1fde8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick 45 2 x 1 Inverted without Inner Stopper Ring, 2 × Plate 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "5 parts not connected to the main body in 6399 - main.ldr: 3665.dat (line 440), 3024.dat (line 444), 3070a.dat (line 445), 3024.dat (line 465), 3069bp12.dat (line 478)",
+          "parts": [
+            {
+              "id": 488,
+              "part": "3665.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 440
+            },
+            {
+              "id": 491,
+              "part": "3024.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 444
+            },
+            {
+              "id": 492,
+              "part": "3070a.dat",
+              "color": 7,
+              "file": "6399 - station 2.ldr",
+              "line": 445
+            },
+            {
+              "id": 511,
+              "part": "3024.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 465
+            },
+            {
+              "id": 523,
+              "part": "3069bp12.dat",
+              "color": 14,
+              "file": "6399 - station 2.ldr",
+              "line": 478
+            }
+          ],
+          "group": "6399 - station 2.ldr: 5 parts #c9e1fde8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick 45 2 x 1 Inverted without Inner Stopper Ring, 2 × Plate 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 2684c01.dat (line 667), 2619.dat (line 669)",
+          "parts": [
+            {
+              "id": 172,
+              "part": "2684c01.dat",
+              "color": 0,
+              "file": "6399 - train b.ldr",
+              "line": 667
+            },
+            {
+              "id": 173,
+              "part": "2619.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 669
+            }
+          ],
+          "group": "6399 - train b.ldr: 2 parts #cea32d65",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Monorail Motor with White Motor Unit (Complete), Monorail Motor Box)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 6141.dat (line 312), 6141.dat (line 317)",
+          "parts": [
+            {
+              "id": 367,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 1.ldr",
+              "line": 312
+            },
+            {
+              "id": 371,
+              "part": "6141.dat",
+              "color": 34,
+              "file": "6399 - station 1.ldr",
+              "line": 317
+            }
+          ],
+          "group": "6399 - station 1.ldr: 2 parts #aee8ade9",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 6141.dat (line 313), 6141.dat (line 318)",
+          "parts": [
+            {
+              "id": 368,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6399 - station 1.ldr",
+              "line": 313
+            },
+            {
+              "id": 372,
+              "part": "6141.dat",
+              "color": 36,
+              "file": "6399 - station 1.ldr",
+              "line": 318
+            }
+          ],
+          "group": "6399 - station 1.ldr: 2 parts #ace8aac3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 958), 3820.dat (line 960)",
+          "parts": [
+            {
+              "id": 702,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "6399 - minifig 4.ldr",
+              "line": 958
+            },
+            {
+              "id": 704,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 4.ldr",
+              "line": 960
+            }
+          ],
+          "group": "6399 - minifig 4.ldr: 2 parts #80f8192f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 959), 3820.dat (line 961)",
+          "parts": [
+            {
+              "id": 703,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "6399 - minifig 4.ldr",
+              "line": 959
+            },
+            {
+              "id": 705,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 4.ldr",
+              "line": 961
+            }
+          ],
+          "group": "6399 - minifig 4.ldr: 2 parts #13d7f6f4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 892), 3820.dat (line 894)",
+          "parts": [
+            {
+              "id": 712,
+              "part": "3819.dat",
+              "color": 1,
+              "file": "6399 - minifig 1.ldr",
+              "line": 892
+            },
+            {
+              "id": 714,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 1.ldr",
+              "line": 894
+            }
+          ],
+          "group": "6399 - minifig 1.ldr: 2 parts #12143205",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 893), 3820.dat (line 895)",
+          "parts": [
+            {
+              "id": 713,
+              "part": "3818.dat",
+              "color": 1,
+              "file": "6399 - minifig 1.ldr",
+              "line": 893
+            },
+            {
+              "id": 715,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 1.ldr",
+              "line": 895
+            }
+          ],
+          "group": "6399 - minifig 1.ldr: 2 parts #91083cea",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3820.dat (line 934), 3818.dat (line 936)",
+          "parts": [
+            {
+              "id": 720,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 3.ldr",
+              "line": 934
+            },
+            {
+              "id": 722,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "6399 - minifig 3.ldr",
+              "line": 936
+            }
+          ],
+          "group": "6399 - minifig 3.ldr: 2 parts #fbd0515b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Hand, Minifig Arm Right) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3820.dat (line 935), 3819.dat (line 937)",
+          "parts": [
+            {
+              "id": 721,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 3.ldr",
+              "line": 935
+            },
+            {
+              "id": 723,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "6399 - minifig 3.ldr",
+              "line": 937
+            }
+          ],
+          "group": "6399 - minifig 3.ldr: 2 parts #be230830",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Hand, Minifig Arm Left) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 914), 3820.dat (line 916)",
+          "parts": [
+            {
+              "id": 732,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 2.ldr",
+              "line": 914
+            },
+            {
+              "id": 734,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 2.ldr",
+              "line": 916
+            }
+          ],
+          "group": "6399 - minifig 2.ldr: 2 parts #e3ea1d29",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 915), 3820.dat (line 917)",
+          "parts": [
+            {
+              "id": 733,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 2.ldr",
+              "line": 915
+            },
+            {
+              "id": 735,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 2.ldr",
+              "line": 917
+            }
+          ],
+          "group": "6399 - minifig 2.ldr: 2 parts #d15e15c8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1024), 3820.dat (line 1026)",
+          "parts": [
+            {
+              "id": 742,
+              "part": "3819.dat",
+              "color": 4,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1024
+            },
+            {
+              "id": 744,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1026
+            }
+          ],
+          "group": "6399 - minifig 7.ldr: 2 parts #5d922378",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1025), 3820.dat (line 1027)",
+          "parts": [
+            {
+              "id": 743,
+              "part": "3818.dat",
+              "color": 4,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1025
+            },
+            {
+              "id": 745,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 7.ldr",
+              "line": 1027
+            }
+          ],
+          "group": "6399 - minifig 7.ldr: 2 parts #b37633a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1002), 3820.dat (line 1004)",
+          "parts": [
+            {
+              "id": 752,
+              "part": "3819.dat",
+              "color": 4,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1002
+            },
+            {
+              "id": 754,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1004
+            }
+          ],
+          "group": "6399 - minifig 6.ldr: 2 parts #8b58f106",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1003), 3820.dat (line 1005)",
+          "parts": [
+            {
+              "id": 753,
+              "part": "3818.dat",
+              "color": 4,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1003
+            },
+            {
+              "id": 755,
+              "part": "3820.dat",
+              "color": 15,
+              "file": "6399 - minifig 6.ldr",
+              "line": 1005
+            }
+          ],
+          "group": "6399 - minifig 6.ldr: 2 parts #06a81361",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1046), 3820.dat (line 1048)",
+          "parts": [
+            {
+              "id": 762,
+              "part": "3819.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1046
+            },
+            {
+              "id": 764,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1048
+            }
+          ],
+          "group": "6399 - minifig 8.ldr: 2 parts #b719e804",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1047), 3820.dat (line 1049)",
+          "parts": [
+            {
+              "id": 763,
+              "part": "3818.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1047
+            },
+            {
+              "id": 765,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 8.ldr",
+              "line": 1049
+            }
+          ],
+          "group": "6399 - minifig 8.ldr: 2 parts #b3f1cbb1",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 1068), 3820.dat (line 1070)",
+          "parts": [
+            {
+              "id": 772,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1068
+            },
+            {
+              "id": 774,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1070
+            }
+          ],
+          "group": "6399 - minifig 9.ldr: 2 parts #7e95ee9c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 1069), 3820.dat (line 1071)",
+          "parts": [
+            {
+              "id": 773,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1069
+            },
+            {
+              "id": 775,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 9.ldr",
+              "line": 1071
+            }
+          ],
+          "group": "6399 - minifig 9.ldr: 2 parts #0b6ab34d",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3819.dat (line 980), 3820.dat (line 982)",
+          "parts": [
+            {
+              "id": 782,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6399 - minifig 5.ldr",
+              "line": 980
+            },
+            {
+              "id": 784,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 5.ldr",
+              "line": 982
+            }
+          ],
+          "group": "6399 - minifig 5.ldr: 2 parts #17f7a7e0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Left, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "2 parts not connected to the main body in 6399 - main.ldr: 3818.dat (line 981), 3820.dat (line 983)",
+          "parts": [
+            {
+              "id": 783,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6399 - minifig 5.ldr",
+              "line": 981
+            },
+            {
+              "id": 785,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6399 - minifig 5.ldr",
+              "line": 983
+            }
+          ],
+          "group": "6399 - minifig 5.ldr: 2 parts #432de461",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Arm Right, Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 606)",
+          "parts": [
+            {
+              "id": 38,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train a.ldr",
+              "line": 606
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #1c5f3da4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 608)",
+          "parts": [
+            {
+              "id": 40,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train a.ldr",
+              "line": 608
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #1c5f3da4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 4762.dat (line 618)",
+          "parts": [
+            {
+              "id": 49,
+              "part": "4762.dat",
+              "color": 7,
+              "file": "6399 - train a.ldr",
+              "line": 618
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #2706fd84",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Electric 9V Battery Box 4 x 8 x 2.333 Switch)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 622)",
+          "parts": [
+            {
+              "id": 52,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train a.ldr",
+              "line": 622
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #1c5f3da4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 624)",
+          "parts": [
+            {
+              "id": 54,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train a.ldr",
+              "line": 624
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #1c5f3da4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2348b.dat (line 646)",
+          "parts": [
+            {
+              "id": 73,
+              "part": "2348b.dat",
+              "color": 43,
+              "file": "6399 - train a.ldr",
+              "line": 646
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #2d195490",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2620.dat (line 649)",
+          "parts": [
+            {
+              "id": 76,
+              "part": "2620.dat",
+              "color": 41,
+              "file": "6399 - train a.ldr",
+              "line": 649
+            }
+          ],
+          "group": "6399 - train a.ldr: 1 part #b0133a01",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Windscreen 4 x 4 x 3 with Hinge)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 726)",
+          "parts": [
+            {
+              "id": 109,
+              "part": "4079.dat",
+              "color": 14,
+              "file": "6399 - train c.ldr",
+              "line": 726
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #9f1c68a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Seat 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 727)",
+          "parts": [
+            {
+              "id": 110,
+              "part": "4079.dat",
+              "color": 14,
+              "file": "6399 - train c.ldr",
+              "line": 727
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #9f1c68a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Seat 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 728)",
+          "parts": [
+            {
+              "id": 111,
+              "part": "4079.dat",
+              "color": 14,
+              "file": "6399 - train c.ldr",
+              "line": 728
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #9f1c68a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Seat 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 4079.dat (line 729)",
+          "parts": [
+            {
+              "id": 112,
+              "part": "4079.dat",
+              "color": 14,
+              "file": "6399 - train c.ldr",
+              "line": 729
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #9f1c68a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Seat 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 741)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 741
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 743)",
+          "parts": [
+            {
+              "id": 124,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 743
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 745)",
+          "parts": [
+            {
+              "id": 126,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 745
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 747)",
+          "parts": [
+            {
+              "id": 128,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 747
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 749)",
+          "parts": [
+            {
+              "id": 130,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 749
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 759)",
+          "parts": [
+            {
+              "id": 139,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 759
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 761)",
+          "parts": [
+            {
+              "id": 141,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 761
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3855b.dat (line 763)",
+          "parts": [
+            {
+              "id": 143,
+              "part": "3855b.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 763
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1f02e736",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 without Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2348b.dat (line 790)",
+          "parts": [
+            {
+              "id": 167,
+              "part": "2348b.dat",
+              "color": 43,
+              "file": "6399 - train c.ldr",
+              "line": 790
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #1afef202",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Hinge Car Roof 4 x 4 Sunroof with Ridges)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2620.dat (line 791)",
+          "parts": [
+            {
+              "id": 168,
+              "part": "2620.dat",
+              "color": 41,
+              "file": "6399 - train c.ldr",
+              "line": 791
+            }
+          ],
+          "group": "6399 - train c.ldr: 1 part #e9ed0a03",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Windscreen 4 x 4 x 3 with Hinge)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2431.dat (line 671)",
+          "parts": [
+            {
+              "id": 174,
+              "part": "2431.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 671
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #52b3c429",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 4 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2431.dat (line 672)",
+          "parts": [
+            {
+              "id": 175,
+              "part": "2431.dat",
+              "color": 4,
+              "file": "6399 - train b.ldr",
+              "line": 672
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #52b3c429",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 4 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 673)",
+          "parts": [
+            {
+              "id": 176,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 673
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 674)",
+          "parts": [
+            {
+              "id": 177,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 674
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 675)",
+          "parts": [
+            {
+              "id": 178,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 675
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 676)",
+          "parts": [
+            {
+              "id": 179,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 676
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 677)",
+          "parts": [
+            {
+              "id": 180,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 677
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 678)",
+          "parts": [
+            {
+              "id": 181,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 678
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 679)",
+          "parts": [
+            {
+              "id": 182,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 679
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2412b.dat (line 680)",
+          "parts": [
+            {
+              "id": 183,
+              "part": "2412b.dat",
+              "color": 15,
+              "file": "6399 - train b.ldr",
+              "line": 680
+            }
+          ],
+          "group": "6399 - train b.ldr: 1 part #7379ce9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 381)",
+          "parts": [
+            {
+              "id": 431,
+              "part": "3741c01.dat",
+              "color": 4,
+              "file": "6399 - station 1.ldr",
+              "line": 381
+            }
+          ],
+          "group": "6399 - station 1.ldr: 1 part #0e45edd3",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem with Three Flowers (Obsolete)) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 382)",
+          "parts": [
+            {
+              "id": 432,
+              "part": "3741c01.dat",
+              "color": 4,
+              "file": "6399 - station 1.ldr",
+              "line": 382
+            }
+          ],
+          "group": "6399 - station 1.ldr: 1 part #0e45edd3",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem with Three Flowers (Obsolete)) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 383)",
+          "parts": [
+            {
+              "id": 433,
+              "part": "3741c01.dat",
+              "color": 4,
+              "file": "6399 - station 1.ldr",
+              "line": 383
+            }
+          ],
+          "group": "6399 - station 1.ldr: 1 part #0e45edd3",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem with Three Flowers (Obsolete)) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741c01.dat (line 384)",
+          "parts": [
+            {
+              "id": 434,
+              "part": "3741c01.dat",
+              "color": 14,
+              "file": "6399 - station 1.ldr",
+              "line": 384
+            }
+          ],
+          "group": "6399 - station 1.ldr: 1 part #e91d17a8",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem with Three Flowers (Obsolete)) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741ac01.dat (line 544)",
+          "parts": [
+            {
+              "id": 584,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 544
+            }
+          ],
+          "group": "6399 - station 2.ldr: 1 part #6ba7ba0f",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem Green with Three Flowers with 6 Petals Centre Upwards) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3741ac01.dat (line 547)",
+          "parts": [
+            {
+              "id": 587,
+              "part": "3741ac01.dat",
+              "color": 4,
+              "file": "6399 - station 2.ldr",
+              "line": 547
+            }
+          ],
+          "group": "6399 - station 2.ldr: 1 part #6ba7ba0f",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem Green with Three Flowers with 6 Petals Centre Upwards) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 46)",
+          "parts": [
+            {
+              "id": 649,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 46
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 47)",
+          "parts": [
+            {
+              "id": 650,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 47
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 57)",
+          "parts": [
+            {
+              "id": 660,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 57
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 58)",
+          "parts": [
+            {
+              "id": 661,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 58
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2678.dat (line 60)",
+          "parts": [
+            {
+              "id": 663,
+              "part": "2678.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 60
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #4ebcfdcc",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Monorail Track Ramp Upper Section)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 66)",
+          "parts": [
+            {
+              "id": 669,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 66
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 67)",
+          "parts": [
+            {
+              "id": 670,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 67
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 68)",
+          "parts": [
+            {
+              "id": 671,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 68
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 77)",
+          "parts": [
+            {
+              "id": 680,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 77
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 78)",
+          "parts": [
+            {
+              "id": 681,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 78
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 79)",
+          "parts": [
+            {
+              "id": 682,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 79
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 80)",
+          "parts": [
+            {
+              "id": 683,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 80
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 81)",
+          "parts": [
+            {
+              "id": 684,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 81
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 3710.dat (line 82)",
+          "parts": [
+            {
+              "id": 685,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6399 - main.ldr",
+              "line": 82
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #b913e65c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2680.dat (line 84)",
+          "parts": [
+            {
+              "id": 687,
+              "part": "2680.dat",
+              "color": 0,
+              "file": "6399 - main.ldr",
+              "line": 84
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #90260dbe",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Support 4 x 4 x 5 Stanchion with Tall Studs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2681.dat (line 85)",
+          "parts": [
+            {
+              "id": 688,
+              "part": "2681.dat",
+              "color": 0,
+              "file": "6399 - main.ldr",
+              "line": 85
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #fea9d301",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Support 6 x 6 x 10 Stanchion)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6399 - main.ldr",
+          "message": "1 part not connected to the main body in 6399 - main.ldr: 2681.dat (line 90)",
+          "parts": [
+            {
+              "id": 693,
+              "part": "2681.dat",
+              "color": 0,
+              "file": "6399 - main.ldr",
+              "line": 90
+            }
+          ],
+          "group": "6399 - main.ldr: 1 part #fea9d301",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Support 6 x 6 x 10 Stanchion)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 10517,
+        "snapEdges": 944,
+        "contactEdges": 2,
+        "components": 90,
+        "floating": 244,
+        "flexibleRuns": 0,
+        "ms": 192,
+        "submodelFloating": 87,
+        "repeatsDropped": 59
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 1.ldr",
+          "step": 14,
+          "message": "6399 - station 1.ldr step 14: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 1.ldr",
+          "step": 15,
+          "message": "6399 - station 1.ldr step 15: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 1.ldr",
+          "step": 16,
+          "message": "6399 - station 1.ldr step 16: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 1.ldr",
+          "step": 17,
+          "message": "6399 - station 1.ldr step 17: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 1.ldr",
+          "step": 18,
+          "message": "6399 - station 1.ldr step 18: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 3,
+          "message": "6399 - station 2.ldr step 3: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 4,
+          "message": "6399 - station 2.ldr step 4: 6 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 5,
+          "message": "6399 - station 2.ldr step 5: 8 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 6,
+          "message": "6399 - station 2.ldr step 6: 10 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 7,
+          "message": "6399 - station 2.ldr step 7: 10 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 8,
+          "message": "6399 - station 2.ldr step 8: 10 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 9,
+          "message": "6399 - station 2.ldr step 9: 10 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - station 2.ldr",
+          "step": 10,
+          "message": "6399 - station 2.ldr step 10: 10 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 6,
+          "message": "6399 - train a.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 7,
+          "message": "6399 - train a.ldr step 7: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 8,
+          "message": "6399 - train a.ldr step 8: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 9,
+          "message": "6399 - train a.ldr step 9: 11 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 10,
+          "message": "6399 - train a.ldr step 10: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 11,
+          "message": "6399 - train a.ldr step 11: 10 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train a.ldr",
+          "step": 12,
+          "message": "6399 - train a.ldr step 12: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 6,
+          "message": "6399 - train c.ldr step 6: 6 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 7,
+          "message": "6399 - train c.ldr step 7: 6 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 8,
+          "message": "6399 - train c.ldr step 8: 11 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 9,
+          "message": "6399 - train c.ldr step 9: 17 parts in 13 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 10,
+          "message": "6399 - train c.ldr step 10: 19 parts in 13 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 11,
+          "message": "6399 - train c.ldr step 11: 21 parts in 13 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6399 - train c.ldr",
+          "step": 12,
+          "message": "6399 - train c.ldr step 12: 14 parts in 14 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

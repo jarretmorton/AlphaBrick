@@ -1,0 +1,60 @@
+brick 0.1.0 (d7ff9907ae9a)
+brick check .cache/alphabrick/omr/6080---king's-castle.mpd
+  L1 file          warn     8 issues
+  L2 collisions    pass     
+  L3 connectivity  FAIL     5 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     19 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 2 blocking, 30 warnings; 741 parts, 18 submodels, 89 steps, 1.1 s (inset 0.5 LDU)
+
+  ✗ L3 floating: 3 parts not connected to the main body in 6080 - main.ldr: 4162.dat (line 861), 3023.dat (line 862), 3023.dat (line 863)
+  ✗ L3 floating: 1 part not connected to the main body in 6080 - main.ldr: 3644.dat (line 740)
+  ! L1 rotation-rounded: 4497.dat rotation is imprecise (error 0.0029); checked as the nearest rotation
+  ! L1 rotation-rounded: 4497.dat rotation is imprecise (error 0.0029); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0036); checked as the nearest rotation
+  ! L1 rotation-rounded: 3848.dat rotation is imprecise (error 0.0102); checked as the nearest rotation
+  ! L1 rotation-rounded: 3846p4g.dat rotation is imprecise (error 0.0031); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0036); checked as the nearest rotation
+  ! L1 rotation-rounded: 3848.dat rotation is imprecise (error 0.0102); checked as the nearest rotation
+  ! L1 rotation-rounded: 3846p4g.dat rotation is imprecise (error 0.0031); checked as the nearest rotation
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6080 - rope drawbridge.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6080 - rope sarrasin.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 no-connection-data: 2 parts have no (or only generic) connection data and count as connected by contact: 6080 - rope drawbridge.ldr×1, 6080 - rope sarrasin.ldr×1
+  ! step floating-at-step: 6080 - front.ldr step 22: 31 parts in 1 separate group until a later step
+  ! step floating-at-step: 6080 - front.ldr step 23: 31 parts in 1 separate group until a later step
+  ! step floating-at-step: 6080 - front.ldr step 24: 31 parts in 1 separate group until a later step
+  ! step floating-at-step: 6080 - front.ldr step 25: 31 parts in 1 separate group until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 5: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 6: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 7: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 8: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 9: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 10: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 11: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 12: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 13: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 14: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 15: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 16: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 17: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - back right.ldr step 18: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6080 - sarrasin.ldr step 1: 3 parts in 3 separate groups until a later step
+  · L3 separate-model: 6080 - minifig1.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig3.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig4.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig5-8.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig11-12.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig11-12.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig9-10.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - minifig9-10.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - horse1.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - horse2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - horse3.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6080 - horse4.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/6080-1.json
+exit 1
