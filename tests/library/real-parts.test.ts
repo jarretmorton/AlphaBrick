@@ -306,3 +306,14 @@ describe.skipIf(!haveLibrary || !haveShadow)('gaps between submodel instances', 
     expect(blocking(r)).toEqual([]);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('87580 jumper has only its centre stud', () => {
+  it('a 1 x 1 brick on the centre stud connects', async () => {
+    const r = await check([`4 0 0 0 ${I} 87580.dat`, `1 0 -24 0 ${I} 3005.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a 1 x 1 brick on a corner floats: the jumper has no corner studs', async () => {
+    const r = await check([`4 0 0 0 ${I} 87580.dat`, `1 10 -24 10 ${I} 3005.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});
