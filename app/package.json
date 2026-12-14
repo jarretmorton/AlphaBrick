@@ -1,6 +1,6 @@
 {
   "name": "@alphabrick/app",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "fixtures": "node scripts/make-fixtures.ts",
-    "perf": "node scripts/perf.ts"
+    "perf": "node scripts/perf.ts",
+    "icons": "node scripts/make-icons.ts"
   },
   "dependencies": {
     "@alphabrick/check": "0.1.0",
