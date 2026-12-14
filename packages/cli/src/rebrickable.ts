@@ -252,9 +252,11 @@ export function poolData(sets: string[]): PoolData | undefined {
  * part's mould variants of every colour Rebrickable's inventory_parts and
  * elements list it in, the same evidence L4 uses. Each Rebrickable colour maps
  * to its first LDraw code in the part map. Parts with no evidence are left
- * out. undefined when the dumps are not fetched.
+ * out. undefined when the dumps are not fetched. movedTo maps a moved LDraw
+ * file ("3023" → "3023b") to its target: it gets the colours of both numbers,
+ * since models keep using the old name.
  */
-export function producedColourTable(ldrawIds: Iterable<string>): Map<string, number[]> | undefined {
+export function producedColourTable(ldrawIds: Iterable<string>, movedTo: Map<string, string> = new Map()): Map<string, number[]> | undefined {
   const m = mapper();
   const back = reverseMapper();
   const byPart = new Map<string, Set<number>>();
@@ -270,10 +272,10 @@ export function producedColourTable(ldrawIds: Iterable<string>): Map<string, num
   for (const id of ldrawIds) {
     const key = mapKey(id);
     if (out.has(key)) continue;
-    const rb = m.part(key);
-    if (!rb) continue;
+    const target = movedTo.get(key);
+    const rbs = [...new Set([m.part(key), target ? m.part(target) : null].filter((x): x is string => !!x))];
     const codes = new Set<number>();
-    for (const v of variantsOf(rb)) for (const c of byPart.get(v) ?? []) {
+    for (const v of rbs.flatMap(variantsOf)) for (const c of byPart.get(v) ?? []) {
       const code = back.colour(c);
       if (code != null) codes.add(code);
     }

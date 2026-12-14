@@ -3,21 +3,31 @@
  * (LDraw codes), from the Rebrickable dumps L4 uses (fetched by
  * `npm run fetch:rebrickable`, no API key) and data/part-map.json. Split into
  * shards by app/src/lib/colour-shard.ts, so the app's Colour tool loads one
- * small file for the part it edits. Parts: every part-map and part-index id.
+ * small file for the part it edits. Parts: every part-map and part-index id,
+ * and every moved file in the LDraw library (3023 → 3023b) under its old name.
  * Rebrickable data is free for any use; credit Rebrickable.
  * Usage: node scripts/build-part-colours.ts [--out data/part-colours]
  */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { partMap } from '../packages/cli/src/context.ts';
 import { producedColourTable } from '../packages/cli/src/rebrickable.ts';
 import { colourShard, SHARDS } from '../app/src/lib/colour-shard.ts';
-import { arg } from './lib.ts';
+import { arg, paths } from './lib.ts';
 
 const out = arg('out') ?? 'data/part-colours';
 const index = JSON.parse(readFileSync('data/part-index.json', 'utf8')) as { parts: Record<string, unknown> };
-const ids = [...new Set([...Object.keys(partMap().parts), ...Object.keys(index.parts)])];
-const table = producedColourTable(ids);
+// moved files ("0 ~Moved to 3023b" in 3023.dat): models keep the old name
+const movedTo = new Map<string, string>();
+const lib = join(paths.ldraw, 'parts');
+if (existsSync(lib))
+  for (const f of readdirSync(lib)) {
+    if (!/\.dat$/i.test(f)) continue;
+    const m = /^0\s+~Moved\s+to\s+(\S+)/i.exec(readFileSync(join(lib, f), 'latin1').slice(0, 200));
+    if (m) movedTo.set(f.replace(/\.dat$/i, '').toLowerCase(), m[1].replace(/\.dat$/i, '').toLowerCase());
+  }
+const ids = [...new Set([...Object.keys(partMap().parts), ...Object.keys(index.parts), ...movedTo.keys()])];
+const table = producedColourTable(ids, movedTo);
 if (!table) {
   console.error('no Rebrickable dumps: run npm run fetch:rebrickable first');
   process.exit(2);
