@@ -341,3 +341,23 @@ after the approved fixes are in.
     - Risk: low.
     - **Needs Jarret's decision**: it exempts a part class from the
       connectivity rule.
+
+## Cluster 5 by joint type (proposal, for a separate decision)
+
+Cluster 5 as written (every connected pair at the compliant inset) was
+declined on Dec 13. Below are the three joint types that recur, each as its
+own rule, so each can be approved or declined alone. Counts are the
+held-out 2 blocks each would clear (triage evidence above, not a measured
+run). Nothing here is implemented. Held-out 2 is tuning data now, so
+held-out 3 is the fair measure of any of them.
+
+| Joint type | Rule | Clears | Risk |
+|---|---|---|---|
+| Ball joints | a pair L3 joins by a ball-and-socket snap (towball 6628 in 2739a steering link; 62520 / 4519 in the 92910 ball joint) is compared at 2 LDU | 4 (8110) | low–medium: a ball is held all round, so a misplaced ball is usually off by more than 2 LDU and still blocks; hides up to 2 LDU of real overlap at the socket rim |
+| Hub in rim | a wheel hub L3 joins to a rim by its pin or axle snap (92909 portal hub in 44772) is compared at 2 LDU | 4 (8110) | low: LDraw draws hub and rim touching; one hub type in one set so far, so the yield is small and the rule is narrow |
+| Turntable with a gear | "Turntable" joins the drive-part list (J4 #2), so its teeth mesh with a gear at 2 LDU (48168 × 3647) | 1 (8110) | medium: it widens the accepted gear blind spot (overlapping thin gears may pass at 1.5 LDU and up) to turntable teeth |
+
+Left blocking, no rule proposed: chest lid fingers 4738b / 4739 (2, 6285;
+clears at 2), the 2537 mast in its 4844b base (2, 6285; clears at 1.5), and
+the five other Technic fits (8110) whose snaps differ from the #3 pattern;
+each is a single part pair, better fixed in data than by a rule.
