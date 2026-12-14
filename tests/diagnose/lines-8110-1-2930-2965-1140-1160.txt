@@ -1,0 +1,59 @@
+# 8110-1 lines 2930-2965
+2930: 0 // Do not edit, any changes will be lost upon regeneration.
+2931: 0 // The path is approx 47.59 mm (118.97) and exists out of 40 segments.
+2932: 
+2933: 0 //Some general hints about the document.
+2934: 0 UNOFFICIAL PART
+2935: 0 BFC CERTIFY CCW
+2936: 
+2937: 0 //Some of this content has been generated from other LDraw files, many thanks to all involved.
+2938: 0 // Credits for "166.dat":
+2939: 0 //  Author: Jaco van der Molen
+2940: 0 //  History:
+2941: 0 //   2003-11-30 [Steffen] BFCed
+2942: 0 //   2009-12-29 [PTadmin] Official Update 2009-03
+2943: 0 // Credits for "4-4cyli.dat":
+2944: 0 //  Author: James Jessiman
+2945: 0 //  History:
+2946: 0 //   1998-12-15 [PTadmin] Official Update 1998-10
+2947: 0 //   2002-03-23 [sbliss] Added BFC statement; merged headers from files in distributions LDraw 0.27 and Complete.
+2948: 0 //   2002-04-25 [PTadmin] Official Update 2002-02
+2949: 0 //   2004-12-14 [guyvivan] BFC CCW
+2950: 0 //   2005-12-28 [PTadmin] Official Update 2005-01
+2951: 0 //   2007-06-24 [PTadmin] Header formatted for Contributor Agreement
+2952: 0 //   2008-07-01 [PTadmin] Official Update 2008-01
+2953: 
+2954: 0 //Start cap reference(s)
+2955: 1 16 -0.641 -5.511 0.102 0.008 -0.973 -0.23 0.046 0.23 -0.972 0.999 -0.004 0.046 165.dat
+2956: 
+2957: 0 //End cap reference(s)
+2958: 1 16 12.641 5.511 -0.102 0.017 0.973 -0.229 0.052 -0.23 -0.972 -0.998 0.004 -0.055 165.dat
+2959: 
+2960: 0 //Segments
+2961: 0 // Segment 1, this block is (recursively) generated from "166.dat"
+2962: 4 16 -0.604563 -5.281289 5.095166 -1.048271 -7.158149 4.804428 2.656711 -8.048885 4.671254 3.144625 -6.181706 4.957335
+2963: 4 16 -1.048271 -7.158149 4.804428 -1.430017 -8.784093 3.797544 2.17648 -9.653207 3.670519 2.656711 -8.048885 4.671254
+2964: 4 16 -1.430017 -8.784093 3.797544 -1.691783 -9.911986 2.228295 1.77698 -10.750835 2.107972 2.17648 -9.653207 3.670519
+2965: 4 16 -1.691783 -9.911986 2.228295 -1.79361 -10.36968 0.335129 1.519106 -11.174221 0.221041 1.77698 -10.750835 2.107972
+# 8110-1 lines 1140-1160
+1140: 0 !LDCAD PATH_CAP [group=end] [color=16] [posOri=12.511 -4.342 64.123 0.973 -0.23 0.004 0.23 0.973 -0.037 0.004 0.037 0.999] [part=165.dat] [extraLen=8mm] [inlineRef=false]
+1141: 
+1142: 0 !LDCAD GENERATED [generator=LDCad 1.6d]
+1143: 0 //This is the fallback LDraw content for above PATH configuration.
+1144: 0 // Do not edit, any changes will be lost upon regeneration.
+1145: 0 // The path is approx 31.80 mm (79.50) and exists out of 26 segments.
+1146: 
+1147: 0 //Some general hints about the document.
+1148: 0 UNOFFICIAL PART
+1149: 0 BFC CERTIFY CCW
+1150: 
+1151: 0 //Start cap reference(s)
+1152: 1 16 0 0 0 0 -1 0 0 0 1 -1 0 0 165.dat
+1153: 
+1154: 0 //End cap reference(s)
+1155: 1 16 12.511 -4.342 64.123 0.973 -0.23 0.004 0.23 0.973 -0.037 0.004 0.037 0.999 165.dat
+1156: 
+1157: 0 //Segments
+1158: 1 16 3.586257 -0.02222 0.016518 0.004606 -4.057474 0.006196 -0.00001 0.02514 0.999981 -0.999989 -0.018689 0.000019 166.dat
+1159: 1 16 6.691357 -0.12016 0.242143 0.063577 -4.047786 0.028053 0.000372 0.114156 0.999604 -0.997977 -0.257825 0.00216 166.dat
+1160: 1 16 8.897519 -0.454203 2.360655 0.62458 -3.14866 0.087959 -0.015035 0.408441 0.994807 -0.780816 -2.526499 0.051204 166.dat

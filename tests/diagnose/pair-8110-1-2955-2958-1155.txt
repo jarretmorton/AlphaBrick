@@ -1,0 +1,6 @@
+165.dat line 1155 (8110 - pneumatichoselq-4.ldr) "~Technic Pneumatic Tube End (Bulged)" origin -109.296 -47.400 -642.511
+  cylF [R4x17] start -120.378 -31.391 -637.912 axis 0.554 -0.800 -0.230
+165.dat line 2955 (8110 - pneumatichoselq-12.ldr) "~Technic Pneumatic Tube End (Bulged)" origin -119.375 -32.670 -673.641
+  cylF [R4x17] start -122.071 -28.942 -693.102 axis 0.135 -0.186 0.973
+165.dat line 2958 (8110 - pneumatichoselq-12.ldr) "~Technic Pneumatic Tube End (Bulged)" origin -125.825 -23.730 -660.359
+  cylF [R4x17] start -123.129 -27.458 -640.898 axis -0.135 0.186 -0.973
