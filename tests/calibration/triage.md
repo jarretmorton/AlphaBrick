@@ -361,3 +361,21 @@ Left blocking, no rule proposed: chest lid fingers 4738b / 4739 (2, 6285;
 clears at 2), the 2537 mast in its 4844b base (2, 6285; clears at 1.5), and
 the five other Technic fits (8110) whose snaps differ from the #3 pattern;
 each is a single part pair, better fixed in data than by a rule.
+
+## Clusters 6–9 after the geometry checks (Dec 14)
+
+Each pair was checked against the current part geometry and Shadow data
+(`tests/diagnose/pair-{10020,6285,8110}-1-*.txt`). An override was added only
+where the data is off; no legacy position was needed (the library did not
+move any of these drawings).
+
+| Cluster | Pair | Finding | Action |
+|---|---|---|---|
+| 9 | 4092a pin in 4093c | not a pairing bug: the R6 collar (4-4cyli, y 0 to −8) that fills the base's R6 hole had no snap; only the pin above it did | `shadow-extra/parts/4092a.dat` (2 blocks) |
+| 6 | 6141 on 4032a | R8 bottom ring between the four studs, around the axle hole; no snap | `shadow-extra/parts/4032a.dat` (`gaps`, 3 blocks counting repeats) |
+| 7 | 73092 magnet in 2920 coupling | the drawn seat is y 4, z −31.5 to −32.5 (radius 2.5); Shadow is at (0, 4, −32). 10020 places the magnet at z −33.25, 0.25 past the seat's play. The 2020 edit narrowed the entry gap, not the seat | none: model (4) |
+| 7 | 2541 rigging in the 2539 clip | clip3 draws the clip at y 2, Shadow at (0, 2, 0); the rigging bars are drawn at y 0, as in Shadow; the model has the rigging 1 LDU off | none: model (1) |
+| 8 | 3818 / 3819 arms on 973p82 | the torso draws the shoulder stub face at (±15.528, 8.881); Shadow is at (±15.552, 9). 10020 places every arm at y 8.01; the shoulder was not moved (2018 edit: polish only) | none: model (4) |
+| 6 | 112 horn in the 2555 clip | clip drawn at (0, −6, 0 ± 4), as in Shadow; the horn is 1 LDU off in x and 2 in y | none: model (3) |
+| 6 | 32013 next to 32526 | two coaxial holes, nothing through them | none: model (1) |
+| 6 | 4728 on the 4070 headlight, CV joint 32494 / 92906, 59443 on the 47223a-f1 valve axle, 2947a cylinder, 3062b on the 2533c01 cannon | not resolved this session (composite parts or two female snaps; need a closer geometry read) | none yet |
