@@ -1,0 +1,12 @@
+# Triage evidence: 6080-1
+resolution: embedded first (brick check); inset 0.5; library colours loaded
+summary: FAIL 2 blocking, 741 parts, 18 submodels
+header: 0 Name: 6080 - main.ldr
+header: 0 Author: Stefan Frenz [smf]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+embedded part files: 1 (6080 - ldclqropeseg.dat)
+
+## L3 (2 blocking groups)
+- #1 6080 - main.ldr: 3 parts (4162.dat "Tile 1 x 8", 3023.dat "Plate 1 x 2"); in 6080 - back right.ldr > 6080 - prison bar.ldr; no snap data: 0/3; gap to rest 0.00 LDU (4162.dat line 861 ↔ 3005.dat "Brick 1 x 1" line 736); nearest snap pair: 4162.dat [cylF S6x4] ↔ 3581.dat line 739 [fgrM R2x48]: |cos| 0.000, lateral 8.06, axial overlap -10.00; group is 3 of the 142 parts of the submodel instance(s) at root line 25
+- #2 6080 - main.ldr: 1 parts (3644.dat "Door 1 x 4 x 6 Grooved"); in 6080 - back right.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3644.dat line 740 ↔ 3622.dat "Brick 1 x 3" line 709); nearest snap pair: 3644.dat [fgrM R2x40] ↔ 3581.dat line 739 [fgrM R2x48]: lateral 1.00; group is 1 of the 142 parts of the submodel instance(s) at root line 25

@@ -1,0 +1,11 @@
+# Triage evidence: 8270-1
+resolution: embedded first (brick check); inset 0.5; library colours loaded
+summary: FAIL 2 blocking, 105 parts, 6 submodels
+header: 0 Name: 8270 - Main.ldr
+header: 0 Author: Marc Giraudet [Mad_Marc]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+## L3 (2 blocking groups)
+- #1 8270 - main.ldr: 40 parts (32184.dat "Technic Cross Block 1 x 3 (Axle/Pin/Axle)", 3706.dat "Technic Axle 6", 32523.dat "Technic Beam 3", 6558.dat "Technic Pin Long with Friction and Slot", 32316.dat "Technic Beam 5", …); in 8270 - crane.ldr > 8270 - chassis.ldr; no snap data: 4/40 (30391.dat); gap to rest 0.00 LDU (32184.dat line 16 ↔ 32498.dat "Technic Gear 36 Tooth Double Bevel" line 136); nearest snap pair: 43093.dat [cylM L6.25x2 R6x16 R8x2 A6x20] ↔ 32498.dat line 136 [cylF A6x20]: lateral 1.00; group is 40 of the 105 parts of the submodel instance(s) at root line 7
+- #2 8270 - main.ldr: 2 parts (3702.dat "Technic Brick 1 x 8 with Holes", 2432.dat "Tile 1 x 2 with Handle"); in 8270 - crane.ldr; no snap data: 0/2; gap to rest 0.00 LDU (2432.dat line 141 ↔ 30395.dat "Hook with Towball" line 132); nearest snap pair: 2432.dat [cylM R4x32] ↔ 30395.dat line 132 [cylF R4x4]: lateral 22.00; group is 2 of the 105 parts of the submodel instance(s) at root line 7
