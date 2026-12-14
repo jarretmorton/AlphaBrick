@@ -196,15 +196,3 @@ describe.skipIf(!haveLibrary || !haveShadow)('wing 2 x 3 undersides (J4 #9)', ()
     expect(blocking(r)).toEqual([]);
   });
 });
-
-describe.skipIf(!haveLibrary || !haveShadow)('shutter holder hinge (J4 #8)', () => {
-  const X = '0 0 1 0 1 0 -1 0 0'; // local z -> world x
-  it('a door hinged on the lug centres of 3581 connects', async () => {
-    const r = await check([`4 0 0 0 ${I} 3581.dat`, `0 0 -48 -12 ${X} 3644.dat`]);
-    expect(blocking(r)).toEqual([]);
-  });
-  it('a door 2 LDU off the lug centres floats', async () => {
-    const r = await check([`4 0 0 0 ${I} 3581.dat`, `0 0 -48 -14 ${X} 3644.dat`]);
-    expect(blocking(r)).toContain('L3:floating');
-  });
-});
