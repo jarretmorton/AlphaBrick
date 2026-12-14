@@ -186,5 +186,5 @@ src/source.ts  repo source (GitHub) and demo source (bundled fixtures)
 test/          unit tests
 test-fixtures/ hand-written models; packed/ is generated and gitignored
 public/        icons (icon.svg is the master) and site.webmanifest
-scripts/       make-fixtures.ts, perf.ts, make-icons.ts
+scripts/       make-fixtures.ts, perf.ts, make-icons.ts, screenshots.ts (README images)
 ```
