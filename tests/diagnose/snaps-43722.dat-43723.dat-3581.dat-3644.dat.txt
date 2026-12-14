@@ -1,0 +1,24 @@
+43722.dat "Wing  2 x  3 Right without Chamfer": mesh bounds -20.000 -4.000 -30.000 .. 20.000 8.000 30.000
+  cylM [R6x4] start 10.000 0.000 -20.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 -20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 8.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 0.000 8.000 10.000 axis 0.000 -1.000 0.000
+43723.dat "Wing  2 x  3 Left without Chamfer": mesh bounds -20.000 -4.000 -30.000 .. 20.000 8.000 30.000
+  cylM [R6x4] start -10.000 0.000 -20.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 8.000 -20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 8.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 20.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 0.000 8.000 10.000 axis 0.000 -1.000 0.000
+3581.dat "Brick  1 x  1 x  2 with Shutter Holder": mesh bounds -10.000 -4.000 -16.000 .. 10.000 48.000 10.000
+  cylM [R6x4] start 0.000 0.000 0.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start 0.000 48.000 -13.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start 0.000 48.000 0.000 axis 0.000 -1.000 0.000
+3644.dat "Door  1 x  4 x  6 Grooved": mesh bounds -8.000 0.000 -2.000 .. 8.000 136.000 70.000
+  fgrM [R2x40] start 0.000 92.000 0.000 axis 0.000 -1.000 0.000
