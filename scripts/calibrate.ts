@@ -55,6 +55,8 @@ for (const s of omrSets()) {
       l3: r.levels.L3.stats,
       blockingIssues: Object.values(r.levels).flatMap((l) => l.issues.filter((i) => i.severity === 'block').map((i) => i.message)).slice(0, 60),
       warnings: Object.values(r.levels).flatMap((l) => l.issues.filter((i) => i.severity === 'warn').map((i) => i.message)).slice(0, 20),
+      // every embedded part matched to an official one, or left without connection data
+      embedded: r.levels.L3.issues.filter((i) => i.code.startsWith('embedded-')).map((i) => i.message),
     };
     results.push(row);
     console.log(`${s.set.padEnd(9)} inset ${inset}: ${r.summary.pass ? 'PASS' : 'FAIL'} blocking ${r.summary.blocking} parts ${r.summary.parts} ${r.summary.ms} ms ${JSON.stringify(byCode)}`);
