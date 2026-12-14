@@ -124,3 +124,20 @@ and #9–#10; raw output in `tests/calibration/holdout/`):
 4 hose runs and 6285-1's 1 run were checked as flexible runs (warnings).
 L2 compared 2636 axle/pin/bar fits and 45 meshing drive pairs on 8110-1 at
 2 LDU. Not triaged yet.
+
+## Held-out result 3 (Dec 14, after the held-out 2 fixes)
+
+Chosen before any of them was checked, from an OMR discovery run
+(`tests/calibration/holdout/discover.txt`, commit a262ad6). None was used in
+calibration or held-out 1–2, and none will be used for tuning in the session
+that runs it. Held-out 2 (8110-1, 6285-1, 10020-1) is tuning data since the
+Dec 13 late-night decisions.
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 6399-1 Airport Shuttle | 382:414 | System, Classic Town with monorail track and a powered shuttle: long rails and train-like couplings |
+| 8270-1 Rough Terrain Crane | 1149:1416 | Technic, large, studless beams and a crane boom (2007; held-out 1's crane was 2009 and studded) |
+| 6080-1 King's Castle | 1034:1233 | System, minifig-heavy (Castle: knights, horses, weapons in hands), a theme not used before |
+
+Method as for held-out 1–2: the `holdout` Action on main, once, result
+recorded unchanged below.
