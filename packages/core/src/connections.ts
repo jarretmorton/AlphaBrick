@@ -302,11 +302,35 @@ export class ConnectionModel {
     }
   }
 
+  private aliases = new Map<string, string>();
+  /**
+   * Give a file the connection data of another: an embedded copy of an
+   * official part takes the official part's snaps (call before snaps(), and
+   * preload the target).
+   */
+  alias(name: string, official: string): void {
+    this.aliases.set(canonicalName(name), canonicalName(official));
+    this.cache.delete(canonicalName(name));
+  }
+
+  /** True when a file has connection metas of its own: inline, or in the Shadow library (call preload first). */
+  hasOwnData(name: string): boolean {
+    const n = canonicalName(name);
+    const f = this.resolver.get(n)?.file;
+    return (f ? inlineMetas(f).length > 0 : false) || (this.shadow.get(n)?.length ?? 0) > 0;
+  }
+
   /** Snaps of a part (call preload first). */
   snaps(name: string, depth = 0): Snap[] {
     const n = canonicalName(name);
     const hit = this.cache.get(n);
     if (hit) return hit;
+    const to = this.aliases.get(n);
+    if (to && to !== n && depth <= 32) {
+      const acc = this.snaps(to, depth + 1);
+      this.cache.set(n, acc);
+      return acc;
+    }
     if (depth > 32) return [];
     let acc: Snap[] = [];
     const f = this.resolver.get(n)?.file;

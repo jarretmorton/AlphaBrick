@@ -200,3 +200,25 @@ describe.skipIf(!haveLibrary || !haveShadow)('wing 2 x 3 undersides (J4 #9)', ()
     expect(blocking(r)).toEqual([]);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('embedded copies of official parts (held-out 2 cluster 2)', () => {
+  const run = async (copy: string) => {
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} 3001.dat\n1 1 0 -24 0 ${I} main - 3001.dat\n0 NOFILE\n`
+      + `0 FILE main - 3001.dat\n0 3001\n0 Name: main - 3001.dat\n0 !LDRAW_ORG Unofficial_Part\n${copy}\n0 NOFILE\n`;
+    const doc = parseLDraw(text);
+    return checkModel(doc, new Resolver(defaultLibrarySources(), doc), defaultShadowLibrary());
+  };
+  const l3 = (r: CheckReport, code: string) => r.levels.L3.issues.filter((i) => i.code === code);
+  it('a copy with the official bounding box takes its data and description, listed as info', async () => {
+    // the official geometry without its studs and tubes: same box, no connection data of its own
+    const r = await run(`4 16 -40 0 -20 40 0 -20 40 0 20 -40 0 20\n4 16 -40 24 -20 40 24 -20 40 24 20 -40 24 20\n3 16 -40 -4 0 -40 -4 0.01 -40 -4 0.02`);
+    expect(l3(r, 'embedded-official').map((i) => i.subject)).toEqual(['main - 3001.dat']);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a copy whose box differs by more than 0.5 LDU warns and keeps no connection data', async () => {
+    const r = await run(`4 16 -40 0 -20 40 0 -20 40 0 20 -40 0 20\n4 16 -40 26 -20 40 26 -20 40 26 20 -40 26 20\n3 16 -40 -4 0 -40 -4 0.01 -40 -4 0.02`);
+    expect(l3(r, 'embedded-official')).toEqual([]);
+    expect(l3(r, 'embedded-no-connection-data')[0].message).toContain('differs from official 3001.dat by 2');
+    expect(l3(r, 'no-connection-data')[0].message).toContain('main - 3001.dat');
+  });
+});

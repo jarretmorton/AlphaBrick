@@ -1,8 +1,10 @@
 import {
+  canonicalName,
   ConnectionModel,
   flattenModel,
   modelFiles,
   orthonormalize,
+  partMesh,
   rotationError,
   type LDrawDocument,
   type LDrawFile,
@@ -88,6 +90,58 @@ export interface CheckOptions {
   looseOk?: LooseOk[];
 }
 
+/** An embedded part file named for an official part: "<model> - 2540.dat", "s/8110 - 32269s01.dat". */
+const EMBEDDED_NAME = /^((?:[a-z0-9]+\/)*)[^/]*? - ([^/]+\.dat)$/i;
+/** Largest bounding-box difference (LDU) for an embedded copy to count as the official part. */
+export const EMBEDDED_BOX_TOLERANCE = 0.5;
+
+/**
+ * Embedded part files that carry no connection data of their own. One named
+ * for an official part ("<model> - <part>.dat") whose bounding box agrees with
+ * the official part's within 0.5 LDU takes that part's Shadow data and
+ * description, listed as info; any other warns (DECISIONS, Dec 13 late night).
+ */
+async function embeddedOfficial(resolver: Resolver, cm: ConnectionModel, placed: string[]): Promise<{ official: Map<string, string>; issues: Issue[] }> {
+  const official = new Map<string, string>();
+  const issues: Issue[] = [];
+  const box = (name: string) => {
+    const m = partMesh(resolver, name);
+    return m.triangleCount ? [...m.min, ...m.max] : null;
+  };
+  for (const part of placed.sort()) {
+    if (resolver.get(part)?.origin !== 'inline' || cm.hasOwnData(part)) continue;
+    const m = EMBEDDED_NAME.exec(canonicalName(part));
+    let why = 'no official part of that name';
+    if (m) {
+      const name = `${m[1]}${m[2]}`;
+      await resolver.loadTree(name);
+      const r = resolver.get(name);
+      if (r && r.origin !== 'inline') {
+        const a = box(part);
+        const b = box(name);
+        const diff = a && b ? Math.max(...a.map((v, i) => Math.abs(v - b[i]))) : Infinity;
+        if (diff <= EMBEDDED_BOX_TOLERANCE) {
+          await cm.preload(name);
+          cm.alias(part, name);
+          official.set(part, name);
+          issues.push({
+            level: 'L3',
+            severity: 'info',
+            code: 'embedded-official',
+            subject: part,
+            message: `embedded ${part} checked with the connection data and description of official ${name} (bounding boxes agree within ${r3(diff)} LDU)`,
+          });
+          continue;
+        }
+        why = Number.isFinite(diff) ? `bounding box differs from official ${name} by ${r3(diff)} LDU` : `no geometry to compare with official ${name}`;
+      }
+    } else why = 'not named for an official part';
+    issues.push({ level: 'L3', severity: 'warn', code: 'embedded-no-connection-data', subject: part, message: `embedded part without connection data: ${part} (${why}); it connects only by its studs and by contact` });
+  }
+  return { official, issues };
+}
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
 /** Run L1–L4, step and pool checks on a parsed model. */
 export async function checkModel(
   doc: LDrawDocument,
@@ -114,8 +168,10 @@ export async function checkModel(
   const cm = new ConnectionModel(resolver, shadow);
   await Promise.all([...new Set(parts.map((p) => p.part))].map((p) => cm.preload(p)));
   const store = new MeshStore(resolver, inset);
+  // embedded copies of official parts take the official part's connection data and description
+  const embedded = await embeddedOfficial(resolver, cm, [...new Set(parts.filter((p) => p.origin === 'inline').map((p) => p.part))]);
 
-  const description = (part: string) => partDescription(resolver, part);
+  const description = (part: string) => partDescription(resolver, embedded.official.get(part) ?? part);
   const segment = (part: string) => SEGMENT_DESCRIPTION.test(description(part)) || (resolver.get(part)?.origin === 'inline' && LSYNTH_NAME.test(part));
   // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest
   // rotation; flexible segments keep their scale (it is their length)
@@ -135,7 +191,7 @@ export async function checkModel(
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
 
   // L3 on the main model and on each submodel on its own
-  const l3Issues: Issue[] = [];
+  const l3Issues: Issue[] = [...embedded.issues];
   const stepIssues: Issue[] = [];
   const l3Stats: Record<string, number | string> = {};
   const models = byDepth(doc, modelFiles(doc, resolver));
