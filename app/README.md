@@ -32,7 +32,13 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, color,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
-- **Alternates and part swaps**: a tapped part's card has **Alternates…**. It
+- **Part card tools**: a tapped part's card has five tool buttons, each an
+  icon (`src/ui/icons.ts`) with a word: **Swap** (Alternates), **Color**,
+  **Rotate**, **Connect** and **Delete**. On screens under 600 px wide the
+  buttons show the icon only; the tool's name stays the button's label (read
+  out by screen readers, shown on hover). The Color drop is filled with the
+  part's color.
+- **Alternates and part swaps**: the card's **Swap** button opens Alternates. It
   lists the picks for that part under `alternates:` in `build.yaml` (written by
   whoever built the model, best first), suggestions (same base number, same
   size in the same category or as a plate, tile or brick, nearby sizes, the
@@ -43,10 +49,10 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
-- **Delete, Rotate and Connect**: the card also has **Rotate…** (turns
+- **Delete, Rotate and Connect**: the card also has **Rotate** (turns
   about where the part is held: spin about the up axis, tip about the side
   axis, roll about the front axis; each row is a stepper, **−** [step] **+**,
-  with the step typed in degrees, 90 to start, kept while the page is open), **Connect…** and
+  with the step typed in degrees, 90 to start, kept while the page is open), **Connect** and
   **Delete**. While Rotate is open, the 3D view shows each axis through the
   part in its row's color (spin green, tip red, roll blue), with a ring and an
   arrow showing the way + turns the part. Pointing at a button shows only
@@ -70,7 +76,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   parts attached to it stay put. The connect code, connection data and
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
-- **Color…** (also on the card): the part's current color (swatch, name,
+- **Color** (also on the card): the part's current color (swatch, name,
   LDraw number); **Match a part**, where the next tap on another part shows
   that part's color with **Apply** / **Cancel** (Esc leaves too); and every
   LDraw color (`data/ldraw-colors.json`), grouped solid / transparent /

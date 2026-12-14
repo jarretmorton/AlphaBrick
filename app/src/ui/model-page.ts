@@ -33,6 +33,7 @@ import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
+import { icon, type ToolIcon } from './icons.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
@@ -94,6 +95,11 @@ function loadPartMap(): Promise<PartMap | null> {
     partMapPromise = f ? f().catch(() => null) : Promise.resolve(null);
   }
   return partMapPromise;
+}
+
+/** A part-card tool button: its icon, and its word on screens wider than a phone (the name is always its accessible label). */
+function tool(name: ToolIcon, label: string, word: string, onclick: () => void, fill?: string, cls = '') {
+  return h('button', { type: 'button', class: `small tool-btn ${cls}`.trim(), 'aria-label': label, title: label, 'data-tool': name, onclick }, icon(name, fill), h('span', { class: 'tool-word' }, word));
 }
 
 export class ModelPage {
@@ -490,11 +496,11 @@ export class ModelPage {
           ? h(
               'div',
               { class: 'actions' },
-              h('button', { type: 'button', class: 'small', onclick: () => void this.openPicker(p) }, 'Alternates…'),
-              h('button', { type: 'button', class: 'small', onclick: () => void this.openColor(p) }, 'Color…'),
-              h('button', { type: 'button', class: 'small', onclick: () => this.openRotate(p) }, 'Rotate…'),
-              h('button', { type: 'button', class: 'small', onclick: () => this.openConnect(p) }, 'Connect…'),
-              h('button', { type: 'button', class: 'small danger', onclick: () => this.deletePart(p) }, 'Delete'),
+              tool('alternates', 'Alternates', 'Swap', () => void this.openPicker(p)),
+              tool('color', 'Color', 'Color', () => void this.openColor(p), c.value),
+              tool('rotate', 'Rotate', 'Rotate', () => this.openRotate(p)),
+              tool('connect', 'Connect', 'Connect', () => this.openConnect(p)),
+              tool('delete', 'Delete', 'Delete', () => this.deletePart(p), undefined, 'danger'),
             )
           : null,
       );

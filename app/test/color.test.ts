@@ -210,8 +210,14 @@ describe('Color tool in the page', () => {
   it('the card has Color… beside the other tools; the panel shows the current color and the "All 4" scope', async () => {
     const { page, p, at } = await open();
     p.onPick(at('cart.ldr', 3));
-    expect([...p.infoCard.querySelectorAll('.actions button')].map((b: Element) => b.textContent)).toEqual(['Alternates…', 'Color…', 'Rotate…', 'Connect…', 'Delete']);
-    btn(p.infoCard, 'Color…').click();
+    const tools = [...p.infoCard.querySelectorAll('.actions button')] as HTMLButtonElement[];
+    // each tool: an icon, its name as the label, and a word (hidden on phones)
+    expect(tools.map((b) => b.getAttribute('aria-label'))).toEqual(['Alternates', 'Color', 'Rotate', 'Connect', 'Delete']);
+    expect(tools.map((b) => b.textContent)).toEqual(['Swap', 'Color', 'Rotate', 'Connect', 'Delete']);
+    expect(tools.every((b) => b.querySelector('svg.icon'))).toBe(true);
+    // the Color drop is filled with the part's color (white)
+    expect(tools[1].querySelector('.icon-fill')!.getAttribute('fill')!.toLowerCase()).toBe(p.model.colors.get(15).value.toLowerCase());
+    btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     expect(panel().querySelector('.cl-current')!.textContent).toBe('Current White · LDraw 15');
     expect(panel().querySelector('.pk-scope')!.textContent).toBe(' This one All 4 white 3023');
@@ -222,7 +228,7 @@ describe('Color tool in the page', () => {
   it('match mode: a tap shows the source color first; Apply changes it as one undoable edit; Esc or Cancel leaves', async () => {
     const { page, p, at } = await open();
     p.onPick(at('cart.ldr', 3));
-    btn(p.infoCard, 'Color…').click();
+    btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     btn(panel(), 'Match a part').click();
     expect(p.stage.classList.contains('matching')).toBe(true);
@@ -259,7 +265,7 @@ describe('Color tool in the page', () => {
     const ask = vi.fn((_msg: string) => true);
     vi.stubGlobal('confirm', ask);
     p.onPick(at('cart.ldr', 3));
-    btn(p.infoCard, 'Color…').click();
+    btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     (panel().querySelectorAll('.pk-scope input')[1] as HTMLInputElement).click();
     (panel().querySelector('.cl-row[data-code="72"]') as HTMLButtonElement).click();
@@ -269,7 +275,7 @@ describe('Color tool in the page', () => {
 
     // a line in wheel.ldr, which the cart places twice: asked first, both wheels change
     p.onPick(at('wheel.ldr', 14));
-    btn(p.infoCard, 'Color…').click();
+    btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     (panel().querySelector('.cl-row[data-code="0"]') as HTMLButtonElement).click();
     await until(() => ask.mock.calls.length === 1);
@@ -279,7 +285,7 @@ describe('Color tool in the page', () => {
     // color 16: warned; cancelling changes nothing
     ask.mockReturnValue(false);
     p.onPick(at('wheel.ldr', 13));
-    btn(p.infoCard, 'Color…').click();
+    btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     expect(panel().querySelector('.cl-current')!.textContent).toBe('Current Main color · LDraw 16 (shows as Black)');
     (panel().querySelector('.cl-row[data-code="4"]') as HTMLButtonElement).click();
@@ -289,7 +295,7 @@ describe('Color tool in the page', () => {
 
     // edge color 24: read-only
     p.onPick(at('cart.ldr', 10));
-    btn(p.infoCard, 'Color…').click();
+    btn(p.infoCard, 'Color').click();
     expect(panel().textContent).toMatch(/Edge color 24 is left as written/);
     expect(panel().querySelector('.cl-row')).toBeNull();
     expect(btn(panel(), 'Match a part')).toBeUndefined();

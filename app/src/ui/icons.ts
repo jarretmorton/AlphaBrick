@@ -1,0 +1,22 @@
+/**
+ * Line icons for the part card's tools (24 x 24, drawn with currentColor).
+ * The Color drop is filled with the part's own color.
+ */
+export type ToolIcon = 'alternates' | 'color' | 'rotate' | 'connect' | 'delete';
+
+const PATHS: Record<ToolIcon, string> = {
+  alternates: '<path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/>',
+  color: '<path class="icon-fill" d="M12 3c0 0-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/>',
+  rotate: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.5v4h-4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  connect: '<path d="M12 2.5v7"/><path d="M9 6.8l3 3 3-3"/><rect x="4" y="15" width="16" height="6" rx="1"/><path d="M6.5 15v-2.2h3.5V15M14 15v-2.2h3.5V15"/>',
+  delete: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10.2 11v5.5M13.8 11v5.5"/>',
+};
+
+/** An icon as an inline SVG element; `fill` colors the Color drop. */
+export function icon(name: ToolIcon, fill?: string): SVGSVGElement {
+  const wrap = document.createElement('span');
+  wrap.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PATHS[name]}</svg>`;
+  const svg = wrap.firstElementChild as SVGSVGElement;
+  if (fill) svg.querySelector('.icon-fill')?.setAttribute('fill', fill);
+  return svg;
+}

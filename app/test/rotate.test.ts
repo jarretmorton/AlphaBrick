@@ -205,7 +205,7 @@ describe('Rotate in the page', () => {
     await until(() => !!p.current);
     const part = (p.current.parts as PartInstance[]).find((q) => q.line === 3)!;
     p.onPick(part);
-    btn(p.infoCard, 'Rotate…').click();
+    btn(p.infoCard, 'Rotate').click();
     expect(panel().querySelector('strong')!.textContent).toBe('Rotate');
     const rows = [...panel().querySelectorAll('.rp-row')];
     expect(rows.map((r) => r.querySelector('.rp-label')!.textContent)).toEqual(['Spin (up axis)', 'Tip (side axis)', 'Roll (front axis)']);
@@ -254,7 +254,7 @@ describe('Rotate in the page', () => {
     expect(p.rotateGuide).toBeNull();
     expect(g2.group.parent).toBeNull();
     p.onPick(p.current.parts.find((q: PartInstance) => q.line === 4));
-    btn(p.infoCard, 'Rotate…').click();
+    btn(p.infoCard, 'Rotate').click();
     expect((panel().querySelector('input.rot-step') as HTMLInputElement).value).toBe('45');
     page.dispose();
   });
