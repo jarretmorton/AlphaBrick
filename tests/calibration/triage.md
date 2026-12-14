@@ -392,10 +392,10 @@ be tuned on it in this session. Counts are from the evidence, not runs.
 
 | Set | Blocking | model | checker | data |
 |---|---|---|---|---|
-| 6399-1 Airport Shuttle | 119 | 13 | 12 | 94 |
+| 6399-1 Airport Shuttle | 119 | 16 | 12 | 91 |
 | 8270-1 Rough Terrain Crane (model 1416: 105 parts) | 2 | 1 | 1 | 0 |
 | 6080-1 King's Castle | 2 | 1 | 0 | 1 |
-| **all** | **123** | **15** | **13** | **95** |
+| **all** | **123** | **18** | **13** | **92** |
 
 The data column is provisional: the two largest clusters (monorail track,
 minifig arms) are not geometry-checked yet.
@@ -411,7 +411,7 @@ minifig arms) are not geometry-checked yet.
 - model ×4 M: 2348b glass 2 LDU off the 2349a roof hinge (2 L3, 2 L2 clears at 1.5).
 - model ×9 L: 2620 windscreen 1 LDU off 4315 (2), 6141 1 LDU off 4070 (2), 3665 groups on 3024 (2), 4762 switch 16 above its 3035 (1), 4761 × 4760 (L2, clears at 4), 3666 × 3176 (L2, 0.75).
 - model ×2 H: 2362b placed twice at the same spot (L1 duplicate, L2).
-- checker ×0 / model ×1: the 138-part station 2 group (baseplate 309p04 with its buildings) joins the rest only by a minifig standing 1 LDU off the 3816 / 3029 studs (lateral 1.00).
+- model ×1 L: the 138-part station 2 group (baseplate 309p04 with its buildings) joins the rest only by a minifig standing 1 LDU off the 3816 / 3029 studs (lateral 1.00).
 
 ## 8270-1 Rough Terrain Crane (2)
 
@@ -430,4 +430,4 @@ minifig arms) are not geometry-checked yet.
 3. **2619 monorail motor box studs (data?, 18).** Geometry check.
 4. **Window glass in frame fingers, R2 against R4 (checker, 12).** Inspect the finger radius rule for glass panes (3855b in 4033); low risk if the panes' Shadow radius is a pane thickness rather than a pin.
 5. **Single-part data gaps (data, 11):** flower stems on a baseplate (6), seats over the monorail base (4), 3581 hinge brick with a door (1).
-6. **Handle on a hook (checker, 1)** and model errors (15): no change.
+6. **Handle on a hook (checker, 1)** and model errors (18): no change.
