@@ -79,7 +79,13 @@ export function localAfter(world: Mat, local: Mat, t: Mat): Mat {
 }
 
 export type RotateAxis = 'x' | 'y' | 'z';
-const AXES: Record<RotateAxis, Vec3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+export const ROTATE_AXES: Record<RotateAxis, Vec3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+
+/** Rotation by `angle` (radians) about a model axis through point c (model coordinates). */
+export function rotationAbout(c: Vec3, axis: RotateAxis, angle: number): Mat {
+  const r = rotMat(axisAngle(ROTATE_AXES[axis], angle));
+  return mul(translation(c), mul(r, translation(scale(c, -1))));
+}
 
 /**
  * Rotate a part a quarter (quarters = ±1, ±2) about a model axis through its
@@ -88,9 +94,18 @@ const AXES: Record<RotateAxis, Vec3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1
  */
 export function rotate(world: Mat, local: Mat, centre: Vec3, axis: RotateAxis, quarters: number): Mat {
   const c = apply(world, ...centre);
-  const r = rotMat(axisAngle(AXES[axis], (quarters * Math.PI) / 2));
-  const t = mul(translation(c), mul(r, translation(scale(c, -1))));
-  return localAfter(world, local, t);
+  return localAfter(world, local, rotationAbout(c, axis, (quarters * Math.PI) / 2));
+}
+
+/**
+ * Points on the path `start` (model coordinates) takes as rotate() turns it
+ * about `axis` through c, from 0 to `angle` radians: the same rotation, so a
+ * drawn arc points the way the part will go.
+ */
+export function rotationArc(c: Vec3, axis: RotateAxis, start: Vec3, angle: number, n = 24): Vec3[] {
+  const out: Vec3[] = [];
+  for (let i = 0; i <= n; i++) out.push(apply(rotationAbout(c, axis, (angle * i) / n), ...start));
+  return out;
 }
 
 export interface Box {

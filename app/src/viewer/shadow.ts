@@ -60,11 +60,11 @@ export class ContactShadow {
 
   /** Redraw the shadow texture from the scene's visible meshes. */
   update(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
-    // lines carry their own instancing attributes, and see-through ghosts cast nothing: hide them for this pass
+    // lines carry their own instancing attributes, and see-through ghosts and overlays (the Rotate guide) cast nothing: hide them for this pass
     const hidden: THREE.Object3D[] = [];
     scene.traverse((o) => {
       const ghost = (o as THREE.Mesh).isMesh && ((o as THREE.Mesh).material as THREE.Material).opacity < 0.3;
-      if (o.visible && ((o as THREE.LineSegments).isLineSegments || ghost || o === this.plane)) {
+      if (o.visible && ((o as THREE.LineSegments).isLineSegments || ghost || o === this.plane || o.userData.overlay)) {
         hidden.push(o);
         o.visible = false;
       }

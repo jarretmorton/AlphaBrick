@@ -256,6 +256,13 @@ export class View3D {
     this.requestRender();
   }
 
+  /** Unit direction from the orbit target toward the camera, in model (LDraw) coordinates. */
+  viewDirection(): [number, number, number] {
+    const d = this.camera.position.clone().sub(this.controls.target).normalize();
+    // ModelScene.root is turned half a turn about x: LDraw (x, y, z) shows as (x, -y, -z)
+    return [d.x, -d.y, -d.z];
+  }
+
   pickAt(clientX: number, clientY: number): PartInstance | null {
     if (!this.model) return null;
     const r = this.canvas.getBoundingClientRect();

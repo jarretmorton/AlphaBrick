@@ -3,7 +3,7 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { canonicalName, isSubmodel, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
+import { apply, canonicalName, isSubmodel, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
@@ -14,7 +14,7 @@ import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
-import { boxCentre, rotate, type RotateAxis } from '../lib/edit.ts';
+import { boxCentre, rotate, worldBox, type RotateAxis } from '../lib/edit.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { saveEdits } from '../lib/save.ts';
@@ -27,6 +27,7 @@ import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
+import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
@@ -1279,6 +1280,11 @@ export class ModelPage {
   }
 
   private closeTool() {
+    if (this.rotateGuide) {
+      this.rotateGuide.dispose();
+      this.rotateGuide = null;
+      this.view?.requestRender();
+    }
     this.connecting = null;
     this.matching = null;
     this.toolRefresh = null;
@@ -1334,11 +1340,40 @@ export class ModelPage {
     void this.act([ref], () => void this.model!.hidden.set(ref, this.fileOfRef(ref)));
   }
 
+  /** The Rotate panel's axis arrows in the 3D view, while it is open. */
+  private rotateGuide: RotateGuide | null = null;
+
+  /** Draw (or redraw, after an edit rebuilt the scene) the Rotate guide around the picked part. */
+  private drawRotateGuide() {
+    this.rotateGuide?.dispose();
+    this.rotateGuide = null;
+    const m = this.model;
+    const inst = this.picked;
+    const scene = this.current;
+    if (!m || !inst || !scene || scene === this.diffScene) return;
+    const g = partGeometry(m, inst.part);
+    const box = worldBox(inst.matrix, { min: g.min, max: g.max });
+    const center = apply(inst.matrix, ...boxCentre({ min: g.min, max: g.max }));
+    const half = Math.hypot(box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]) / 2;
+    if (!Number.isFinite(half) || !center.every(Number.isFinite)) return;
+    // big enough to see when the whole model is in view
+    const all = scene.bounds();
+    const modelHalf = all.isEmpty() ? 0 : Math.hypot(all.max.x - all.min.x, all.max.y - all.min.y, all.max.z - all.min.z) / 2;
+    const guide = new RotateGuide(center, Math.max(half + 6, modelHalf * 0.15, 16), this.view?.viewDirection?.() ?? undefined);
+    scene.root.add(guide.group);
+    this.rotateGuide = guide;
+    this.view?.requestRender();
+  }
+
   private openRotate(p: PartInstance) {
     const m = this.model;
     const ref = this.refOf(p);
     if (!m || !ref) return;
-    const status = h('p', { class: 'muted hint', 'aria-live': 'polite' }, 'Rotates a quarter about the part’s center. Rotating can leave it unconnected: use Connect after.');
+    const status = h(
+      'p',
+      { class: 'muted hint', 'aria-live': 'polite' },
+      'The arrows in the view show which way +90° turns the part about each axis; point at a button to see its way. Rotating can leave the part unconnected: use Connect after.',
+    );
     const doRotate = (axis: RotateAxis, q: number) => {
       const inst = this.picked;
       if (!inst) return;
@@ -1347,17 +1382,32 @@ export class ModelPage {
         ref.matrix = rotate(inst.matrix, ref.matrix, boxCentre({ min: g.min, max: g.max }), axis, q);
       });
     };
+    const focus = (axis: RotateAxis | null, sign: 1 | -1 = 1) => {
+      this.rotateGuide?.focus(axis, sign);
+      this.view?.requestRender();
+    };
+    const button = (label: string, axis: RotateAxis, sign: 1 | -1) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'small rot-btn',
+          'data-axis': axis,
+          'aria-label': `${label} ${sign > 0 ? 'plus' : 'minus'} 90 degrees`,
+          onclick: () => doRotate(axis, sign),
+          onmouseenter: () => focus(axis, sign),
+          onfocus: () => focus(axis, sign),
+          onmouseleave: () => focus(null),
+          onblur: () => focus(null),
+        },
+        sign > 0 ? '+90°' : '−90°',
+      );
     const row = (label: string, axis: RotateAxis) =>
       h(
         'div',
         { class: 'rp-row' },
-        h('span', { class: 'rp-label' }, label),
-        h(
-          'span',
-          { class: 'actions' },
-          h('button', { type: 'button', class: 'small', 'aria-label': `${label} back a quarter`, onclick: () => doRotate(axis, -1) }, '↶ 90°'),
-          h('button', { type: 'button', class: 'small', 'aria-label': `${label} on a quarter`, onclick: () => doRotate(axis, 1) }, '↷ 90°'),
-        ),
+        h('span', { class: 'rp-label' }, h('span', { class: 'rot-chip', style: { background: AXIS_COLORS[axis] }, 'aria-hidden': 'true' }), label),
+        h('span', { class: 'actions' }, button(label, axis, -1), button(label, axis, 1)),
       );
     this.showTool(
       this.toolPanel(
@@ -1371,6 +1421,8 @@ export class ModelPage {
         status,
       ),
     );
+    this.drawRotateGuide();
+    this.toolRefresh = () => this.drawRotateGuide();
   }
 
   // ---- Color tool -----------------------------------------------------------

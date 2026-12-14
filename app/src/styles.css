@@ -265,6 +265,8 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 .render-panel .rp-close { width: 32px; padding: 0; font-size: 1.2rem; }
 .render-panel .rp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
 .render-panel .rp-label { font-weight: 600; white-space: nowrap; }
+.rot-chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.rot-btn { min-width: 3.6em; font-variant-numeric: tabular-nums; }
 .render-panel .hint { margin: 4px 0 0; font-size: 0.78rem; }
 .segmented.small button { min-width: 0; min-height: 30px; padding: 2px 8px; font-size: 0.8rem; }
 .render-panel .slider { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }

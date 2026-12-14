@@ -45,7 +45,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   below).
 - **Delete, Rotate and Connect**: the card also has **Rotate…** (quarter turns
   about the part's center: spin about the up axis, tip about the side axis,
-  roll about the front axis), **Connect…** and **Delete**. Connect: tap the
+  roll about the front axis, each **−90°** or **+90°**), **Connect…** and
+  **Delete**. While Rotate is open, the 3D view shows each axis through the
+  part in its row's color (spin green, tip red, roll blue), with a ring and an
+  arrow showing the way +90° turns the part. Pointing at a button shows only
+  that axis, with the arrow for that button's direction. The arrows use the
+  same rotation as the edit (`rotationArc` in `src/lib/edit.ts`). Connect: tap the
   part to connect to, at the spot where it should go. The app lines up a
   connection point of the moving part with one near the tap, using the LDCad
   Shadow library's connection data (fetched from its GitHub copy, plus the
