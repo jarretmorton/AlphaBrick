@@ -3,7 +3,7 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { apply, canonicalName, isSubmodel, parseLDraw, type Mat, type PartInstance, type RefLine } from '@alphabrick/core';
+import { apply, canonicalName, invert, isSubmodel, parseLDraw, type Mat, type Vec3, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
@@ -14,7 +14,7 @@ import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
-import { boxCentre, rotate, worldBox, type RotateAxis } from '../lib/edit.ts';
+import { boxCentre, parseStep, rotateAbout, worldBox, type RotateAxis } from '../lib/edit.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { saveEdits } from '../lib/save.ts';
@@ -1280,6 +1280,8 @@ export class ModelPage {
   }
 
   private closeTool() {
+    this.rotateToken = null;
+    this.rotatePivot = null;
     if (this.rotateGuide) {
       this.rotateGuide.dispose();
       this.rotateGuide = null;
@@ -1342,6 +1344,18 @@ export class ModelPage {
 
   /** The Rotate panel's axis arrows in the 3D view, while it is open. */
   private rotateGuide: RotateGuide | null = null;
+  /** Step per axis in degrees, kept while the page is open. */
+  private rotateSteps: Record<RotateAxis, number> = { x: 90, y: 90, z: 90 };
+  /** What the open Rotate panel turns about, in the part's own coordinates (null: its center). */
+  private rotatePivot: Vec3 | null = null;
+  /** Identifies the open Rotate panel, so a late pivot lookup for a closed one is dropped. */
+  private rotateToken: object | null = null;
+
+  /** Rotation pivot of a placed part, model coordinates: the found pivot, else the center of its box. */
+  private pivotOf(inst: PartInstance): Vec3 {
+    const g = partGeometry(this.model!, inst.part);
+    return apply(inst.matrix, ...(this.rotatePivot ?? boxCentre({ min: g.min, max: g.max })));
+  }
 
   /** Draw (or redraw, after an edit rebuilt the scene) the Rotate guide around the picked part. */
   private drawRotateGuide() {
@@ -1353,62 +1367,126 @@ export class ModelPage {
     if (!m || !inst || !scene || scene === this.diffScene) return;
     const g = partGeometry(m, inst.part);
     const box = worldBox(inst.matrix, { min: g.min, max: g.max });
-    const center = apply(inst.matrix, ...boxCentre({ min: g.min, max: g.max }));
+    const center = this.pivotOf(inst);
     const half = Math.hypot(box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]) / 2;
     if (!Number.isFinite(half) || !center.every(Number.isFinite)) return;
     // big enough to see when the whole model is in view
     const all = scene.bounds();
     const modelHalf = all.isEmpty() ? 0 : Math.hypot(all.max.x - all.min.x, all.max.y - all.min.y, all.max.z - all.min.z) / 2;
-    const guide = new RotateGuide(center, Math.max(half + 6, modelHalf * 0.15, 16), this.view?.viewDirection?.() ?? undefined);
+    const rad = (d: number) => (d * Math.PI) / 180;
+    const st = this.rotateSteps;
+    const guide = new RotateGuide(center, Math.max(half + 6, modelHalf * 0.15, 16), this.view?.viewDirection?.() ?? undefined, { x: rad(st.x), y: rad(st.y), z: rad(st.z) });
     scene.root.add(guide.group);
     this.rotateGuide = guide;
     this.view?.requestRender();
+  }
+
+  /**
+   * Find where the part is held (connect.ts connectionPivot, with the parts
+   * whose boxes touch it) and keep it in the part's own coordinates, so it
+   * stays the same point on the part as it turns. Returns what it found, for
+   * the panel.
+   */
+  private async findRotatePivot(inst: PartInstance, token: object): Promise<string | null> {
+    const m = this.model!;
+    const scene = this.current!;
+    const name = (part: string) => `${m.partName(part)} (${canonicalName(part).replace(/\.dat$/, '')})`;
+    try {
+      const [lib, { connectionModel }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts')]);
+      const cm = await connectionModel(m.resolver);
+      const g = partGeometry(m, inst.part);
+      const box = worldBox(inst.matrix, { min: g.min, max: g.max });
+      const touches = (q: PartInstance) => {
+        const qg = partGeometry(m, q.part);
+        const b = worldBox(q.matrix, { min: qg.min, max: qg.max });
+        return [0, 1, 2].every((k) => b.min[k] <= box.max[k] + 2 && b.max[k] >= box.min[k] - 2);
+      };
+      const near = scene.parts.filter((q) => q !== inst && !m.hidden.has(this.refOf(q)!) && touches(q));
+      await Promise.all([...new Set([inst.part, ...near.map((q) => q.part)])].map((part) => cm.preload(part)));
+      const piv = lib.connectionPivot({ world: inst.matrix, snaps: cm.snaps(inst.part) }, near.map((q) => ({ world: q.matrix, snaps: cm.snaps(q.part) })));
+      if (this.rotateToken !== token) return null;
+      if (!piv) return `No connection data for ${m.partName(inst.part)}: it turns about its center.`;
+      this.rotatePivot = apply(invert(inst.matrix), ...piv.point);
+      this.drawRotateGuide();
+      if (piv.kind === 'points') return 'Not connected to anything: it turns about the middle of its connection points.';
+      const with_ = [...new Set(piv.neighbours.map((i) => name(near[i].part)))].join(', ');
+      return `Turns about ${piv.joints === 1 ? 'its joint' : `the middle of its ${piv.joints} joints`} with ${with_}.`;
+    } catch (e) {
+      return this.rotateToken === token ? `Could not load connection data (${(e as Error).message}): it turns about its center.` : null;
+    }
   }
 
   private openRotate(p: PartInstance) {
     const m = this.model;
     const ref = this.refOf(p);
     if (!m || !ref) return;
+    const steps = this.rotateSteps;
+    const fmtStep = (v: number) => String(Math.round(v * 100) / 100);
+    const pivotLine = h('p', { class: 'muted hint rot-pivot', 'aria-live': 'polite' }, 'Finding where it connects… (until then it turns about its center)');
     const status = h(
       'p',
-      { class: 'muted hint', 'aria-live': 'polite' },
-      'The arrows in the view show which way +90° turns the part about each axis; point at a button to see its way. Rotating can leave the part unconnected: use Connect after.',
+      { class: 'muted hint' },
+      'Type the step in degrees. The arrows in the view show which way + turns the part about each axis, by that step; point at a button to see its way. Rotating can leave the part unconnected: use Connect after.',
     );
-    const doRotate = (axis: RotateAxis, q: number) => {
+    const doRotate = (axis: RotateAxis, sign: 1 | -1) => {
       const inst = this.picked;
       if (!inst) return;
-      const g = partGeometry(m, ref.file);
+      const pivot = this.pivotOf(inst);
       void this.act([ref], () => {
-        ref.matrix = rotate(inst.matrix, ref.matrix, boxCentre({ min: g.min, max: g.max }), axis, q);
+        ref.matrix = rotateAbout(inst.matrix, ref.matrix, pivot, axis, (sign * steps[axis] * Math.PI) / 180);
       });
     };
     const focus = (axis: RotateAxis | null, sign: 1 | -1 = 1) => {
       this.rotateGuide?.focus(axis, sign);
       this.view?.requestRender();
     };
-    const button = (label: string, axis: RotateAxis, sign: 1 | -1) =>
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'small rot-btn',
-          'data-axis': axis,
-          'aria-label': `${label} ${sign > 0 ? 'plus' : 'minus'} 90 degrees`,
-          onclick: () => doRotate(axis, sign),
-          onmouseenter: () => focus(axis, sign),
-          onfocus: () => focus(axis, sign),
-          onmouseleave: () => focus(null),
-          onblur: () => focus(null),
+    const row = (label: string, axis: RotateAxis) => {
+      const button = (sign: 1 | -1) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'small rot-btn',
+            'data-axis': axis,
+            'data-sign': sign > 0 ? '+' : '-',
+            onclick: () => doRotate(axis, sign),
+            onmouseenter: () => focus(axis, sign),
+            onfocus: () => focus(axis, sign),
+            onmouseleave: () => focus(null),
+            onblur: () => focus(null),
+          },
+          sign > 0 ? '+' : '−',
+        );
+      const minus = button(-1);
+      const plus = button(1);
+      const label_ = () => {
+        minus.setAttribute('aria-label', `${label} minus ${fmtStep(steps[axis])} degrees`);
+        plus.setAttribute('aria-label', `${label} plus ${fmtStep(steps[axis])} degrees`);
+      };
+      label_();
+      const input = h('input', {
+        type: 'text',
+        inputmode: 'decimal',
+        class: 'rot-step',
+        value: fmtStep(steps[axis]),
+        'aria-label': `${label} step in degrees`,
+        oninput: () => {
+          const v = parseStep(input.value);
+          input.toggleAttribute('aria-invalid', v == null);
+          minus.disabled = plus.disabled = v == null;
+          if (v == null) return;
+          steps[axis] = v;
+          label_();
+          this.drawRotateGuide();
         },
-        sign > 0 ? '+90°' : '−90°',
-      );
-    const row = (label: string, axis: RotateAxis) =>
-      h(
+      });
+      return h(
         'div',
         { class: 'rp-row' },
         h('span', { class: 'rp-label' }, h('span', { class: 'rot-chip', style: { background: AXIS_COLORS[axis] }, 'aria-hidden': 'true' }), label),
-        h('span', { class: 'actions' }, button(label, axis, -1), button(label, axis, 1)),
+        h('span', { class: 'rot-stepper' }, minus, input, h('span', { class: 'rot-deg', 'aria-hidden': 'true' }, '°'), plus),
       );
+    };
     this.showTool(
       this.toolPanel(
         'Rotate',
@@ -1417,12 +1495,19 @@ export class ModelPage {
         row('Spin (up axis)', 'y'),
         row('Tip (side axis)', 'x'),
         row('Roll (front axis)', 'z'),
+        pivotLine,
         h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.undo() }, 'Undo')),
         status,
       ),
     );
+    const token = {};
+    this.rotateToken = token;
+    this.rotatePivot = null;
     this.drawRotateGuide();
     this.toolRefresh = () => this.drawRotateGuide();
+    void this.findRotatePivot(p, token).then((text) => {
+      if (text != null && this.rotateToken === token) replace(pivotLine, text);
+    });
   }
 
   // ---- Color tool -----------------------------------------------------------

@@ -137,3 +137,59 @@ export function nextRotation(list: ConnectCandidate[], cur: ConnectCandidate): C
   return null;
 }
 
+
+/** A placed part for connectionPivot: world matrix and its connection points in its own coordinates. */
+export interface PivotPart {
+  world: Mat;
+  snaps: Snap[];
+}
+
+export interface Pivot {
+  /** World point to rotate about. */
+  point: Vec3;
+  /** 'joint': where the part connects to neighbours; 'points': the middle of its own points (connected to nothing). */
+  kind: 'joint' | 'points';
+  /** Joints found (kind 'joint'). */
+  joints: number;
+  /** Indices of the neighbours it connects to. */
+  neighbours: number[];
+}
+
+/** Middle of the stretch two connected points share, along the first one's axis. */
+function jointMiddle(x: WorldSnap, y: WorldSnap): Vec3 {
+  const a = x.snap;
+  if (a.kind === 'gen') return a.origin;
+  const along = dot(sub(y.start, x.start), a.axis);
+  const dir = Math.sign(dot(a.axis, y.snap.axis)) || 1;
+  const p = along;
+  const q = along + dir * y.total;
+  let lo = Math.max(0, Math.min(p, q));
+  let hi = Math.min(x.total, Math.max(p, q));
+  if (hi < lo) lo = hi = Math.min(Math.max(along, 0), x.total);
+  return add(x.start, scale(a.axis, (lo + hi) / 2));
+}
+
+/**
+ * Where a part is held, to rotate it about: the middle of the joints its
+ * connection points make with the neighbours' (the checker's L3 rule), so an
+ * arm on one stud turns about that stud. Connected to nothing: the middle of
+ * all its points. No points: null (rotate about the part's center).
+ */
+export function connectionPivot(moving: PivotPart, neighbours: PivotPart[]): Pivot | null {
+  const own = placeSnaps(moving.snaps, moving.world).map((s) => worldSnap(-1, s));
+  if (!own.length) return null;
+  const mids: Vec3[] = [];
+  const hit = new Set<number>();
+  neighbours.forEach((n, i) => {
+    const theirs = placeSnaps(n.snaps, n.world).map((s) => worldSnap(i, s));
+    for (const x of own)
+      for (const y of theirs)
+        if (snapsConnect(x, y, DEFAULT_L3)) {
+          mids.push(jointMiddle(x, y));
+          hit.add(i);
+        }
+  });
+  const mean = (ps: Vec3[]) => scale(ps.reduce((t, p) => add(t, p), [0, 0, 0] as Vec3), 1 / ps.length);
+  if (mids.length) return { point: mean(mids), kind: 'joint', joints: mids.length, neighbours: [...hit].sort((a, b) => a - b) };
+  return { point: mean(own.map((x) => add(x.start, scale(x.snap.axis, x.total / 2)))), kind: 'points', joints: 0, neighbours: [] };
+}

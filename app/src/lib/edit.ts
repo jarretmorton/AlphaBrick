@@ -93,8 +93,18 @@ export function rotationAbout(c: Vec3, axis: RotateAxis, angle: number): Mat {
  * middle). Returns the new line matrix.
  */
 export function rotate(world: Mat, local: Mat, centre: Vec3, axis: RotateAxis, quarters: number): Mat {
-  const c = apply(world, ...centre);
-  return localAfter(world, local, rotationAbout(c, axis, (quarters * Math.PI) / 2));
+  return rotateAbout(world, local, apply(world, ...centre), axis, (quarters * Math.PI) / 2);
+}
+
+/** Rotate a part by `angle` radians about a model axis through `pivot` (model coordinates). Returns the new line matrix. */
+export function rotateAbout(world: Mat, local: Mat, pivot: Vec3, axis: RotateAxis, angle: number): Mat {
+  return localAfter(world, local, rotationAbout(pivot, axis, angle));
+}
+
+/** A step in degrees as typed: a number above 0 and at most 360, or null. */
+export function parseStep(text: string): number | null {
+  const v = Number(text.trim().replace(/°$/, '').replace(',', '.'));
+  return Number.isFinite(v) && v > 0 && v <= 360 ? v : null;
 }
 
 /**

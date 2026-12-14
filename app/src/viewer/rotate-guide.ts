@@ -1,8 +1,8 @@
 /**
  * The Rotate panel's guide in the 3D view: for each model axis through the
- * part's center, the axis line, a faint ring and a bold quarter arc with an
- * arrowhead showing which way +90° turns the part (−90° when a −90° button is
- * pointed at). Built in model (LDraw) coordinates, to sit in ModelScene.root;
+ * part's pivot, the axis line, a faint ring and a bold arc, as long as that
+ * row's step, with an arrowhead showing which way + turns the part (− when a
+ * − button is pointed at). Built in model (LDraw) coordinates, to sit in ModelScene.root;
  * the arc comes from rotationArc(), the same rotation the edit applies.
  * Drawn over the parts (no depth test), and left out of the ground shadow.
  */
@@ -38,10 +38,11 @@ export class RotateGuide {
   private disposables: { dispose(): void }[] = [];
 
   /**
-   * center: the part's center, model coordinates. radius: the guide size in
-   * LDU. view: direction toward the camera, model coordinates (arcs face it).
+   * center: the pivot, model coordinates. radius: the guide size in LDU.
+   * view: direction toward the camera, model coordinates (arcs face it).
+   * angles: each axis's step in radians (default a quarter turn).
    */
-  constructor(center: Vec3, radius: number, view: Vec3 = [0.6, -0.5, -0.6]) {
+  constructor(center: Vec3, radius: number, view: Vec3 = [0.6, -0.5, -0.6], angles: Partial<Record<RotateAxis, number>> = {}) {
     this.group.userData.overlay = true;
     this.group.renderOrder = 20;
     const tube = Math.max(radius * 0.028, 0.5);
@@ -56,11 +57,12 @@ export class RotateGuide {
       const arc = mat(OPACITY.arc);
       const ring = mat(OPACITY.ring);
       const line = mat(OPACITY.line);
-      // the quarter arc faces the camera: from 45° before the facing point to 45° after
+      // the arc faces the camera: centered on the facing point, at least 15° long to stay visible
+      const angle = Math.min(Math.max(angles[axis] ?? Math.PI / 2, Math.PI / 12), Math.PI * 2 - 0.2);
       const mid = facing(a, norm(view));
-      const start = add(center, scale(rotationArc([0, 0, 0], axis, mid, -Math.PI / 4, 1)[1], r));
-      const pts = rotationArc(center, axis, start, Math.PI / 2);
-      this.add(torus(center, axis, start, r, tube, Math.PI / 2), arc).userData = { axis, arc: start };
+      const start = add(center, scale(rotationArc([0, 0, 0], axis, mid, -angle / 2, 1)[1], r));
+      const pts = rotationArc(center, axis, start, angle);
+      this.add(torus(center, axis, start, r, tube, angle), arc).userData = { axis, arc: start, angle };
       this.add(torus(center, axis, start, r, tube * 0.45, Math.PI * 2), ring);
       const len = r * 1.2;
       this.add(cylinder(add(center, scale(a, -len)), add(center, scale(a, len)), tube * 0.5), line);

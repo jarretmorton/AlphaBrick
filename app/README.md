@@ -43,14 +43,22 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
-- **Delete, Rotate and Connect**: the card also has **Rotate…** (quarter turns
-  about the part's center: spin about the up axis, tip about the side axis,
-  roll about the front axis, each **−90°** or **+90°**), **Connect…** and
+- **Delete, Rotate and Connect**: the card also has **Rotate…** (turns
+  about where the part is held: spin about the up axis, tip about the side
+  axis, roll about the front axis; each row is a stepper, **−** [step] **+**,
+  with the step typed in degrees, 90 to start, kept while the page is open), **Connect…** and
   **Delete**. While Rotate is open, the 3D view shows each axis through the
   part in its row's color (spin green, tip red, roll blue), with a ring and an
-  arrow showing the way +90° turns the part. Pointing at a button shows only
-  that axis, with the arrow for that button's direction. The arrows use the
-  same rotation as the edit (`rotationArc` in `src/lib/edit.ts`). Connect: tap the
+  arrow showing the way + turns the part. Pointing at a button shows only
+  that axis, with the arrow for that button's direction; each arc is as long
+  as its row's step. The arrows use the same rotation as the edit
+  (`rotationArc` in `src/lib/edit.ts`). The pivot is where the part connects
+  to its neighbours: the middle of the joints its connection points make with
+  the parts touching it (the checker's L3 rule, `connectionPivot` in
+  `src/lib/connect.ts`), so an arm on one stud turns about that stud. Not
+  connected: the middle of its own connection points; no connection data: its
+  center. The panel says which, and the pivot stays the same point on the
+  part between turns. Connect: tap the
   part to connect to, at the spot where it should go. The app lines up a
   connection point of the moving part with one near the tap, using the LDCad
   Shadow library's connection data (fetched from its GitHub copy, plus the
