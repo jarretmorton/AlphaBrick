@@ -279,3 +279,10 @@ describe.skipIf(!haveLibrary || !haveShadow)('train bogie pin in a train base (h
     expect(blocking(r)).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('round 1 x 1 between the studs of 4032a (held-out 2 cluster 6)', () => {
+  it('6141 on the centre of 4032a connects', async () => {
+    const r = await check([`0 0 0 0 ${I} 4032a.dat`, `0 0 -8 0 ${I} 6141.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+});

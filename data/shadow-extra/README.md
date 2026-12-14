@@ -19,7 +19,7 @@ and is meant to be offered upstream.
 | parts/4092a.dat | Train Bogie Plate with Long Pin: the R6 collar under the pin, which fills the hole of a 4093c train base | OMR 10020-1 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
-| parts/44728, 3032, 3030 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032) |
+| parts/44728, 3032, 3030, 4032a (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a) |
 
 Generated blocks come from `node scripts/shadow-extra.ts <mode> <part>...`,
 which reads the part's own geometry and Shadow data and writes only what is
