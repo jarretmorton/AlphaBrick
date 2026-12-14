@@ -1,0 +1,11 @@
+0 AlphaBrick shadow supplement for "Hinge Control Stick Base"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Pivot position. The Shadow finger run sits at the part origin, but the
+0 // geometry draws the pivot socket (bump5000) at 0 -2 0, and both control
+0 // sticks (4593, pivot at its own origin) in OMR 7140-1 sit exactly there.
+0 // Restates the Shadow data with the finger run moved to 0 -2 0.
+0 !LDCAD SNAP_CLEAR
+0 !LDCAD SNAP_FGR [genderOfs=M] [seq=6 4 6] [radius=4] [pos=0 -2 0] [ori=0 -1 0 1 0 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 6] [pos=0 8 0]
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 8 5] [center=true] [pos=0 5.5 0]

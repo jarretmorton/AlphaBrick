@@ -174,3 +174,14 @@ describe.skipIf(!haveLibrary || !haveShadow)('flexible segment runs (J4 #1)', ()
     expect(blocking(r)).toContain('L1:rotation');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('control stick pivot (J4 #9)', () => {
+  it('a stick on the drawn pivot of 4592 connects', async () => {
+    const r = await check([`0 0 0 0 ${I} 4592.dat`, `14 0 -2 0 ${I} 4593.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a stick at the base origin, 2 LDU off the pivot, floats', async () => {
+    const r = await check([`0 0 0 0 ${I} 4592.dat`, `14 0 0 0 ${I} 4593.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});
