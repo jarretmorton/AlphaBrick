@@ -379,3 +379,55 @@ move any of these drawings).
 | 6 | 112 horn in the 2555 clip | clip drawn at (0, −6, 0 ± 4), as in Shadow; the horn is 1 LDU off in x and 2 in y | none: model (3) |
 | 6 | 32013 next to 32526 | two coaxial holes, nothing through them | none: model (1) |
 | 6 | 4728 on the 4070 headlight, CV joint 32494 / 92906, 59443 on the 47223a-f1 valve axle, 2947a cylinder, 3062b on the 2533c01 cannon | not resolved this session (composite parts or two female snaps; need a closer geometry read) | none yet |
+
+# Triage of held-out 3 (Dec 14)
+
+Held-out 3 is 6399-1, 8270-1 and 6080-1 (chosen in `README.md` before any
+check). Result recorded unchanged by the holdout Action on main d7ff990;
+evidence from `scripts/triage.ts` in `tests/calibration/triage/<set>.txt`
+(the same bytes, embedded first). Nothing below is fixed, and nothing will
+be tuned on it in this session. Counts are from the evidence, not runs.
+
+## Totals
+
+| Set | Blocking | model | checker | data |
+|---|---|---|---|---|
+| 6399-1 Airport Shuttle | 119 | 13 | 12 | 94 |
+| 8270-1 Rough Terrain Crane (model 1416: 105 parts) | 2 | 1 | 1 | 0 |
+| 6080-1 King's Castle | 2 | 1 | 0 | 1 |
+| **all** | **123** | **15** | **13** | **95** |
+
+The data column is provisional: the two largest clusters (monorail track,
+minifig arms) are not geometry-checked yet.
+
+## 6399-1 Airport Shuttle (119)
+
+- data ×45 M: monorail track (2670 / 2671 / 2672 / 2677 / 2678, 2680 / 2681 stanchions) and the 3710 plates under its joints: 28 L2 (clears at 0.75–1.5, two at 4) and 17 single-part L3 groups. Every track joint fails the same way, so the track's own snaps or drawing are the likely cause; not checked.
+- data ×18 M: 3818 / 3819 arms 0.97–0.99 LDU off nine different 973 torsos (L3). The same offset as 10020-1 (cluster 8), from a different author, which weakens the Dec 14 finding that cluster 8 is a model error; the torso and arm history before 2018 needs a check.
+- data ×18 M: 2619 monorail motor box: 2412b / 2431 tiles 1–2 LDU off its studs (10 L3), overlaps with them and with 2684c01 (7 L2, clears at 0.75–1.5), and the motor group (1 L3).
+- checker ×12 M: 3855b window glass in 4033 frames: finger runs R2 against R4 ("section shapes/radii incompatible"); same as the fingers rule's radius check (`snapsConnect`), not a placement error.
+- data ×6 M: 3741c01 / 3741ac01 flower stems on the 309p04 baseplate: same gender M (4), 14.14 off (2).
+- data ×4 L: 4079 seats 4 LDU above the 2687 monorail base studs (axial −4).
+- model ×4 M: 2348b glass 2 LDU off the 2349a roof hinge (2 L3, 2 L2 clears at 1.5).
+- model ×9 L: 2620 windscreen 1 LDU off 4315 (2), 6141 1 LDU off 4070 (2), 3665 groups on 3024 (2), 4762 switch 16 above its 3035 (1), 4761 × 4760 (L2, clears at 4), 3666 × 3176 (L2, 0.75).
+- model ×2 H: 2362b placed twice at the same spot (L1 duplicate, L2).
+- checker ×0 / model ×1: the 138-part station 2 group (baseplate 309p04 with its buildings) joins the rest only by a minifig standing 1 LDU off the 3816 / 3029 studs (lateral 1.00).
+
+## 8270-1 Rough Terrain Crane (2)
+
+- model ×1 M: a 40-part chassis group held by a 43093 axle pin 1.00 LDU off the 32498 double bevel gear's axle hole.
+- checker ×1 M: 2432 tile with handle hung on the 30395 towball hook (with its 3702): a handle on a hook has no snap pair (bar R4 against the R4 towball socket, 22 apart).
+
+## 6080-1 King's Castle (2)
+
+- data ×1 M: 3644 door in the 3581 hinge brick: both finger runs are male (the 3581 family from J4 #9, where the override was reverted).
+- model ×1 L: the prison bar group (4162 tile, 3023 plates) next to the same 3581 hinge, 8 LDU from any snap.
+
+## Clusters, ranked (held-out 3; not fixed, for Jarret)
+
+1. **Monorail track joints (data?, 45).** Geometry check of the track ends and the 3710 joiners first (the J4 #9 procedure).
+2. **Minifig arms 1 LDU off the torso (data?, 18; 22 with 10020).** Two authors, eleven minifigs, the same 0.97–0.99. Check the torso shoulder and arm pivot history; a legacy position (per part, dated) only if the library moved the drawing.
+3. **2619 monorail motor box studs (data?, 18).** Geometry check.
+4. **Window glass in frame fingers, R2 against R4 (checker, 12).** Inspect the finger radius rule for glass panes (3855b in 4033); low risk if the panes' Shadow radius is a pane thickness rather than a pin.
+5. **Single-part data gaps (data, 11):** flower stems on a baseplate (6), seats over the monorail base (4), 3581 hinge brick with a door (1).
+6. **Handle on a hook (checker, 1)** and model errors (15): no change.
