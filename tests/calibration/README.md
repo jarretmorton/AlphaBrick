@@ -141,3 +141,16 @@ Dec 13 late-night decisions.
 
 Method as for held-out 1–2: the `holdout` Action on main, once, result
 recorded unchanged below.
+
+Result, recorded unchanged (holdout Action on main d7ff990, which carries the
+held-out 2 fixes; raw output in `tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 6399-1 Airport Shuttle | | 788 | FAIL: 119 blocking | L1 duplicate 1, L2 collision 40, L3 floating 78 | 1.0 s |
+| 8270-1 Rough Terrain Crane | yes | 105 | FAIL: 2 blocking | L3 floating 2 | 0.4 s |
+| 6080-1 King's Castle | | 741 | FAIL: 2 blocking | L3 floating 2 | 1.1 s |
+
+0 of 3 pass L1–L3. Model 1416 of 8270-1 has 105 parts, smaller than expected
+for the set (the OMR lists two models; the first was used, as chosen).
+Triage: `triage.md`, "Triage of held-out 3".
