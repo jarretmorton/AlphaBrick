@@ -8,7 +8,7 @@
  *   node scripts/diagnose.ts grip <set>        OMR set: where held parts sit relative to each 3820 hand clip
  *   node scripts/diagnose.ts cat <file>...     official library files, whole (parts/, parts/s/, p/)
  *   node scripts/diagnose.ts snaps <part>...   a part's snaps (Shadow plus data/shadow-extra) and mesh bounds
- *   node scripts/diagnose.ts pair <set> <line>...  OMR set: world snaps of the parts placed at those lines
+ *   node scripts/diagnose.ts pair <set|file> <line>...  OMR set or model file: world snaps of the parts placed at those lines
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -179,10 +179,12 @@ if (mode === 'pool') {
   }
 } else if (mode === 'pair') {
   const [setId, ...lines] = rest;
+  // an OMR set id, or a model file
   const set = omrSets().find((s) => s.set === setId);
-  if (!set || !existsSync(omrPath(set))) p(`# ${setId}: OMR file not found`);
+  const path = set ? omrPath(set) : setId;
+  if (!existsSync(path)) p(`# ${setId}: model file not found`);
   else {
-    const doc = parseLDraw(readFileSync(omrPath(set), 'utf8'), omrPath(set));
+    const doc = parseLDraw(readFileSync(path, 'utf8'), path);
     const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: true });
     for (const f of doc.files.values()) await resolver.loadTree(f.name).catch(() => undefined);
     const cm = new ConnectionModel(resolver, defaultShadowLibrary());
