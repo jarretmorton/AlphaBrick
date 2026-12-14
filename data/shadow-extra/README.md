@@ -16,6 +16,7 @@ and is meant to be offered upstream.
 | parts/4592.dat | Hinge Control Stick Base: a finger run at the drawn pivot (0 -2 0); the Shadow run at the origin stays as the legacy position | OMR 7140-1 (drawn pivot), 1621-1 (legacy) |
 | parts/43722a.dat, 43723a.dat | underside of Wing 2 x 3 Right/Left: since Update 2026-05 drawn without stud-tube primitives, so no underside data | OMR 10174-1 |
 | parts/3820.dat | second hand clip at the pre-2018 grip position, where OMR models hold tools (0.669 LDU from the current one) | OMR 374-1, 928-1 |
+| parts/4092a.dat | Train Bogie Plate with Long Pin: the R6 collar under the pin, which fills the hole of a 4093c train base | OMR 10020-1 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032) |

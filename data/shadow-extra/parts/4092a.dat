@@ -1,0 +1,9 @@
+0 AlphaBrick shadow supplement for "Train Bogie Plate with Long Pin"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The R6 collar under the pin (4-4cyli, radius 6, y 0 to -8) has no snap;
+0 // the only male snap is the connect4 pin above it (y -8 to -18). In a
+0 // 4093c train base the collar fills the R6 hole (8 LDU deep) and the pin
+0 // stands above it, so the pin never meets the R6 section (OMR 10020-1).
+0 // Checked Dec 14: the collar is the radius-6 4-4cyli from y 0 to -8.
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 6 8] [pos=0 0 0]

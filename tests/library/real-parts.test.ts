@@ -268,3 +268,14 @@ describe.skipIf(!haveLibrary || !haveShadow)('stickers on the face they lie on (
     expect(blocking(r)).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('train bogie pin in a train base (held-out 2 cluster 9)', () => {
+  it('4092a with its collar in a 4093c hole connects', async () => {
+    const r = await check([`0 0 0 0 ${I} 4093c.dat`, `0 -180 8 0 ${I} 4092a.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('4092a 6 LDU beside the hole floats', async () => {
+    const r = await check([`0 0 0 0 ${I} 4093c.dat`, `0 -174 8 0 ${I} 4092a.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});
