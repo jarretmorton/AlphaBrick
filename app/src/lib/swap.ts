@@ -64,7 +64,22 @@ export interface LineEdit {
   part: string;
   matrix: Mat;
   deleted: boolean;
+  /** New colour code; absent or equal to target.color when unchanged. */
+  color?: number;
 }
+
+/** Whether an edit changes the line's colour. */
+export const colourChanged = (e: LineEdit) => !e.deleted && e.color != null && e.color !== e.target.color;
+
+/** A type 1 line with a new colour code; everything else kept as written. */
+export function setLineColour(line: string, color: number): string {
+  const m = /^(\s*1\s+)(\S+)/.exec(line);
+  if (!m) throw new SwapError(`not a type 1 line: ${line.slice(0, 60)}`);
+  return `${m[1]}${colourCode(color)}${line.slice(m[0].length)}`;
+}
+
+/** LDraw writes direct colours as 0x2RRGGBB; codes stay decimal. */
+export const colourCode = (c: number) => (c >= 0x2000000 ? `0x${c.toString(16).toUpperCase()}` : String(c));
 
 /** A type 1 line rewritten with a new matrix and part; colour, leading space and line ending kept. */
 export function setLine(line: string, part: string, matrix: Mat): string {
@@ -101,6 +116,7 @@ export function applyEdits(modelText: string, edits: LineEdit[], name = 'model.m
     if (e.deleted) removed.add(ref.line);
     else {
       lines[i] = sameMatrix(e.matrix, t.matrix) ? setLinePart(lines[i], e.part) : setLine(lines[i], e.part, e.matrix);
+      if (colourChanged(e)) lines[i] = setLineColour(lines[i], e.color!);
       changed.push(ref.line);
     }
   }
@@ -116,7 +132,7 @@ export function applySwaps(modelText: string, swaps: Swap[], name = 'model.mpd')
   return { text: r.text, lines: r.lines };
 }
 
-export type EditKind = 'delete' | 'swap' | 'move' | 'turn' | 'move+turn' | 'swap+move' | 'none';
+export type EditKind = 'delete' | 'swap' | 'move' | 'turn' | 'move+turn' | 'swap+move' | 'colour' | 'none';
 
 /** What an edit does, for the commit message and the save bar. */
 export function editKind(e: LineEdit): EditKind {
@@ -125,7 +141,7 @@ export function editKind(e: LineEdit): EditKind {
   const moved = !sameMatrix(e.matrix, e.target.matrix);
   if (swapped && moved) return 'swap+move';
   if (swapped) return 'swap';
-  if (!moved) return 'none';
+  if (!moved) return colourChanged(e) ? 'colour' : 'none';
   const shifted = [0, 1, 2].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
   const rotated = [3, 4, 5, 6, 7, 8, 9, 10, 11].some((i) => Math.abs(e.matrix[i] - e.target.matrix[i]) > 1e-6);
   return rotated ? (shifted ? 'move+turn' : 'turn') : 'move';
@@ -141,16 +157,19 @@ export function editMessage(slug: string, edits: LineEdit[], colourName: (code: 
 
 export function editSummary(edits: LineEdit[], colourName: (code: number) => string): string {
   const groups = new Map<string, LineEdit[]>();
+  const add = (key: string, e: LineEdit) => groups.set(key, [...(groups.get(key) ?? []), e]);
   for (const e of edits) {
     const k = editKind(e);
-    if (k === 'none') continue;
-    const key = `${k}|${e.target.from}|${k.startsWith('swap') ? e.part : ''}`;
-    groups.set(key, [...(groups.get(key) ?? []), e]);
+    if (k !== 'none' && k !== 'colour') add(`${k}|${e.target.from}|${k.startsWith('swap') ? e.part : ''}`, e);
+    // a colour change is listed on its own, under the part the line ends with
+    if (colourChanged(e)) add(`colour|${e.part}|${e.target.color}|${e.color}`, e);
   }
   const id = (p: string) => p.replace(/\.dat$/, '');
+  const name = (c: number) => colourName(c).replace(/_/g, ' ').toLowerCase();
   return [...groups.entries()]
     .map(([key, list]) => {
       const [k, from, to] = key.split('|');
+      if (k === 'colour') return `colour ${id(from)} ${name(Number(to))} -> ${name(Number(key.split('|')[3]))}${list.length > 1 ? ` ×${list.length}` : ''}`;
       const n = list.length > 1 ? `${list.length}x ` : '';
       const cols = [...new Set(list.map((e) => colourName(e.target.color).toLowerCase()))].join(', ');
       return `${k === 'swap+move' ? 'swap and move' : k === 'move+turn' ? 'move and turn' : k} ${n}${id(from)}${to ? ` -> ${id(to)}` : ''} (${cols})`;
