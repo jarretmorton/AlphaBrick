@@ -1,0 +1,31 @@
+92906.dat line 390 (8110 - mercedes-benz unimog u 400.ldr) "Technic Steering Constant Velocity 4.8mm Joint Female" origin 20.000 -60.000 -460.000
+  cylM [R10x16 R8x2 R6x8 A6x30] start 20.000 -60.000 -454.000 axis 0.000 0.000 -1.000
+  genF [] start 20.000 -60.000 -460.000 axis -1.000 0.000 0.000
+32494.dat line 392 (8110 - mercedes-benz unimog u 400.ldr) "Technic Wheel Spindle Axle Driver" origin 21.854 -60.000 -454.101
+  cylF [A6x30] start 41.401 -60.000 -408.059 axis -0.391 0.000 -0.920
+  genM [] start 21.854 -60.000 -454.101 axis -0.920 0.000 0.391
+32526.dat line 10740 (8110 - submodel-6.ldr) "Technic Beam  3 x  5 Bent 90" origin 60.000 -80.000 -540.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 -80.000 -540.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 -60.000 -540.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 -40.000 -540.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 0.000 -580.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 -20.000 -540.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 0.000 -540.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 50.000 0.000 -560.000 axis 1.000 0.000 0.000
+32013.dat line 10741 (8110 - submodel-6.ldr) "Technic Angle Connector #1" origin 100.000 0.000 -540.000
+  cylF [R8x2 R6x16 R8x2] start 100.000 10.000 -540.000 axis 0.000 -1.000 0.000
+  cylF [R6x1 A6x19] start 70.000 0.000 -540.000 axis 1.000 0.000 0.000
+47223a-f1.dat line 10759 (8110 - valve-1.ldr) "Technic Pneumatic Valve with Pegholes (Complete - Neutral Position)" origin -100.000 -19.000 -220.000
+  cylF [R8x2 R6x16 R8x2] start -100.000 -9.000 -200.000 axis 0.000 -1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start -100.000 -9.000 -240.000 axis 0.000 -1.000 0.000
+  cylM [R4x14] start -130.000 -29.000 -209.000 axis 0.000 -1.000 0.000
+  cylM [R4x14] start -130.000 -29.000 -231.000 axis 0.000 -1.000 0.000
+  cylM [R4x14] start -124.000 -29.000 -220.000 axis 0.000 -1.000 0.000
+  cylM [A6x20] start -159.500 -19.000 -220.000 axis -1.000 0.000 0.000
+59443.dat line 10768 (8110 - valve-1.ldr) "Technic Axle Joiner Inline Smooth" origin -179.000 -20.000 -220.000
+  cylF [A6x20] start -199.000 -20.000 -220.000 axis 1.000 0.000 0.000
+  cylF [A6x20] start -159.000 -20.000 -220.000 axis -1.000 0.000 0.000
+3705.dat line 16515 (8110 - cranearm-6.ldr) "Technic Axle  4" origin 67.414 -337.538 -223.188
+  cylM [A6x80] start 67.414 -337.538 -183.188 axis 0.000 0.000 -1.000
+2944.dat line 16526 (8110 - cranearm-6.ldr) "~Technic Pneumatic Cylinder  1 x  1 Piston Rod" origin 68.044 -336.577 -223.188
+  cylF [R8x2 R6x16 R8x2] start 68.044 -336.577 -233.188 axis 0.000 0.000 1.000
