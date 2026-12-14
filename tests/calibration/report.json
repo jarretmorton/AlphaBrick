@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T06:37:56.706Z",
+  "generated": "2026-12-14T06:41:44.494Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 7,
       "parts": 340,
-      "ms": 1367,
+      "ms": 1620,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -31,7 +31,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 6,
-        "ms": 176,
+        "ms": 202,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -42,7 +42,7 @@
         "components": 6,
         "floating": 2,
         "flexibleRuns": 1,
-        "ms": 375,
+        "ms": 433,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
@@ -70,7 +70,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 105,
+      "ms": 133,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -89,7 +89,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 11,
+        "ms": 13,
         "inset": 0.5,
         "exempt": "3641.dat 3838.dat 3959.dat 3842a.dat 3626bp01.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat"
       },
@@ -100,7 +100,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 21,
+        "ms": 32,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -119,7 +119,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 206,
+      "ms": 248,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -138,7 +138,7 @@
         "fitPairs": 13,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 43,
+        "ms": 48,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -149,7 +149,7 @@
         "components": 2,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 29,
+        "ms": 40,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -167,7 +167,7 @@
       "pass": false,
       "blocking": 35,
       "parts": 1216,
-      "ms": 2081,
+      "ms": 2523,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -193,7 +193,7 @@
         "fitPairs": 443,
         "meshingPairs": 0,
         "collisions": 26,
-        "ms": 571,
+        "ms": 718,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -204,7 +204,7 @@
         "components": 12,
         "floating": 15,
         "flexibleRuns": 3,
-        "ms": 478,
+        "ms": 574,
         "submodelFloating": 18,
         "repeatsDropped": 9
       },
@@ -280,7 +280,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 165,
-      "ms": 129,
+      "ms": 160,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -299,7 +299,7 @@
         "fitPairs": 137,
         "meshingPairs": 93,
         "collisions": 0,
-        "ms": 44,
+        "ms": 55,
         "inset": 0.5,
         "exempt": ""
       },
@@ -310,7 +310,7 @@
         "components": 3,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 5,
+        "ms": 6,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -331,7 +331,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 179,
+      "ms": 207,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -349,7 +349,7 @@
         "fitPairs": 131,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 36,
+        "ms": 34,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -360,7 +360,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 43,
+        "ms": 48,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -378,7 +378,7 @@
       "pass": false,
       "blocking": 1,
       "parts": 228,
-      "ms": 848,
+      "ms": 995,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -399,7 +399,7 @@
         "fitPairs": 56,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 34,
+        "ms": 38,
         "inset": 0.5,
         "exempt": "3959.dat 71533k03.dat 3483.dat"
       },
@@ -410,7 +410,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 2,
-        "ms": 297,
+        "ms": 356,
         "submodelFloating": 2,
         "repeatsDropped": 0
       },
@@ -436,7 +436,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 201,
+      "ms": 229,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -454,7 +454,7 @@
         "fitPairs": 165,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 40,
+        "ms": 46,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -465,7 +465,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 50,
+        "ms": 48,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -483,7 +483,7 @@
       "pass": false,
       "blocking": 47,
       "parts": 2196,
-      "ms": 17555,
+      "ms": 20967,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -507,7 +507,7 @@
         "fitPairs": 2200,
         "meshingPairs": 56,
         "collisions": 32,
-        "ms": 205,
+        "ms": 255,
         "inset": 0.5,
         "exempt": "8258 - ls70.dat 8258 - ls40.dat 8258 - ls41.dat"
       },
@@ -518,7 +518,7 @@
         "components": 12,
         "floating": 57,
         "flexibleRuns": 4,
-        "ms": 1743,
+        "ms": 2091,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -607,7 +607,7 @@
       "pass": false,
       "blocking": 8,
       "parts": 363,
-      "ms": 459,
+      "ms": 565,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -628,7 +628,7 @@
         "fitPairs": 5,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 156,
+        "ms": 203,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -639,7 +639,7 @@
         "components": 15,
         "floating": 8,
         "flexibleRuns": 0,
-        "ms": 129,
+        "ms": 148,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
@@ -680,7 +680,7 @@
       "pass": false,
       "blocking": 3,
       "parts": 368,
-      "ms": 566,
+      "ms": 672,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -703,7 +703,7 @@
         "fitPairs": 4,
         "meshingPairs": 0,
         "collisions": 2,
-        "ms": 268,
+        "ms": 343,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -714,7 +714,7 @@
         "components": 5,
         "floating": 1,
         "flexibleRuns": 0,
-        "ms": 107,
+        "ms": 111,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
@@ -743,9 +743,9 @@
       "technic": true,
       "inset": 0.5,
       "pass": false,
-      "blocking": 44,
+      "blocking": 37,
       "parts": 4040,
-      "ms": 15855,
+      "ms": 19023,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -757,12 +757,12 @@
       "byCode": {
         "L1:rotation-rounded:warn": 51,
         "L1:duplicate:block": 1,
-        "L2:collision:block": 31,
+        "L2:collision:block": 25,
         "L3:embedded-official:info": 4,
         "L3:embedded-no-connection-data:warn": 1,
         "L3:no-connection-data:warn": 1,
         "L3:flexible-run:warn": 4,
-        "L3:floating:block": 12,
+        "L3:floating:block": 11,
         "step:floating-at-step:warn": 144
       },
       "l2": {
@@ -770,8 +770,8 @@
         "testedPairs": 4519,
         "fitPairs": 2639,
         "meshingPairs": 47,
-        "collisions": 31,
-        "ms": 300,
+        "collisions": 25,
+        "ms": 352,
         "inset": 0.5,
         "exempt": "u9190.dat 166.dat 4622303t.dat 4622303r.dat 4622303s.dat 4622303j.dat 4622303e.dat 4622303f.dat 4622303h.dat 92912.dat 4622303k.dat 4622303n.dat 4622303q.dat 4622303m.dat 4622303ac01.dat 4622303bc01.dat 4622303l.dat 4622303g.dat 4622303o.dat 4622303i.dat 4631649b.dat 4622303d.dat 4622303c.dat 4622303a.dat 8110 - 4631649a.dat"
       },
@@ -782,8 +782,8 @@
         "components": 6,
         "floating": 7,
         "flexibleRuns": 4,
-        "ms": 4578,
-        "submodelFloating": 14,
+        "ms": 5489,
+        "submodelFloating": 13,
         "repeatsDropped": 5
       },
       "blockingIssues": [
@@ -798,18 +798,12 @@
         "8110 - 33299.dat \"33299\" (line 15071 of 8110 - cab.ldr, instance at root line 535) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15074 of 8110 - cab.ldr, instance at root line 535)",
         "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 15739 of 8110 - submodel-14.ldr, instance at root line 535) intersects 3749.dat \"Technic Axle Pin\" (line 15740 of 8110 - submodel-14.ldr, instance at root line 535)",
         "2444.dat \"Plate 2 x 2 with Hole and Split Underside Ribs\" (line 14761 of 8110 - frontlightleft.ldr, instance at root line 507) intersects 99021.dat \"Technic Pneumatic Hose Connector with Bush\" (line 509)",
-        "2444.dat \"Plate 2 x 2 with Hole and Split Underside Ribs\" (line 14761 of 8110 - frontlightleft.ldr, instance at root line 507) intersects 165.dat \"Moved to 71533k01\" (line 1019 of 8110 - pneumatichoselq-3.ldr, instance at root line 510)",
-        "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2958 of 8110 - pneumatichoselq-12.ldr, instance at root line 539)",
-        "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2863 of 8110 - pneumatichoselq-11.ldr, instance at root line 539)",
         "3673.dat \"Technic Pin\" (line 15743 of 8110 - submodel-14.ldr, instance at root line 535) intersects 32278.dat \"Technic Beam 15\" (line 15764 of 8110 - cabdashboard.ldr, instance at root line 535)",
-        "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 6543 of 8110 - pneumatichoselq-13.ldr, instance at root line 539)",
-        "165.dat \"Moved to 71533k01\" (line 1155 of 8110 - pneumatichoselq-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 2955 of 8110 - pneumatichoselq-12.ldr, instance at root line 539)",
         "48168.dat \"Technic Turntable Type 2 Top\" (line 16152 of 8110 - cranearm-1.ldr, instance at root line 539) intersects 3647.dat \"Technic Gear 8 Tooth\" (line 15240 of 8110 - crane.ldr, instance at root line 539)",
         "2739a.dat \"Technic Steering Link 6L Type 1\" (line 10989 of 8110 - axlefront.ldr, instance at root line 454) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 14684 of 8110 - submodel-8.ldr, instance at root line 463)",
         "6628.dat \"Technic Pin Towball with Friction\" (line 7066 of 8110 - axlerear.ldr, instance at root line 344) intersects 2739a.dat \"Technic Steering Link 6L Type 1\" (line 384)",
         "62520.dat \"Technic Universal Joint 3L End\" (line 27) intersects 92910.dat \"Technic Ball Joint 2.25 Diameter with C-Shape Frame\" (line 10873 of 8110 - axlefront.ldr, instance at root line 454)",
         "4519.dat \"Technic Axle 3\" (line 30) intersects 92910.dat \"Technic Ball Joint 2.25 Diameter with C-Shape Frame\" (line 10873 of 8110 - axlefront.ldr, instance at root line 454)",
-        "47224.dat \"Technic Pneumatic Cylinder 2 x 2 x 5 with Curved Base\" (line 16378 of 8110 - cranearm-4.ldr, instance at root line 539) intersects 165.dat \"Moved to 71533k01\" (line 1810 of 8110 - pneumatichoselq-8.ldr, instance at root line 539)",
         "4519.dat \"Technic Axle 3\" (line 30) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 10837 of 8110 - axlefront.ldr, instance at root line 454)",
         "58120.dat \"Electric Power Functions Medium Motor\" (line 6801 of 8110 - motor.ldr, instance at root line 73) intersects 58120.dat \"Electric Power Functions Medium Motor\" (line 576 of 8110 - powerfuncmotorm-1.ldr, instance at root line 73)",
         "64683.dat \"Technic Panel Fairing Smooth #3 (Medium)\" (line 15409 of 8110 - cabright.ldr, instance at root line 535) intersects 3021.dat \"Plate 2 x 3\" (line 15564 of 8110 - cabfront.ldr, instance at root line 535)",
@@ -829,7 +823,6 @@
         "1 part not connected to the main body in 8110 - submodel-13.ldr: 3749.dat (line 15718)",
         "1 part not connected to the main body in 8110 - submodel-14.ldr: 3749.dat (line 15740)",
         "1 part not connected to the main body in 8110 - mirrorright.ldr: 3749.dat (line 15836)",
-        "1 part not connected to the main body in 8110 - pneumatichoselq-12.ldr: 165.dat (line 2958)",
         "3 parts not connected to the main body in 8110 - cranearm-6.ldr: 2947a.dat (line 16524), 2941.dat (line 16525), 2944.dat (line 16526)"
       ],
       "warnings": [
@@ -868,9 +861,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 97,
+      "blocking": 84,
       "parts": 1002,
-      "ms": 2337,
+      "ms": 2920,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -881,7 +874,7 @@
       },
       "byCode": {
         "L1:rotation-rounded:warn": 24,
-        "L2:collision:block": 40,
+        "L2:collision:block": 27,
         "L3:embedded-no-connection-data:warn": 5,
         "L3:embedded-official:info": 8,
         "L3:no-connection-data:warn": 1,
@@ -895,8 +888,8 @@
         "testedPairs": 1877,
         "fitPairs": 27,
         "meshingPairs": 0,
-        "collisions": 40,
-        "ms": 413,
+        "collisions": 27,
+        "ms": 553,
         "inset": 0.5,
         "exempt": "70501c.dat 70501b.dat 70501d.dat 70501a.dat 2343.dat 3848.dat 2530.dat 2561.dat 973.dat 3818.dat 3819.dat 3820.dat 3626bp40.dat 2543.dat 3959.dat 2562.dat 3849.dat 3815b.dat 3816b.dat 3817b.dat 973p32.dat 3626bp35.dat 2542.dat 752.dat 755.dat 754.dat 756.dat 2527.dat 2533c01.dat 973p38.dat 973p31.dat 973p36.dat 2531.dat 3626bp47.dat 2526.dat 6285 - 2528p31.dat 973p34.dat 3626bp49.dat 2544.dat"
       },
@@ -907,21 +900,12 @@
         "components": 65,
         "floating": 66,
         "flexibleRuns": 1,
-        "ms": 1282,
+        "ms": 1584,
         "submodelFloating": 25,
         "repeatsDropped": 17
       },
       "blockingIssues": [
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 1997 of 6285 - mastbar1.ldr, instance at root line 494) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 523)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2467 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 521)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2467 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9494p01c01.dat \"u9494p01c01\" (line 522)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2467 of 6285 - mastbar2.ldr, instance at root line 503) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 523)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2468 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 521)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2468 of 6285 - mastbar2.ldr, instance at root line 503) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 523)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 1996 of 6285 - mastbar1.ldr, instance at root line 494) intersects 6285 - u9495p01c01.dat \"u9495p01c01\" (line 523)",
         "6285 - u9496p01c01.dat \"u9496p01c01\" (line 516) intersects 6285 - u9494p01c01.dat \"u9494p01c01\" (line 522)",
-        "3184.dat \"Plate 1 x 4 with Towball\" (line 2468 of 6285 - mastbar2.ldr, instance at root line 502) intersects 6285 - u9494p01c01.dat \"u9494p01c01\" (line 522)",
-        "4286.dat \"Slope Brick 33 3 x 1\" (line 343) intersects 2541.dat \"Boat Rigging 5 x 27 Trapezoid\" (line 520)",
         "3935.dat \"Wing 4 x 4 Right\" (line 341) intersects 4475.dat \"Wing 8 x 8 with 4 x 4 Cutout\" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)",
         "3633.dat \"Fence Lattice 1 x 4 x 1\" (line 51) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 534)",
         "3633.dat \"Fence Lattice 1 x 4 x 1\" (line 52) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 533)",
@@ -930,22 +914,18 @@
         "4287a.dat \"Slope Brick 33 3 x 1 Inverted with Notch and Thick Front\" (line 390) intersects 4475.dat \"Wing 8 x 8 with 4 x 4 Cutout\" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)",
         "4287a.dat \"Slope Brick 33 3 x 1 Inverted with Notch and Thick Front\" (line 391) intersects 4475.dat \"Wing 8 x 8 with 4 x 4 Cutout\" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)",
         "3936.dat \"Wing 4 x 4 Left\" (line 340) intersects 4475.dat \"Wing 8 x 8 with 4 x 4 Cutout\" (line 1856 of 6285 - figurehead.ldr, instance at root line 440)",
-        "2539.dat \"Plate 6 x 6 Open Center without 4 Corners with 4 Clips\" (line 479) intersects 2541.dat \"Boat Rigging 5 x 27 Trapezoid\" (line 517)",
         "4589.dat \"Cone 1 x 1\" (line 1043 of 6285 - back2.ldr, instance at root line 326) intersects 3666.dat \"Plate 1 x 6\" (line 1055 of 6285 - back2.ldr, instance at root line 326)",
         "4589.dat \"Cone 1 x 1\" (line 1044 of 6285 - back2.ldr, instance at root line 326) intersects 3666.dat \"Plate 1 x 6\" (line 1055 of 6285 - back2.ldr, instance at root line 326)",
         "3023.dat \"Moved to 3023b\" (line 365) intersects 4507.dat \"Hinge Plate 1 x 6 with 2 and 3 Fingers On Sides\" (line 1867 of 6285 - figurehead.ldr, instance at root line 440)",
         "4738b.dat \"Container Treasure Chest without Slots\" (line 175) intersects 4739.dat \"Moved to 4739a\" (line 176)",
         "4844b.dat \"Boat Mast Base 4 x 4 x 9 with Top Notches\" (line 302) intersects 2537.dat \"Boat Mast 2 x 2 x 13 & 3/4 Middle\" (line 477)",
         "4844b.dat \"Boat Mast Base 4 x 4 x 9 with Top Notches\" (line 1140 of 6285 - mast.ldr, instance at root line 380) intersects 2537.dat \"Boat Mast 2 x 2 x 13 & 3/4 Middle\" (line 478)",
-        "6285 - 4208.dat \"4208\" (line 388) intersects 6285 - ropelq-2.ldr \"ropeLQ-2\" (line 389)",
         "4738b.dat \"Container Treasure Chest without Slots\" (line 3493 of 6285 - chest.ldr, instance at root line 527) intersects 4739.dat \"Moved to 4739a\" (line 3494 of 6285 - chest.ldr, instance at root line 527)",
         "3023.dat \"Moved to 3023b\" (line 365) intersects 4504.dat \"Hinge Plate 1 x 6 with 2 and 3 Fingers On Ends\" (line 1868 of 6285 - figurehead.ldr, instance at root line 440)",
         "6285 - 3937.dat \"3937\" (line 1918 of 6285 - backtop.ldr, instance at root line 459) intersects 3938.dat \"Hinge 1 x 2 Top\" (line 1919 of 6285 - backtop.ldr, instance at root line 459)",
         "3710.dat \"Plate 1 x 4\" (line 1872 of 6285 - figurehead.ldr, instance at root line 440) intersects 2538a.dat \"Boat Mast 2 x 2 x 16 Top without Bottom Nubs (Obsolete)\" (line 483)",
         "3633.dat \"Fence Lattice 1 x 4 x 1\" (line 53) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 544)",
         "3633.dat \"Fence Lattice 1 x 4 x 1\" (line 54) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 543)",
-        "3023.dat \"Moved to 3023b\" (line 304) intersects 2541.dat \"Boat Rigging 5 x 27 Trapezoid\" (line 518)",
-        "4286.dat \"Slope Brick 33 3 x 1\" (line 344) intersects 2541.dat \"Boat Rigging 5 x 27 Trapezoid\" (line 518)",
         "3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 543) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 548)",
         "3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 543) intersects 3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 547)",
         "3008.dat \"Brick 1 x 8\" (line 308) intersects 3040b.dat \"Slope Brick 45 2 x 1\" (line 335)",
@@ -971,7 +951,20 @@
         "1 part not connected to the main body in 6285 - main.ldr: 4728.dat (line 1077)",
         "1 part not connected to the main body in 6285 - main.ldr: 4728.dat (line 1078)",
         "1 part not connected to the main body in 6285 - main.ldr: 3040b.dat (line 335)",
-        "1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 1090)"
+        "1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 1090)",
+        "1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1869)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3048a.dat (line 1877)",
+        "1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1918)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3460.dat (line 1930)",
+        "1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)",
+        "1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)",
+        "1 part not connected to the main body in 6285 - main.ldr: 6141.dat (line 1983)",
+        "1 part not connected to the main body in 6285 - main.ldr: 2541.dat (line 520)",
+        "1 part not connected to the main body in 6285 - main.ldr: 2561.dat (line 749)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)"
       ],
       "warnings": [
         "2343.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
@@ -1019,7 +1012,7 @@
       "pass": false,
       "blocking": 28,
       "parts": 444,
-      "ms": 1055,
+      "ms": 1296,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -1041,7 +1034,7 @@
         "fitPairs": 8,
         "meshingPairs": 0,
         "collisions": 13,
-        "ms": 179,
+        "ms": 227,
         "inset": 0.5,
         "exempt": "4174735a.dat 4006.dat 4328.dat 4079.dat 4188571b.dat 3624.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3626bp04.dat 973p82.dat 3626bp03.dat 3833.dat"
       },
@@ -1052,7 +1045,7 @@
         "components": 18,
         "floating": 114,
         "flexibleRuns": 0,
-        "ms": 384,
+        "ms": 468,
         "submodelFloating": 114,
         "repeatsDropped": 15
       },
