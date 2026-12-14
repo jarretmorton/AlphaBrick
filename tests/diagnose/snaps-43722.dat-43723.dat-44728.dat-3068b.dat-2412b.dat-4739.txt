@@ -1,0 +1,45 @@
+43722.dat "Wing  2 x  3 Right without Chamfer": mesh bounds -20.000 -4.000 -30.000 .. 20.000 8.000 30.000
+  cylM [R6x4] start 10.000 0.000 -20.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 20.000 axis 0.000 -1.000 0.000
+43723.dat "Wing  2 x  3 Left without Chamfer": mesh bounds -20.000 -4.000 -30.000 .. 20.000 8.000 30.000
+  cylM [R6x4] start -10.000 0.000 -20.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 20.000 axis 0.000 -1.000 0.000
+44728.dat "Bracket  1 x  2 -  2 x  2 Down": mesh bounds -20.000 -4.000 -18.000 .. 20.000 40.000 10.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 10.000 -14.000 axis 0.000 0.000 -1.000
+  cylF [R4x4] start 10.000 10.000 -18.000 axis 0.000 0.000 1.000
+  cylM [R6x4] start -10.000 10.000 -14.000 axis 0.000 0.000 -1.000
+  cylF [R4x4] start -10.000 10.000 -18.000 axis 0.000 0.000 1.000
+  cylM [R6x4] start -10.000 30.000 -14.000 axis 0.000 0.000 -1.000
+  cylF [R4x4] start -10.000 30.000 -18.000 axis 0.000 0.000 1.000
+  cylM [R6x4] start 10.000 30.000 -14.000 axis 0.000 0.000 -1.000
+  cylF [R4x4] start 10.000 30.000 -18.000 axis 0.000 0.000 1.000
+  cylM [R4x4] start 0.000 4.000 0.000 axis 0.000 1.000 0.000
+  cylF [S6x4] start -10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylF [R8x4] start 0.000 20.000 -14.000 axis 0.000 0.000 -1.000
+3068b.dat "Tile  2 x  2 with Groove": mesh bounds -20.000 0.000 -20.000 .. 20.000 8.000 20.000
+  cylF [R6x4] start -10.000 8.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 8.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 8.000 10.000 axis 0.000 -1.000 0.000
+  cylF [S16x4] start 0.000 8.000 0.000 axis 0.000 -1.000 0.000
+2412b.dat "Tile  1 x  2 Grille with Groove": mesh bounds -20.000 0.000 -10.000 .. 20.000 8.000 10.000
+  cylF [S6x4] start -10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 10.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R4x4] start 0.000 4.000 0.000 axis 0.000 1.000 0.000
+4739a.dat "Container Treasure Chest with Slots Lid": mesh bounds -40.000 -4.000 -20.000 .. 40.000 25.000 20.000
+  fgrM [R2x76] start -38.000 20.000 16.000 axis 1.000 0.000 0.000
+  cylM [R6x4] start -30.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 0.000 axis 0.000 -1.000 0.000
+4739.dat "Container Treasure Chest with Slots Lid": mesh bounds -40.000 -4.000 -20.000 .. 40.000 25.000 20.000
+  fgrM [R2x76] start -38.000 20.000 16.000 axis 1.000 0.000 0.000
+  cylM [R6x4] start -30.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 0.000 axis 0.000 -1.000 0.000

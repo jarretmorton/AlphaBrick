@@ -15,7 +15,16 @@
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
     </script>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='10' width='28' height='18' rx='2' fill='%23d97706'/%3E%3Crect x='7' y='5' width='7' height='6' rx='1.5' fill='%23d97706'/%3E%3Crect x='18' y='5' width='7' height='6' rx='1.5' fill='%23d97706'/%3E%3C/svg%3E" />
+    <!--
+      App icon: Alphy, the AlphaBrick mascot, on a green baseplate. public/icon.svg is
+      the master; favicon.svg drops the studs, which are noise at 16-32 px.
+      apple-touch-icon.png is separate because iOS ignores SVG icons for Add to Home
+      Screen. All PNGs come from scripts/make-icons.ts: regenerate, don't redraw.
+    -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <div id="app"></div>

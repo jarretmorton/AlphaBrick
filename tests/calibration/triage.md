@@ -217,3 +217,127 @@ remaining blocks in the calibration and held-out sets would be mostly
 sub-1 LDU overlaps and offsets from rounded matrices (10174-1), plus missing
 connection data. Whether a 1 LDU inset should hide sub-1 LDU overlaps is a
 separate tuning decision, and no change is proposed for it here.
+
+# Triage of held-out 2 (Dec 14)
+
+Held-out 2 is 8110-1, 6285-1 and 10020-1 (pre-registered in `README.md`). It
+is triaged the same way as above: no rule changed, evidence from
+`scripts/triage.ts` in `tests/calibration/triage/<set>.txt` (holdout Action,
+commit 02ab7c6, current official and Shadow libraries, embedded first). The
+counts match the published held-out 2 result. Nothing below is fixed yet.
+
+## Totals
+
+| Set | Blocking | model | checker | data |
+|---|---|---|---|---|
+| 8110-1 Unimog (Technic) | 48 | 14 | 24 | 10 |
+| 6285-1 Black Seas Barracuda | 106 | 48 | 18 | 40 |
+| 10020-1 Santa Fe Super Chief | 28 | 15 | 2 | 11 |
+| **all** | **182** | **77** | **44** | **61** |
+
+A new cause dominates the data column: 36 of the 61 come from part files a
+model embeds under its own name (`6285 - 2540.dat`, `8110 - 3941.dat`). The
+Shadow library is looked up by file name, so these copies of official parts
+get no connection data and no description.
+
+## 8110-1 Mercedes-Benz Unimog U 400 (48)
+
+- model ×2 H: 58120 PF medium motor placed twice at the same spot (L1 duplicate, and L2 clears at 8).
+- model ×5 M: 3749 axle pins 0.63–2.20 LDU off their holes in 6536 / 32014 (3 L3), and the same pins overlapping 6536 (2 L2, clears at 0.75–1).
+- model ×7 L: L2 panels 64391 / 64683 × 3021 / 41239 (×3), 63869 × 32271 (×2, 1.9 LDU thin), L3 32278 0.70 off 87083 and 3021 2.00 off the stud grid on 4282.
+- checker ×4 M: L2 92909 portal hub inside 44772 rim (×4), clears at 0.75. The hub is pinned into the rim; LDraw draws them touching.
+- checker ×5 M: L2 Technic nominal fits the #3 rule does not cover (32316 × 3713, 32316 × 55013, 47223a-f1 × 32013, 3673 × 32278, 4519 × 59443), clears at 0.75–1.5.
+- checker ×4 M: L2 ball joints: 6628 towball in 2739a steering link (×2), 62520 / 4519 in 92910 ball joint. Ball snaps are not cylinders, so #3 never treats them as fits.
+- checker ×1 M: L2 48168 turntable top × 3647 gear: meshing teeth, but "Turntable" is not in the drive-part list.
+- checker ×8 M: 165 pneumatic tube ends overlapping each other and their ports (2444, 99021, 47224) (7 L2, clears at 0.75–1), and one tube end 11 LDU from the next (L3). Tube ends are not segments, so #1 does not cover them.
+- checker ×2 M: L3 stickers 4622303c / d, 0.90 and 1.60 LDU off the 64782 panel. Stickers have no connection data and are too far for contact.
+- data ×6 H: embedded copies `8110 - 33299.dat` (×2 L2 with 6536), `8110 - 32269.dat` (×2 L2 with 62821 differential: meshing, but no description, so not a drive part), `8110 - 3941.dat` (×2 L3: 2654 dish 14.14 LDU off, nearest snaps are the copy's primitive-derived ones).
+- data ×4 L: L3 CV joint 32494 / 92906 (no aligned snap pair), 59443 1.00 off the 47223a-f1 valve axle, 32013 next to 32526 with only female snaps, and the 2947a pneumatic cylinder 1.15 off its axle.
+
+## 6285-1 Black Seas Barracuda (106)
+
+- model ×28 M: 3062b round bricks on the 3633 fence rails tilted 21–32° to each other (|cos| 0.848 / 0.934): 20 L3 floating, 8 L2 (clears at 0.75–1). The author bent a straight row into a curve; real bricks cannot sit like that.
+- model ×8 H: deep L2 overlaps: 3935 / 3936 wings × 4475 (clears at 6), 4070 × 3040b (6), 3710 × 2538a mast top (3), and the 3040b slope misplaced against 3008 / 3455 (×3 L2, clears at 0.75–1, and 1 L3, axial −4.00).
+- model ×12 M: L2 4287a × 4475 (×2), 3023 × hinge plates 4504 / 4507 (×2), 4589 cones sunk 1 LDU into 3666 (×2 L2, ×2 L3); L3 3048a 4.00 off, 3460 gap 2.43, a pirate minifig 1.00 off the 3036 studs, and a 3068bp30 map tile held in a hand (no clip on a tile).
+- checker ×14 M: soft parts. Sails `6285 - u9494p01c01 / u9495p01c01 / u9496p01c01` (unofficial cloth, embedded, no description) × 3184 towball plates and each other (×9, clears at 0.75, one at 4); 2541 rubber rigging × 4286 / 2539 / 3023 (×4, 0.75); embedded rope × 4208 winch (×1, 2).
+- checker ×4 M: L2 nominal fits of non-cylinder or long joints: 4738b / 4739 chest lid fingers (×2, clears at 2), 2537 mast in 4844b base (×2, 1.5).
+- data ×30 H: embedded copies with no connection data: `6285 - 2540.dat` handles that 2335 flags clip onto (11, including 2 groups with a 3031), `6285 - 3937.dat` hinge bases (8: 7 L3, 1 L2 with 3938), `6285 - 4865a.dat` panels (4), `6285 - 3660a.dat` slopes (4, "same gender M": only primitive-derived studs), `6285 - 2551.dat` jolly boat (2: oar and antenna), `6285 - 2532.dat` (1).
+- data ×10 L: 3062b on the cannon 2533c01 (4, one group plus 3 repeats), 6141 on 4032a (3, axial 0.00), 4728 on the 4070 headlight hole (2, axial 0.00), 2541 rigging 1.00 off the 2539 clip axis (1).
+
+## 10020-1 Santa Fe Super Chief (28)
+
+- model ×12 H: one arch section placed 2.00 LDU off the stud grid: 3023 / 3795 / 3021 / 6005 / 3068b overlapping (11 L2, clears at 1–1.5) and the 6-part group it forms (1 L3, lateral 2.00).
+- model ×3 H: 2412a grille tile sunk into the 4093c train base (L2, clears at 4), overlapping 2434 (L2, clears at 1) and 9.98 off its stud (L3).
+- data ×4 M: 73092 magnet couplings in 2920 train bogies, finger axes 1.27 LDU apart (two 22- and 12-part cascades plus the two couplings). Same pattern as J4 #8: check 2920 / 73092 geometry against the Shadow FGR first.
+- data ×4 M: 3818 / 3819 arms (with 3820 hands) 0.99 LDU off the 973p82 torso arm sockets, all four arms of both minifigs alike. Like the 3820 hand, a torso or arm reshape in the library may have moved the sockets.
+- data ×3 L: 112 (R4.5 / R4 pin) in the 2555 clip, 2.24 off (one 59-part cascade plus 2).
+- checker ×2 M: 4092a wheel holder in 4093c train base, "section shapes/radii incompatible" (male R6x8 L6.5x2 into female R6x8 R8x4).
+
+## Clusters, ranked (held-out 2; not fixed, for Jarret)
+
+Ranked by count. Counts are from the evidence above, not measured runs.
+Adopting any fix makes held-out 2 tuning data; the next held-out set runs
+after the approved fixes are in.
+
+1. **Model errors other than the tilted rail (model, 49).** 10020 15, 6285 20,
+   8110 14: a section 2 LDU off the grid, deep overlaps (clears at 3–8), a
+   duplicated motor, axle pins 1–2 LDU off, and sub-1 LDU overlaps.
+   - Fix: none; these block correctly.
+2. **Embedded copies of official parts (data, 36).** 6285 30, 8110 6. Shadow
+   data and descriptions are looked up by file name; `6285 - 2540.dat` is
+   not `2540.dat`.
+   - Fix: when an embedded file is named `<model> - <n>.dat` (or `s/…`) and
+     `<n>` is an official part, use `<n>`'s Shadow data and description,
+     only if both meshes' bounding boxes agree within 0.5 LDU; otherwise
+     warn "embedded part without connection data".
+   - Risk: medium. An embedded copy usually exists because it differs from
+     the official part; the box check catches size changes but not moved
+     connections.
+3. **Tilted round bricks on the 6285 rail (model, 28).**
+   - Fix: none. If Jarret wants such posed decorations accepted, that is a
+     `loose_ok` matter for Builds models, not a checker change.
+4. **Soft parts beyond hose segments (checker, 22).** Pneumatic tube ends,
+   cloth sails, rubber rigging, rope.
+   - Fix: compare pairs with a soft part at the compliant inset (2), by
+     description ("Pneumatic Tube End", "Rigging", "String", "Rope",
+     "Sail"), and let a tube end join its hose run (#1). The embedded sails
+     have no description and stay blocked unless fix 2 applies (they are
+     unofficial, so it does not).
+   - Removes about 13 (8 tube ends, 4 rigging, 1 rope).
+   - Risk: medium: a soft part can hide a real overlap of up to 2 LDU.
+   - **Needs Jarret's decision**: it adds a class of parts exempt from the
+     0.5 inset, beyond the approved #1 and #2.
+5. **Nominal fits that are not cylinder pairs (checker, 18).** Ball joints,
+   a hub pinned into a rim, finger hinges (chest lid), a mast in its base,
+   Technic fits whose snaps differ from the #3 pattern, and a turntable
+   meshing with a gear.
+   - Fix: compare any pair that L3 connects (any snap kind) at the compliant
+     inset, not only cylinder fits; add "Turntable" to the drive-part list.
+   - Risk: medium. Any connected pair could hide up to 2 LDU of real
+     overlap; today only axle/pin/bar fits can.
+   - **Needs Jarret's decision**: it widens the approved #3 rule from one
+     joint type to all.
+6. **Other single-part data gaps (data, 16).** 3062b on a cannon, 6141 on
+   4032a, 4728 in a headlight hole, the 112 pin in a clip, a CV joint, a
+   valve axle, a pneumatic cylinder.
+   - Fix: geometry check per part, then a `data/shadow-extra` override where
+     the data is off (J4 #9 procedure). Low risk; small yield.
+7. **Finger and clip offsets of 1.00–1.27 LDU (data, 5).** 2920 / 73092
+   train couplings (4), 2541 rigging in the 2539 clip (1).
+   - Fix: the J4 #8 procedure: check geometry against the Shadow positions,
+     override only where the data is off, no tolerance.
+8. **Minifig arms 0.99 off the torso (data, 4).** 10020 only, all four arms.
+   - Fix: check the 973 torso arm sockets and 3818 / 3819 against current
+     geometry; an override (or a legacy position like the 3820 clip) only if
+     the library moved them.
+9. **4092a in 4093c section pairing (checker, 2).**
+   - Fix: inspect `compatible()` for an L (lateral) section against an R8
+     female ring. Low risk; likely a section-pairing bug like the square
+     socket one.
+10. **Stickers (checker, 2).** Stickers carry no connection data and sit
+    0.9–1.6 LDU off their panel.
+    - Fix: treat a part described "Sticker" as attached to the face it lies
+      on within 2 LDU.
+    - Risk: low.
+    - **Needs Jarret's decision**: it exempts a part class from the
+      connectivity rule.

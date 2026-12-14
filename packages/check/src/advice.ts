@@ -24,8 +24,17 @@ export interface LooseRecommendation {
 
 /** An entry of build.yaml `loose_ok:` (written by the app, DECISIONS J3). */
 export interface LooseOk {
-  group: string;
+  /**
+   * The group's parts as "<file>:<line>", as check.json's part refs name them
+   * (the app's format), or one string: a `group` id or the fallback id.
+   */
+  group: string | string[];
   reason?: string;
+}
+
+/** Order-free, case-free key of a set of "<file>:<line>" part refs. */
+export function partSetKey(refs: string[]): string {
+  return `parts:${[...new Set(refs.map((r) => r.trim().toLowerCase()))].sort().join('|')}`;
 }
 
 /** A part of the library, for suggestions: file name and description. */
@@ -65,17 +74,21 @@ export function suggestReplacements(
   if (standIn) add(standIn, printed ? 'same part without the print (checked as this)' : 'LDraw number for this Studio part (checked as this)');
   // 2. other names the Studio/BrickLink name points at
   for (const c of studioPartCandidates(name)) add(c, c.replace(/\.dat$/, '') === base ? 'same number in LDraw' : 'same part without the print');
-  // 3. library parts of the same family: printed versions, then mould variants
-  const plain = (standIn ? strip(standIn) : base).replace(/(pb|pr|pat|p)\d+[a-z]?$/, '');
-  const stem = plain.replace(/[a-z]$/, '');
-  if (stem.length >= 3 && catalog.length) {
+  // 3. library parts of the same family (the stand-in's number, then the
+  // original's): same mould first, printed versions first when the original
+  // was printed, else mould variants and assemblies first
+  const unprint = (k: string) => k.replace(/(pb|pr|pat|p)\d+[a-z]?$/, '');
+  const plains = [...new Set([...(standIn ? [unprint(strip(standIn))] : []), unprint(base)])];
+  for (const plain of plains) {
+    const stem = plain.replace(/[a-z]$/, '');
+    if (stem.length < 3 || !catalog.length) continue;
     const family = catalog
       .filter((c) => {
         const k = strip(c.part);
         // same number: a mould letter, an assembly (c01) and/or a print (p01, pb848)
         return k !== plain && k.startsWith(stem) && /^[a-z]?(c\d+)?((pb|pr|pat|p)[0-9a-z]+)?$/.test(k.slice(stem.length));
       })
-      .sort((a, b) => a.part.length - b.part.length || a.part.localeCompare(b.part));
+      .sort((a, b) => Number(!strip(a.part).startsWith(plain)) - Number(!strip(b.part).startsWith(plain)) || a.part.length - b.part.length || a.part.localeCompare(b.part));
     const prints = family.filter((c) => /(pb|pr|pat|p)[0-9a-z]+$/.test(strip(c.part).slice(stem.length)));
     const moulds = family.filter((c) => !prints.includes(c));
     for (const c of printed ? [...prints, ...moulds] : [...moulds, ...prints]) {

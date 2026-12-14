@@ -160,6 +160,7 @@ npm test -w app           # unit tests (Vitest)
 npm run build -w app      # type-check, then build to app/dist
 npm run fixtures -w app   # pack real-part perf fixtures (needs network; see below)
 npm run perf -w app       # open-time measurement on a phone viewport
+npm run icons -w app      # regenerate the PNG icons from the Alphy geometry
 ```
 
 `fixtures` writes `test-fixtures/packed/` (gitignored: LDraw library data is
@@ -184,5 +185,6 @@ src/ui/        pages: models, settings, about, model (3D, steps, parts, check, d
 src/source.ts  repo source (GitHub) and demo source (bundled fixtures)
 test/          unit tests
 test-fixtures/ hand-written models; packed/ is generated and gitignored
-scripts/       make-fixtures.ts, perf.ts
+public/        icons (icon.svg is the master) and site.webmanifest
+scripts/       make-fixtures.ts, perf.ts, make-icons.ts, screenshots.ts (README images)
 ```

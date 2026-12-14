@@ -1,0 +1,22 @@
+3820.dat line 414 (7140 - minifig - rebel technician.ldr) "Minifig Hand" origin 386.137 -2.611 -180.494
+  cylM [R2.5x13] start 386.137 -2.609 -180.495 axis 0.144 -0.937 0.319
+  clpF [R4x11] start 384.745 6.790 -178.941 axis -0.001 -0.072 -0.997
+  cylM [R6x6.25] start 384.741 6.455 -183.579 axis -0.001 -0.072 -0.997
+  clpF [R4x11] start 384.844 6.130 -178.893 axis -0.001 -0.072 -0.997
+3820.dat line 415 (7140 - minifig - rebel technician.ldr) "Minifig Hand" origin 433.863 -2.611 -180.494
+  cylM [R2.5x13] start 433.863 -2.609 -180.495 axis -0.135 -0.937 0.324
+  clpF [R4x11] start 435.326 6.787 -178.991 axis -0.034 -0.072 -0.997
+  cylM [R6x6.25] start 435.167 6.453 -183.626 axis -0.034 -0.072 -0.997
+  clpF [R4x11] start 435.227 6.127 -178.940 axis -0.034 -0.072 -0.997
+4592.dat line 462 (7140 - support vehicle section 1.ldr) "Hinge Control Stick Base" origin 428.000 8.000 -160.000
+  fgrM [R4x16] start 428.000 0.000 -160.000 axis 0.000 1.000 0.000
+  cylF [R6x6] start 420.000 8.000 -160.000 axis 1.000 0.000 0.000
+  cylM [R8x5] start 420.000 8.000 -160.000 axis 1.000 0.000 0.000
+4593.dat line 463 (7140 - support vehicle section 1.ldr) "Hinge Control Stick" origin 430.000 8.000 -160.000
+  fgrM [R4x4] start 430.000 6.000 -160.000 axis 0.000 1.000 0.000
+4592.dat line 464 (7140 - support vehicle section 1.ldr) "Hinge Control Stick Base" origin 392.000 8.000 -160.000
+  fgrM [R4x16] start 392.000 16.000 -160.000 axis 0.000 -1.000 0.000
+  cylF [R6x6] start 400.000 8.000 -160.000 axis -1.000 0.000 0.000
+  cylM [R8x5] start 400.000 8.000 -160.000 axis -1.000 0.000 0.000
+4593.dat line 465 (7140 - support vehicle section 1.ldr) "Hinge Control Stick" origin 390.000 8.000 -160.000
+  fgrM [R4x4] start 390.000 10.000 -160.000 axis 0.000 -1.000 0.000

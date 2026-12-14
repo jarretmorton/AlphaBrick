@@ -1,0 +1,121 @@
+4274.dat "Technic Pin  1/2": mesh bounds -20.000 -8.000 -8.000 .. 4.000 8.000 8.000
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start -20.000 0.000 0.000 axis 1.000 0.000 0.000
+  cylF [R4x24] start -20.000 0.000 0.000 axis 1.000 0.000 0.000
+41239.dat "Technic Beam 13": mesh bounds -9.000 -10.000 -129.000 .. 9.000 10.000 129.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 100.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 80.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 60.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 40.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 20.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 0.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -20.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -40.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -60.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -80.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -100.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -10.000 -120.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 10.000 120.000 axis 0.000 -1.000 0.000
+  cylM [S10x240] start 0.000 0.000 -120.000 axis 0.000 0.000 1.000
+4593.dat "Hinge Control Stick": mesh bounds -4.000 -38.000 -4.000 .. 4.000 4.000 4.000
+  fgrM [R4x4] start -2.000 0.000 0.000 axis 1.000 0.000 0.000
+4592.dat "Hinge Control Stick Base": mesh bounds -8.000 -5.603 -8.000 .. 8.000 8.000 8.000
+  fgrM [R4x16] start -8.000 0.000 0.000 axis 1.000 0.000 0.000
+  cylF [R6x6] start 0.000 8.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R8x5] start 0.000 8.000 0.000 axis 0.000 -1.000 0.000
+30516.dat "~Turntable  4 x  4 Locking Grooved Base": mesh bounds -40.000 -13.000 -40.000 .. 40.000 32.000 40.000
+  cylM [R4x28] start 30.000 4.000 0.000 axis 0.000 1.000 0.000
+  cylM [R4x28] start 30.000 4.000 -20.000 axis 0.000 1.000 0.000
+  cylM [R4x28] start 30.000 4.000 20.000 axis 0.000 1.000 0.000
+  cylM [R4x28] start -30.000 4.000 0.000 axis 0.000 1.000 0.000
+  cylM [R4x28] start -30.000 4.000 20.000 axis 0.000 1.000 0.000
+  cylM [R4x28] start -30.000 4.000 -20.000 axis 0.000 1.000 0.000
+87081.dat "Brick  4 x  4 Round with Pinhole and Snapstud": mesh bounds -40.000 -4.000 -40.000 .. 40.000 24.000 40.000
+  cylM [R7x2 L8x2] start 0.000 20.000 0.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 10.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -30.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -30.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 30.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 30.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 -30.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 -30.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -30.000 24.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -30.000 24.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -10.000 24.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -10.000 24.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 10.000 24.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 10.000 24.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 30.000 24.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 30.000 24.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -10.000 24.000 -30.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start -10.000 24.000 30.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 10.000 24.000 -30.000 axis 0.000 -1.000 0.000
+  cylF [R6x20] start 10.000 24.000 30.000 axis 0.000 -1.000 0.000
+  cylF [R6x16 R7x8] start 0.000 24.000 0.000 axis 0.000 -1.000 0.000
+  cylM [L7.5x2 R7x2 R8x10 R10x6] start 0.000 24.000 0.000 axis 0.000 -1.000 0.000
+2817.dat "Plate  2 x  2 with Holes": mesh bounds -20.000 -4.000 -20.000 .. 20.000 20.000 20.000
+  cylM [R6x4] start -10.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start -10.000 -4.000 -10.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 10.000 0.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 10.000 -4.000 -10.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start -10.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start -10.000 -4.000 10.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 10.000 0.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 10.000 -4.000 10.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 S7x4 R6x16 R8x2] start -20.000 10.000 0.000 axis 1.000 0.000 0.000
+6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)": mesh bounds -10.000 -9.000 -10.000 .. 10.000 29.000 10.000
+  cylF [A6x20] start -10.000 0.000 0.000 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 20.000 -10.000 axis 0.000 0.000 1.000
+3581.dat "Brick  1 x  1 x  2 with Shutter Holder": mesh bounds -10.000 -4.000 -16.000 .. 10.000 48.000 10.000
+  cylM [R6x4] start 0.000 0.000 0.000 axis 0.000 -1.000 0.000
+  fgrM [R2x48] start 0.000 48.000 -13.000 axis 0.000 -1.000 0.000
+  cylF [S6x44] start 0.000 48.000 0.000 axis 0.000 -1.000 0.000
+3644.dat "Door  1 x  4 x  6 Grooved": mesh bounds -8.000 0.000 -2.000 .. 8.000 136.000 70.000
+  fgrM [R2x40] start 0.000 92.000 0.000 axis 0.000 -1.000 0.000
+3582.dat "Window  1 x  2 x  2 Shutter": mesh bounds -2.000 0.000 -30.000 .. 2.000 48.000 2.000
+  fgrM [R2x40] start 0.000 44.000 0.000 axis 0.000 -1.000 0.000
+3853.dat "Window  1 x  4 x  3": mesh bounds -44.000 -4.000 -16.000 .. 44.000 72.000 10.000
+  cylM [R4x4] start -20.000 68.000 0.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 0.000 68.000 0.000 axis 0.000 1.000 0.000
+  cylM [R4x4] start 20.000 68.000 0.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start -10.000 -4.000 0.000 axis 0.000 1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylF [R4x4] start 10.000 -4.000 0.000 axis 0.000 1.000 0.000
+  cylF [S6x4] start -30.000 72.000 0.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start -10.000 72.000 0.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 10.000 72.000 0.000 axis 0.000 -1.000 0.000
+  cylF [S6x4] start 30.000 72.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -30.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 0.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start -40.000 68.000 -12.000 axis 0.000 -1.000 0.000
+  fgrM [R2x68] start 40.000 68.000 -12.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start -34.000 64.000 -4.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start -34.000 64.000 4.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 34.000 64.000 -4.000 axis 0.000 -1.000 0.000
+  fgrF [R2x60] start 34.000 64.000 4.000 axis 0.000 -1.000 0.000
+  fgrF [R2x72] start -36.000 34.000 -4.000 axis 1.000 0.000 0.000
+3854.dat "Window  1 x  2 x  3 Pane": mesh bounds -2.000 -1.000 -34.000 .. 2.000 61.000 2.000
+  fgrM [R2x60] start 0.000 60.000 0.000 axis 0.000 -1.000 0.000
+4738a.dat "Container Treasure Chest with Slots": mesh bounds -52.000 -2.000 -20.000 .. 52.000 32.000 20.000
+  fgrF [R2x76] start -38.000 4.000 16.000 axis 1.000 0.000 0.000
+  cylF [R6x4] start -30.000 32.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -30.000 32.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 32.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start -10.000 32.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 32.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 10.000 32.000 10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 30.000 32.000 -10.000 axis 0.000 -1.000 0.000
+  cylF [R6x4] start 30.000 32.000 10.000 axis 0.000 -1.000 0.000
+  cylM [R4x16] start -48.000 2.000 8.000 axis 0.000 0.000 -1.000
+  cylM [R4x16] start 48.000 2.000 8.000 axis 0.000 0.000 -1.000
+4739a.dat "Container Treasure Chest with Slots Lid": mesh bounds -40.000 -4.000 -20.000 .. 40.000 25.000 20.000
+  fgrM [R2x76] start -38.000 20.000 16.000 axis 1.000 0.000 0.000
+  cylM [R6x4] start -30.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start -10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 10.000 0.000 0.000 axis 0.000 -1.000 0.000
+  cylM [R6x4] start 30.000 0.000 0.000 axis 0.000 -1.000 0.000

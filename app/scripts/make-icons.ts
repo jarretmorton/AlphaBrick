@@ -1,0 +1,114 @@
+/**
+ * Writes the app icons from one geometry, so the vector and the PNGs can't
+ * diverge.
+ *
+ * The mark is Alphy, the AlphaBrick mascot (Jarret's own build, models/alphy
+ * in the builds repo): white head with round eyes and a fin, antennas on black
+ * ears, a light bluish grey torso with a white grille, white arm bar, both
+ * open-O clip hands (61252) raised, on a green baseplate. Cropped to the head,
+ * torso and hands so it still reads at 32 px.
+ *
+ *   app/public/icon.svg            master: rounded tile with baseplate studs
+ *   app/public/favicon.svg         rounded tile, plain green (studs are noise at 16-32 px)
+ *   app/public/favicon-32.png      for browsers that ignore SVG favicons
+ *   app/public/apple-touch-icon.png  180 px, square and full-bleed (iOS rounds it)
+ *   app/public/icon-192.png, icon-512.png  home-screen icons named in site.webmanifest
+ *
+ *   node scripts/make-icons.ts
+ *
+ * Rasterises with the Playwright that is preinstalled in the dev container
+ * (not an app dependency), like scripts/perf.ts.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const out = join(new URL('..', import.meta.url).pathname, 'public');
+
+const WHITE = '#F4F4F4';
+const LBG = '#A0A5A9'; // light bluish grey
+const BLACK = '#222222';
+const GREEN = '#4B9F4A';
+const STUD = '#5DB55B';
+const STUD_EDGE = '#3E8A3C';
+const OUTLINE = '#2E6B2D';
+
+/** Alphy in a 100 x 100 box (full body); the crop transform is applied by the caller. */
+function alphy(): string {
+  const o = `stroke="${OUTLINE}" stroke-opacity=".6"`;
+  const ant = (x: number) =>
+    `<line x1="${x}" y1="10" x2="${x}" y2="34" ${o} stroke-width="3.1" stroke-linecap="round"/>` +
+    `<circle cx="${x}" cy="9.6" r="3.2" fill="${OUTLINE}" fill-opacity=".6"/>` +
+    `<line x1="${x}" y1="10" x2="${x}" y2="34" stroke="${LBG}" stroke-width="1.9" stroke-linecap="round"/>` +
+    `<circle cx="${x}" cy="9.6" r="2.6" fill="${LBG}"/>`;
+  const clip = (x: number) => `M${x - 2.2} 44.8 A3.7 3.7 0 1 0 ${x + 2.2} 44.8`;
+  const eye = (x: number) => `<circle cx="${x}" cy="35.7" r="4.7" fill="${LBG}"/><circle cx="${x}" cy="35.7" r="3" fill="${BLACK}"/>`;
+  return [
+    ant(34.3),
+    ant(65.7),
+    `<path d="${clip(25)}" fill="none" ${o} stroke-width="4.2"/><path d="${clip(75)}" fill="none" ${o} stroke-width="4.2"/>`,
+    `<g ${o} stroke-width=".55" stroke-linejoin="round">`,
+    `<polygon points="42.5,17 57,25 57,29 42.5,29" fill="${WHITE}"/>`,
+    `<rect x="31" y="31" width="5.5" height="10.5" rx="2.7" fill="${LBG}"/><rect x="63.5" y="31" width="5.5" height="10.5" rx="2.7" fill="${LBG}"/>`,
+    `<rect x="33.5" y="27.6" width="33" height="16.2" rx="8.1" fill="${WHITE}"/>`,
+    eye(41.6),
+    eye(58.4),
+    `<rect x="42" y="43.8" width="16" height="4.2" fill="${WHITE}"/>`,
+    `<rect x="34" y="47.9" width="32" height="6.3" rx="1" fill="${WHITE}"/>`,
+    `<rect x="19" y="56.6" width="62" height="8.8" rx="2.6" fill="${WHITE}"/>`,
+    `<rect x="34" y="54.2" width="32" height="17.4" fill="${LBG}"/>`,
+    [54.6, 61.3, 68].map((y) => `<rect x="34" y="${y}" width="32" height="2.7" fill="${WHITE}"/>`).join(''),
+    `<rect x="34" y="54.6" width="1.9" height="16.1" fill="${WHITE}"/><rect x="64.1" y="54.6" width="1.9" height="16.1" fill="${WHITE}"/>`,
+    `<rect x="21.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/><rect x="71.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/>`,
+    `<rect x="35.5" y="71.6" width="13" height="10" fill="${WHITE}"/><rect x="51.5" y="71.6" width="13" height="10" fill="${WHITE}"/>`,
+    `</g>`,
+    `<path d="${clip(25)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/><path d="${clip(75)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/>`,
+  ].join('');
+}
+
+function studs(): string {
+  let s = '';
+  for (let x = 10; x < 100; x += 16)
+    for (let y = 10; y < 100; y += 16)
+      s += `<circle cx="${x}" cy="${y}" r="4.6" fill="${STUD}" stroke="${STUD_EDGE}" stroke-width=".7"/>`;
+  return s;
+}
+
+function svg(opts: { studs: boolean; rounded: boolean }): string {
+  const clip = opts.rounded ? '<defs><clipPath id="t"><rect width="100" height="100" rx="22"/></clipPath></defs>' : '';
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+    clip +
+    `<g${opts.rounded ? ' clip-path="url(#t)"' : ''}>` +
+    `<rect width="100" height="100" fill="${GREEN}"/>` +
+    (opts.studs ? studs() : '') +
+    // crop: head, torso and hands; the legs run off the bottom edge
+    `<g transform="translate(-17.5,-6.5) scale(1.35)">${alphy()}</g>` +
+    '</g></svg>\n'
+  );
+}
+
+mkdirSync(out, { recursive: true });
+const master = svg({ studs: true, rounded: true });
+const favicon = svg({ studs: false, rounded: true });
+const square = svg({ studs: true, rounded: false });
+writeFileSync(join(out, 'icon.svg'), master);
+writeFileSync(join(out, 'favicon.svg'), favicon);
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ deviceScaleFactor: 1 });
+async function png(source: string, size: number, name: string) {
+  const src = 'data:image/svg+xml;base64,' + Buffer.from(source).toString('base64');
+  await page.setContent(`<body style="margin:0;background:transparent"><img id="i" src="${src}" width="${size}" height="${size}" style="display:block"></body>`);
+  await page.waitForFunction(() => (document.getElementById('i') as HTMLImageElement).complete);
+  await page.locator('#i').screenshot({ path: join(out, name), omitBackground: true });
+}
+await png(favicon, 32, 'favicon-32.png');
+await png(square, 180, 'apple-touch-icon.png');
+await png(master, 192, 'icon-192.png');
+await png(master, 512, 'icon-512.png');
+await browser.close();
+console.log('wrote icon.svg, favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png to app/public/');

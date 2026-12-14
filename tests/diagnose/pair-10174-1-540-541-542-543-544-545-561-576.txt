@@ -1,0 +1,38 @@
+41239.dat line 540 (10174 - submodel-5.ldr) "Technic Beam 13" origin 10.000 -109.373 160.943
+  cylF [R8x2 R6x16 R8x2] start 0.000 -23.193 110.183 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -40.429 120.335 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -57.665 130.487 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -74.901 140.639 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -92.137 150.791 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -109.373 160.943 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -126.609 171.095 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -143.845 181.247 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -161.081 191.399 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -178.317 201.551 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -195.553 211.703 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 0.000 -212.789 221.855 axis 1.000 0.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 20.000 -5.957 100.031 axis -1.000 0.000 0.000
+  cylM [S10x240] start 10.000 -212.770 221.844 axis 0.000 0.862 -0.508
+4274.dat line 541 (10174 - submodel-5.ldr) "Technic Pin  1/2" origin 20.000 -74.901 140.639
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start 0.000 -74.901 140.639 axis 1.000 0.000 0.000
+  cylF [R4x24] start 0.000 -74.901 140.639 axis 1.000 0.000 0.000
+4274.dat line 542 (10174 - submodel-5.ldr) "Technic Pin  1/2" origin 20.000 -109.373 160.943
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start 0.000 -109.373 160.943 axis 1.000 0.000 0.000
+  cylF [R4x24] start 0.000 -109.373 160.943 axis 1.000 0.000 0.000
+4274.dat line 543 (10174 - submodel-5.ldr) "Technic Pin  1/2" origin 20.000 -143.845 181.247
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start 0.000 -143.845 181.247 axis 1.000 0.000 0.000
+  cylF [R4x24] start 0.000 -143.845 181.247 axis 1.000 0.000 0.000
+4274.dat line 544 (10174 - submodel-5.ldr) "Technic Pin  1/2" origin 0.000 -126.609 171.095
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start 20.000 -126.609 171.095 axis -1.000 0.000 0.000
+  cylF [R4x24] start 20.000 -126.609 171.095 axis -1.000 0.000 0.000
+4274.dat line 545 (10174 - submodel-5.ldr) "Technic Pin  1/2" origin 0.000 -92.137 150.791
+  cylM [L6.25x2 R6x16 R8x2 R6x4] start 20.000 -92.137 150.791 axis -1.000 0.000 0.000
+  cylF [R4x24] start 20.000 -92.137 150.791 axis -1.000 0.000 0.000
+43722.dat line 561 (10174 - submodel-6.ldr) "Wing  2 x  3 Right without Chamfer" origin 28.000 -121.533 179.713
+  cylM [R6x4] start 28.000 -143.845 181.247 axis 1.000 0.000 0.000
+  cylM [R6x4] start 28.000 -126.609 171.095 axis 1.000 0.000 0.000
+  cylM [R6x4] start 28.000 -109.373 160.943 axis 1.000 0.000 0.000
+43722.dat line 576 (10174 - submodel-7.ldr) "Wing  2 x  3 Right without Chamfer" origin -8.000 -69.825 149.257
+  cylM [R6x4] start -8.000 -57.665 130.487 axis -1.000 0.000 0.000
+  cylM [R6x4] start -8.000 -74.901 140.639 axis -1.000 0.000 0.000
+  cylM [R6x4] start -8.000 -92.137 150.791 axis -1.000 0.000 0.000

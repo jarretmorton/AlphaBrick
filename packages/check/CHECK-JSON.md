@@ -84,16 +84,20 @@ To approve a group, add it to `build.yaml`:
 
 ```yaml
 loose_ok:
-  - group: "rock door: 10 parts #7b58179f"
+  - group: ["rock door:1593", "rock door:1594"]
     reason: "a door that opens"
-    date: 2026-12-13
+    approved: 2026-12-13
 ```
 
-On the next check that group reports as `severity: "info"`, code `loose-ok`,
-with the same `group`, and its reason appended to the message. It no longer
-blocks. An entry may also name a group by the app's fallback id
-`<file>:<line> +<n-1>` (first part's line). `L3.stats.looseApproved` counts
-approved groups.
+`group` lists every part of the group as `<file>:<line>`, as the issue's
+`parts` name them (`file` and `line`), in any order, case ignored: the format
+the app writes. A list matches only the whole group. On the next check that
+group reports as `severity: "info"`, code `loose-ok`, with its `group` id, and
+its reason appended to the message. It no longer blocks. A single string also
+works: the `group` id, the app's fallback id `<file>:<line> +<n-1>` (first
+part's line), or the one part of a one-part group. `L3.stats.looseApproved` counts
+approved groups. An entry that matches no floating group warns
+(`loose-ok-unmatched`), so it can be reviewed again.
 
 ## Issue codes
 
@@ -115,6 +119,7 @@ approved groups.
 | L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`) |
 | L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
 | L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
+| L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |
 | L3 | `separate-model` | info | a separate model placed in the same file |
 | L3 | `flexible-run` | warn | a run of hose or tube segments checked as one body (J4 #1) |
 | L3 | `no-connection-data` | warn | parts connected by contact only |

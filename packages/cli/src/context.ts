@@ -14,7 +14,7 @@ export interface BuildYaml {
   sources?: string[];
   notes?: string;
   /** Floating groups approved as loose by design (DECISIONS J3), written by the app. */
-  loose_ok?: { group: string; reason?: string; date?: string }[];
+  loose_ok?: { group: string | string[]; reason?: string; approved?: string; date?: string }[];
 }
 
 export interface ModelContext {

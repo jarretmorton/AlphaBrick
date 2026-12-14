@@ -6,6 +6,9 @@
  *   node scripts/diagnose.ts ldraw <regex>     official library files whose name or description matches
  *   node scripts/diagnose.ts spike             connections/spike golden files vs the current libraries
  *   node scripts/diagnose.ts grip <set>        OMR set: where held parts sit relative to each 3820 hand clip
+ *   node scripts/diagnose.ts cat <file>...     official library files, whole (parts/, parts/s/, p/)
+ *   node scripts/diagnose.ts snaps <part>...   a part's snaps (Shadow plus data/shadow-extra) and mesh bounds
+ *   node scripts/diagnose.ts pair <set|file> <line>...  OMR set or model file: world snaps of the parts placed at those lines
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,6 +21,7 @@ import { mapper, poolData, scanTable, setInventory, table } from '../packages/cl
 const [mode, ...rest] = process.argv.slice(2);
 const out: string[] = [];
 const p = (s = '') => out.push(s);
+const r3 = (v: number[]) => v.map((x) => x.toFixed(3)).join(' ');
 
 if (mode === 'pool') {
   const set = rest[0];
@@ -126,7 +130,6 @@ if (mode === 'pool') {
   const parts = flattenModel(doc, resolver).parts;
   await Promise.all([...new Set(parts.map((x) => x.part))].map((x) => cm.preload(x)));
   p(`# grip ${set.set}: parts held in 3820 hand clips (lateral = distance of the held snap's axis from the clip axis)`);
-  const r3 = (v: number[]) => v.map((x) => x.toFixed(3)).join(' ');
   for (const h of parts.filter((x) => x.part === '3820.dat')) {
     const clip = placeSnaps(cm.snaps('3820.dat'), h.matrix).find((s) => s.kind === 'clp');
     if (!clip) continue;
@@ -153,7 +156,54 @@ if (mode === 'pool') {
     if (best) p(`3820 line ${h.line} (${h.file}): ${best.part} line ${best.line} "${partDescription(resolver, best.part)}" lateral ${best.lat.toFixed(3)} |cos| ${Math.abs(best.cos).toFixed(4)}; held axis point in hand coords ${r3(best.local)}; offset in hand coords ${r3(best.perp)}`);
     else p(`3820 line ${h.line} (${h.file}): nothing held within 3 LDU`);
   }
+} else if (mode === 'cat') {
+  for (const name of rest) {
+    const f = ['parts', 'p', 'parts/s', 'p/48', 'p/8'].map((d) => join(cachePaths().ldraw, d, name)).find((x) => existsSync(x));
+    p(`# ${name}${f ? '' : ': not found'}`);
+    if (f) p(readFileSync(f, 'utf8').trimEnd());
+  }
+} else if (mode === 'snaps') {
+  const { MeshStore } = await import('@alphabrick/check');
+  const resolver = new Resolver(defaultLibrarySources(), undefined, { libraryFirst: true });
+  const cm = new ConnectionModel(resolver, defaultShadowLibrary());
+  const store = new MeshStore(resolver, 0);
+  for (const part of rest) {
+    await resolver.loadTree(part);
+    await cm.preload(part);
+    const m = store.mesh(part);
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    if (m) for (let i = 0; i < m.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], m.positions[i + k]); hi[k] = Math.max(hi[k], m.positions[i + k]); }
+    p(`${part} "${partDescription(resolver, part)}": mesh bounds ${r3(lo)} .. ${r3(hi)}`);
+    for (const s of cm.snaps(part)) p(`  ${snapLine(s)}`);
+  }
+} else if (mode === 'pair') {
+  const [setId, ...lines] = rest;
+  // an OMR set id, or a model file
+  const set = omrSets().find((s) => s.set === setId);
+  const path = set ? omrPath(set) : setId;
+  if (!existsSync(path)) p(`# ${setId}: model file not found`);
+  else {
+    const doc = parseLDraw(readFileSync(path, 'utf8'), path);
+    const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: true });
+    for (const f of doc.files.values()) await resolver.loadTree(f.name).catch(() => undefined);
+    const cm = new ConnectionModel(resolver, defaultShadowLibrary());
+    const seen = new Set<string>();
+    for (const q of flattenModel(doc, resolver).parts) {
+      if (!lines.includes(String(q.line)) || seen.has(`${q.part}|${q.line}`)) continue;
+      seen.add(`${q.part}|${q.line}`);
+      await cm.preload(q.part);
+      p(`${q.part} line ${q.line} (${q.file}) "${partDescription(resolver, q.part)}" origin ${r3([...apply(q.matrix, 0, 0, 0)])}`);
+      for (const s of placeSnaps(cm.snaps(q.part), q.matrix)) p(`  ${snapLine(s)}`);
+    }
+  }
 } else {
-  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike | grip <set>');
+  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike | grip <set> | cat <file>... | snaps <part>... | pair <set> <line>...');
+}
+
+function snapLine(s: ReturnType<typeof placeSnaps>[number]): string {
+  const secs = s.secs.map((q) => `${q.shape}${+q.radius.toFixed(2)}x${+q.length.toFixed(2)}`).join(' ');
+  const start = [0, 1, 2].map((k) => s.origin[k] + s.axis[k] * s.t0);
+  return `${s.kind}${s.gender ?? ''} [${secs}] start ${r3(start)} axis ${r3([...s.axis])}`;
 }
 console.log(out.join('\n'));

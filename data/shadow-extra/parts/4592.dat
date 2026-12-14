@@ -1,0 +1,11 @@
+0 AlphaBrick shadow supplement for "Hinge Control Stick Base"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Pivot position. The Shadow finger run sits at the part origin, but since
+0 // Update 2022-01 ("added hinge point") the part draws the pivot (bump5000,
+0 // matching the one 4593 has at its own origin) at 0 -2 0, and both control
+0 // sticks in OMR 7140-1 sit exactly there. This adds a finger run at 0 -2 0.
+0 // The Shadow run at the origin stays as the legacy position: OMR 1621-1
+0 // (which embeds the 2005 part, without the hinge point) and models snapped
+0 // to the Shadow data place the stick there (as with the 3820 legacy clip).
+0 !LDCAD SNAP_FGR [genderOfs=M] [seq=6 4 6] [radius=4] [pos=0 -2 0] [ori=0 -1 0 1 0 0 0 0 1]

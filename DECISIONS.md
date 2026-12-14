@@ -3,6 +3,52 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-13 (late night): lane A's report and held-out 2 triage
+
+- **Parts the LDraw library redrew: accept both positions (A).** Where the
+  library itself moved a part's drawing, keep the old Shadow position as a
+  legacy connection next to the current one, as done for 3820 and 4592. Only
+  per part, in `data/shadow-extra/`, each with the date and reason, after a
+  geometry check that shows the library moved. Never a general tolerance.
+  The 3820 hand clip and the 4592/4593 pivot are approved as they stand.
+- **Triage cluster 4, soft parts: approved.** Compare pairs with a soft part
+  at the compliant inset (2 LDU), matched by description (pneumatic tube end,
+  rigging, string, rope, sail); a tube end may join its hose run (#1).
+  Everything else stays at 0.5.
+- **Triage cluster 5, every connected joint at 2 LDU: declined.** It would
+  cover stud joints and weaken L2 everywhere. Keep the compliant inset to the
+  fits approved in J4 #3. Propose specific joint types by name where they
+  recur (ball joints, hub in rim, turntable with a gear), each with counts and
+  risk, for a separate decision.
+- **Triage cluster 10, stickers: approved.** A part described "Sticker"
+  counts as attached to the face it lies on within 2 LDU.
+- **Gear blind spot: accepted as a known limit for now.** Document it in the
+  check docs: overlapping thin gears may pass L2 at insets of 1.5 LDU and up.
+  Revisit with a gear-spacing check (axle positions and pitch radii) if the
+  SPIKE rover uses gear trains.
+- **Alphy's control sticks: move them to the current 4592 pivot.** Alphy is a
+  draft built against today's library, so he shouldn't rely on the legacy
+  position. Edit `models/alphy/model.mpd` in the builds repo, nothing else.
+- **Triage cluster 2, embedded copies of official parts: approved with a
+  condition.** Use the official part's Shadow data and description when the
+  embedded file is named for an official part and both bounding boxes agree
+  within 0.5 LDU. List every part matched this way as an info line in
+  `check.json`, so it stays visible. Otherwise warn "embedded part without
+  connection data".
+- **Clusters 6–9 (data gaps, finger/clip offsets, minifig arms, 4092a/4093c
+  pairing):** covered by existing procedures (geometry check, override only
+  where the data is off; fix the pairing bug if that's what it is). Go ahead.
+
+## 2026-12-13 (night)
+
+- **J4 #8, fingers 1 LDU off: fix the data, not a tolerance (B).** For each
+  affected part family (doors in shutter holders, panes, chest lids), check
+  the part geometry against the Shadow FGR positions. Where the data is off,
+  add a corrected override in `data/shadow-extra/`, one commit per family,
+  with a full calibration re-run. Where the geometry shows the data is right,
+  write no override, leave the issues blocking, and report the part. No FGR
+  tolerance.
+
 ## 2026-12-13 (later)
 
 - **J2, Studio-only parts: approved as lane A's #10 plus a picker.** The

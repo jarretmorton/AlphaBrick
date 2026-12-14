@@ -1,0 +1,39 @@
+2817.dat line 1521 (8258 - m-1z.ldr) "Plate  2 x  2 with Holes" origin -110.000 -80.000 -149.000
+  cylM [R6x4] start -120.000 -90.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -120.000 -90.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -100.000 -90.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -100.000 -90.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -120.000 -70.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -120.000 -70.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -100.000 -70.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -100.000 -70.000 -145.000 axis 0.000 0.000 -1.000
+  cylF [R8x2 R6x16 S7x4 R6x16 R8x2] start -130.000 -80.000 -159.000 axis 1.000 0.000 0.000
+2817.dat line 1522 (8258 - m-1z.ldr) "Plate  2 x  2 with Holes" origin -110.000 -40.000 -149.000
+  cylM [R6x4] start -120.000 -50.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -120.000 -50.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -100.000 -50.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -100.000 -50.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -120.000 -30.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -120.000 -30.000 -145.000 axis 0.000 0.000 -1.000
+  cylM [R6x4] start -100.000 -30.000 -149.000 axis 0.000 0.000 1.000
+  cylF [R4x4] start -100.000 -30.000 -145.000 axis 0.000 0.000 -1.000
+  cylF [R8x2 R6x16 S7x4 R6x16 R8x2] start -130.000 -40.000 -159.000 axis 1.000 0.000 0.000
+6558.dat line 1524 (8258 - m-1z.ldr) "Technic Pin Long with Friction and Slot" origin -120.000 -40.000 -160.000
+  cylM [L6.5x2 R6x16 R8x4 R6x16 L6.5x4 R6x16 L6.5x2] start -150.000 -40.000 -160.000 axis 1.000 0.000 0.000
+  cylF [R4x60] start -150.000 -40.000 -160.000 axis 1.000 0.000 0.000
+6558.dat line 1525 (8258 - m-1z.ldr) "Technic Pin Long with Friction and Slot" origin -120.000 -80.000 -160.000
+  cylM [L6.5x2 R6x16 R8x4 R6x16 L6.5x4 R6x16 L6.5x2] start -150.000 -80.000 -160.000 axis 1.000 0.000 0.000
+  cylF [R4x60] start -150.000 -80.000 -160.000 axis 1.000 0.000 0.000
+6536.dat line 6492 (8258 - m-1l'''.ldr) "Technic Cross Block 1 x 2 (Axle/Pin)" origin 140.000 -380.000 -640.000
+  cylF [A6x20] start 140.000 -390.000 -640.000 axis 0.000 1.000 0.000
+  cylF [R8x2 R6x16 R8x2] start 160.000 -380.000 -630.000 axis 0.000 0.000 -1.000
+6536.dat line 6496 (8258 - m-1l'''.ldr) "Technic Cross Block 1 x 2 (Axle/Pin)" origin 160.000 -380.000 -600.000
+  cylF [A6x20] start 160.000 -380.000 -590.000 axis 0.000 0.000 -1.000
+  cylF [R8x2 R6x16 R8x2] start 140.000 -390.000 -600.000 axis 0.000 1.000 0.000
+4519.dat line 6743 (8258 - m-1u'''.ldr) "Technic Axle  3" origin -150.000 -400.000 -640.000
+  cylM [A6x60] start -150.000 -430.000 -640.000 axis 0.000 1.000 0.000
+33299.dat line 6746 (8258 - m-1u'''.ldr) "Technic Beam  3 x  0.5 Liftarm with Boss and Pin with Closed Central Axle Hole" origin -150.000 -400.000 -640.000
+  cylM [R8x2 R6x16 L6.25x2] start -150.000 -390.000 -600.000 axis 0.000 1.000 0.000
+  cylF [R4x20 R6x10] start -150.000 -370.000 -600.000 axis 0.000 -1.000 0.000
+  cylF [A6x10] start -150.000 -390.000 -620.000 axis 0.000 -1.000 0.000
+  cylF [A6x20] start -150.000 -390.000 -640.000 axis 0.000 -1.000 0.000

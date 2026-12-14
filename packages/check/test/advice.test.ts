@@ -10,6 +10,11 @@ describe('replacement suggestions (J2)', () => {
     '24310.dat': 'Technic Something Else',
     '973.dat': 'Minifig Torso',
     '973c01.dat': 'Minifig Torso with Arms',
+    '3626ap01.dat': 'Minifig Head (old mould) with print',
+    '3626c.dat': 'Minifig Head',
+    '3626cp01.dat': 'Minifig Head with print',
+    '52395.dat': 'Boat Ship Wheel with Pin',
+    '4790.dat': 'Boat Ship Wheel with Unslotted Pin',
   };
   const known = (p: string) => lib[p.toLowerCase()] ?? null;
   const catalog = Object.entries(lib).map(([part, name]) => ({ part, name }));
@@ -25,6 +30,10 @@ describe('replacement suggestions (J2)', () => {
     expect(r[0].part).toBe('973.dat');
     expect(r.length).toBeGreaterThanOrEqual(2);
     expect(r.length).toBeLessThanOrEqual(3);
+  });
+  it('prefers the same mould, and searches the original number too', () => {
+    expect(suggestReplacements('bl_3626cpb1004.dat', '3626c.dat', known, catalog).map((x) => x.part)).toEqual(['3626c.dat', '3626cp01.dat', '3626ap01.dat']);
+    expect(suggestReplacements('4790b.dat', '52395.dat', known, catalog).map((x) => x.part)).toEqual(['52395.dat', '4790.dat']);
   });
   it('returns nothing it cannot find', () => {
     expect(suggestReplacements('zz9999.dat', null, known, catalog)).toEqual([]);
@@ -61,7 +70,7 @@ describe('check.json advice', () => {
     + '4 16 1 1 1 -1 1 1 -1 1 -1 1 1 -1\n4 16 1 -1 -1 -1 -1 -1 -1 -1 1 1 -1 1\n4 16 1 1 1 1 -1 1 -1 -1 1 -1 1 1\n'
     + '4 16 1 1 -1 -1 1 -1 -1 -1 -1 1 -1 -1\n4 16 1 1 1 1 1 -1 1 -1 -1 1 -1 1\n4 16 -1 1 1 -1 -1 1 -1 -1 -1 -1 1 -1\n0 NOFILE\n';
   const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 200 0 0 ${I} testbrick.dat\n0 NOFILE\n${box}`;
-  const run = (looseOk?: { group: string; reason?: string }[]) => {
+  const run = (looseOk?: { group: string | string[]; reason?: string }[]) => {
     const doc = parseLDraw(text);
     return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colours: new Set([1, 4, 16]), looseOk });
   };
@@ -82,6 +91,31 @@ describe('check.json advice', () => {
       expect(i.code).toBe('loose-ok');
       expect(i.message).toContain('a crate on the dock');
       expect(r.summary.pass).toBe(true);
+      expect(r.levels.L3.issues.some((x) => x.code === 'loose-ok-unmatched')).toBe(false);
     }
+  });
+  it('a group in loose_ok as the list of its part refs (the app format) reports as info', async () => {
+    const f = (await run()).levels.L3.issues.find((i) => i.code === 'floating')!;
+    const refs = f.parts!.map((p) => `${p.file}:${p.line}`);
+    expect(refs).toEqual(['main.ldr:6']);
+    for (const g of [refs, refs.map((r) => r.toUpperCase()), 'main.ldr:6']) {
+      const r = await run([{ group: g, reason: 'a crate on the dock' }]);
+      const i = r.levels.L3.issues.find((x) => x.group === f.group)!;
+      expect(i.severity).toBe('info');
+      expect(i.code).toBe('loose-ok');
+      expect(r.summary.pass).toBe(true);
+      expect(r.levels.L3.issues.some((x) => x.code === 'loose-ok-unmatched')).toBe(false);
+    }
+  });
+  it('a part-ref list that is not the whole group does not match, and warns', async () => {
+    const r = await run([{ group: ['main.ldr:6', 'main.ldr:5'] }]);
+    expect(r.levels.L3.issues.find((x) => x.code === 'floating')!.severity).toBe('block');
+    expect(r.levels.L3.issues.find((x) => x.code === 'loose-ok-unmatched')!.group).toBe('main.ldr:6, main.ldr:5');
+  });
+  it('an approval that matches no floating group warns', async () => {
+    const r = await run([{ group: 'main.ldr: 3 parts #00000000' }]);
+    const w = r.levels.L3.issues.find((x) => x.code === 'loose-ok-unmatched')!;
+    expect(w.severity).toBe('warn');
+    expect(w.group).toBe('main.ldr: 3 parts #00000000');
   });
 });

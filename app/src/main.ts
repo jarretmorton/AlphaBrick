@@ -37,6 +37,7 @@ root.append(
   h(
     'header',
     { class: 'top' },
+    h('a', { class: 'logo', href: '#/', 'aria-hidden': 'true', tabindex: '-1' }, h('img', { src: `${import.meta.env.BASE_URL}favicon.svg`, width: 30, height: 30, alt: '' })),
     h('div', { class: 'brand-block' }, h('a', { class: 'brand', href: '#/' }, 'AlphaBrick', h('small', null, ' brick-compatible viewer')), versionEl()),
     h('nav', null, navLinks.home, navLinks.settings, navLinks.about),
   ),
