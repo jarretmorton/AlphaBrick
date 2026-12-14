@@ -10,6 +10,7 @@
  *   node scripts/diagnose.ts snaps <part>...   a part's snaps (Shadow plus data/shadow-extra) and mesh bounds
  *   node scripts/diagnose.ts pair <set|file> <line>...  OMR set or model file: world snaps of the parts placed at those lines
  *   node scripts/diagnose.ts lines <set|file> <from>-<to>...  OMR set or model file: raw lines, numbered
+ *   node scripts/diagnose.ts grep <set|file> <regex>  OMR set or model file: matching lines, numbered (first 200)
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -190,6 +191,17 @@ if (mode === 'pool') {
       p(`# ${setId} lines ${a}-${b}`);
       for (let i = a; i <= Math.min(b, text.length); i++) p(`${i}: ${text[i - 1]}`);
     }
+  }
+} else if (mode === 'grep') {
+  const [setId, ...words] = rest;
+  const set = omrSets().find((s) => s.set === setId);
+  const path = set ? omrPath(set) : setId;
+  if (!existsSync(path)) p(`# ${setId}: model file not found`);
+  else {
+    const re = new RegExp(words.join(' '), 'i');
+    const hits = readFileSync(path, 'utf8').split(/\r?\n/).map((l, i) => `${i + 1}: ${l}`).filter((l) => re.test(l));
+    p(`# ${setId} /${re.source}/: ${hits.length} lines`);
+    for (const l of hits.slice(0, 200)) p(l);
   }
 } else if (mode === 'pair') {
   const [setId, ...lines] = rest;
