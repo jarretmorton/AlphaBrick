@@ -25,9 +25,11 @@ export interface L3Tolerances {
   contact: number;
   /** Max gap (LDU) between a flexible segment and its neighbours (J4 #1). */
   flexGap?: number;
+  /** A sticker counts as attached to a face within this gap (held-out 2 cluster 10). */
+  stickerGap?: number;
 }
 
-export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2 };
+export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2, stickerGap: 2 };
 
 export type EdgeKind = 'snap' | 'contact' | 'hose';
 export interface Edge {
@@ -195,6 +197,7 @@ export function connectionGraph(
   store: MeshStore,
   tol: L3Tolerances = DEFAULT_L3,
   segment?: (part: string) => boolean,
+  sticker?: (part: string) => boolean,
 ): { edges: Edge[]; noData: number[]; snapCount: number } {
   const local = parts.map((p, i) => ({ ...p, id: i }));
   const ws = worldSnaps(local, cm);
@@ -254,12 +257,17 @@ export function connectionGraph(
   // tube pieces, scaled in place) chain to each other and to their end parts
   // across a gap of up to tol.flexGap
   const seg = new Set(segment ? local.filter((p) => segment(p.part)).map((p) => p.id) : []);
+  // stickers have no connection data: attached to the face they lie on within tol.stickerGap
+  const stk = new Set(sticker ? local.filter((p) => sticker(p.part)).map((p) => p.id) : []);
   if (noData.length || seg.size) {
     const nd = new Set(noData);
     const flexGap = Math.max(tol.flexGap ?? 0, tol.contact);
+    const stickerGap = Math.max(tol.stickerGap ?? 0, tol.contact);
     const bounds = partBounds(store, local);
-    for (const [i0, j0] of overlappingPairs(bounds, seg.size ? -flexGap : -tol.contact)) {
+    const margin = Math.max(seg.size ? flexGap : 0, stk.size ? stickerGap : 0, tol.contact);
+    for (const [i0, j0] of overlappingPairs(bounds, -margin)) {
       const flex = seg.has(i0) || seg.has(j0);
+      const stuck = stk.has(i0) || stk.has(j0);
       if (!flex && !nd.has(i0) && !nd.has(j0)) continue;
       const k = `${i0},${j0}`;
       if (linked.has(k)) continue;
@@ -269,7 +277,7 @@ export function connectionGraph(
       const mb = store.contact(local[j].part);
       if (!ma || !mb) continue;
       const m = relativeMatrix(local[i].matrix, local[j].matrix);
-      const gap = flex ? flexGap : tol.contact;
+      const gap = flex ? flexGap : stuck ? stickerGap : tol.contact;
       if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, gap)) {
         addEdge(i, j, 'contact');
       }
@@ -307,10 +315,10 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean } = {},
+  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
-  const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment);
+  const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment, opts.sticker);
   // a generated hose path file (LDCad PATH): its tube ends and segments are one
   // flexible body, also where the segments are not separate parts
   if (opts.hosePath) {

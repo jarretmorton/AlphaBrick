@@ -47,6 +47,9 @@ export const MINIFIG_DESCRIPTION = /^~?Minifig\b/i;
 export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
 export const COMPLIANT_INSET = 2;
 
+/** Stickers (approved Dec 13 late night): no connection data, attached to the face they lie on within 2 LDU. */
+export const STICKER_DESCRIPTION = /^~?Sticker\b/i;
+
 /**
  * Soft parts (held-out 2 cluster 4, approved Dec 13 late night): pneumatic
  * tube ends, rubber rigging, string, rope and sails deform where they press
@@ -202,6 +205,8 @@ export async function checkModel(
   // generated hose paths (LDCad PATH_CAP / PATH_POINT metas): their tube ends join the hose run (held-out 2 cluster 4)
   const hosePaths = new Set([...doc.files.values()].filter((f) => f.lines.some((l) => l.kind === 0 && /^\s*!LDCAD\s+PATH_(CAP|POINT|SKIN)\b/.test(l.text))).map((f) => f.name));
   const hosePath = (file: string) => hosePaths.has(file);
+  // stickers: attached to the face they lie on within 2 LDU (held-out 2 cluster 10)
+  const sticker = (part: string) => STICKER_DESCRIPTION.test(description(part));
 
   // L3 on the main model and on each submodel on its own
   const l3Issues: Issue[] = [...embedded.issues];
@@ -238,7 +243,7 @@ export async function checkModel(
   for (const f of models) {
     const own = flat(f.name).filter((p) => p.origin !== 'missing').map(pose);
     if (!own.length) continue;
-    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment, hosePath });
+    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment, hosePath, sticker });
     const advise = floatingAdvisor(own, store, description);
     for (const i of r.issues) {
       // the main model covers every part: report missing connection data and flexible runs once, from it

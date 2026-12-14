@@ -252,3 +252,19 @@ describe.skipIf(!haveLibrary || !haveShadow)('generated hose paths (held-out 2 c
     expect(r.levels.L3.stats?.components).toBe(2);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('stickers on the face they lie on (held-out 2 cluster 10)', () => {
+  // 4622303c spans y -0.25..0; the 2 x 2 tile's top face is at y 0
+  it('a sticker 1.5 LDU above a tile counts as attached', async () => {
+    const r = await check([`4 0 0 0 ${I} 3068b.dat`, `15 0 -1.5 0 ${I} 4622303c.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a sticker 3 LDU above a tile floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3068b.dat`, `15 0 -3 0 ${I} 4622303c.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+  it('a brick 1.5 LDU above a tile still floats', async () => {
+    const r = await check([`4 0 0 0 ${I} 3068b.dat`, `15 0 -25.5 0 ${I} 3003.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});

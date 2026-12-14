@@ -137,6 +137,8 @@ approved groups. An entry that matches no floating group warns
   description) are compared at 2 LDU against anything (held-out 2 cluster 4).
   The tube ends and segments placed in an LDCad hose path file (`!LDCAD
   PATH_CAP` / `PATH_POINT`) count as one body in L3.
+- A part described "Sticker" counts as attached in L3 to a face it lies on
+  within 2 LDU (held-out 2 cluster 10); every other contact is 0.5 LDU.
 - `L2.stats`: `fitPairs` (axle, pin and bar fits at 2 LDU, J4 #3),
   `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
 - `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,
