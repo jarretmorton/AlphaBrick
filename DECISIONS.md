@@ -3,6 +3,19 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-13 (late night): colour edits
+
+- **J6, change a part's colour in the app: approved, data option A.** A
+  Colour tool in the part edit card (lane D, app 0.10.0): "Match a part"
+  copies another part's colour by tapping it in 3D, or pick from a grouped,
+  searchable colour list with the colours that part was produced in first.
+  Scope is this one or all of the same part and colour. Colour edits use the
+  existing undo stack and save; locked or imported models save as `-v2`.
+  Warn before changing a part in a submodel used more than once, and before
+  replacing colour 16 (inherit). Produced colours come from a compact
+  part→colours list that AlphaBrick CI builds from the Rebrickable dump,
+  loaded lazily by the app. The Rebrickable key never goes into the app.
+
 ## 2026-12-13 (late night): lane A's report and held-out 2 triage
 
 - **Parts the LDraw library redrew: accept both positions (A).** Where the
