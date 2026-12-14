@@ -70,7 +70,7 @@ describe('check.json advice', () => {
     + '4 16 1 1 1 -1 1 1 -1 1 -1 1 1 -1\n4 16 1 -1 -1 -1 -1 -1 -1 -1 1 1 -1 1\n4 16 1 1 1 1 -1 1 -1 -1 1 -1 1 1\n'
     + '4 16 1 1 -1 -1 1 -1 -1 -1 -1 1 -1 -1\n4 16 1 1 1 1 1 -1 1 -1 -1 1 -1 1\n4 16 -1 1 1 -1 -1 1 -1 -1 -1 -1 1 -1\n0 NOFILE\n';
   const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 200 0 0 ${I} testbrick.dat\n0 NOFILE\n${box}`;
-  const run = (looseOk?: { group: string; reason?: string }[]) => {
+  const run = (looseOk?: { group: string | string[]; reason?: string }[]) => {
     const doc = parseLDraw(text);
     return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colours: new Set([1, 4, 16]), looseOk });
   };
@@ -93,6 +93,24 @@ describe('check.json advice', () => {
       expect(r.summary.pass).toBe(true);
       expect(r.levels.L3.issues.some((x) => x.code === 'loose-ok-unmatched')).toBe(false);
     }
+  });
+  it('a group in loose_ok as the list of its part refs (the app format) reports as info', async () => {
+    const f = (await run()).levels.L3.issues.find((i) => i.code === 'floating')!;
+    const refs = f.parts!.map((p) => `${p.file}:${p.line}`);
+    expect(refs).toEqual(['main.ldr:6']);
+    for (const g of [refs, refs.map((r) => r.toUpperCase()), 'main.ldr:6']) {
+      const r = await run([{ group: g, reason: 'a crate on the dock' }]);
+      const i = r.levels.L3.issues.find((x) => x.group === f.group)!;
+      expect(i.severity).toBe('info');
+      expect(i.code).toBe('loose-ok');
+      expect(r.summary.pass).toBe(true);
+      expect(r.levels.L3.issues.some((x) => x.code === 'loose-ok-unmatched')).toBe(false);
+    }
+  });
+  it('a part-ref list that is not the whole group does not match, and warns', async () => {
+    const r = await run([{ group: ['main.ldr:6', 'main.ldr:5'] }]);
+    expect(r.levels.L3.issues.find((x) => x.code === 'floating')!.severity).toBe('block');
+    expect(r.levels.L3.issues.find((x) => x.code === 'loose-ok-unmatched')!.group).toBe('main.ldr:6, main.ldr:5');
   });
   it('an approval that matches no floating group warns', async () => {
     const r = await run([{ group: 'main.ldr: 3 parts #00000000' }]);

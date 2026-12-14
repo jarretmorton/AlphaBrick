@@ -24,8 +24,17 @@ export interface LooseRecommendation {
 
 /** An entry of build.yaml `loose_ok:` (written by the app, DECISIONS J3). */
 export interface LooseOk {
-  group: string;
+  /**
+   * The group's parts as "<file>:<line>", as check.json's part refs name them
+   * (the app's format), or one string: a `group` id or the fallback id.
+   */
+  group: string | string[];
   reason?: string;
+}
+
+/** Order-free, case-free key of a set of "<file>:<line>" part refs. */
+export function partSetKey(refs: string[]): string {
+  return `parts:${[...new Set(refs.map((r) => r.trim().toLowerCase()))].sort().join('|')}`;
 }
 
 /** A part of the library, for suggestions: file name and description. */

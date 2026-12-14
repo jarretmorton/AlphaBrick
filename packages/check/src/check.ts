@@ -12,7 +12,7 @@ import {
 } from '@alphabrick/core';
 import { checkL1, ref } from './l1.ts';
 import { checkL2, clearanceInset, partBounds } from './l2.ts';
-import { groupId, legacyGroupId, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
+import { groupId, legacyGroupId, partSetKey, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
 import { checkL3, DEFAULT_L3, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type FixedColours, type PoolData, type RealWorldData } from './realworld.ts';
@@ -150,7 +150,18 @@ export async function checkModel(
   // that floats only inside its submodel but is connected in the full model warns
   const studioFile = isStudioFile(doc);
   let studioWarned = 0;
-  const looseOk = new Map((opts.looseOk ?? []).filter((g) => g?.group).map((g) => [String(g.group), g]));
+  // approvals keyed by group id, fallback id, or the set of their part refs (the app's list form)
+  const looseOk = new Map<string, LooseOk & { label: string }>();
+  for (const g of opts.looseOk ?? []) {
+    if (!g?.group || (Array.isArray(g.group) && !g.group.length)) continue;
+    const label = Array.isArray(g.group) ? g.group.join(', ') : String(g.group);
+    const entry = { ...g, label };
+    if (Array.isArray(g.group)) looseOk.set(partSetKey(g.group.map(String)), entry);
+    else {
+      looseOk.set(String(g.group), entry);
+      looseOk.set(partSetKey([String(g.group)]), entry); // a one-part group written as one string
+    }
+  }
   let looseApproved = 0;
   const usedLooseOk = new Set<string>();
   // the main model's parts are `usable`, in the same order: its edges index `usable`
@@ -180,9 +191,9 @@ export async function checkModel(
         // J3: group id, recommendation, and build.yaml loose_ok approvals
         advise(i);
         const legacy = legacyGroupId(i.parts ?? []);
-        const ok = looseOk.get(i.group!) ?? looseOk.get(legacy);
+        const ok = looseOk.get(partSetKey(keys)) ?? looseOk.get(i.group!) ?? looseOk.get(legacy);
         if (ok) {
-          usedLooseOk.add(ok.group);
+          usedLooseOk.add(ok.label);
           i.severity = 'info';
           i.code = 'loose-ok';
           i.message += ` (approved as loose in build.yaml loose_ok${ok.reason ? `: ${ok.reason}` : ''})`;
@@ -202,14 +213,14 @@ export async function checkModel(
   if (studioFile) l3Stats.studioSubmodelWarnings = studioWarned;
   if (looseOk.size) l3Stats.looseApproved = looseApproved;
   // an approval whose group no longer floats, or changed, is reported so it can be reviewed again
-  for (const g of looseOk.values()) {
-    if (usedLooseOk.has(g.group)) continue;
+  for (const g of new Set(looseOk.values())) {
+    if (usedLooseOk.has(g.label)) continue;
     l3Issues.push({
       level: 'L3',
       severity: 'warn',
       code: 'loose-ok-unmatched',
-      group: g.group,
-      message: `build.yaml loose_ok group "${g.group}" matches no floating group: it is connected now, or its parts changed (review it again)`,
+      group: g.label,
+      message: `build.yaml loose_ok group "${g.label}" matches no floating group: it is connected now, or its parts changed (review it again)`,
     });
   }
 

@@ -84,15 +84,18 @@ To approve a group, add it to `build.yaml`:
 
 ```yaml
 loose_ok:
-  - group: "rock door: 10 parts #7b58179f"
+  - group: ["rock door:1593", "rock door:1594"]
     reason: "a door that opens"
-    date: 2026-12-13
+    approved: 2026-12-13
 ```
 
-On the next check that group reports as `severity: "info"`, code `loose-ok`,
-with the same `group`, and its reason appended to the message. It no longer
-blocks. An entry may also name a group by the app's fallback id
-`<file>:<line> +<n-1>` (first part's line). `L3.stats.looseApproved` counts
+`group` lists every part of the group as `<file>:<line>`, as the issue's
+`parts` name them (`file` and `line`), in any order, case ignored: the format
+the app writes. A list matches only the whole group. On the next check that
+group reports as `severity: "info"`, code `loose-ok`, with its `group` id, and
+its reason appended to the message. It no longer blocks. A single string also
+works: the `group` id, the app's fallback id `<file>:<line> +<n-1>` (first
+part's line), or the one part of a one-part group. `L3.stats.looseApproved` counts
 approved groups. An entry that matches no floating group warns
 (`loose-ok-unmatched`), so it can be reviewed again.
 
