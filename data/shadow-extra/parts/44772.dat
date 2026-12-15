@@ -1,0 +1,12 @@
+0 AlphaBrick shadow supplement for "Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The three pegholes (checked 2026-12-15). The rim has no Shadow file, and
+0 // its pegholes are drawn with peghole.dat and 4-4cyli, which carry no
+0 // snaps, so only the centre axle hole had data. Each hole is drawn at
+0 // radius 20 from the axle (0 20, +-17.321 -10), z -12 to 8: R8 2 deep at
+0 // each end, R6 between. A hub pinned into the rim (92909 in OMR 8110-1)
+0 // now pairs with them, a pin fit (J4 #3, J8b).
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 16   R 8 2] [center=true] [pos=0 20 -2] [ori=1 0 0 0 0 1 0 -1 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 16   R 8 2] [center=true] [pos=17.321 -10 -2] [ori=1 0 0 0 0 1 0 -1 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 16   R 8 2] [center=true] [pos=-17.321 -10 -2] [ori=1 0 0 0 0 1 0 -1 0]

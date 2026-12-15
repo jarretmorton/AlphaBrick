@@ -22,6 +22,7 @@ and is meant to be offered upstream.
 | parts/3741.dat | Plant Flower Stem (obsolete drawing, 16 LDU base): the socket under its hollow base and the R8 bottom ring, as the Shadow file of the redrawn 3741a has them | OMR 6399-1 (3741c01 on 309p04), Dec 15 |
 | parts/4033.dat | Train Window 1 x 4 x 3: the pane pivot run (group win-1-4-3) at the drawn side-hole radius 2.5 instead of 4, so the 3855a/b panes (R2) pair with it as they do with 6556 (J8a) | OMR 6399-1 (12 panes), Dec 15 |
 | parts/s/973s01.dat | Minifig torso (all 973 variants): a second arm socket pair at ±15.5 8 0, where LeoCAD's Minifig Wizard placed arms until 2019 (0.99 LDU from the Shadow sockets, which stay); J8c legacy position | OMR 6399-1 (18 arms), 10020-1 (4), Dec 15 |
+| parts/44772.dat | Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes: the three pegholes (drawn with `peghole.dat` and `4-4cyli`, which carry no snaps; the rim has no Shadow file), so a hub pinned into the rim pairs as a pin fit (J4 #3, J8b) | OMR 8110-1 (92909 portal hubs), Dec 15 |
 | parts/6254.dat | Minifig Food Ice Cream Scoops: the ball on top, as a male R6 where an anti-stud pressed onto it seats (4.64 deep) | AlphaBrick-Builds nasa-rocket, Dec 15 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |

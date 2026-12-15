@@ -152,6 +152,21 @@ describe.skipIf(!haveLibrary || !haveShadow)('ball joints (J8b)', () => {
   });
 });
 
+describe.skipIf(!haveLibrary || !haveShadow)('hub pinned into a rim (J8b: 44772 pegholes)', () => {
+  // OMR 8110-1 (8110 - axlefront.ldr 10893 in rim 526), relative to the hub, without its 5 deg turn
+  const hub = `72 0 0 0 0 0 1 0 1 0 -1 0 0 92909.dat`;
+  const rim = (x: number, m = '0 0 1 0 -1 0 1 0 0') => `71 ${x} 0 0 ${m} 44772.dat`;
+  it("the hub's three pins in the rim's pegholes are pin fits: connected, compared at 2 LDU", async () => {
+    const r = await check([hub, rim(-15)]);
+    expect(blocking(r)).toEqual([]);
+    expect(r.levels.L2.stats?.fitPairs).toBe(1);
+  });
+  it('a rim turned 30 deg off the pins floats; one pushed 10 LDU onto the hub collides', async () => {
+    expect(blocking(await check([hub, rim(-15, '0 0 1 0.5 -0.866 0 0.866 0.5 0')]))).toContain('L3:floating');
+    expect(blocking(await check([hub, rim(-5)]))).toContain('L2:collision');
+  });
+});
+
 describe.skipIf(!haveLibrary || !haveShadow)('meshing drive parts (J4 #2)', () => {
   const rz = (deg: number) => {
     const c = Math.cos((deg * Math.PI) / 180).toFixed(4);
