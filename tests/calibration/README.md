@@ -163,3 +163,19 @@ The held-out 3 sets (6399-1, 8270-1, 6080-1) are tuning data since J8
 (Dec 15); they now run in calibration, embedded first as `brick check` ran
 them (same bytes as the held-out run: 119, 2 and 2 blocking before any J8
 change).
+
+## Held-out result 4 (Dec 15, after the J8 changes)
+
+Chosen before any of them was checked, from the OMR discovery runs
+(`tests/calibration/omr-discover.txt` for Technic; `holdout/discover.txt`,
+commit a262ad6, for the other two). None was used in calibration or
+held-out 1–3, and none will be used for tuning in the session that runs it.
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 8081-1 Extreme Cruiser | 1143:1409 | Technic, 2011 studless off-roader with steering, suspension and a piston engine; no Technic set from 2011 except 8110-1, and none with this body style |
+| 6397-1 Gas N' Wash Express | 602:663 | System, Classic Town 1992: a building (car wash with rollers, fuel pumps) and vehicles, a model type held-out 1–3 had only as a fire station |
+| 6769-1 Fort Legoredo | 296:324 | System, minifig-heavy (Western: soldiers, bandits, horses, guns in hands, hats), a theme not used before |
+
+Method as for held-out 1–3: the `holdout` Action on main, once, result
+recorded unchanged below. The first model of each set is used, as chosen.
