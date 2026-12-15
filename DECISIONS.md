@@ -3,6 +3,19 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-15: separate models must stand on something
+
+- **L3, submodel instances (Jarret: take lane A's fix over here).** A group
+  of whole submodel instances in a set's main file is a separate model (info)
+  only if it stands on something: its lowest point within 5 LDU of the
+  model's floor (vehicles and minifigs stand at a baseplate's top surface
+  beside it), or touching another part within 1 LDU from any side (a pirate
+  hanging in rigging). Otherwise it floats, and the message gives its height
+  above the floor and the nearest other part. Catches a sub-assembly hovering
+  over another (the rocket's plume); keeps minifigs and second vehicles
+  passing. Calibration: unchanged except 10174-1, 35 to 36, a real hover.
+- **87580 jumper: centre stud only** (lane A, 9837aef), merged with it.
+
 ## 2026-12-13 (late night): colour edits
 
 - **J6, change a part's colour in the app: approved, data option A.** A

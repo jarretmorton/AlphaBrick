@@ -286,3 +286,34 @@ describe.skipIf(!haveLibrary || !haveShadow)('round 1 x 1 between the studs of 4
     expect(blocking(r)).toEqual([]);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('gaps between submodel instances', () => {
+  // base.ldr: 3031 with 87580 on it; plume.ldr: 4728 at y -24, placed at y -16, so 8 LDU above the jumper
+  const run = async (plumeY: number) => {
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 16 0 0 0 ${I} base.ldr\n1 16 0 ${plumeY} 0 ${I} plume.ldr\n0 NOFILE\n`
+      + `0 FILE base.ldr\n0 base\n0 Name: base.ldr\n1 4 0 0 0 ${I} 3031.dat\n1 4 0 -8 0 ${I} 87580.dat\n0 NOFILE\n`
+      + `0 FILE plume.ldr\n0 plume\n0 Name: plume.ldr\n1 2 0 -24 0 ${I} 4728.dat\n0 NOFILE\n`;
+    const doc = parseLDraw(text);
+    return checkModel(doc, new Resolver(defaultLibrarySources(), doc), defaultShadowLibrary());
+  };
+  it('a plume instance 8 LDU above the base instance floats, as the same parts in one file do', async () => {
+    const r = await run(-16);
+    expect(blocking(r)).toContain('L3:floating');
+    expect(r.levels.L3.issues.find((i) => i.code === 'floating')?.parts?.map((p) => p.part)).toEqual(['4728.dat']);
+  });
+  it('the plume on the jumper stud connects', async () => {
+    const r = await run(-8);
+    expect(blocking(r)).toEqual([]);
+  });
+});
+
+describe.skipIf(!haveLibrary || !haveShadow)('87580 jumper has only its centre stud', () => {
+  it('a 1 x 1 brick on the centre stud connects', async () => {
+    const r = await check([`4 0 0 0 ${I} 87580.dat`, `1 0 -24 0 ${I} 3005.dat`]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a 1 x 1 brick on a corner floats: the jumper has no corner studs', async () => {
+    const r = await check([`4 0 0 0 ${I} 87580.dat`, `1 10 -24 10 ${I} 3005.dat`]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});

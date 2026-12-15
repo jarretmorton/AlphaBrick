@@ -116,11 +116,11 @@ approved groups. An entry that matches no floating group warns
 | L1 | `rotation-rounded` | warn | rotation written imprecisely; checked as the nearest rotation |
 | L1 | `duplicate` | block | same part at the same place twice |
 | L2 | `collision` | block | parts intersect at the inset |
-| L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`) |
+| L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`). A separate model that stands on nothing floats too, and its message says how far it is above the floor and from the nearest other part |
 | L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
 | L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
+| L3 | `separate-model` | info | a separate model in the set's main file (whole submodel instances, e.g. a minifig beside a vehicle) that stands on something: within 5 LDU of the model's floor, or touching another part within 1 LDU |
 | L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |
-| L3 | `separate-model` | info | a separate model placed in the same file |
 | L3 | `flexible-run` | warn | a run of hose or tube segments checked as one body (J4 #1) |
 | L3 | `no-connection-data` | warn | parts connected by contact only |
 | L3 | `embedded-official` | info | an embedded copy named for an official part (`<model> - 2540.dat`) whose bounding box agrees within 0.5 LDU: checked with the official part's connection data and description (has `subject`) |
