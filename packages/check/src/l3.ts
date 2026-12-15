@@ -168,35 +168,55 @@ function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<nu
   return comp.length * 2 > instanceParts(comp, parts, perTop);
 }
 
+/** How a group stands: its height above the model's floor, and the nearest part below it. */
+interface Rest {
+  rests: boolean;
+  /** LDU between the group's lowest point and the model's floor (the lowest point of any part). */
+  floorGap: number;
+  /** The nearest part outside the group whose top is no higher than the touching part's top, within `look` LDU. */
+  below?: { gap: number; part: string; line: number };
+}
+
 /**
- * Does a group rest on something: its lowest point on the model's floor (the
- * lowest point of any part), or one of its parts touching, within `gap`, a part
- * outside the group whose top is no higher than its own (something below it)?
- * A minifig standing beside a vehicle rests on the floor; a sub-assembly
- * hovering above another (a plume 4 LDU over a jumper's stud) rests on nothing.
- * -Y is up, so a larger y is lower.
+ * Does a group rest on something: its lowest point on the model's floor, or
+ * one of its parts touching, within `gap`, a part outside the group whose top
+ * is no higher than its own (something below it)? A minifig standing beside a
+ * vehicle rests on the floor; a sub-assembly hovering above another (a plume
+ * 4 LDU over a jumper's stud) rests on nothing. -Y is up, so a larger y is lower.
+ * Also measures the nearest part below within `look` LDU, for the message.
  */
-function rests(comp: number[], parts: PartInstance[], store: MeshStore, bounds: Bounds[], gap: number): boolean {
+function rest(comp: number[], parts: PartInstance[], store: MeshStore, bounds: Bounds[], gap: number, look = 20): Rest {
   const floor = Math.max(...bounds.map((b) => b.max[1]));
   const inGroup = new Set(comp);
   const bottom = Math.max(...comp.map((i) => bounds[i].max[1]));
-  if (floor - bottom <= gap) return true;
+  const floorGap = floor - bottom;
+  if (floorGap <= gap) return { rests: true, floorGap };
+  let below: Rest['below'];
   for (const i of comp) {
     const a = bounds[i];
     for (let j = 0; j < parts.length; j++) {
       if (inGroup.has(j)) continue;
       const b = bounds[j];
       if (b.min[1] < a.min[1]) continue; // its top is above this part's top: beside or over it, not under it
-      if (a.min[0] - gap > b.max[0] || b.min[0] - gap > a.max[0] || a.min[2] - gap > b.max[2] || b.min[2] - gap > a.max[2]) continue;
-      if (a.min[1] - gap > b.max[1] || b.min[1] - gap > a.max[1]) continue;
+      const reach = below ? Math.min(below.gap, look) : look;
+      if (a.min[0] - reach > b.max[0] || b.min[0] - reach > a.max[0] || a.min[2] - reach > b.max[2] || b.min[2] - reach > a.max[2]) continue;
+      if (a.min[1] - reach > b.max[1] || b.min[1] - reach > a.max[1]) continue;
       const ma = store.contact(parts[i].part);
       const mb = store.contact(parts[j].part);
       if (!ma || !mb) continue;
       const m = relativeMatrix(parts[i].matrix, parts[j].matrix);
-      if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, gap)) return true;
+      let d: number | undefined;
+      if (ma.bvh.intersectsGeometry(mb.geometry, m)) d = 0;
+      else {
+        const t = hit();
+        if (ma.bvh.closestPointToGeometry(mb.geometry, m, t, hit(), 0, reach)) d = t.distance;
+      }
+      if (d === undefined || (below && d >= below.gap)) continue;
+      below = { gap: d, part: parts[j].part, line: parts[j].line };
+      if (d <= gap) return { rests: true, floorGap, below };
     }
   }
-  return false;
+  return { rests: false, floorGap, below };
 }
 
 export class UnionFind {
@@ -412,6 +432,7 @@ export function checkL3(
   const restGap = Math.max(tol.restGap ?? 1, tol.contact);
   let bounds: Bounds[] | undefined;
   for (const comp of components.slice(1)) {
+    let hover = '';
     // A set's main file often places several separate models (vehicle, robot,
     // minifig). A group made only of whole submodel instances, or holding most
     // of the parts of the instances it belongs to, is one of those, but only
@@ -420,7 +441,9 @@ export function checkL3(
     // above its base submodel). Parts of it that float are reported on their own.
     if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
       bounds ??= partBounds(store, parts);
-      if (rests(comp, parts, store, bounds, restGap)) {
+      const r = rest(comp, parts, store, bounds, restGap);
+      hover = `; ${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart but rest${comp.length > 1 ? '' : 's'} on nothing: lowest point ${+r.floorGap.toFixed(2)} LDU above the floor, ${r.below ? `nearest part below ${+r.below.gap.toFixed(2)} LDU away (${r.below.part}, line ${r.below.line})` : 'no part below within 20 LDU'}`;
+      if (r.rests) {
         const missing = instanceParts(comp, parts, perTop) - comp.length;
         issues.push({
           level: 'L3',
@@ -439,7 +462,7 @@ export function checkL3(
       severity: 'block',
       code: 'floating',
       model,
-      message: `${comp.length} part${comp.length > 1 ? 's' : ''} not connected to the main body in ${model}: ${names}${comp.length > 6 ? ', …' : ''}`,
+      message: `${comp.length} part${comp.length > 1 ? 's' : ''} not connected to the main body in ${model}: ${names}${comp.length > 6 ? ', …' : ''}${hover}`,
       parts: comp.map((i) => ref(parts[i])),
     });
   }
