@@ -45,12 +45,23 @@ describe('RepoSource', () => {
     expect(await src.at('r', 'abc')).toEqual({ model: 'M1', packed: 'P1' });
     expect(seen.sort()).toEqual(['models/r/model.mpd@abc', 'models/r/packed.mpd@abc']);
   });
-  it('lists model folders with build.yaml titles', async () => {
-    const { src } = repo({ 'models/rover/build.yaml': 'title: SPIKE rover (as built)\nstatus: draft          # draft | ready\nlocked: true\n' }, { models: ['rover', 'cart'] });
+  it('lists model folders with build.yaml titles, folder, held-out batch and sources', async () => {
+    const { src } = repo(
+      {
+        'models/rover/build.yaml': 'title: SPIKE rover (as built)\nstatus: draft          # draft | ready\nlocked: true\n',
+        'models/fire/build.yaml': 'title: 374-1 Fire Station (OMR)\nlocked: false\nfolder: Held-out       # a folder in folders.yaml\nholdout: 1             # batch\nsources: ["https://library.ldraw.org/omr/sets/1171"]\n',
+      },
+      { models: ['rover', 'cart', 'fire'] },
+    );
     expect(await src.list()).toEqual([
-      { slug: 'rover', title: 'SPIKE rover (as built)', status: 'draft', locked: true },
+      { slug: 'rover', title: 'SPIKE rover (as built)', status: 'draft', locked: true, sources: [] },
       { slug: 'cart', title: 'cart' },
+      { slug: 'fire', title: '374-1 Fire Station (OMR)', locked: false, folder: 'Held-out', holdout: 1, sources: ['https://library.ldraw.org/omr/sets/1171'] },
     ]);
+  });
+  it('reads folders.yaml, or no folders when there is none', async () => {
+    expect((await repo({ 'folders.yaml': 'folders:\n  - name: Evals\n    description: Test prompts\n' }).src.folders())).toEqual([{ name: 'Evals', description: 'Test prompts', models: [] }]);
+    expect(await repo({}).src.folders()).toEqual([]);
   });
 });
 

@@ -309,20 +309,38 @@ export class GitHubClient {
   }
 
   /**
-   * One commit on `branch` with the given files (created or replaced), on top
-   * of `parent`. Fails with kind 'conflict' if the branch is no longer at
-   * `parent`; nothing is changed then.
+   * Every file under a folder at a commit (paths from the repo root), walking
+   * the Git trees down to it. Empty when the folder does not exist.
    */
-  async commitFiles(branch: string, parent: string, files: { path: string; bytes: Uint8Array }[], message: string): Promise<string> {
-    const what = files.map((f) => f.path).join(', ');
+  async folderFiles(commit: string, folder: string): Promise<string[]> {
+    const segs = folder.split('/').filter(Boolean);
+    let sha = (await this.json<{ tree: { sha: string } }>(`/git/commits/${commit}`, 'the head commit')).tree.sha;
+    for (const s of segs) {
+      const t = await this.json<{ tree: { path: string; type: string; sha: string }[] }>(`/git/trees/${sha}`, folder);
+      const next = t.tree.find((e) => e.path === s && e.type === 'tree');
+      if (!next) return [];
+      sha = next.sha;
+    }
+    const all = await this.json<{ tree: { path: string; type: string }[]; truncated?: boolean }>(`/git/trees/${sha}?recursive=1`, folder);
+    if (all.truncated) throw new GitHubError('other', 200, `${folder} holds too many files for GitHub to list in one go, so it was not changed.`);
+    return all.tree.filter((e) => e.type === 'blob').map((e) => `${segs.join('/')}/${e.path}`);
+  }
+
+  /**
+   * One commit on `branch` with the given files created or replaced, or
+   * removed (`bytes: null`), on top of `parent`. Fails with kind 'conflict'
+   * if the branch is no longer at `parent`; nothing is changed then.
+   */
+  async commitFiles(branch: string, parent: string, files: { path: string; bytes: Uint8Array | null }[], message: string): Promise<string> {
+    const what = files.length > 3 ? `${files.length} files (${files.slice(0, 2).map((f) => f.path).join(', ')}, …)` : files.map((f) => f.path).join(', ');
     const base = await this.json<{ tree: { sha: string } }>(`/git/commits/${parent}`, 'the head commit');
     const blobs = await Promise.all(
-      files.map((f) => this.json<{ sha: string }>('/git/blobs', what, { method: 'POST', body: { content: toBase64(f.bytes), encoding: 'base64' } }, true)),
+      files.map((f) => (f.bytes ? this.json<{ sha: string }>('/git/blobs', what, { method: 'POST', body: { content: toBase64(f.bytes), encoding: 'base64' } }, true) : null)),
     );
     const tree = await this.json<{ sha: string }>(
       '/git/trees',
       what,
-      { method: 'POST', body: { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i].sha })) } },
+      { method: 'POST', body: { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i]?.sha ?? null })) } },
       true,
     );
     const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message, tree: tree.sha, parents: [parent] } }, true);

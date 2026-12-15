@@ -3,6 +3,7 @@
  * the demo fixtures bundled with the app (no token needed).
  */
 import { GitHubClient, BrowserTextCache, type CommitInfo } from './lib/github.ts';
+import { readFoldersYaml, type Folder } from './lib/folders.ts';
 import { orderPhotos, type Photo } from './lib/photos.ts';
 import type { AppSettings } from './lib/settings.ts';
 import { readSources } from './lib/swap.ts';
@@ -12,6 +13,12 @@ export interface ModelSummary {
   title: string;
   status?: string;
   locked?: boolean;
+  /** build.yaml `folder:` (DECISIONS J7b). */
+  folder?: string;
+  /** build.yaml `sources:`; a new version names its original as models/<slug>. */
+  sources?: string[];
+  /** Held-out batch (build.yaml `holdout:`). */
+  holdout?: number;
 }
 
 export interface ModelSource {
@@ -42,6 +49,8 @@ export interface BuildInfo {
   status?: string;
   locked?: boolean;
   notes?: string;
+  folder?: string;
+  holdout?: number;
 }
 
 /** A model folder's main file, or its build.yaml alone when no model.mpd exists yet. */
@@ -72,18 +81,22 @@ function yamlValue(text: string, key: string): string | undefined {
   return rest.replace(/\s+#.*$/, '').trim();
 }
 
-/** Minimal reader for the build.yaml keys the app shows (title, status, locked, notes). */
+/** Minimal reader for the build.yaml keys the app shows (title, status, locked, notes, folder, holdout). */
 export function readBuildYaml(text: string): BuildInfo {
   const out: BuildInfo = {};
   const title = yamlValue(text, 'title');
   const status = yamlValue(text, 'status');
   const locked = yamlValue(text, 'locked');
   const notes = yamlValue(text, 'notes');
+  const folder = yamlValue(text, 'folder');
+  const holdout = yamlValue(text, 'holdout');
   if (title) out.title = title;
   if (status) out.status = status;
   // YAML 1.1 spellings too; anything else (or a missing key) is unlocked
   if (locked != null && locked !== '') out.locked = /^(true|yes|on)$/i.test(locked);
   if (notes) out.notes = notes;
+  if (folder) out.folder = folder;
+  if (holdout && /^\d+$/.test(holdout)) out.holdout = Number(holdout);
   return out;
 }
 
@@ -110,9 +123,14 @@ export class RepoSource implements ModelSource {
     return Promise.all(
       dirs.map(async (d) => {
         const y = await this.yamlText(d.name).catch(() => null);
-        return { slug: d.name, title: d.name, ...(y ? readBuildYaml(y) : {}) };
+        return { slug: d.name, title: d.name, ...(y ? { ...readBuildYaml(y), sources: readSources(y) } : {}) };
       }),
     );
+  }
+  /** folders.yaml at the repo root (DECISIONS J7b); empty when there is none. */
+  async folders(): Promise<Folder[]> {
+    const t = await this.client.text('folders.yaml');
+    return t == null ? [] : readFoldersYaml(t);
   }
   /** build.yaml as text (part picks under `alternates:`, sources), or null. */
   buildText(slug: string): Promise<string | null> {

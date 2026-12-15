@@ -5,6 +5,7 @@
  * line by file and ordinal (packing keeps a model file's lines in order) and
  * is checked against model.mpd's own line before anything is written.
  */
+import { setFolder } from './folders.ts';
 import { normalizeName, parseLDraw, type LDrawDocument, type Mat, type RefLine } from '@alphabrick/core';
 import { matrixText } from './edit.ts';
 import { partId } from './part-index.ts';
@@ -214,14 +215,21 @@ export function nextVersionSlug(slug: string, existing: Iterable<string>): strin
   for (let n = m ? Number(m[2]) + 1 : 2; ; n++) if (!taken.has(`${base}-v${n}`)) return `${base}-v${n}`;
 }
 
-/** build.yaml for a new version: draft, unlocked, sources pointing at the original; pool kept. */
-export function versionBuildYaml(original: string | null, slug: string, title: string | undefined, summary: string, date: string): string {
-  const pool = original?.split(/\r?\n/).find((l) => /^pool:/.test(l)) ?? 'pool: []';
+/**
+ * build.yaml for a new version: draft, unlocked, sources pointing at the
+ * original; pool and folder kept (the original's folder: line, else `folder`,
+ * the folder folders.yaml lists a locked original in).
+ */
+export function versionBuildYaml(original: string | null, slug: string, title: string | undefined, summary: string, date: string, folder?: string | null): string {
+  const lines = original?.split(/\r?\n/) ?? [];
+  const pool = lines.find((l) => /^pool:/.test(l)) ?? 'pool: []';
+  const own = lines.find((l) => /^folder:/.test(l));
   const t = `${title ?? slug} (new version)`;
   return [
     `title: ${JSON.stringify(t)}`,
     'status: draft          # draft | ready',
     'locked: false          # true: Claude may not edit',
+    ...(own ? [own] : folder ? [setFolder('', folder).replace(/^\n|\n$/g, '')] : []),
     pool,
     `sources: ["models/${slug}"]`,
     'notes: |',

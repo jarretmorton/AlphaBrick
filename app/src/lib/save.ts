@@ -9,6 +9,7 @@
 import { decodeText, encodeText, GitHubError, type GitHubClient } from './github.ts';
 import { applyEdits, editMessage, editSummary, nextVersionSlug, readSources, saveMode, versionBuildYaml, type LineEdit, type Swap } from './swap.ts';
 import { readBuildYaml } from '../source.ts';
+import { folderOf, readFoldersYaml } from './folders.ts';
 import { addLooseOk, groupKey, looseMessage, readLooseOk, looseSummary, renumberGroup, type LooseApproval, type LooseOk } from './loose.ts';
 
 export interface SaveResult {
@@ -90,13 +91,15 @@ export async function saveEdits(
           : `${slug}: ${parts.join('; ')}\n\n${[edits.length ? `Saved from the AlphaBrick app (${where}).` : '', loose.length ? LOOSE_NOTE : ''].filter(Boolean).join(' ')}`;
     } else {
       const existing = ((await client.list('models', head)) ?? []).map((e) => e.name);
+      // a locked original has no folder: line; folders.yaml lists it (DECISIONS J7b)
+      const listed = yamlText && /^folder:/m.test(yamlText) ? null : await client.text('folders.yaml', head).then((t) => (t ? folderOf({ slug }, readFoldersYaml(t)) : null), () => null);
       target = nextVersionSlug(slug, existing);
       const summary = editSummary(edits, colorName);
       message = `${target}: new version of ${slug}; ${parts.join('; ')}\n\n${mode.reason}, so it was not changed. Saved from the AlphaBrick app (${where} of the original).${loose.length ? ` ${LOOSE_NOTE.replace('build.yaml', `${target}/build.yaml`)}` : ''}`;
       added = entries.length;
       files = [
         { path: `models/${target}/model.mpd`, bytes: encodeText(edited.text, dec!.encoding) },
-        { path: `models/${target}/build.yaml`, bytes: encodeText(withLoose(versionBuildYaml(yamlText, slug, build.title, `Changes: ${summary}.`, today)), 'utf-8') },
+        { path: `models/${target}/build.yaml`, bytes: encodeText(withLoose(versionBuildYaml(yamlText, slug, build.title, `Changes: ${summary}.`, today, listed)), 'utf-8') },
       ];
     }
     if (opts.message) message = opts.message;
