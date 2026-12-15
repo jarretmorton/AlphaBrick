@@ -358,3 +358,26 @@ describe.skipIf(!haveLibrary || !haveShadow)('monorail track joints (held-out 3 
     expect(r.summary.pass).toBe(false);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('monorail motor box on the motor (held-out 3 cluster 3)', () => {
+  // the 2619 box seats its collar (y 12) on the 2683 case top (y -2): box origin 14 above the motor's
+  const motor = `0 0 0 0 ${I} 2684c01.dat`;
+  const box = (y: number) => `16 0 ${y} 0 ${I} 2619.dat`;
+  it('a box seated on the case top connects', async () => {
+    const r = await check([motor, box(-14)]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a box 2 LDU low (as 6399-1 train B) collides with the case', async () => {
+    const r = await check([motor, box(-12)]);
+    expect(blocking(r)).toContain('L2:collision');
+  });
+  it('a box 4 LDU low floats: no stud layer below the case top (2683 override)', async () => {
+    const r = await check([motor, box(-10)]);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+  it('a tile on the box side studs connects; 2 LDU low (as 6399-1) it blocks', async () => {
+    const tile = (y: number) => `15 20 ${y} -40 -1 0 0 0 0 1 0 1 0 2412b.dat`;
+    expect(blocking(await check([motor, box(-14), tile(16)]))).toEqual([]);
+    expect(blocking(await check([motor, box(-14), tile(14)]))).toContain('L3:floating');
+  });
+});

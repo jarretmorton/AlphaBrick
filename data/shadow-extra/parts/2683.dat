@@ -1,0 +1,15 @@
+0 AlphaBrick shadow supplement for "~Monorail Motor Case"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The top and +x studs are drawn as stug2-2x2 stretched to 6.5 and 8.5
+0 // LDU (y 1 to -5.5; x 32.5 to 41) from inside the case, which is closed at
+0 // y -2 and x 37 (checked Dec 15). Inherited, each stud gave a 4 LDU snap
+0 // centred in the stretched cylinder (y -0.25, x 34.75), 1.75-2.25 LDU
+0 // below the face, next to the Shadow snaps on the face (y -2, x 37). A
+0 // 2619 motor box seats its collar (y 12) on the case top, so the inherited
+0 // layer let a box 2 LDU too low connect (OMR 6399-1). Keep the Shadow
+0 // snaps and the unstretched -x electric studs (stugel-2x2 at x -37).
+0 !LDCAD SNAP_CLEAR
+0 !LDCAD SNAP_INCL [ref=stud2.dat] [pos=0 -2 0] [grid=C 2 C 2 20 20]
+0 !LDCAD SNAP_INCL [ref=stud2.dat] [pos=37 74 0] [ori=0 -1 0 1 0 0 0 0 1] [grid=C 2 C 2 20 20]
+0 !LDCAD SNAP_INCL [ref=stugel-2x2.dat] [pos=-37 74 0] [ori=0 1 0 -1 0 0 0 0 1]
