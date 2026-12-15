@@ -3,6 +3,24 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-15: the test record in the app (J9)
+
+- **J9a, where:** a `verdicts.yaml` beside each test model in the builds repo
+  (`models/<slug>/verdicts.yaml`, held-out and reference sets), so the app
+  reads it with the model.
+- **J9b, what:** one entry per failure the checker has ever reported for that
+  set, keyed so it can be matched to `check.json` (code, parts as
+  `"<file>:<line>"`, message), with a verdict: `checker-fixed`, `data-fixed`,
+  `model-error`, `known-limit` or `open`; a one-line note; the decision it
+  came from (e.g. J8a) or the commit; and the date. Plus each official run's
+  blocking count, so the score history is kept.
+- **J9c, what you see:** the Held-out folder shows each set's score history
+  (e.g. "119 → 3, all model errors"); the Check tab shows a verdict badge on
+  each issue, and failures fixed since are listed below as history.
+- **J9d, who writes it:** the checker session, as the last step of every
+  triage; backfilled from `tests/calibration/triage.md` for held-out 1-3 and
+  the reference sets.
+
 ## 2026-12-15: held-out 3 and the cluster 5 joint types (J8)
 
 - **J8a, window glass in frames (held-out 3 cluster 4, 12): fix the data.**
