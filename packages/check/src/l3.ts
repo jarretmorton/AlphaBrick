@@ -28,13 +28,19 @@ export interface L3Tolerances {
   /** A sticker counts as attached to a face within this gap (held-out 2 cluster 10). */
   stickerGap?: number;
   /**
-   * A separate model in the main file must rest within this gap (LDU): on the
-   * model's floor, or on a part below it. One that hovers floats.
+   * A separate model in the main file must touch another part within this gap
+   * (LDU), or stand on the model's floor. One that touches nothing floats.
    */
   restGap?: number;
+  /**
+   * How far above the model's floor (LDU) a separate model may stand: authors
+   * place vehicles and minifigs at a baseplate's top surface beside it, 4 LDU
+   * above the baseplate's underside.
+   */
+  floorGap?: number;
 }
 
-export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2, stickerGap: 2, restGap: 1 };
+export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2, stickerGap: 2, restGap: 1, floorGap: 5 };
 
 export type EdgeKind = 'snap' | 'contact' | 'hose';
 export interface Edge {
@@ -168,37 +174,37 @@ function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<nu
   return comp.length * 2 > instanceParts(comp, parts, perTop);
 }
 
-/** How a group stands: its height above the model's floor, and the nearest part below it. */
+/** How a group stands: its height above the model's floor, and the nearest part outside it. */
 interface Rest {
   rests: boolean;
   /** LDU between the group's lowest point and the model's floor (the lowest point of any part). */
   floorGap: number;
-  /** The nearest part outside the group whose top is no higher than the touching part's top, within `look` LDU. */
-  below?: { gap: number; part: string; line: number };
+  /** The nearest part outside the group, within `look` LDU. */
+  near?: { gap: number; part: string; line: number };
 }
 
 /**
- * Does a group rest on something: its lowest point on the model's floor, or
- * one of its parts touching, within `gap`, a part outside the group whose top
- * is no higher than its own (something below it)? A minifig standing beside a
- * vehicle rests on the floor; a sub-assembly hovering above another (a plume
- * 4 LDU over a jumper's stud) rests on nothing. -Y is up, so a larger y is lower.
- * Also measures the nearest part below within `look` LDU, for the message.
+ * Does a group stand on something: its lowest point within `floor` LDU of the
+ * model's floor, or one of its parts touching, within `gap`, a part outside the
+ * group, from any side (a minifig on a deck, or hanging by a hand in rigging)?
+ * A minifig standing beside a vehicle is on the floor; a sub-assembly hovering
+ * above another (a plume 4 LDU over a jumper's stud) touches nothing and floats.
+ * -Y is up, so a larger y is lower. Also measures the nearest part within
+ * `look` LDU, for the message.
  */
-function rest(comp: number[], parts: PartInstance[], store: MeshStore, bounds: Bounds[], gap: number, look = 20): Rest {
-  const floor = Math.max(...bounds.map((b) => b.max[1]));
+function rest(comp: number[], parts: PartInstance[], store: MeshStore, bounds: Bounds[], gap: number, floor: number, look = 20): Rest {
+  const lowest = Math.max(...bounds.map((b) => b.max[1]));
   const inGroup = new Set(comp);
   const bottom = Math.max(...comp.map((i) => bounds[i].max[1]));
-  const floorGap = floor - bottom;
-  if (floorGap <= gap) return { rests: true, floorGap };
-  let below: Rest['below'];
+  const floorGap = lowest - bottom;
+  if (floorGap <= floor) return { rests: true, floorGap };
+  let near: Rest['near'];
   for (const i of comp) {
     const a = bounds[i];
     for (let j = 0; j < parts.length; j++) {
       if (inGroup.has(j)) continue;
       const b = bounds[j];
-      if (b.min[1] < a.min[1]) continue; // its top is above this part's top: beside or over it, not under it
-      const reach = below ? Math.min(below.gap, look) : look;
+      const reach = near ? Math.min(near.gap, look) : look;
       if (a.min[0] - reach > b.max[0] || b.min[0] - reach > a.max[0] || a.min[2] - reach > b.max[2] || b.min[2] - reach > a.max[2]) continue;
       if (a.min[1] - reach > b.max[1] || b.min[1] - reach > a.max[1]) continue;
       const ma = store.contact(parts[i].part);
@@ -211,12 +217,12 @@ function rest(comp: number[], parts: PartInstance[], store: MeshStore, bounds: B
         const t = hit();
         if (ma.bvh.closestPointToGeometry(mb.geometry, m, t, hit(), 0, reach)) d = t.distance;
       }
-      if (d === undefined || (below && d >= below.gap)) continue;
-      below = { gap: d, part: parts[j].part, line: parts[j].line };
-      if (d <= gap) return { rests: true, floorGap, below };
+      if (d === undefined || (near && d >= near.gap)) continue;
+      near = { gap: d, part: parts[j].part, line: parts[j].line };
+      if (d <= gap) return { rests: true, floorGap, near };
     }
   }
-  return { rests: false, floorGap, below };
+  return { rests: false, floorGap, near };
 }
 
 export class UnionFind {
@@ -436,13 +442,13 @@ export function checkL3(
     // A set's main file often places several separate models (vehicle, robot,
     // minifig). A group made only of whole submodel instances, or holding most
     // of the parts of the instances it belongs to, is one of those, but only
-    // if it rests on something: on the model's floor or on a part below it.
-    // One that hovers is judged by its parts and floats (a plume submodel 8 LDU
+    // if it stands on something: the model's floor, or touching another part.
+    // One that touches nothing is judged by its parts and floats (a plume submodel 8 LDU
     // above its base submodel). Parts of it that float are reported on their own.
     if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
       bounds ??= partBounds(store, parts);
-      const r = rest(comp, parts, store, bounds, restGap);
-      hover = `; ${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart but rest${comp.length > 1 ? '' : 's'} on nothing: lowest point ${+r.floorGap.toFixed(2)} LDU above the floor, ${r.below ? `nearest part below ${+r.below.gap.toFixed(2)} LDU away (${r.below.part}, line ${r.below.line})` : 'no part below within 20 LDU'}`;
+      const r = rest(comp, parts, store, bounds, restGap, tol.floorGap ?? 5);
+      hover = `; ${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart but rest${comp.length > 1 ? '' : 's'} on nothing: lowest point ${+r.floorGap.toFixed(2)} LDU above the floor, ${r.near ? `nearest other part ${+r.near.gap.toFixed(2)} LDU away (${r.near.part}, line ${r.near.line})` : 'no other part within 20 LDU'}`;
       if (r.rests) {
         const missing = instanceParts(comp, parts, perTop) - comp.length;
         issues.push({

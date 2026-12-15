@@ -91,6 +91,24 @@ describe('checkModel', () => {
     const l3 = r.levels.L3.issues;
     expect(l3.map((i) => `${i.severity}:${i.code}`)).toEqual(['block:floating']);
     expect(l3[0].parts).toHaveLength(3);
+    expect(l3[0].message).toContain('8 LDU above the floor');
+  });
+
+  it('L3: a separate model touching the main body from the side, off the floor, is info', async () => {
+    const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
+    // a brick against the body's side face, 30 LDU up (hanging, like a minifig in rigging)
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 20 -30 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
+    const r = await check(text);
+    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['info:separate-model']);
+  });
+
+  it('L3: a separate model a baseplate thickness (4 LDU) above the floor is info', async () => {
+    const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const body = [0, -24].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 200 -4 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
+    const r = await check(text);
+    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['info:separate-model']);
   });
 
   it('L3: a separate model resting on top of the main body is info', async () => {
