@@ -416,3 +416,15 @@ describe.skipIf(!haveLibrary || !haveShadow)('seats on the 2687 monorail base (h
     expect(blocking(await check([`0 0 0 0 ${I} 2687.dat`, seat(-16)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('3644 door in the 3581 shutter holder (held-out 3 cluster 5: data right, no override)', () => {
+  // the lug spans z -10 to -16, its hole at -13 (Shadow); the door's drawn hinge edge is at its x 0, z 0
+  const door = (z: number) => `0 0 -48 ${z} 0 0 1 0 1 0 -1 0 0 3644.dat`;
+  it('a door on the lug axis (z -13) connects', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3581.dat`, door(-13)]))).toEqual([]);
+  });
+  it('a door 1 LDU toward the brick (as 6080-1) or away (as 374-1) floats', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3581.dat`, door(-12)]))).toContain('L3:floating');
+    expect(blocking(await check([`4 0 0 0 ${I} 3581.dat`, door(-14)]))).toContain('L3:floating');
+  });
+});
