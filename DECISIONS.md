@@ -3,6 +3,28 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-15: held-out 3 and the cluster 5 joint types (J8)
+
+- **J8a, window glass in frames (held-out 3 cluster 4, 12): fix the data.**
+  Per pane family (3855b in 4033 first), after a geometry check, override
+  the pane's finger radius to the frame's. No change to the fingers radius
+  rule. Same principle as J4 #8.
+- **J8b, joint types (cluster 5 proposal, Dec 14):** approved: ball joints
+  (a pair joined by a ball-and-socket snap, compared at 2 LDU; clears 4 in
+  8110) and wheel hubs in rims (a hub joined to a rim by its pin or axle
+  snap, at 2 LDU; clears 4). Declined for now: turntable teeth with a gear
+  (it widens the gear blind spot for one issue).
+- **J8c, minifig arms 0.97-0.99 LDU off the torso (cluster 2, 18; 22 with
+  10020):** if the geometry and history check shows the offset comes from the
+  library's earlier drawing or a common modelling tool's convention, accept
+  it as a second position, per part, dated and documented, as for redrawn
+  parts (Dec 13). If neither, they stay blocking as model errors.
+- **J8d, a tile handle on a tow-ball hook (8270, 1): leave blocking**, noted
+  as a known limit.
+- **Data clusters 1, 3 and 5 (monorail track, 2619 motor box, flower stems,
+  seats over the monorail base, the 3581 door): the usual procedure**, a
+  geometry check, then an override only where the data is off. Go ahead.
+
 ## 2026-12-15: folders and model management (J7)
 
 - **J7a, deleting models: real delete for any unlocked model, by Jarret in
