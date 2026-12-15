@@ -9,12 +9,14 @@
  * icon crops to his head and antennas, without the hands (option 43), so it
  * still reads at 16 px; the `body` crop (head, torso, hands) is kept for reuse.
  *
- *   app/public/icon.svg            master: Alphy's head on a rounded tile with baseplate studs
- *   app/public/favicon.svg         Alphy's head, no hands, plain green (studs are noise at
- *                                  16-32 px); the tab icon and the header mark
+ *   app/public/icon.svg            master: rounded tile with baseplate studs
+ *   app/public/favicon.svg         the same, plain green (studs are noise at 16-32 px);
+ *                                  the tab icon and the header mark
  *   app/public/favicon-32.png      for browsers that ignore SVG favicons
  *   app/public/apple-touch-icon.png  180 px, square and full-bleed (iOS rounds it)
  *   app/public/icon-192.png, icon-512.png  home-screen icons named in site.webmanifest
+ *   app/public/icon-maskable-192.png, -512.png  the same full-bleed, "maskable" in the
+ *                                  manifest: Android applies its own launcher shape
  *
  *   node scripts/make-icons.ts
  *
@@ -80,11 +82,14 @@ function studs(): string {
 }
 
 /**
- * The crops: `head` is the head with its antennas, no hands, 2.1x (option 43),
- * used for every icon; `body` shows head, torso and hands with the legs running
- * off the bottom (option 8g, the first icon), kept for reuse.
+ * The crops: `up` (option 73, used for every icon) is head, torso and raised
+ * clip hands, moved up so the fin sits at the top edge and the bottom-right
+ * corner, where Android draws the browser's badge, holds only the end of a hand;
+ * the antenna balls run off the top. `body` (8g, the first icon) is the same
+ * crop centred; `head` (43) is the head alone, no hands. Both kept for reuse.
  */
 const CROPS = {
+  up: { transform: 'translate(-17.5,-19) scale(1.35)', hands: true, outline: 0.55 },
   body: { transform: 'translate(-17.5,-6.5) scale(1.35)', hands: true, outline: 0.55 },
   head: { transform: 'translate(-55,-2.5) scale(2.1)', hands: false, outline: 0.36 },
 } as const;
@@ -104,9 +109,9 @@ function svg(opts: { studs: boolean; rounded: boolean; crop: keyof typeof CROPS 
 }
 
 mkdirSync(out, { recursive: true });
-const master = svg({ studs: true, rounded: true, crop: 'head' });
-const favicon = svg({ studs: false, rounded: true, crop: 'head' });
-const square = svg({ studs: true, rounded: false, crop: 'head' });
+const master = svg({ studs: true, rounded: true, crop: 'up' });
+const favicon = svg({ studs: false, rounded: true, crop: 'up' });
+const square = svg({ studs: true, rounded: false, crop: 'up' });
 writeFileSync(join(out, 'icon.svg'), master);
 writeFileSync(join(out, 'favicon.svg'), favicon);
 
@@ -122,5 +127,8 @@ await png(favicon, 32, 'favicon-32.png');
 await png(square, 180, 'apple-touch-icon.png');
 await png(master, 192, 'icon-192.png');
 await png(master, 512, 'icon-512.png');
+// maskable: full-bleed squares; Android applies its own launcher shape
+await png(square, 192, 'icon-maskable-192.png');
+await png(square, 512, 'icon-maskable-512.png');
 await browser.close();
-console.log('wrote icon.svg, favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png to app/public/');
+console.log('wrote icon.svg, favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-192.png, icon-maskable-512.png to app/public/');

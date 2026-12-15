@@ -1,6 +1,6 @@
 # AlphaBrick
 
-<img width="120" height="120" alt="AlphaBrick icon: the head of Alphy, a small white brick robot with round eyes, a fin and two antennas, on a green baseplate" src="app/public/icon-512.png"/>
+<img width="120" height="120" alt="AlphaBrick icon: Alphy, a small white brick robot with round eyes, a fin and both clip hands raised, on a green baseplate" src="app/public/icon-512.png"/>
 
 **Brick-compatible builds that an AI can work on, and a checker that keeps it honest**
 
@@ -95,7 +95,7 @@ The viewer is live at <https://jarretmorton.github.io/AlphaBrick/>. It has a bui
 
 ### Icons
 
-The icon is Alphy's head, the mascot, on a green baseplate, cropped close so it still reads at 16 px. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. To regenerate the PNGs, run `npm run icons -w app`.
+The icon is Alphy, the mascot, on a green baseplate: head, torso and raised clip hands, moved up so the bottom-right corner, where Android adds the browser's badge, stays clear. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. Android home screens use the full-square maskable versions. To regenerate the PNGs, run `npm run icons -w app`.
 
 ### Screenshots
 
