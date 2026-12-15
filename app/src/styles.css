@@ -112,6 +112,34 @@ ul.models li + li { border-top: 1px solid var(--line); }
 a.model-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 2px; text-decoration: none; color: inherit; min-height: 48px; }
 a.model-link .title { font-weight: 600; }
 a.model-link .meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; align-items: center; color: var(--muted); font-size: 0.85rem; }
+/* folders (DECISIONS J7b): collapsible groups, each with its one-line description */
+details.folder { border-top: 1px solid var(--line); }
+details.folder:first-child { border-top: 0; }
+details.folder > summary { cursor: pointer; padding: 10px 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+details.folder > summary { list-style: none; }
+details.folder > summary::-webkit-details-marker { display: none; }
+details.folder > summary::before { content: '▸'; color: var(--muted); width: 1em; display: inline-block; }
+details.folder[open] > summary::before { content: '▾'; }
+.folder-name { font-weight: 700; }
+.folder-count { color: var(--muted); font-size: 0.85rem; }
+.folder-desc { flex-basis: 100%; padding-left: 1.4em; color: var(--muted); font-size: 0.85rem; }
+details.folder > ul.models { padding-left: 12px; }
+.empty-folder { margin: 0 0 10px 12px; font-size: 0.9rem; }
+.model-row { display: flex; align-items: center; gap: 6px; }
+.model-row a.model-link { flex: 1; min-width: 0; }
+.model-link .batch { font-size: 0.8rem; }
+button.manage-toggle { min-width: 36px; padding: 0 8px; font-weight: 700; }
+.manage { padding: 4px 2px 12px; }
+.manage .actions, .manage .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.manage .row input, .manage .row select { flex: 1 1 160px; min-width: 0; }
+.manage .note { margin: 4px 0 8px; font-size: 0.9rem; }
+.manage .note.blocked { color: var(--err); }
+.manage .error { margin: 8px 0 0; font-size: 0.9rem; }
+.manage-status { background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin: 4px 0 8px; font-size: 0.9rem; }
+.demos-hidden { font-size: 0.9rem; }
+.settings-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 12px; }
+.settings-switch label { font-weight: 600; }
+.settings-switch .hint { flex-basis: 100%; margin: 0; }
 .badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 0.75rem; background: var(--pill); color: var(--pill-fg); }
 .badge.status-ready { background: var(--ok-bg); color: var(--ok); }
 .badge.status-draft { background: var(--warn-bg); color: var(--warn); }

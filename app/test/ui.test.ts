@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** UI tests: fixes from the first look at the live app (settings note, demo label, no-model page); D7 state badges. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { saveSettings } from '../src/lib/settings.ts';
+import { saveSettings, saveShowDemos } from '../src/lib/settings.ts';
 import { DEMO_NOTE, demoNotice } from '../src/source.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
@@ -153,6 +153,7 @@ describe('D7 model states and check results', () => {
       'models/verified/check.json': passingReport,
       'models/bare/build.yaml': 'title: Bare\n',
     });
+    saveShowDemos(localStorage, true); // demo rows are hidden once a repo is connected, unless shown (J7d)
     const page = homePage();
     document.body.append(page);
     await until(() => page.querySelectorAll('li[data-slug]').length > 5 && !page.querySelector('.check-pending'));

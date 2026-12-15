@@ -72,3 +72,22 @@ export function tokenExpiry(date: string, now: Date = new Date()): Expiry {
   if (days <= 7) return { state: 'soon', days, text: `Token expires in ${days} day${days === 1 ? '' : 's'} (${date}).` };
   return { state: 'ok', days, text: `Token expires ${date} (in ${days} days).` };
 }
+
+// ---- demo models (DECISIONS J7d) ---------------------------------------------
+
+const DEMOS_KEY = 'alphabrick.showDemos.v1';
+
+/** The Settings switch: show the bundled demo models even with a builds repo connected. Off unless turned on. */
+export function loadShowDemos(store: Pick<KV, 'getItem'>): boolean {
+  return store.getItem(DEMOS_KEY) === 'true';
+}
+
+export function saveShowDemos(store: KV, on: boolean) {
+  if (on) store.setItem(DEMOS_KEY, 'true');
+  else store.removeItem(DEMOS_KEY);
+}
+
+/** Demo models are hidden once a builds repo is connected (a token is set), unless the switch shows them. */
+export function demosShown(s: Pick<AppSettings, 'token'>, showDemos: boolean): boolean {
+  return !s.token || showDemos;
+}

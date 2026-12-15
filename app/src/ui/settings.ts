@@ -1,5 +1,5 @@
 import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/github.ts';
-import { forgetToken, loadSettings, saveSettings, tokenExpiry, type AppSettings } from '../lib/settings.ts';
+import { forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
 import { versionEl } from './version.ts';
 import { h } from './dom.ts';
@@ -16,6 +16,18 @@ export function expiryBadge(s: AppSettings): HTMLElement | null {
   if (!s.token) return null;
   const e = tokenExpiry(s.tokenExpires);
   return h('span', { class: `badge expiry-${e.state}` }, e.text);
+}
+
+/** DECISIONS J7d: demo models are hidden once a builds repo is connected; this shows them again. Kept on this device. */
+export function demoSwitch(): HTMLElement {
+  const box = h('input', { id: 'show-demos', type: 'checkbox', checked: loadShowDemos(localStorage), onchange: () => saveShowDemos(localStorage, box.checked) });
+  return h(
+    'div',
+    { class: 'settings-switch' },
+    box,
+    h('label', { for: 'show-demos' }, 'Show demo models'),
+    h('p', { class: 'hint' }, 'The bundled demo models (box stand-ins) are hidden from the model list while a builds repo is connected. Turn this on to list them too.'),
+  );
 }
 
 export function settingsPage(onSaved: () => void): HTMLElement {
@@ -93,6 +105,7 @@ export function settingsPage(onSaved: () => void): HTMLElement {
     { class: 'page' },
     h('h1', null, 'Settings'),
     themePicker(),
+    demoSwitch(),
     h(
       'form',
       { class: 'form', onsubmit: save },

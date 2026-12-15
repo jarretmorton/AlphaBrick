@@ -26,6 +26,34 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   checked yet, in the model list and the model header. A failing model's
   header adds a line like “158 blocking: L1 8, L2 14, L3 136” that opens the
   Check tab.
+- **Folders** (DECISIONS J7b): the model list is grouped by folder, in the
+  order of `folders.yaml` at the builds repo root, each folder with its
+  one-line description and model count; a folder collapses (remembered on
+  this device). A model is in the folder its `build.yaml` names
+  (`folder: My builds`); a locked model, whose `build.yaml` is never edited,
+  is placed by slug under the folder's `models:` in `folders.yaml`. Folders
+  that only a `build.yaml` names come next, then **Unfiled**. Held-out sets
+  show their batch (`holdout:`). Without `folders.yaml`, models group by
+  their `folder:` lines alone.
+- **Move to folder…** (the **⋯** on a model's row): pick a folder; one commit
+  sets `folder:` in that model's `build.yaml` (read fresh at the branch head;
+  other lines and the comment kept), message like
+  `alphy: move to folder Evals (from My builds)`. A locked model can't be
+  moved, and the menu says why: its `build.yaml` is never changed, it is in
+  its folder because `folders.yaml` lists it there, so moving it means
+  changing `folders.yaml` or unlocking it first.
+- **Delete model…** (J7a), for unlocked models: type the model's slug to
+  enable **Delete model**; one commit removes every file under
+  `models/<slug>/` (model, `build.yaml`, photos, `check.json`, renders),
+  message `Delete model <slug> (<title>)`, and history keeps it. Blocked,
+  with the reason shown instead of the box, for a locked model and for a
+  model another model names in `sources:` (`models/<slug>`, its new
+  versions): delete the copy first. Both guards are checked again at the
+  branch head before the commit, and the builds repo's check blocks such a
+  deletion too. A new version saved from the app (`-v2`) keeps its
+  original's folder.
+- **Demo models** are hidden once a builds repo is connected (a token is
+  set); **Show demo models** in Settings lists them again (J7d).
 - **Theme**: System (default; follows the device), Light or Dark, picked in
   Settings and kept on this device. `index.html` applies it before first
   paint; the 3D background and faded parts follow it.
@@ -172,7 +200,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   4.0) and Rebrickable, and the LEGO Group trademark disclaimer.
 
 Demo models (`test-fixtures/*.mpd`, hand-written with box stand-ins for parts)
-work without a token.
+work without a token; with a builds repo connected they show only when
+Settings → **Show demo models** is on.
 
 ## Version
 
