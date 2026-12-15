@@ -396,3 +396,13 @@ describe.skipIf(!haveLibrary || !haveShadow)('obsolete flower stem 3741 base (he
     expect(blocking(await check([`4 0 0 0 ${I} 3032.dat`, stem(10, -4, 10)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('gaps on the 309p04 road baseplate (held-out 3 cluster 5)', () => {
+  // 6399-1 station 2 line 545, relative to its baseplate: a 3741a stem between four studs
+  it('a flower stem between four refuge studs connects', async () => {
+    expect(blocking(await check([`2 0 0 0 ${I} 309p04.dat`, `4 -310 -13 210 ${I} 3741ac01.dat`]))).toEqual([]);
+  });
+  it('the stem 5 LDU off the gap still blocks', async () => {
+    expect((await check([`2 0 0 0 ${I} 309p04.dat`, `4 -305 -13 210 ${I} 3741ac01.dat`])).summary.pass).toBe(false);
+  });
+});
