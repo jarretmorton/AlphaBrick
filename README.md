@@ -12,7 +12,7 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 
 ## Features
 
-- **3D viewer**: orbit, pinch-zoom and pan, and tap a part for its number, color, step and source line. It renders only when something changes, so it's light on a phone battery.
+- **3D viewer**: orbit, pinch-zoom and pan, and tap a part for its number, color, step and source line. **Full screen** fills the screen with the model, with step controls on the Steps tab. It renders only when something changes, so it's light on a phone battery.
 - **Build steps**: walk through the `0 STEP`s, with new parts bright, earlier ones faded and later ones hidden. A submodel placed in a step gets its own **Build it**.
 - **Parts lists and ordering**: tick off the parts you already have, then export the rest as a BrickLink wanted list (XML) or as CSV.
 - **Check results**: see the result per level, from file errors to collisions to parts that aren't attached. Tap an issue to highlight its parts in red and zoom to them.
