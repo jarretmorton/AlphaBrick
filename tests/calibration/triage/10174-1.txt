@@ -1,6 +1,6 @@
 # Triage evidence: 10174-1
-resolution: library first (calibrate.ts); inset 0.5; library colours loaded
-summary: FAIL 35 blocking, 1216 parts, 88 submodels
+resolution: library first (calibrate.ts); inset 0.5; library colors loaded
+summary: FAIL 36 blocking, 1216 parts, 88 submodels
 header: 0 Name: LDConfig.ldr
 header: 0 Author: LDraw.org
 header: 0 !LDRAW_ORG Configuration UPDATE 2017-12-15
@@ -34,13 +34,14 @@ embedded part files: 465 (10174 - 30658.dat, p/48/1-24edge.dat, p/48/4-4rin15.da
 - 41749.dat "Slope Brick Round 3 x 8 x 2 Right" (official, line 1459 of 10174 - submodel-31.ldr) × 2817.dat "Plate 2 x 2 with Holes" (official, line 1771 of 10174 - submodel-42.ldr); different files; clears at inset 0.75; box overlap 10.0 × 31.2 × 26.3 LDU
 - 41750.dat "Slope Brick Round 3 x 8 x 2 Left" (official, line 1460 of 10174 - submodel-31.ldr) × 2817.dat "Plate 2 x 2 with Holes" (official, line 1771 of 10174 - submodel-42.ldr); different files; clears at inset 0.75; box overlap 10.0 × 31.2 × 26.3 LDU
 
-## L3 (9 blocking groups)
-- #1 10174-1-imperialat-st-ucs.mpd: 3 parts (2540.dat "Plate 1 x 2 with Handle", 3068b.dat "Tile 2 x 2 with Groove", 3660.dat "Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete)"); in 10174 - submodel-19.ldr; no snap data: 0/3; gap to rest 0.00 LDU (2540.dat line 826 ↔ 44225.dat "Technic Beam 3 with Rotation Joint 3 Pin" line 863); nearest snap pair: 3660.dat [cylM R6x4] ↔ 2445.dat line 825 [cylF R6x4]: lateral 1.05; group is 3 of the 13 parts of the submodel instance(s) at root line 408
-- #2 10174-1-imperialat-st-ucs.mpd: 2 parts (4740.dat "Dish 2 x 2 Inverted", 6141.dat "Plate 1 x 1 Round"); in 10174 - submodel-24.ldr > 10174 - submodel-8.ldr; no snap data: 0/2; gap to rest 0.00 LDU (6141.dat line 596 ↔ 3021.dat "Plate 2 x 3" line 925); nearest snap pair: 6141.dat [cylM R10x3 R8x5] ↔ 3021.dat line 925 [cylF R6x4]: axial overlap -4.00; group is 2 of the 19 parts of the submodel instance(s) at root line 414
-- #3 10174-1-imperialat-st-ucs.mpd: same parts as #2 (2 parts)
-- #4 10174-1-imperialat-st-ucs.mpd: same parts as #2 (2 parts)
-- #5 10174-1-imperialat-st-ucs.mpd: same parts as #2 (2 parts)
-- #6 10174-1-imperialat-st-ucs.mpd: same parts as #2 (2 parts)
-- #7 10174-1-imperialat-st-ucs.mpd: 1 parts (3660.dat "Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete)"); in 10174 - submodel-19.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3660.dat line 831 ↔ 2445.dat "Plate 2 x 12" line 825); nearest snap pair: 3660.dat [cylM R6x4] ↔ 2445.dat line 825 [cylF R6x4]: lateral 0.86; group is 1 of the 13 parts of the submodel instance(s) at root line 408
-- #8 10174-1-imperialat-st-ucs.mpd: 1 parts (30516.dat "Turntable 4 x 4 Locking Grooved Base"); in 10174 - submodel-25.ldr > 10174 - submodel-30.ldr; no snap data: 0/1; gap to rest 0.00 LDU (30516.dat line 1084 ↔ 3034.dat "Plate 2 x 8" line 997); nearest snap pair: 30516.dat [cylM R4x28] ↔ 3738.dat line 998 [cylF R6x8 R8x4]: lateral 10.00; group is 1 of the 235 parts of the submodel instance(s) at root line 419
-- #9 10174 - submodel-25.ldr: 2 parts (10174 - 30658.dat "Turntable 4 x 4 x 0.667 Locking Top", 87081.dat "Brick 4 x 4 Round with Pinhole and Snapstud"); in 10174 - submodel-30.ldr; no snap data: 0/2; gap to rest 0.00 LDU (10174 - 30658.dat line 1085 ↔ 6191.dat "Brick 1 x 4 x 1.333 with Curved Top" line 1074); nearest snap pair: 87081.dat [cylF R6x20] ↔ 30516.dat line 1084 [cylM R4x28]: lateral 10.00, axial overlap -20.00; group is 2 of the 3 parts of the submodel instance(s) at root line 1022
+## L3 (10 blocking groups)
+- #1 10174-1-imperialat-st-ucs.mpd: 21 parts (3029.dat "Plate 4 x 12", 4162.dat "Tile 1 x 8", 3032.dat "Plate 4 x 6", 3666.dat "Plate 1 x 6", 3937.dat "Hinge 1 x 2 Base", …); in 10174 - submodel-82.ldr; 10174 - submodel-82.ldr > 10174 - submodel-83.ldr; 10174 - submodel-82.ldr > 10174 - submodel-83.ldr > 10174 - submodel-84.ldr; no snap data: 0/21; gap to rest >16 LDU; nearest snap pair: none within 16 LDU
+- #2 10174-1-imperialat-st-ucs.mpd: 3 parts (2540.dat "Plate 1 x 2 with Handle", 3068b.dat "Tile 2 x 2 with Groove", 3660.dat "Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete)"); in 10174 - submodel-19.ldr; no snap data: 0/3; gap to rest 0.00 LDU (2540.dat line 826 ↔ 44225.dat "Technic Beam 3 with Rotation Joint 3 Pin" line 863); nearest snap pair: 3660.dat [cylM R6x4] ↔ 2445.dat line 825 [cylF R6x4]: lateral 1.05; group is 3 of the 13 parts of the submodel instance(s) at root line 408
+- #3 10174-1-imperialat-st-ucs.mpd: 2 parts (4740.dat "Dish 2 x 2 Inverted", 6141.dat "Plate 1 x 1 Round"); in 10174 - submodel-24.ldr > 10174 - submodel-8.ldr; no snap data: 0/2; gap to rest 0.00 LDU (6141.dat line 596 ↔ 3021.dat "Plate 2 x 3" line 925); nearest snap pair: 6141.dat [cylM R10x3 R8x5] ↔ 3021.dat line 925 [cylF R6x4]: axial overlap -4.00; group is 2 of the 19 parts of the submodel instance(s) at root line 414
+- #4 10174-1-imperialat-st-ucs.mpd: same parts as #3 (2 parts)
+- #5 10174-1-imperialat-st-ucs.mpd: same parts as #3 (2 parts)
+- #6 10174-1-imperialat-st-ucs.mpd: same parts as #3 (2 parts)
+- #7 10174-1-imperialat-st-ucs.mpd: same parts as #3 (2 parts)
+- #8 10174-1-imperialat-st-ucs.mpd: 1 parts (3660.dat "Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete)"); in 10174 - submodel-19.ldr; no snap data: 0/1; gap to rest 0.00 LDU (3660.dat line 831 ↔ 2445.dat "Plate 2 x 12" line 825); nearest snap pair: 3660.dat [cylM R6x4] ↔ 2445.dat line 825 [cylF R6x4]: lateral 0.86; group is 1 of the 13 parts of the submodel instance(s) at root line 408
+- #9 10174-1-imperialat-st-ucs.mpd: 1 parts (30516.dat "Turntable 4 x 4 Locking Grooved Base"); in 10174 - submodel-25.ldr > 10174 - submodel-30.ldr; no snap data: 0/1; gap to rest 0.00 LDU (30516.dat line 1084 ↔ 3034.dat "Plate 2 x 8" line 997); nearest snap pair: 30516.dat [cylM R4x28] ↔ 3738.dat line 998 [cylF R6x8 R8x4]: lateral 10.00; group is 1 of the 235 parts of the submodel instance(s) at root line 419
+- #10 10174 - submodel-25.ldr: 2 parts (10174 - 30658.dat "Turntable 4 x 4 x 0.667 Locking Top", 87081.dat "Brick 4 x 4 Round with Pinhole and Snapstud"); in 10174 - submodel-30.ldr; no snap data: 0/2; gap to rest 0.00 LDU (10174 - 30658.dat line 1085 ↔ 6191.dat "Brick 1 x 4 x 1.333 with Curved Top" line 1074); nearest snap pair: 87081.dat [cylF R6x20] ↔ 30516.dat line 1084 [cylM R4x28]: lateral 10.00, axial overlap -20.00; group is 2 of the 3 parts of the submodel instance(s) at root line 1022

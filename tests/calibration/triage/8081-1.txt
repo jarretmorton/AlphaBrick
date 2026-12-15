@@ -1,0 +1,17 @@
+# Triage evidence: 8081-1
+resolution: embedded first (brick check); inset 0.5; library colors loaded
+summary: FAIL 7 blocking, 590 parts, 54 submodels
+header: 0 Name: 8081 - Main.ldr
+header: 0 Author: Marc Giraudet [Mad_Marc]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+## L1 (2 blocking)
+- rotation ×2: 3705.dat "Technic Axle 4" (official; first at line 832 of 8081 - body28.ldr, via 8081 - extreme cruiser.ldr > 8081 - body.ldr > 8081 - body28.ldr): axis lengths 0.935 / 1.000 / 1.000, axis cosines 0 / 0 / 0
+
+## L2 (5 blocking)
+- 32278.dat "Technic Beam 15" (official, line 188 of 8081 - body.ldr) × 32126.dat "Technic Connector Toggle Joint Smooth" (official, line 846 of 8081 - body29.ldr); different files; clears at inset 0.75; box overlap 19.0 × 21.4 × 2.3 LDU
+- 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (official, line 699 of 8081 - body17.ldr) × 3713.dat "Technic Bush with Two Flanges" (official, line 703 of 8081 - body17.ldr); same file; clears at inset 1; box overlap 18.0 × 18.0 × 2.7 LDU
+- 32278.dat "Technic Beam 15" (official, line 215 of 8081 - body.ldr) × 32126.dat "Technic Connector Toggle Joint Smooth" (official, line 828 of 8081 - body28.ldr); different files; clears at inset 0.75; box overlap 19.0 × 21.4 × 2.3 LDU
+- 32126.dat "Technic Connector Toggle Joint Smooth" (official, line 828 of 8081 - body28.ldr) × 3705.dat "Technic Axle 4" (official, line 832 of 8081 - body28.ldr); same file; clears at inset 0.75; box overlap 13.3 × 14.8 × 11.4 LDU
+- 2780.dat "Technic Pin with Friction and Slots" (official, line 977 of 8081 - panel05.ldr) × 87080.dat "Technic Panel Fairing Smooth #1 (Short)" (official, line 981 of 8081 - panel05.ldr); same file; clears at inset 1; box overlap 16.0 × 20.7 × 16.4 LDU

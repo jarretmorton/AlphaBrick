@@ -1,5 +1,5 @@
 # Triage evidence: 8259-1
-resolution: library first (calibrate.ts); inset 0.5; library colours loaded
+resolution: library first (calibrate.ts); inset 0.5; library colors loaded
 summary: PASS 0 blocking, 165 parts, 5 submodels
 header: 0 Name: 8259 - Mini Bulldozer.ldr
 header: 0 Author: Tomas Kralicek [RabbiT_CZ]
