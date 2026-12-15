@@ -3,6 +3,27 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-15: folders and model management (J7)
+
+- **J7a, deleting models: real delete for any unlocked model, by Jarret in
+  the app.** Guards: the dialog asks for the model's name; a locked model
+  can't be deleted (the builds check still blocks removing one); a model that
+  another model names in `sources:` can't be deleted while that copy exists
+  (the dialog names it). The commit message says what was deleted; history
+  keeps it. Agents still never delete a model (builds CLAUDE.md "Never" stays,
+  reworded to say the app may, for Jarret). Changes D5/D7's never-delete rule.
+- **J7b, folders: a `folder:` line in each model's build.yaml**, not
+  directories, so paths, links, history and checks don't change. A folder's
+  one-line description lives in a `folders.yaml` at the builds repo root.
+  The app groups the model list by folder, and can move a model between
+  folders (an ordinary commit to build.yaml).
+- **J7c, starting folders:** My builds (Alphy, the rocket, Serpent Island and
+  its v2, the rover), Reference (the four locked OMR sets), Evals (t01–t06),
+  Held-out (batches 1–3 imported as drafts, unchanged, one folder per batch
+  or a batch tag; this starts the in-app test record).
+- **J7d, the demo cart:** hidden once a builds repo is connected; a Settings
+  switch shows the demos again.
+
 ## 2026-12-15: separate models must stand on something
 
 - **L3, submodel instances (Jarret: take lane A's fix over here).** A group
