@@ -1,0 +1,29 @@
+brick 0.1.0 (eb269246ccdd)
+brick check .cache/alphabrick/omr/8081---extreme-cruiser.mpd
+  L1 file          FAIL     10 issues
+  L2 collisions    FAIL     5 issues
+  L3 connectivity  warn     1 issue
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     1 issue
+  pool             skipped  no pool in build.yaml
+  FAIL: 7 blocking, 10 warnings; 590 parts, 54 submodels, 267 steps, 0.9 s (inset 0.5 LDU)
+
+  ✗ L1 rotation: 3705.dat matrix is not a rotation (scaled or skewed; error 0.1261)
+  ✗ L1 rotation: 3705.dat matrix is not a rotation (scaled or skewed; error 0.1261)
+  ✗ L2 collision: 32278.dat "Technic Beam 15" (line 188 of 8081 - body.ldr, instance at root line 7) intersects 32126.dat "Technic Connector Toggle Joint Smooth" (line 846 of 8081 - body29.ldr, instance at root line 7)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 699 of 8081 - body17.ldr, instance at root line 7) intersects 3713.dat "Technic Bush with Two Flanges" (line 703 of 8081 - body17.ldr, instance at root line 7)
+  ✗ L2 collision: 32278.dat "Technic Beam 15" (line 215 of 8081 - body.ldr, instance at root line 7) intersects 32126.dat "Technic Connector Toggle Joint Smooth" (line 828 of 8081 - body28.ldr, instance at root line 7)
+  ✗ L2 collision: 32126.dat "Technic Connector Toggle Joint Smooth" (line 828 of 8081 - body28.ldr, instance at root line 7) intersects 3705.dat "Technic Axle 4" (line 832 of 8081 - body28.ldr, instance at root line 7)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 977 of 8081 - panel05.ldr, instance at root line 7) intersects 87080.dat "Technic Panel Fairing Smooth #1 (Short)" (line 981 of 8081 - panel05.ldr, instance at root line 7)
+  ! L1 rotation-rounded: 32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0041); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L3 no-connection-data: 5 parts have no (or only generic) connection data and count as connected by contact: 6574.dat×1, 61480.dat×4
+  ! step floating-at-step: 8081 - frame19.ldr step 5: 4 parts in 3 separate groups until a later step
+wrote tests/calibration/holdout/8081-1.json
+exit 1

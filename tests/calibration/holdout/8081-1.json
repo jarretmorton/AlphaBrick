@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8081---extreme-cruiser.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 7,
+    "warnings": 10,
+    "parts": 590,
+    "submodels": 54,
+    "steps": 267,
+    "ms": 913
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 330,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 732
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 331,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 733
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 332,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 735
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 333,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 736
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0041); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 334,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 737
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 335,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 738
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 336,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 739
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32316.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 342,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "8081 - body19.ldr",
+              "line": 743
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3705.dat matrix is not a rotation (scaled or skewed; error 0.1261)",
+          "parts": [
+            {
+              "id": 400,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8081 - body28.ldr",
+              "line": 832
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3705.dat matrix is not a rotation (scaled or skewed; error 0.1261)",
+          "parts": [
+            {
+              "id": 407,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8081 - body29.ldr",
+              "line": 850
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 590,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32278.dat \"Technic Beam 15\" (line 188 of 8081 - body.ldr, instance at root line 7) intersects 32126.dat \"Technic Connector Toggle Joint Smooth\" (line 846 of 8081 - body29.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 318,
+              "part": "32278.dat",
+              "color": 0,
+              "file": "8081 - body.ldr",
+              "line": 188
+            },
+            {
+              "id": 404,
+              "part": "32126.dat",
+              "color": 71,
+              "file": "8081 - body29.ldr",
+              "line": 846
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 699 of 8081 - body17.ldr, instance at root line 7) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 703 of 8081 - body17.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 311,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8081 - body17.ldr",
+              "line": 699
+            },
+            {
+              "id": 314,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8081 - body17.ldr",
+              "line": 703
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32278.dat \"Technic Beam 15\" (line 215 of 8081 - body.ldr, instance at root line 7) intersects 32126.dat \"Technic Connector Toggle Joint Smooth\" (line 828 of 8081 - body28.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 393,
+              "part": "32278.dat",
+              "color": 0,
+              "file": "8081 - body.ldr",
+              "line": 215
+            },
+            {
+              "id": 397,
+              "part": "32126.dat",
+              "color": 71,
+              "file": "8081 - body28.ldr",
+              "line": 828
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32126.dat \"Technic Connector Toggle Joint Smooth\" (line 828 of 8081 - body28.ldr, instance at root line 7) intersects 3705.dat \"Technic Axle 4\" (line 832 of 8081 - body28.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 397,
+              "part": "32126.dat",
+              "color": 71,
+              "file": "8081 - body28.ldr",
+              "line": 828
+            },
+            {
+              "id": 400,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8081 - body28.ldr",
+              "line": 832
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 977 of 8081 - panel05.ldr, instance at root line 7) intersects 87080.dat \"Technic Panel Fairing Smooth #1 (Short)\" (line 981 of 8081 - panel05.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 449,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8081 - panel05.ldr",
+              "line": 977
+            },
+            {
+              "id": 452,
+              "part": "87080.dat",
+              "color": 0,
+              "file": "8081 - panel05.ldr",
+              "line": 981
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1371,
+        "testedPairs": 1315,
+        "fitPairs": 743,
+        "meshingPairs": 10,
+        "collisions": 5,
+        "ms": 154,
+        "inset": 0.5,
+        "exempt": "61480.dat"
+      }
+    },
+    "L3": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8081 - main.ldr",
+          "message": "5 parts have no (or only generic) connection data and count as connected by contact: 6574.dat×1, 61480.dat×4",
+          "parts": [
+            {
+              "id": 216,
+              "part": "6574.dat",
+              "color": 0,
+              "file": "8081 - front axle.ldr",
+              "line": 523
+            },
+            {
+              "id": 583,
+              "part": "61480.dat",
+              "color": 256,
+              "file": "8081 - extreme cruiser.ldr",
+              "line": 901
+            },
+            {
+              "id": 585,
+              "part": "61480.dat",
+              "color": 256,
+              "file": "8081 - extreme cruiser.ldr",
+              "line": 903
+            },
+            {
+              "id": 587,
+              "part": "61480.dat",
+              "color": 256,
+              "file": "8081 - extreme cruiser.ldr",
+              "line": 905
+            },
+            {
+              "id": 589,
+              "part": "61480.dat",
+              "color": 256,
+              "file": "8081 - extreme cruiser.ldr",
+              "line": 907
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 2322,
+        "snapEdges": 769,
+        "contactEdges": 12,
+        "components": 1,
+        "floating": 0,
+        "flexibleRuns": 0,
+        "ms": 307,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8081 - frame19.ldr",
+          "step": 5,
+          "message": "8081 - frame19.ldr step 5: 4 parts in 3 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

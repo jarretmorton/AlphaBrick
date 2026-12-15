@@ -1,0 +1,67 @@
+brick 0.1.0 (eb269246ccdd)
+brick check .cache/alphabrick/omr/6397---gas-n'-wash-express.mpd
+  L1 file          FAIL     16 issues
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     32 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             pass     L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed.
+  pool             skipped  no pool in build.yaml
+  FAIL: 28 blocking, 24 warnings; 1076 parts, 10 submodels, 11 steps, 3.2 s (inset 0.5 LDU)
+
+  ✗ L1 rotation: 3742.dat matrix is not a rotation (scaled or skewed; error 0.0729)
+  ✗ L1 rotation: 3742.dat matrix is not a rotation (scaled or skewed; error 0.0896)
+  ✗ L1 rotation: 2475.dat matrix is not a rotation (scaled or skewed; error 0.0671)
+  ✗ L1 rotation: 3127a.dat matrix is not a rotation (scaled or skewed; error 0.0955)
+  ✗ L2 collision: 3822.dat "Door 1 x 3 x 1 Left" (line 498 of 6397 - car 2.ldr, instance at root line 16) intersects 4212b.dat "Car Base 4 x 10 x 0.667 with 2 x 2 Center Open" (line 526 of 6397 - car 2.ldr, instance at root line 16)
+  ✗ L2 collision: 3821.dat "Door 1 x 3 x 1 Right" (line 499 of 6397 - car 2.ldr, instance at root line 16) intersects 4212b.dat "Car Base 4 x 10 x 0.667 with 2 x 2 Center Open" (line 526 of 6397 - car 2.ldr, instance at root line 16)
+  ✗ L2 collision: 3068bp06.dat "Tile 2 x 2 with Red Warning Triangle Pattern" (line 388 of 6397 - car 1.ldr, instance at root line 12) intersects 4865a.dat "Panel 1 x 2 x 1 with Square Corners" (line 435 of 6397 - car 1.ldr, instance at root line 12)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 389 of 6397 - car 1.ldr, instance at root line 12) intersects 4865a.dat "Panel 1 x 2 x 1 with Square Corners" (line 435 of 6397 - car 1.ldr, instance at root line 12)
+  ✗ L3 floating: 9 parts not connected to the main body in 6397 - main.ldr: 4624.dat (line 17), 3641.dat (line 18), 2496.dat (line 540), 2655.dat (line 542), 2432.dat (line 544), 2432.dat (line 545), …
+  ✗ L3 floating: 4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 269), 2498.dat (line 270), 2498.dat (line 271), 2497.dat (line 275)
+  ✗ L3 floating: 4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 272), 2498.dat (line 273), 2498.dat (line 274), 2497.dat (line 276)
+  ✗ L3 floating: 4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 279), 2498.dat (line 280), 2498.dat (line 281), 2497.dat (line 282)
+  ✗ L3 floating: 4 parts not connected to the main body in 6397 - main.ldr: 2412a.dat (line 398), 3024.dat (line 399), 3024.dat (line 400), 4213.dat (line 403)
+  ✗ L3 floating: 2 parts not connected to the main body in 6397 - main.ldr: 3068bp06.dat (line 388), 3023.dat (line 389)
+  ✗ L3 floating: 2 parts not connected to the main body in 6397 - main.ldr: 2655.dat (line 541), 2496.dat (line 543)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 41)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 42)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 43)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 44)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 45)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 46)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 4628.dat (line 258)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 4627.dat (line 259)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 2475.dat (line 283)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3070b.dat (line 308)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 4626.dat (line 335)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3828.dat (line 436)
+  ✗ L3 floating: 1 part not connected to the main body in 6397 - main.ldr: 3828.dat (line 500)
+  ! L1 rotation-rounded: 752.dat rotation is imprecise (error 0.0076); checked as the nearest rotation
+  ! L1 rotation-rounded: 752.dat rotation is imprecise (error 0.0076); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0592); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0458); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0184); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation
+  ! L1 rotation-rounded: 4485.dat rotation is imprecise (error 0.0433); checked as the nearest rotation
+  ! L1 rotation-rounded: 3626ap01.dat rotation is imprecise (error 0.0433); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0303); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0458); checked as the nearest rotation
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6397 - 163156s1.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6397 - 163156s2.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6397 - 163156s3.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6397 - 163156s4.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 6397 - ls60.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 no-connection-data: 31 parts have no (or only generic) connection data and count as connected by contact: 6397 - 163156s3.dat×4, 6397 - 163156s4.dat×2, 4448.dat×8, 6397 - 163156s2.dat×1, 6397 - 163156s1.dat×3, 2494.dat×2, 3641.dat×10, 59895.dat×1
+  ! L3 flexible-run: flexible run of 158 segments (6397 - ls60.dat) checked as one body: its ends connect 3127a.dat (line 386), 2585.dat (line 387), 3020.dat (line 412), 3705.dat (line 420), …
+  ! L3 flexible-run: flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4070.dat (line 33), 4210a.dat (line 195)
+  ! L3 flexible-run: flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4210a.dat (line 194), 4070.dat (line 366)
+  ! L3 flexible-run: flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4210a.dat (line 193), 4070.dat (line 367)
+  ! L3 flexible-run: flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 752.dat (line 681), 752.dat (line 682), 3623.dat (line 178), 2475.dat (line 278)
+  ! L3 flexible-run: flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 3460.dat (line 175), 2475.dat (line 277), 752.dat (line 681), 752.dat (line 682)
+  · L3 separate-model: 6397 - minifig 3.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6397 - minifig 2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6397 - minifig 1.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/6397-1.json
+exit 1

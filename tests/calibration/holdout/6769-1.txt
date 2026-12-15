@@ -1,0 +1,173 @@
+brick 0.1.0 (eb269246ccdd)
+brick check .cache/alphabrick/omr/6769---fort-legoredo.mpd
+  L1 file          warn     12 issues
+  L2 collisions    FAIL     56 issues
+  L3 connectivity  FAIL     33 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     43 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 88 blocking, 56 warnings; 740 parts, 35 submodels, 117 steps, 1.6 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 30137.dat "Brick 1 x 4 Log" (line 358 of 6769 - west.ldr, instance at root line 11) intersects 2546.dat "Animal Bird Parrot" (line 373 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30137.dat "Brick 1 x 4 Log" (line 359 of 6769 - west.ldr, instance at root line 11) intersects 2546.dat "Animal Bird Parrot" (line 374 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 338 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 359 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 339 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 359 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 342 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 360 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 343 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 358 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3036.dat "Plate 6 x 8" (line 324 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 352 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3036.dat "Plate 6 x 8" (line 324 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 353 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3036.dat "Plate 6 x 8" (line 324 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 351 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3036.dat "Plate 6 x 8" (line 325 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 354 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3036.dat "Plate 6 x 8" (line 325 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 355 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3033.dat "Plate 6 x 10" (line 333 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 353 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3033.dat "Plate 6 x 10" (line 333 of 6769 - west.ldr, instance at root line 11) intersects 3005.dat "Brick 1 x 1" (line 349 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3033.dat "Plate 6 x 10" (line 333 of 6769 - west.ldr, instance at root line 11) intersects 3005.dat "Brick 1 x 1" (line 350 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 341 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 358 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 340 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 359 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 337 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 356 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3005.dat "Brick 1 x 1" (line 330 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 356 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 336 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 363 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3005.dat "Brick 1 x 1" (line 329 of 6769 - west.ldr, instance at root line 11) intersects 30137.dat "Brick 1 x 4 Log" (line 363 of 6769 - west.ldr, instance at root line 11)
+  ✗ L2 collision: 3857.dat "Baseplate 16 x 32 with Square Corners" (line 44 of 6769 - south.ldr, instance at root line 10) intersects 30139.dat "Barrel 4 x 4 x 3.5" (line 194 of 6769 - south.ldr, instance at root line 10)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 133 of 6769 - south.ldr, instance at root line 10) intersects 2546.dat "Animal Bird Parrot" (line 146 of 6769 - south.ldr, instance at root line 10)
+  ✗ L2 collision: 4282.dat "Plate 2 x 16" (line 152 of 6769 - south.ldr, instance at root line 10) intersects 3009.dat "Brick 1 x 6" (line 235 of 6769 - south - legoredo sign.ldr, instance at root line 10)
+  ✗ L2 collision: 3009.dat "Brick 1 x 6" (line 236 of 6769 - south - legoredo sign.ldr, instance at root line 10) intersects 4282.dat "Plate 2 x 16" (line 174 of 6769 - south.ldr, instance at root line 10)
+  ✗ L2 collision: 6231.dat "Panel 1 x 1 x 1 Corner with Rounded Corners" (line 462 of 6769 - north.ldr, instance at root line 12) intersects 4276b.dat "Hinge Plate 1 x 2 with 2 Fingers and Hollow Studs" (line 663 of 6769 - north - bar.ldr, instance at root line 12)
+  ✗ L2 collision: 6231.dat "Panel 1 x 1 x 1 Corner with Rounded Corners" (line 461 of 6769 - north.ldr, instance at root line 12) intersects 4275b.dat "Hinge Plate 1 x 2 with 3 Fingers and Hollow Studs" (line 664 of 6769 - north - bar.ldr, instance at root line 12)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 134 of 6769 - south.ldr, instance at root line 10) intersects 2546.dat "Animal Bird Parrot" (line 145 of 6769 - south.ldr, instance at root line 10)
+  ✗ L2 collision: 3622.dat "Brick 1 x 3" (line 746 of 6769 - north - fireplace.ldr, instance at root line 12) intersects 6083.dat "Panel 3 x 8 x 7 Rock Triangular" (line 604 of 6769 - north.ldr, instance at root line 12)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 732 of 6769 - north - fireplace.ldr, instance at root line 12) intersects 6083.dat "Panel 3 x 8 x 7 Rock Triangular" (line 604 of 6769 - north.ldr, instance at root line 12)
+  ✗ L2 collision: 2357.dat "Brick 2 x 2 Corner" (line 748 of 6769 - north - fireplace.ldr, instance at root line 12) intersects 6083.dat "Panel 3 x 8 x 7 Rock Triangular" (line 604 of 6769 - north.ldr, instance at root line 12)
+  ✗ L2 collision: 2357.dat "Brick 2 x 2 Corner" (line 749 of 6769 - north - fireplace.ldr, instance at root line 12) intersects 6083.dat "Panel 3 x 8 x 7 Rock Triangular" (line 604 of 6769 - north.ldr, instance at root line 12)
+  ✗ L2 collision: 4865a.dat "Panel 1 x 2 x 1 with Square Corners" (line 734 of 6769 - north - fireplace.ldr, instance at root line 12) intersects 6083.dat "Panel 3 x 8 x 7 Rock Triangular" (line 604 of 6769 - north.ldr, instance at root line 12)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 843 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 853 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 844 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 852 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 838 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 852 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 2540.dat "Plate 1 x 2 with Handle" (line 849 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 852 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 839 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 853 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 848 of 6769 - est.ldr, instance at root line 13) intersects 3021.dat "Plate 2 x 3" (line 853 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 838 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 839 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 848 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 2454.dat "Brick 1 x 2 x 5 (Obsolete)" (line 831 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 2454.dat "Brick 1 x 2 x 5 (Obsolete)" (line 831 of 6769 - est.ldr, instance at root line 13) intersects 3035.dat "Plate 4 x 8" (line 856 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 2454.dat "Brick 1 x 2 x 5 (Obsolete)" (line 832 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 2454.dat "Brick 1 x 2 x 5 (Obsolete)" (line 832 of 6769 - est.ldr, instance at root line 13) intersects 3035.dat "Plate 4 x 8" (line 856 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 834 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 835 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30137.dat "Brick 1 x 4 Log" (line 845 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 841 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 854 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 836 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 837 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30137.dat "Brick 1 x 4 Log" (line 847 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30136.dat "Brick 1 x 2 Log" (line 842 of 6769 - est.ldr, instance at root line 13) intersects 3029.dat "Plate 4 x 12" (line 855 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 835 of 6769 - est.ldr, instance at root line 13) intersects 3035.dat "Plate 4 x 8" (line 856 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30140.dat "Panel 2 x 6 x 6 Log Wall" (line 836 of 6769 - est.ldr, instance at root line 13) intersects 3035.dat "Plate 4 x 8" (line 856 of 6769 - est.ldr, instance at root line 13)
+  ✗ L2 collision: 30137.dat "Brick 1 x 4 Log" (line 846 of 6769 - est.ldr, instance at root line 13) intersects 3035.dat "Plate 4 x 8" (line 856 of 6769 - est.ldr, instance at root line 13)
+  ✗ L3 floating: 9 parts not connected to the main body in 6769 - main model.ldr: 3795.dat (line 639), 4865a.dat (line 641), 4865a.dat (line 642), 4865a.dat (line 643), 4865a.dat (line 644), 6231.dat (line 645), …
+  ✗ L3 floating: 4 parts not connected to the main body in 6769 - main model.ldr: 4276b.dat (line 911), 4276b.dat (line 912), 4477.dat (line 913), 4623.dat (line 914)
+  ✗ L3 floating: 4 parts not connected to the main body in 6769 - main model.ldr: 4623.dat (line 662), 4276b.dat (line 663), 4275b.dat (line 664), 3460.dat (line 665)
+  ✗ L3 floating: 3 parts not connected to the main body in 6769 - main model.ldr: 3818.dat (line 1164), 3820.dat (line 1166), 2488.dat (line 1170)
+  ✗ L3 floating: 2 parts not connected to the main body in 6769 - main model.ldr: 2555.dat (line 426), 6126a.dat (line 429)
+  ✗ L3 floating: 2 parts not connected to the main body in 6769 - main model.ldr: 2555.dat (line 427), 6126a.dat (line 428)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 2400.dat (line 76)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 2400.dat (line 77)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30139.dat (line 194)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 87695.dat (line 254)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 87695.dat (line 254)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3062b.dat (line 208)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3062b.dat (line 209)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3062b.dat (line 210)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 2400.dat (line 306)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 2400.dat (line 307)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3795.dat (line 650)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 4611.dat (line 502)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3856.dat (line 763)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3856.dat (line 766)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3856.dat (line 763)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3856.dat (line 766)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 625)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 626)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 955)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 1117)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 1145)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 30141.dat (line 1192)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3817.dat (line 1217)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - main model.ldr: 3069bp03.dat (line 1049)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - bandit1.ldr: 3816.dat (line 1007)
+  ✗ L3 floating: 1 part not connected to the main body in 6769 - north - trapdoor mecanism.ldr: 3680.dat (line 677)
+  ! L1 rotation-rounded: 71342.dat rotation is imprecise (error 0.0022); checked as the nearest rotation
+  ! L1 rotation-rounded: 2530.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0048); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0045); checked as the nearest rotation
+  ! L1 rotation-rounded: 30141.dat rotation is imprecise (error 0.0555); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0023); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0021); checked as the nearest rotation
+  ! L1 rotation-rounded: 30132.dat rotation is imprecise (error 0.0021); checked as the nearest rotation
+  ! L1 rotation-rounded: 30132.dat rotation is imprecise (error 0.0021); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L3 no-connection-data: 17 parts have no (or only generic) connection data and count as connected by contact: 4106332b.dat×1, 3596.dat×2, 4106332a.dat×4, 70501c.dat×1, 70501a.dat×1, 96907.dat×2, 4106332c.dat×1, 30133.dat×5
+  ! step floating-at-step: 6769 - south.ldr step 4: 4 parts in 1 separate group until a later step
+  ! step floating-at-step: 6769 - south.ldr step 5: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 6: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 7: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 8: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 9: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 10: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 11: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 12: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 13: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 14: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 15: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 16: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 17: 7 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6769 - south.ldr step 18: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 4: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 5: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 6: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 7: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 8: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 9: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 10: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 11: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - west.ldr step 12: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 5: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 6: 10 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 7: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 8: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 9: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 10: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 11: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 12: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 13: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 14: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 15: 11 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 16: 15 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 17: 29 parts in 8 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 18: 15 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 19: 15 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6769 - north.ldr step 20: 15 parts in 7 separate groups until a later step
+  ! step floating-at-step: 6769 - cannon.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6769 - west - tower.ldr step 4: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6769 - north - trapdoor mecanism.ldr step 2: 3 parts in 3 separate groups until a later step
+  · L3 embedded-official: embedded 6769 - 3626bp45.dat checked with the connection data and description of official 3626bp45.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 6769 - 3626bpw0.dat checked with the connection data and description of official 3626bpw0.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 6769 - 3626bpw1.dat checked with the connection data and description of official 3626bpw1.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 6769 - 3626bpw2.dat checked with the connection data and description of official 3626bpw2.dat (bounding boxes agree within 0 LDU)
+  · L3 separate-model: 6769 - cavalry lieutenant with bandana.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6769 - bandit1.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - cart.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6769 - cavalry colonel.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6769 - bandit2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6769 - bandit3.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - cavalry lieutenant.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - cavalry soldier.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - cowboy.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - cavalry soldier with bandana2.ldr stand apart from the main body (separate model in this file); 3 of its parts are reported on their own
+  · L3 separate-model: 6769 - cannon.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6769 - horse1.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6769 - horse2.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/6769-1.json
+exit 1

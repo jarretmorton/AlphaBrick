@@ -1,0 +1,1396 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6397---gas-n'-wash-express.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 28,
+    "warnings": 24,
+    "parts": 1076,
+    "submodels": 10,
+    "steps": 11,
+    "ms": 3231
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3742.dat matrix is not a rotation (scaled or skewed; error 0.0729)",
+          "parts": [
+            {
+              "id": 63,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 45
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3742.dat matrix is not a rotation (scaled or skewed; error 0.0896)",
+          "parts": [
+            {
+              "id": 64,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 46
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "2475.dat matrix is not a rotation (scaled or skewed; error 0.0671)",
+          "parts": [
+            {
+              "id": 295,
+              "part": "2475.dat",
+              "color": 0,
+              "file": "6397 - building.ldr",
+              "line": 277
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "752.dat rotation is imprecise (error 0.0076); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 436,
+              "part": "752.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 681
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "752.dat rotation is imprecise (error 0.0076); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 437,
+              "part": "752.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 682
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3127a.dat matrix is not a rotation (scaled or skewed; error 0.0955)",
+          "parts": [
+            {
+              "id": 750,
+              "part": "3127a.dat",
+              "color": 7,
+              "file": "6397 - car 1.ldr",
+              "line": 386
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0592); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 999,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6397 - minifig 3.ldr",
+              "line": 613
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0458); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1002,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6397 - minifig 3.ldr",
+              "line": 616
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0184); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1009,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6397 - minifig 2.ldr",
+              "line": 590
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1010,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6397 - minifig 2.ldr",
+              "line": 591
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4485.dat rotation is imprecise (error 0.0433); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1014,
+              "part": "4485.dat",
+              "color": 4,
+              "file": "6397 - minifig 1.ldr",
+              "line": 562
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3626ap01.dat rotation is imprecise (error 0.0433); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1016,
+              "part": "3626ap01.dat",
+              "color": 14,
+              "file": "6397 - minifig 1.ldr",
+              "line": 564
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1019,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6397 - minifig 1.ldr",
+              "line": 567
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0303); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1020,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "6397 - minifig 1.ldr",
+              "line": 568
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0303); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1021,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "6397 - minifig 1.ldr",
+              "line": 569
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0458); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1022,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "6397 - minifig 1.ldr",
+              "line": 570
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 1076,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3822.dat \"Door 1 x 3 x 1 Left\" (line 498 of 6397 - car 2.ldr, instance at root line 16) intersects 4212b.dat \"Car Base 4 x 10 x 0.667 with 2 x 2 Center Open\" (line 526 of 6397 - car 2.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1036,
+              "part": "3822.dat",
+              "color": 4,
+              "file": "6397 - car 2.ldr",
+              "line": 498
+            },
+            {
+              "id": 1064,
+              "part": "4212b.dat",
+              "color": 4,
+              "file": "6397 - car 2.ldr",
+              "line": 526
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3821.dat \"Door 1 x 3 x 1 Right\" (line 499 of 6397 - car 2.ldr, instance at root line 16) intersects 4212b.dat \"Car Base 4 x 10 x 0.667 with 2 x 2 Center Open\" (line 526 of 6397 - car 2.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1037,
+              "part": "3821.dat",
+              "color": 4,
+              "file": "6397 - car 2.ldr",
+              "line": 499
+            },
+            {
+              "id": 1064,
+              "part": "4212b.dat",
+              "color": 4,
+              "file": "6397 - car 2.ldr",
+              "line": 526
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3068bp06.dat \"Tile 2 x 2 with Red Warning Triangle Pattern\" (line 388 of 6397 - car 1.ldr, instance at root line 12) intersects 4865a.dat \"Panel 1 x 2 x 1 with Square Corners\" (line 435 of 6397 - car 1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 752,
+              "part": "3068bp06.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 388
+            },
+            {
+              "id": 799,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 435
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 389 of 6397 - car 1.ldr, instance at root line 12) intersects 4865a.dat \"Panel 1 x 2 x 1 with Square Corners\" (line 435 of 6397 - car 1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 753,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 389
+            },
+            {
+              "id": 799,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 435
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1745,
+        "testedPairs": 644,
+        "fitPairs": 22,
+        "meshingPairs": 0,
+        "collisions": 4,
+        "ms": 237,
+        "inset": 0.5,
+        "exempt": "755.dat 756.dat 752.dat 6397 - 163156s3.dat 3852a.dat 4210a.dat 4522.dat 4006.dat 3641.dat 6397 - ls60.dat 59895.dat 973pt2.dat 4530.dat 3626ap01.dat 3817.dat 3816.dat 3820.dat 3819.dat 3818.dat 3815.dat 973p22.dat 3901.dat 4485.dat 4079.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6397 - 163156s1.dat",
+          "message": "embedded part without connection data: 6397 - 163156s1.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6397 - 163156s2.dat",
+          "message": "embedded part without connection data: 6397 - 163156s2.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6397 - 163156s3.dat",
+          "message": "embedded part without connection data: 6397 - 163156s3.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6397 - 163156s4.dat",
+          "message": "embedded part without connection data: 6397 - 163156s4.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "6397 - ls60.dat",
+          "message": "embedded part without connection data: 6397 - ls60.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6397 - main.ldr",
+          "message": "31 parts have no (or only generic) connection data and count as connected by contact: 6397 - 163156s3.dat×4, 6397 - 163156s4.dat×2, 4448.dat×8, 6397 - 163156s2.dat×1, 6397 - 163156s1.dat×3, 2494.dat×2, 3641.dat×10, 59895.dat×1",
+          "parts": [
+            {
+              "id": 53,
+              "part": "6397 - 163156s3.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 35
+            },
+            {
+              "id": 54,
+              "part": "6397 - 163156s3.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 36
+            },
+            {
+              "id": 56,
+              "part": "6397 - 163156s3.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 38
+            },
+            {
+              "id": 57,
+              "part": "6397 - 163156s3.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 39
+            },
+            {
+              "id": 77,
+              "part": "6397 - 163156s4.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 59
+            },
+            {
+              "id": 85,
+              "part": "6397 - 163156s4.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 67
+            },
+            {
+              "id": 124,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 106
+            },
+            {
+              "id": 125,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 107
+            },
+            {
+              "id": 126,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 108
+            },
+            {
+              "id": 127,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 109
+            },
+            {
+              "id": 128,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 110
+            },
+            {
+              "id": 129,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 111
+            },
+            {
+              "id": 130,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 112
+            },
+            {
+              "id": 131,
+              "part": "4448.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 113
+            },
+            {
+              "id": 161,
+              "part": "6397 - 163156s2.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 143
+            },
+            {
+              "id": 238,
+              "part": "6397 - 163156s1.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 220
+            },
+            {
+              "id": 239,
+              "part": "6397 - 163156s1.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 221
+            },
+            {
+              "id": 240,
+              "part": "6397 - 163156s1.dat",
+              "color": 15,
+              "file": "6397 - building.ldr",
+              "line": 222
+            },
+            {
+              "id": 333,
+              "part": "2494.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 315
+            },
+            {
+              "id": 334,
+              "part": "2494.dat",
+              "color": 47,
+              "file": "6397 - building.ldr",
+              "line": 316
+            },
+            {
+              "id": 350,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - building.ldr",
+              "line": 332
+            },
+            {
+              "id": 754,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 390
+            },
+            {
+              "id": 755,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 391
+            },
+            {
+              "id": 756,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 392
+            },
+            {
+              "id": 757,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 393
+            },
+            {
+              "id": 782,
+              "part": "59895.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 418
+            },
+            {
+              "id": 1024,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 2.ldr",
+              "line": 486
+            },
+            {
+              "id": 1025,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 2.ldr",
+              "line": 487
+            },
+            {
+              "id": 1026,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 2.ldr",
+              "line": 488
+            },
+            {
+              "id": 1027,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - car 2.ldr",
+              "line": 489
+            },
+            {
+              "id": 1066,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - main.ldr",
+              "line": 18
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 158 segments (6397 - ls60.dat) checked as one body: its ends connect 3127a.dat (line 386), 2585.dat (line 387), 3020.dat (line 412), 3705.dat (line 420), …",
+          "parts": [
+            {
+              "id": 836,
+              "part": "6397 - ls60.dat",
+              "color": 0,
+              "file": "6397 - rope 2.ldr",
+              "line": 5283
+            },
+            {
+              "id": 993,
+              "part": "6397 - ls60.dat",
+              "color": 0,
+              "file": "6397 - rope 2.ldr",
+              "line": 5440
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4070.dat (line 33), 4210a.dat (line 195)",
+          "parts": [
+            {
+              "id": 438,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5166
+            },
+            {
+              "id": 541,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5269
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4210a.dat (line 194), 4070.dat (line 366)",
+          "parts": [
+            {
+              "id": 542,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5166
+            },
+            {
+              "id": 645,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5269
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 104 segments (6397 - ls60.dat) checked as one body: its ends connect 4210a.dat (line 193), 4070.dat (line 367)",
+          "parts": [
+            {
+              "id": 646,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5166
+            },
+            {
+              "id": 749,
+              "part": "6397 - ls60.dat",
+              "color": 2,
+              "file": "6397 - rope 1.ldr",
+              "line": 5269
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 752.dat (line 681), 752.dat (line 682), 3623.dat (line 178), 2475.dat (line 278)",
+          "parts": [
+            {
+              "id": 1,
+              "part": "755.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 631
+            },
+            {
+              "id": 50,
+              "part": "755.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 680
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6397 - main.ldr",
+          "message": "flexible run of 50 segments (755.dat, 756.dat) checked as one body: its ends connect 3460.dat (line 175), 2475.dat (line 277), 752.dat (line 681), 752.dat (line 682)",
+          "parts": [
+            {
+              "id": 386,
+              "part": "755.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 631
+            },
+            {
+              "id": 435,
+              "part": "755.dat",
+              "color": 7,
+              "file": "6397 - flexhose.ldr",
+              "line": 680
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6397 - main.ldr",
+          "message": "6397 - minifig 3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6397 - main.ldr",
+          "message": "6397 - minifig 2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6397 - main.ldr",
+          "message": "6397 - minifig 1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "9 parts not connected to the main body in 6397 - main.ldr: 4624.dat (line 17), 3641.dat (line 18), 2496.dat (line 540), 2655.dat (line 542), 2432.dat (line 544), 2432.dat (line 545), …",
+          "parts": [
+            {
+              "id": 1065,
+              "part": "4624.dat",
+              "color": 15,
+              "file": "6397 - main.ldr",
+              "line": 17
+            },
+            {
+              "id": 1066,
+              "part": "3641.dat",
+              "color": 0,
+              "file": "6397 - main.ldr",
+              "line": 18
+            },
+            {
+              "id": 1067,
+              "part": "2496.dat",
+              "color": 0,
+              "file": "6397 - cart.ldr",
+              "line": 540
+            },
+            {
+              "id": 1069,
+              "part": "2655.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 542
+            },
+            {
+              "id": 1071,
+              "part": "2432.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 544
+            },
+            {
+              "id": 1072,
+              "part": "2432.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 545
+            },
+            {
+              "id": 1073,
+              "part": "4865a.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 546
+            },
+            {
+              "id": 1074,
+              "part": "4865a.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 547
+            },
+            {
+              "id": 1075,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 548
+            }
+          ],
+          "group": "6397 - main.ldr: 9 parts #985d7060",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2 Round with 2 Wheel Clips, 2 × Tile 1 x 2 with Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 269), 2498.dat (line 270), 2498.dat (line 271), 2497.dat (line 275)",
+          "parts": [
+            {
+              "id": 287,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 269
+            },
+            {
+              "id": 288,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 270
+            },
+            {
+              "id": 289,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 271
+            },
+            {
+              "id": 293,
+              "part": "2497.dat",
+              "color": 7,
+              "file": "6397 - building.ldr",
+              "line": 275
+            }
+          ],
+          "group": "6397 - building.ldr: 4 parts #b21dbc96",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (3 × Car Wash Brush, Car Wash Brush Axle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 272), 2498.dat (line 273), 2498.dat (line 274), 2497.dat (line 276)",
+          "parts": [
+            {
+              "id": 290,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 272
+            },
+            {
+              "id": 291,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 273
+            },
+            {
+              "id": 292,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 274
+            },
+            {
+              "id": 294,
+              "part": "2497.dat",
+              "color": 7,
+              "file": "6397 - building.ldr",
+              "line": 276
+            }
+          ],
+          "group": "6397 - building.ldr: 4 parts #b21dbc96",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (3 × Car Wash Brush, Car Wash Brush Axle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "4 parts not connected to the main body in 6397 - main.ldr: 2498.dat (line 279), 2498.dat (line 280), 2498.dat (line 281), 2497.dat (line 282)",
+          "parts": [
+            {
+              "id": 297,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 279
+            },
+            {
+              "id": 298,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 280
+            },
+            {
+              "id": 299,
+              "part": "2498.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 281
+            },
+            {
+              "id": 300,
+              "part": "2497.dat",
+              "color": 7,
+              "file": "6397 - building.ldr",
+              "line": 282
+            }
+          ],
+          "group": "6397 - building.ldr: 4 parts #b21dbc96",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (3 × Car Wash Brush, Car Wash Brush Axle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "4 parts not connected to the main body in 6397 - main.ldr: 2412a.dat (line 398), 3024.dat (line 399), 3024.dat (line 400), 4213.dat (line 403)",
+          "parts": [
+            {
+              "id": 762,
+              "part": "2412a.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 398
+            },
+            {
+              "id": 763,
+              "part": "3024.dat",
+              "color": 46,
+              "file": "6397 - car 1.ldr",
+              "line": 399
+            },
+            {
+              "id": 764,
+              "part": "3024.dat",
+              "color": 46,
+              "file": "6397 - car 1.ldr",
+              "line": 400
+            },
+            {
+              "id": 767,
+              "part": "4213.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 403
+            }
+          ],
+          "group": "6397 - car 1.ldr: 4 parts #14f9f2b0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille without Groove, 2 × Plate 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "2 parts not connected to the main body in 6397 - main.ldr: 3068bp06.dat (line 388), 3023.dat (line 389)",
+          "parts": [
+            {
+              "id": 752,
+              "part": "3068bp06.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 388
+            },
+            {
+              "id": 753,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6397 - car 1.ldr",
+              "line": 389
+            }
+          ],
+          "group": "6397 - car 1.ldr: 2 parts #cdddbbb7",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 2 x 2 with Red Warning Triangle Pattern, Plate 1 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "2 parts not connected to the main body in 6397 - main.ldr: 2655.dat (line 541), 2496.dat (line 543)",
+          "parts": [
+            {
+              "id": 1068,
+              "part": "2655.dat",
+              "color": 7,
+              "file": "6397 - cart.ldr",
+              "line": 541
+            },
+            {
+              "id": 1070,
+              "part": "2496.dat",
+              "color": 0,
+              "file": "6397 - cart.ldr",
+              "line": 543
+            }
+          ],
+          "group": "6397 - cart.ldr: 2 parts #aa0f5a49",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2 Round with 2 Wheel Clips)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 41)",
+          "parts": [
+            {
+              "id": 59,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 41
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 42)",
+          "parts": [
+            {
+              "id": 60,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 42
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 43)",
+          "parts": [
+            {
+              "id": 61,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 43
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 44)",
+          "parts": [
+            {
+              "id": 62,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 44
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 45)",
+          "parts": [
+            {
+              "id": 63,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 45
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3742.dat (line 46)",
+          "parts": [
+            {
+              "id": 64,
+              "part": "3742.dat",
+              "color": 14,
+              "file": "6397 - building.ldr",
+              "line": 46
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #b798fefc",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 4628.dat (line 258)",
+          "parts": [
+            {
+              "id": 276,
+              "part": "4628.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 258
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #ecb48aa8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Jack Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 4627.dat (line 259)",
+          "parts": [
+            {
+              "id": 277,
+              "part": "4627.dat",
+              "color": 1,
+              "file": "6397 - building.ldr",
+              "line": 259
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #875a0d25",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Jack Lifter)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 2475.dat (line 283)",
+          "parts": [
+            {
+              "id": 301,
+              "part": "2475.dat",
+              "color": 0,
+              "file": "6397 - building.ldr",
+              "line": 283
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #c2d1d901",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brush Holder Car Wash)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3070b.dat (line 308)",
+          "parts": [
+            {
+              "id": 326,
+              "part": "3070b.dat",
+              "color": 4,
+              "file": "6397 - building.ldr",
+              "line": 308
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #8a6725a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 4626.dat (line 335)",
+          "parts": [
+            {
+              "id": 353,
+              "part": "4626.dat",
+              "color": 7,
+              "file": "6397 - building.ldr",
+              "line": 335
+            }
+          ],
+          "group": "6397 - building.ldr: 1 part #f0582ed0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Excavator Bucket 2 x 3)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3828.dat (line 436)",
+          "parts": [
+            {
+              "id": 800,
+              "part": "3828.dat",
+              "color": 0,
+              "file": "6397 - car 1.ldr",
+              "line": 436
+            }
+          ],
+          "group": "6397 - car 1.ldr: 1 part #2dc95f37",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Car Steering Wheel)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6397 - main.ldr",
+          "message": "1 part not connected to the main body in 6397 - main.ldr: 3828.dat (line 500)",
+          "parts": [
+            {
+              "id": 1038,
+              "part": "3828.dat",
+              "color": 0,
+              "file": "6397 - car 2.ldr",
+              "line": 500
+            }
+          ],
+          "group": "6397 - car 2.ldr: 1 part #f4bca3e4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Car Steering Wheel)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 5231,
+        "snapEdges": 600,
+        "contactEdges": 1407,
+        "components": 24,
+        "floating": 42,
+        "flexibleRuns": 6,
+        "ms": 1357,
+        "submodelFloating": 33,
+        "repeatsDropped": 19
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "pass",
+      "issues": [],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

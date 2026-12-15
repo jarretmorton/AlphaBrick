@@ -1,0 +1,12 @@
+# livewire set 1143 model 1409: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 36655
+## downloadModel: HTTP 200, 254824 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8081 - Extreme Cruiser.mpd (174773 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8081 - Extreme Cruiser.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"IUHWOtq13zlJvvlI3B69","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1409/8081-1.png?v=1795739948
+   url https://library.ldraw.org/media/omr_models/1449/8081-1_Hot-Rod.png?v=1795740183
+## viewModel: HTTP 200, 21841 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1409,"mainModelName":"8081-1.mpd"}},{"name":"sync-action-modals","params":{"id":"IUHWOtq13zlJvvlI3B69","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1409/8081-1.png?v=1795739948
+   url https://library.ldraw.org/media/omr_models/1449/8081-1_Hot-Rod.png?v=1795740183

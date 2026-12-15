@@ -1,0 +1,10 @@
+# livewire set 296 model 324: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 35837
+## downloadModel: HTTP 200, 349841 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6769 - Fort Legoredo.mpd (250454 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6769 - Fort Legoredo.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"VCYbyGao0o8krZkc7Jo4","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/324/6769-1.png?v=1795735326
+## viewModel: HTTP 200, 15950 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":324,"mainModelName":"6769-1.mpd"}},{"name":"sync-action-modals","params":{"id":"VCYbyGao0o8krZkc7Jo4","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/324/6769-1.png?v=1795735326
