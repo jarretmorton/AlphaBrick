@@ -10,6 +10,10 @@ Technic. Start inset 0.5 LDU (0.2 mm).
   every checker change and commits `report.json` here. That report is the
   authoritative result; numbers below from the dev sandbox used a January 2023
   library mirror.
+- Test record (DECISIONS J9d): for each set it triages, the checker session
+  updates that set's `models/<slug>/verdicts.yaml` in AlphaBrick-Builds as the
+  last step: a run with the new blocking count, an entry for each new failure,
+  and the verdicts the triage settled (format: `templates/verdicts.yaml` there).
 
 ## Decisions (each found on a real model)
 
