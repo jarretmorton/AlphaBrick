@@ -6,7 +6,7 @@
  * must be one connected body.
  */
 import { placeSnaps, type ConnectionModel, type PartInstance, type Snap } from '@alphabrick/core';
-import { overlappingPairs, partBounds } from './l2.ts';
+import { overlappingPairs, partBounds, type Bounds } from './l2.ts';
 import { Vector3 } from 'three';
 import { relativeMatrix, type MeshStore } from './meshes.ts';
 import { ref } from './l1.ts';
@@ -27,9 +27,14 @@ export interface L3Tolerances {
   flexGap?: number;
   /** A sticker counts as attached to a face within this gap (held-out 2 cluster 10). */
   stickerGap?: number;
+  /**
+   * A separate model in the main file must rest within this gap (LDU): on the
+   * model's floor, or on a part below it. One that hovers floats.
+   */
+  restGap?: number;
 }
 
-export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2, stickerGap: 2 };
+export const DEFAULT_L3: L3Tolerances = { lateral: 0.6, parallel: 0.99, overlap: 0.5, radius: 0.75, contact: 0.5, flexGap: 2, stickerGap: 2, restGap: 1 };
 
 export type EdgeKind = 'snap' | 'contact' | 'hose';
 export interface Edge {
@@ -140,6 +145,58 @@ export interface L3Result {
   noData: number[];
   components: number[][];
   stats: { snaps: number; snapEdges: number; contactEdges: number; components: number; floating: number; flexibleRuns: number; ms: number };
+}
+
+function isWholeSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
+  const count = new Map<number, number>();
+  for (const i of comp) {
+    if (parts[i].path.length < 2) return false;
+    count.set(parts[i].topLine, (count.get(parts[i].topLine) ?? 0) + 1);
+  }
+  for (const [top, n] of count) if (perTop.get(top) !== n) return false;
+  return true;
+}
+
+/** Parts of the submodel instances (by root line) that a group touches. */
+function instanceParts(comp: number[], parts: PartInstance[], perTop: Map<number, number>): number {
+  return [...new Set(comp.map((i) => parts[i].topLine))].reduce((n, t) => n + (perTop.get(t) ?? 0), 0);
+}
+
+/** A group of submodel parts that holds more than half of the parts of the instances it touches. */
+function isMostOfSubmodels(comp: number[], parts: PartInstance[], perTop: Map<number, number>): boolean {
+  if (comp.some((i) => parts[i].path.length < 2)) return false;
+  return comp.length * 2 > instanceParts(comp, parts, perTop);
+}
+
+/**
+ * Does a group rest on something: its lowest point on the model's floor (the
+ * lowest point of any part), or one of its parts touching, within `gap`, a part
+ * outside the group whose top is no higher than its own (something below it)?
+ * A minifig standing beside a vehicle rests on the floor; a sub-assembly
+ * hovering above another (a plume 4 LDU over a jumper's stud) rests on nothing.
+ * -Y is up, so a larger y is lower.
+ */
+function rests(comp: number[], parts: PartInstance[], store: MeshStore, bounds: Bounds[], gap: number): boolean {
+  const floor = Math.max(...bounds.map((b) => b.max[1]));
+  const inGroup = new Set(comp);
+  const bottom = Math.max(...comp.map((i) => bounds[i].max[1]));
+  if (floor - bottom <= gap) return true;
+  for (const i of comp) {
+    const a = bounds[i];
+    for (let j = 0; j < parts.length; j++) {
+      if (inGroup.has(j)) continue;
+      const b = bounds[j];
+      if (b.min[1] < a.min[1]) continue; // its top is above this part's top: beside or over it, not under it
+      if (a.min[0] - gap > b.max[0] || b.min[0] - gap > a.max[0] || a.min[2] - gap > b.max[2] || b.min[2] - gap > a.max[2]) continue;
+      if (a.min[1] - gap > b.max[1] || b.min[1] - gap > a.max[1]) continue;
+      const ma = store.contact(parts[i].part);
+      const mb = store.contact(parts[j].part);
+      if (!ma || !mb) continue;
+      const m = relativeMatrix(parts[i].matrix, parts[j].matrix);
+      if (ma.bvh.intersectsGeometry(mb.geometry, m) || ma.bvh.closestPointToGeometry(mb.geometry, m, hit(), hit(), 0, gap)) return true;
+    }
+  }
+  return false;
 }
 
 export class UnionFind {
@@ -294,7 +351,7 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
+  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
   const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment, opts.sticker);
@@ -350,9 +407,31 @@ export function checkL3(
     });
   }
   let floating = 0;
-  // every group apart from the main body floats, whether its parts sit in the
-  // model's own file or in submodel instances: an instance is judged by its parts
+  const perTop = new Map<number, number>();
+  for (const p of parts) perTop.set(p.topLine, (perTop.get(p.topLine) ?? 0) + 1);
+  const restGap = Math.max(tol.restGap ?? 1, tol.contact);
+  let bounds: Bounds[] | undefined;
   for (const comp of components.slice(1)) {
+    // A set's main file often places several separate models (vehicle, robot,
+    // minifig). A group made only of whole submodel instances, or holding most
+    // of the parts of the instances it belongs to, is one of those, but only
+    // if it rests on something: on the model's floor or on a part below it.
+    // One that hovers is judged by its parts and floats (a plume submodel 8 LDU
+    // above its base submodel). Parts of it that float are reported on their own.
+    if (opts.separateModels && (isWholeSubmodels(comp, parts, perTop) || isMostOfSubmodels(comp, parts, perTop))) {
+      bounds ??= partBounds(store, parts);
+      if (rests(comp, parts, store, bounds, restGap)) {
+        const missing = instanceParts(comp, parts, perTop) - comp.length;
+        issues.push({
+          level: 'L3',
+          severity: 'info',
+          code: 'separate-model',
+          model,
+          message: `${[...new Set(comp.map((i) => parts[i].path[1]))].join(', ')} stand${comp.length > 1 ? '' : 's'} apart from the main body (separate model in this file)${missing ? `; ${missing} of its parts are reported on their own` : ''}`,
+        });
+        continue;
+      }
+    }
     floating += comp.length;
     const names = comp.slice(0, 6).map((i) => `${parts[i].part} (line ${parts[i].line})`).join(', ');
     issues.push({

@@ -243,7 +243,7 @@ export async function checkModel(
   for (const f of models) {
     const own = flat(f.name).filter((p) => p.origin !== 'missing').map(pose);
     if (!own.length) continue;
-    const r = checkL3(own, cm, store, f.name, tol, { segment, hosePath, sticker });
+    const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment, hosePath, sticker });
     const advise = floatingAdvisor(own, store, description);
     for (const i of r.issues) {
       // the main model covers every part: report missing connection data and flexible runs once, from it
