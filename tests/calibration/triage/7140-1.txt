@@ -1,5 +1,5 @@
 # Triage evidence: 7140-1
-resolution: library first (calibrate.ts); inset 0.5; library colours loaded
+resolution: library first (calibrate.ts); inset 0.5; library colors loaded
 summary: FAIL 7 blocking, 340 parts, 21 submodels
 header: 0 Name: LDConfig.ldr
 header: 0 Author: LDraw.org

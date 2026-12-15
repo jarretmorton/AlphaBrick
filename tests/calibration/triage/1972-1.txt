@@ -1,5 +1,5 @@
 # Triage evidence: 1972-1
-resolution: library first (calibrate.ts); inset 0.5; library colours loaded
+resolution: library first (calibrate.ts); inset 0.5; library colors loaded
 summary: FAIL 1 blocking, 228 parts, 7 submodels
 header: 0 Name: 1972 - main.ldr
 header: 0 Author: Stefan Frenz [smf]
