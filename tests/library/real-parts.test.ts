@@ -406,3 +406,13 @@ describe.skipIf(!haveLibrary || !haveShadow)('gaps on the 309p04 road baseplate 
     expect((await check([`2 0 0 0 ${I} 309p04.dat`, `4 -305 -13 210 ${I} 3741ac01.dat`])).summary.pass).toBe(false);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('seats on the 2687 monorail base (held-out 3 cluster 5: data right, no override)', () => {
+  const seat = (y: number) => `14 40 ${y} 0 0 0 -1 0 1 0 1 0 0 4079.dat`;
+  it('a seat on the middle-row studs connects', async () => {
+    expect(blocking(await check([`0 0 0 0 ${I} 2687.dat`, seat(-8)]))).toEqual([]);
+  });
+  it('a seat one plate up with nothing under it (as 6399-1 train C) floats', async () => {
+    expect(blocking(await check([`0 0 0 0 ${I} 2687.dat`, seat(-16)]))).toContain('L3:floating');
+  });
+});
