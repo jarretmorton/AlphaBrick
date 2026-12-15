@@ -14,6 +14,9 @@
     {"set": "928-1", "title": "Space Cruiser and Moonbase", "file": "928-1-SpaceCruiserandMoonbase.mpd", "livewire": "715:784", "note": "held-out Dec 12; tuning data since J4"},
     {"set": "8110-1", "title": "Mercedes-Benz Unimog U400", "technic": true, "embedded": true, "file": "8110-1-MercedesBenzUnimogU400.mpd", "livewire": "1097:1464", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"},
     {"set": "6285-1", "title": "Black Seas Barracuda", "embedded": true, "file": "6285-1-BlackSeasBarracuda.mpd", "livewire": "1209:1512", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"},
-    {"set": "10020-1", "title": "Santa Fe Super Chief", "embedded": true, "file": "10020-1-SantaFeSuperChief.mpd", "livewire": "1419:1755", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"}
+    {"set": "10020-1", "title": "Santa Fe Super Chief", "embedded": true, "file": "10020-1-SantaFeSuperChief.mpd", "livewire": "1419:1755", "note": "held-out 2 (Dec 13); tuning data since the Dec 13 late-night decisions"},
+    {"set": "6399-1", "title": "Airport Shuttle", "embedded": true, "file": "6399-1-AirportShuttle.mpd", "livewire": "382:414", "note": "held-out 3 (Dec 14); tuning data since J8 (Dec 15)"},
+    {"set": "8270-1", "title": "Rough Terrain Crane", "technic": true, "embedded": true, "file": "8270-1-RoughTerrainCrane.mpd", "livewire": "1149:1416", "note": "held-out 3 (Dec 14); tuning data since J8 (Dec 15)"},
+    {"set": "6080-1", "title": "King's Castle", "embedded": true, "file": "6080-1-KingsCastle.mpd", "livewire": "1034:1233", "note": "held-out 3 (Dec 14); tuning data since J8 (Dec 15)"}
   ]
 }

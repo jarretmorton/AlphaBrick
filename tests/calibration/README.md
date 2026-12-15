@@ -154,3 +154,8 @@ held-out 2 fixes; raw output in `tests/calibration/holdout/`):
 0 of 3 pass L1–L3. Model 1416 of 8270-1 has 105 parts, smaller than expected
 for the set (the OMR lists two models; the first was used, as chosen).
 Triage: `triage.md`, "Triage of held-out 3".
+
+The held-out 3 sets (6399-1, 8270-1, 6080-1) are tuning data since J8
+(Dec 15); they now run in calibration, embedded first as `brick check` ran
+them (same bytes as the held-out run: 119, 2 and 2 blocking before any J8
+change).
