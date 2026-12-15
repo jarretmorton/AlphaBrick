@@ -336,3 +336,25 @@ describe.skipIf(!haveLibrary || !haveShadow)('6254 ice cream scoops: the ball on
     expect(blocking(r)).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('monorail track joints (held-out 3 cluster 1: data right, no override)', () => {
+  // from OMR 6399-1 main.ldr lines 20-23, relative to the 2670: joiners on the end studs
+  // drawn by s/2670s01.dat (x 50 and 70 from the centre, 32 LDU out), the curve on the end
+  const plates = (x: number) => [`7 ${x} 10 40 1 0 0 0 0 1 0 -1 0 3710.dat`, `7 ${x} 10 -40 1 0 0 0 0 -1 0 1 0 3710.dat`];
+  it('two straights butted end to end and joined by 3710 plates on both sides connect', async () => {
+    const r = await check([`7 0 0 0 ${I} 2670.dat`, `7 160 0 0 ${I} 2670.dat`, ...plates(80)]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a straight joined to a quarter curve connects', async () => {
+    const r = await check([`7 0 0 0 ${I} 2670.dat`, `7 -480 0 -160 0 0 -1 0 1 0 1 0 0 2672.dat`, ...plates(-80)]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('joiners 2 LDU along the track from the joint (as 6399-1 lines 46-47) still block', async () => {
+    const r = await check([`7 0 0 0 ${I} 2670.dat`, `7 160 0 0 ${I} 2670.dat`, ...plates(82)]);
+    expect(r.summary.pass).toBe(false);
+  });
+  it('a straight 2 LDU beside the next one (as 6399-1 lines 37 and 50) still blocks', async () => {
+    const r = await check([`7 0 0 0 ${I} 2670.dat`, `7 160 0 2 ${I} 2670.dat`, ...plates(80)]);
+    expect(r.summary.pass).toBe(false);
+  });
+});

@@ -14,7 +14,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { apply, applyDir, ConnectionModel, dot, flattenModel, invert, len, parseLDraw, placeSnaps, Resolver, sub } from '@alphabrick/core';
+import { apply, applyDir, ConnectionModel, dot, flattenModel, invert, len, mul, parseLDraw, placeSnaps, Resolver, sub, type Mat, type Vec3 } from '@alphabrick/core';
 import { partDescription } from '@alphabrick/check';
 import { omrPath, omrSets } from './fetch-omr.ts';
 import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
@@ -223,8 +223,67 @@ if (mode === 'pool') {
       for (const s of placeSnaps(cm.snaps(q.part), q.matrix)) p(`  ${snapLine(s)}`);
     }
   }
+} else if (mode === 'track') {
+  // monorail track: each pair of facing track ends (s/2670s01.dat) and each 3710 joiner's
+  // holes against the nearest stud2 drawn in a track part, in the joint's or plate's own axes
+  const setId = rest[0];
+  const set = omrSets().find((s) => s.set === setId);
+  const path = set ? omrPath(set) : setId;
+  if (!existsSync(path)) p(`# ${setId}: model file not found`);
+  else {
+    const doc = parseLDraw(readFileSync(path, 'utf8'), path);
+    const resolver = new Resolver(defaultLibrarySources(), doc, { libraryFirst: !set?.embedded });
+    for (const f of doc.files.values()) await resolver.loadTree(f.name).catch(() => undefined);
+    const parts = flattenModel(doc, resolver).parts;
+    const f2 = (n: number) => n.toFixed(2).padStart(7);
+    const at = (q: { part: string; file: string; line: number }) => `${q.part} ${q.file}:${q.line}`;
+    type End = { id: number; q: (typeof parts)[number]; P: Vec3; out: Vec3; lat: Vec3 };
+    const ends: End[] = [];
+    const studs: { s: Vec3; q: (typeof parts)[number] }[] = [];
+    for (const q of parts) {
+      if (!/^26[78]\d/.test(q.part)) continue;
+      const walk = (refs: { file: string; matrix: Mat }[], m: Mat) => {
+        for (const ref of refs) {
+          const wm = mul(m, ref.matrix);
+          if (/(^|\/)stud2\.dat$/.test(ref.file)) studs.push({ s: apply(wm, 0, 0, 0), q });
+          else if (/2670s01\.dat$/.test(ref.file)) {
+            // the end face is the subpart's x = 0 plane; outward is its -x
+            ends.push({ id: q.id, q, P: apply(wm, 0, 0, 0), out: applyDir(wm, -1, 0, 0), lat: applyDir(wm, 0, 0, 1) });
+            walk(resolver.get(ref.file)?.file.refs ?? [], wm);
+          }
+        }
+      };
+      walk(resolver.get(q.part)?.file.refs ?? [], q.matrix);
+    }
+    p(`# ${setId}: ${ends.length} track ends, ${studs.length} drawn side studs`);
+    p('## joints: facing ends within 10 LDU (offset of the second end from the first, in the first end\'s axes)');
+    const seen = new Set<string>();
+    for (const a of ends) {
+      const near = ends.filter((b) => b.id !== a.id).map((b) => ({ b, d: len(sub(b.P, a.P)) })).sort((x, y) => x.d - y.d)[0];
+      if (!near || near.d > 10) continue;
+      const k = [a.id, near.b.id].sort((x, y) => x - y).join('-');
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const d = sub(near.b.P, a.P);
+      const ang = (Math.acos(Math.max(-1, Math.min(1, -dot(a.out, near.b.out)))) * 180) / Math.PI;
+      p(`${at(a.q)} ↔ ${at(near.b.q)}: axial ${f2(dot(d, a.out))} lateral ${f2(dot(d, a.lat))} vertical ${f2(d[1])} angle ${ang.toFixed(2)}°`);
+    }
+    p('## 3710 joiners: each hole (from one end) to the nearest drawn side stud base: [along, across, normal] and its part');
+    for (const q of parts) {
+      if (q.part !== '3710.dat') continue;
+      const ax = [applyDir(q.matrix, 1, 0, 0), applyDir(q.matrix, 0, 0, 1), applyDir(q.matrix, 0, -1, 0)];
+      const cells = [-30, -10, 10, 30].map((x) => {
+        const h = apply(q.matrix, x, 8, 0);
+        const near = studs.map((s) => ({ s, d: len(sub(s.s, h)) })).sort((a, b) => a.d - b.d)[0];
+        if (!near || near.d > 12) return '   -   ';
+        const d = sub(near.s.s, h);
+        return `[${ax.map((v) => f2(dot(d, v))).join('')}] ${near.s.q.part.replace('.dat', '')}:${near.s.q.line}`;
+      });
+      if (cells.some((c) => c.trim() !== '-')) p(`3710 ${q.file}:${q.line}: ${cells.join(' | ')}`);
+    }
+  }
 } else {
-  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike | grip <set> | cat <file>... | snaps <part>... | pair <set> <line>...');
+  p('usage: node scripts/diagnose.ts pool <set> | part <num>... | ldraw <regex> | spike | grip <set> | cat <file>... | snaps <part>... | pair <set> <line>... | track <set|file>');
 }
 
 function snapLine(s: ReturnType<typeof placeSnaps>[number]): string {

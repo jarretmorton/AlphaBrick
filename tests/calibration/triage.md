@@ -443,3 +443,14 @@ calibration sets, one group fails it:
   floor with no other part within 20 LDU. A placement error in the model;
   it stays blocking (10174-1: 35 to 36).
 
+
+## Held-out 3 data checks (Dec 15, J8)
+
+Each family was checked against the current part geometry and Shadow data
+(evidence in `tests/diagnose/`), and an override written only where the data
+is off (DECISIONS J8, the J4 #9 procedure). Held-out 3 is tuning data from
+here on.
+
+| Cluster | Parts | Finding | Action |
+|---|---|---|---|
+| 1 | monorail track 2670 / 2671 / 2672 / 2677 / 2678 and the 3710 joiners (45) | the side studs and end holes come from the drawn end subpart `s/2670s01.dat` (`stud2`), so data and drawing agree by construction; where 6399-1 places pieces on grid they line up to 0.00 LDU (12 joints, 22 joiners: station tracks, main.ldr 18–32, 44–45, 53–56). Every block is a placement: track ends 0.5–2.02 LDU apart (34↔37 axial 2.02, 37↔50 lateral 2.02, 873↔72 lateral 1.5, 74↔75 axial 1.0, 50↔53 and 56↔59 0.5), joiners 0.3–2.1 LDU off (35/36 by 8–10), ramp joiners 79–82 tilted 20.0° and 23.0° against the ramp's drawn 23.66°, and the upper loop (curve 74, ramp 60) 1 LDU off its 2680 / 2681 stanchions (`tests/diagnose/track-6399-1.txt`) | none: model (45); tests pin the joint |
