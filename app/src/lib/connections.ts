@@ -13,20 +13,22 @@ import { LibrarySource } from './library.ts';
 export const SHADOW_BASE = 'https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/';
 
 type Raw = Record<string, () => Promise<string>>;
-const extra = import.meta.glob('../../../data/shadow-extra/parts/*.dat', { query: '?raw', import: 'default' }) as Raw;
+const extra = import.meta.glob('../../../data/shadow-extra/parts/**/*.dat', { query: '?raw', import: 'default' }) as Raw;
 const overrides = import.meta.glob('../../../connections/*/parts/*.dat', { query: '?raw', import: 'default' }) as Raw;
 
 const base = (path: string) => path.slice(path.lastIndexOf('/') + 1).toLowerCase();
+/** parts/<name> or parts/s/<name>, as the Shadow library lays them out. */
+const underExtra = (path: string) => path.slice(path.indexOf('/shadow-extra/') + '/shadow-extra/'.length).toLowerCase();
 
-async function readAll(files: Raw): Promise<[string, string][]> {
-  return Promise.all(Object.entries(files).map(async ([path, f]) => [base(path), await f()] as [string, string]));
+async function readAll(files: Raw, key = base): Promise<[string, string][]> {
+  return Promise.all(Object.entries(files).map(async ([path, f]) => [key(path), await f()] as [string, string]));
 }
 
 export async function makeShadowLibrary(fetchImpl?: (u: string) => Promise<Response>): Promise<ShadowLibrary> {
   const http = new LibrarySource(SHADOW_BASE, fetchImpl);
   http.enabled = true;
-  const extraFiles = await readAll(extra);
-  const lib = new ShadowLibrary([http, new MemorySource(new Map(extraFiles.map(([n, t]) => [`parts/${n}`, t])))]);
+  const extraFiles = await readAll(extra, underExtra);
+  const lib = new ShadowLibrary([http, new MemorySource(new Map(extraFiles))]);
   for (const [n, t] of await readAll(overrides)) lib.addInline(n, t);
   return lib;
 }

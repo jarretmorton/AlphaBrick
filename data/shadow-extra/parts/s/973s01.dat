@@ -1,0 +1,15 @@
+0 AlphaBrick shadow supplement for "~Minifig Torso without Front or Back"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Legacy arm position (DECISIONS J8c, checked 2026-12-15). The Shadow arm
+0 // sockets sit at +-15.552 9 0, where the 3818/3819 headers say to place the
+0 // arms and where the torso draws the shoulder (face centre +-15.528 8.881);
+0 // neither the torso (s\973s01, unchanged since 2009) nor the arms (pivot
+0 // unchanged since 2002) moved. LeoCAD's Minifig Wizard placed arms at
+0 // +-15.5 8 0 (0.62 -0.32 in its old units) from at least 0.75 (2009) until
+0 // 2019-11-07 ("Improved alignment of minifig arms", fixed in 21.01, now
+0 // +-15.552 8.88); models built with it have every arm 0.97-0.99 LDU off the
+0 // socket axis: OMR 6399-1 (nine torsos) and 10020-1 (two). These two sockets
+0 // accept that position, with the Shadow sockets' axes; the Shadow ones stay.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 5 2   R 6 5] [pos=-15.5 8 0] [ori=-0.17007442 -0.98543122 0 0.98543122 -0.17007442 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 5 2   R 6 5] [pos=15.5 8 0] [ori=-0.17007442 0.98543122 0 -0.98543122 -0.17007442 0 0 0 1]

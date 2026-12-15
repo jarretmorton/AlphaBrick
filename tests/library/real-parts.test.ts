@@ -442,3 +442,24 @@ describe.skipIf(!haveLibrary || !haveShadow)('window glass pivots in train windo
     expect((await check([`15 0 0 0 ${I} 4033.dat`, `47 0 36 -3.5 ${I} 3855b.dat`])).summary.pass).toBe(false);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('minifig arms at the LeoCAD position (J8c, legacy socket on s/973s01)', () => {
+  // arms tilted 9.79 deg to the torso slope, then swung by `deg` about their own x axis
+  const arm = (part: string, x: number, y: number, deg = 0) => {
+    const [c, s] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+    const [tc, ts] = [0.98543, x > 0 ? 0.17007 : -0.17007];
+    return `1 ${x} ${y} 0 ${tc} ${ts * c} ${-ts * s} ${-ts} ${tc * c} ${-tc * s} 0 ${s} ${c} ${part}`;
+  };
+  const torso = `1 0 -72 0 ${I} 973p82.dat`;
+  it('arms at the Shadow sockets (+-15.552, 9) connect', async () => {
+    expect(blocking(await check([torso, arm('3819.dat', 15.552, -63), arm('3818.dat', -15.552, -63)]))).toEqual([]);
+  });
+  it('arms at the LeoCAD wizard position (+-15.5, 8, as 6399-1 and 10020-1) connect, lowered or raised', async () => {
+    expect(blocking(await check([torso, `1 15.5 -64 0 0.99 0.17 0 -0.17 0.99 0 0 0 1 3819.dat`, `1 -15.5 -64 0 0.99 -0.17 0 0.17 0.99 0 0 0 1 3818.dat`]))).toEqual([]);
+    expect(blocking(await check([torso, arm('3819.dat', 15.5, -64, -60), arm('3818.dat', -15.5, -64, 30)]))).toEqual([]);
+  });
+  it('an arm 2 LDU below the shoulder, or 2 LDU in front of it, still floats', async () => {
+    expect(blocking(await check([torso, arm('3819.dat', 15.5, -62)]))).toContain('L3:floating');
+    expect(blocking(await check([torso, arm('3819.dat', 15.5, -64).replace(' -64 0 ', ' -64 2 ')]))).toContain('L3:floating');
+  });
+});
