@@ -20,6 +20,7 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Part edits**: swap a part for an alternate, recolor it, rotate it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
 - **Reference photos**: the photos a model was built from appear beside it, full screen with swipe.
 - **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
+- **Test record**: each held-out and reference set shows its score history in its folder, from the official run to the latest check ("119 → 3, all model errors"). On the Check tab each issue carries its verdict (model error, open, known limit…) and a note from the set's `verdicts.yaml`, and the failures fixed since are listed below.
 - **Folders**: the model list is grouped into folders (My builds, Reference, Evals, Held-out), each with a one-line description. **Move to folder…** and **Delete model…** (unlocked models only; you type the model's name to confirm) are on each model.
 - **Model states**: each model is Draft, Ready (it must pass the blocking checks) or Locked (nothing may change it), shown on every model in the list.
 - **Light and dark themes**: light, dark or follow the system, chosen per device.

@@ -7,6 +7,7 @@ import { readFoldersYaml, type Folder } from './lib/folders.ts';
 import { orderPhotos, type Photo } from './lib/photos.ts';
 import type { AppSettings } from './lib/settings.ts';
 import { readSources } from './lib/swap.ts';
+import { readVerdictsYaml, type VerdictRecord } from './lib/verdicts.ts';
 
 export interface ModelSummary {
   slug: string;
@@ -32,6 +33,8 @@ export interface ModelSource {
   check(slug: string): Promise<unknown | null>;
   /** build.yaml, read, or null when there is none (demo models have none). */
   build(slug: string): Promise<BuildInfo | null>;
+  /** verdicts.yaml, the test record of a held-out or reference set (DECISIONS J9), or null. */
+  verdicts(slug: string): Promise<VerdictRecord | null>;
   /** Commits that touched the model folder, newest first. */
   commits(slug: string): Promise<CommitInfo[]>;
   /** model.mpd and packed.mpd at a commit (either may be null). */
@@ -140,6 +143,16 @@ export class RepoSource implements ModelSource {
     const y = await this.yamlText(slug);
     return y == null ? null : readBuildYaml(y);
   }
+  private verdictsP = new Map<string, Promise<VerdictRecord | null>>();
+  /** verdicts.yaml, fetched once per page (the folder list and the Check tab both use it). */
+  verdicts(slug: string): Promise<VerdictRecord | null> {
+    let p = this.verdictsP.get(slug);
+    if (!p) {
+      this.verdictsP.set(slug, (p = this.client.text(`models/${slug}/verdicts.yaml`).then((t) => (t == null ? null : readVerdictsYaml(t)))));
+      p.catch(() => this.verdictsP.delete(slug));
+    }
+    return p;
+  }
   async packed(slug: string): Promise<PackedResult> {
     const packed = await this.client.text(`models/${slug}/packed.mpd`);
     if (packed != null) return { kind: 'model', text: packed, file: 'packed.mpd' };
@@ -228,6 +241,9 @@ export class DemoSource implements ModelSource {
     return path ? demoChecks[path]() : null;
   }
   async build(): Promise<BuildInfo | null> {
+    return null;
+  }
+  async verdicts(): Promise<VerdictRecord | null> {
     return null;
   }
   async commits(slug: string): Promise<CommitInfo[]> {
