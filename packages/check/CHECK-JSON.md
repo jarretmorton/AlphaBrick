@@ -139,7 +139,7 @@ approved groups. An entry that matches no floating group warns
   PATH_CAP` / `PATH_POINT`) count as one body in L3.
 - A part described "Sticker" counts as attached in L3 to a face it lies on
   within 2 LDU (held-out 2 cluster 10); every other contact is 0.5 LDU.
-- `L2.stats`: `fitPairs` (axle, pin and bar fits at 2 LDU, J4 #3),
+- `L2.stats`: `fitPairs` (axle, pin and bar fits, J4 #3, and balls in their sockets, J8b, at 2 LDU),
   `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
 - `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,
   `flexibleRuns`, `studioSubmodelWarnings`, `looseApproved`.

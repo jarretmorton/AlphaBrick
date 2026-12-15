@@ -47,18 +47,33 @@ export interface Edge {
   a: number;
   b: number;
   kind: EdgeKind;
-  /** A snap through an axle, pin or bar: a nominal fit, which L2 compares at the compliant inset (J4 #3). */
+  /**
+   * A snap through an axle, pin or bar (J4 #3), or a ball in its socket (J8b):
+   * a nominal fit, which L2 compares at the compliant inset.
+   */
   fit?: boolean;
 }
 
 /**
- * True when a cylinder snap pair is a nominal fit: the male is an axle, a pin
- * (rounded ends or a long round section) or a bar. Studs (R 6 x 4) are not.
+ * True when a snap pair is a nominal fit: a ball in its socket (J8b), or a
+ * cylinder pair whose male is an axle, a pin (rounded ends or a long round
+ * section) or a bar. Studs (R 6 x 4) are not.
  */
 export function isFit(x: Snap, y: Snap): boolean {
+  if (isBallJoint(x, y)) return true;
   if (x.kind !== 'cyl' || y.kind !== 'cyl' || x.gender === y.gender) return false;
   const male = x.gender === 'M' ? x : y;
   return male.secs.some((s) => s.shape === 'A' || s.shape === 'L' || (s.shape === 'R' && s.radius <= 6 && s.length >= 8));
+}
+
+/**
+ * True for a ball and its socket (J8b, approved Dec 15): two SNAP_GEN snaps
+ * with a sphere bounding, LDCad's ball joint, of opposite gender. The pair
+ * joins only when the centres coincide (snapsConnect), so a misplaced ball
+ * gets no edge and stays at the base inset.
+ */
+export function isBallJoint(x: Snap, y: Snap): boolean {
+  return x.kind === 'gen' && y.kind === 'gen' && x.ball != null && y.ball != null && x.gender !== y.gender;
 }
 
 interface WorldSnap {

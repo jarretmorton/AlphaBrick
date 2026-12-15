@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, fixedColors, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
+import { parseLDraw, parseSnapMeta, Resolver, ShadowLibrary, snapsFromMeta, type Snap } from '@alphabrick/core';
+import { checkModel, fixedColors, isBallJoint, isFit, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
@@ -174,6 +174,24 @@ describe('L3 square sockets (J4 #5)', () => {
   it('but not a larger one', async () => {
     const r = await check(model(['4 0 0 0', '1 0 -24 0']).replace('[secs=R 6 4]', '[secs=R 20 4]').replace('[secs=R 6 20] [pos=0 24 0]', '[secs=S 16 4] [pos=0 24 0]'));
     expect(codes(r, 'L3')).toContain('block:floating');
+  });
+});
+
+describe('ball joints are nominal fits (J8b)', () => {
+  const gen = (gender: 'M' | 'F', ball?: number): Snap => ({ kind: 'gen', gender, origin: [0, 0, 0], axis: [0, 1, 0], t0: 0, secs: [], caps: 'none', source: 't', ...(ball ? { ball } : {}) });
+  it('a sphere-bounded ball and socket pair is a fit', () => {
+    expect(isBallJoint(gen('M', 8), gen('F', 8))).toBe(true);
+    expect(isFit(gen('F', 12.7), gen('M', 12.7))).toBe(true);
+  });
+  it('other generic snaps, and two balls, are not', () => {
+    expect(isFit(gen('M'), gen('F'))).toBe(false);
+    expect(isFit(gen('M', 8), gen('F'))).toBe(false);
+    expect(isFit(gen('M', 8), gen('M', 8))).toBe(false);
+  });
+  it('the parser keeps the sphere radius of SNAP_GEN only', () => {
+    const parseSnaps = (text: string) => text.split('\n').flatMap((l) => snapsFromMeta(parseSnapMeta(l.slice(2))!, 't'));
+    const snaps = parseSnaps('0 !LDCAD SNAP_GEN [gender=M] [bounding=sph 12.7]\n0 !LDCAD SNAP_GEN [gender=F] [bounding=box 14 6 8]');
+    expect(snaps.map((x) => x.ball)).toEqual([12.7, undefined]);
   });
 });
 

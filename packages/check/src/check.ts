@@ -299,7 +299,7 @@ export async function checkModel(
   }
 
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)) || SOFT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
-  // pairs joined by an axle, pin or bar are nominal fits: compared at the compliant inset (J4 #3)
+  // pairs joined by an axle, pin or bar (J4 #3) or by a ball in its socket (J8b) are nominal fits: compared at the compliant inset
   const fitPairs = new Set((mainEdges ?? []).filter((e) => e.fit).map((e) => `${e.a},${e.b}`));
   const meshing = { test: (part: string) => DRIVE_DESCRIPTION.test(description(part)), store: compliant.store };
   const l2 = checkL2(store, usable, { exempt, compliant, fits: { pairs: fitPairs, store: compliant.store }, meshing });

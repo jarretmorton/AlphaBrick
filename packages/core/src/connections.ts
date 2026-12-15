@@ -37,6 +37,8 @@ export interface Snap {
   source: string;
   /** LDCad scale mode when the defining file is referenced scaled: none, YOnly, ROnly, YandR. */
   scale?: string;
+  /** SNAP_GEN with a sphere bounding (LDCad's ball joint: free rotation about the centre): its radius. */
+  ball?: number;
 }
 
 export interface SnapMeta {
@@ -170,6 +172,7 @@ export function snapsFromMeta(meta: SnapMeta, source: string): Snap[] {
         source,
       };
     } else if (meta.type === 'SNAP_GEN') {
+      const sph = /^\s*sph\s+([\d.]+)/i.exec(p.bounding ?? '');
       snap = {
         kind: 'gen',
         gender: (p.gender ?? 'M').toUpperCase().startsWith('F') ? 'F' : 'M',
@@ -179,6 +182,7 @@ export function snapsFromMeta(meta: SnapMeta, source: string): Snap[] {
         secs: [],
         caps: 'none',
         source,
+        ...(sph ? { ball: Number(sph[1]) } : {}),
       };
     }
     if (snap) {

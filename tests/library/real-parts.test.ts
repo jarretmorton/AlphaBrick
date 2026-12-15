@@ -126,6 +126,32 @@ describe.skipIf(!haveLibrary || !haveShadow)('nominal fits (J4 #3)', () => {
   });
 });
 
+describe.skipIf(!haveLibrary || !haveShadow)('ball joints (J8b)', () => {
+  // 2739a's socket is at its origin; 6628's ball centre at its x -10
+  const link = `0 0 0 0 ${I} 2739a.dat`;
+  const towball = (x: number, y: number, z: number) => `0 ${10 + x} ${y} ${z} ${I} 6628.dat`;
+  it('a ball seated within the 1 LDU join tolerance is a fit, compared at 2 LDU', async () => {
+    const r = await check([link, towball(0.8, 0, 0)]);
+    expect(blocking(r)).toEqual([]);
+    expect(r.levels.L2.stats?.fitPairs).toBe(1);
+    expect(blocking(await check([link, towball(0, 0, 1)]))).toEqual([]);
+  });
+  it('a misplaced ball (3 LDU off the socket centre) gets no edge and still blocks', async () => {
+    const r = await check([link, towball(3, 0, 0)]);
+    expect(blocking(r)).toContain('L2:collision');
+    expect(blocking(r)).toContain('L3:floating');
+    expect(blocking(await check([link, towball(0, 3, 0)]))).toContain('L3:floating');
+  });
+  it('as in OMR 8110-1: towballs 4.3 and 5.3 LDU off the steering link sockets block', async () => {
+    // relative placements of 8110 - axlefront.ldr 10989 / submodel-8.ldr 14684 (world snaps: ball 60 -20 340, socket 55.8 -19.316 339.838)
+    expect(blocking(await check([link, towball(4.2, -0.684, 0.162)]))).toContain('L3:floating');
+  });
+  it('a Technic ball in a ball socket connects in any pose', async () => {
+    for (const m of [I, '0.866 0.5 0 -0.5 0.866 0 0 0 1', '0.5 0 0.866 0 1 0 -0.866 0 0.5'])
+      expect(blocking(await check([`0 0 0 0 ${I} 32172.dat`, `4 0 0 0 ${m} 32474.dat`]))).toEqual([]);
+  });
+});
+
 describe.skipIf(!haveLibrary || !haveShadow)('meshing drive parts (J4 #2)', () => {
   const rz = (deg: number) => {
     const c = Math.cos((deg * Math.PI) / 180).toFixed(4);
