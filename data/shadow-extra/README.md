@@ -19,6 +19,7 @@ and is meant to be offered upstream.
 | parts/4092a.dat | Train Bogie Plate with Long Pin: the R6 collar under the pin, which fills the hole of a 4093c train base | OMR 10020-1 |
 | parts/87580.dat | Plate 2 x 2 with 1 centre stud (jumper): the Shadow file includes 3022, so it listed four corner studs the part does not have; replaced by the snaps of its own subfiles (3068b, stud2) | user report, Dec 14 |
 | parts/2683.dat | Monorail Motor Case: only the Shadow stud snaps on the case faces (top y -2, side x 37) and the -x electric studs; drops the 4 LDU snaps inherited from the stretched stud groups, 1.75-2.25 LDU inside the case | OMR 6399-1 (2619 box on 2684c01), Dec 15 |
+| parts/3741.dat | Plant Flower Stem (obsolete drawing, 16 LDU base): the socket under its hollow base and the R8 bottom ring, as the Shadow file of the redrawn 3741a has them | OMR 6399-1 (3741c01 on 309p04), Dec 15 |
 | parts/6254.dat | Minifig Food Ice Cream Scoops: the ball on top, as a male R6 where an anti-stud pressed onto it seats (4.64 deep) | AlphaBrick-Builds nasa-rocket, Dec 15 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |

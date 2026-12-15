@@ -381,3 +381,18 @@ describe.skipIf(!haveLibrary || !haveShadow)('monorail motor box on the motor (h
     expect(blocking(await check([motor, box(-14), tile(14)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('obsolete flower stem 3741 base (held-out 3 cluster 5)', () => {
+  // 3741c01 places the 16 LDU base with its bottom at y 0
+  const stem = (x: number, y: number, z: number) => `2 ${x} ${y} ${z} ${I} 3741c01.dat`;
+  it('a stem on a stud connects (socket under the base)', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3032.dat`, stem(10, 0, 10)]))).toEqual([]);
+  });
+  it('a stem between four studs connects (R8 base ring in the gap)', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3032.dat`, stem(0, 0, 0)]))).toEqual([]);
+  });
+  it('a stem half a stud off, or 4 LDU above its stud, still blocks', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3032.dat`, stem(20, 0, 10)]))).toContain('L3:floating');
+    expect(blocking(await check([`4 0 0 0 ${I} 3032.dat`, stem(10, -4, 10)]))).toContain('L3:floating');
+  });
+});

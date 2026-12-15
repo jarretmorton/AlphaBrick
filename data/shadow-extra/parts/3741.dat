@@ -1,0 +1,11 @@
+0 AlphaBrick shadow supplement for "~Plant Flower Stem (Obsolete)"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file; the only derived snap is the stud on top. The base is
+0 // drawn hollow from below (4-4cylc radius 6, y 4 to 16, ring3 at y 16;
+0 // outer 4-4cyli radius 8, y 0 to 16; checked Dec 15), so a stud fits in
+0 // it. The same entries as the Shadow file of 3741a (the redrawn stem,
+0 // base y 0 to 12), moved to this base: the socket at its bottom and the
+0 // R8 bottom 5 LDU that fits between four studs (OMR 6399-1, 3741c01).
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 16 0]
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 8 5] [pos=0 11 0] [ori=1 0 0 0 -1 0 0 0 -1]
