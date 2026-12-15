@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T20:29:22.139Z",
+  "generated": "2026-12-15T01:28:29.806Z",
   "results": [
     {
       "set": "7140-1",
@@ -7,9 +7,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 11,
+      "blocking": 7,
       "parts": 340,
-      "ms": 1617,
+      "ms": 1298,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -21,7 +21,8 @@
       "byCode": {
         "L2:collision:block": 6,
         "L3:flexible-run:warn": 1,
-        "L3:floating:block": 5,
+        "L3:separate-model:info": 4,
+        "L3:floating:block": 1,
         "step:floating-at-step:warn": 2
       },
       "l2": {
@@ -30,7 +31,7 @@
         "fitPairs": 0,
         "meshingPairs": 0,
         "collisions": 6,
-        "ms": 188,
+        "ms": 182,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
@@ -39,9 +40,9 @@
         "snapEdges": 394,
         "contactEdges": 217,
         "components": 6,
-        "floating": 133,
+        "floating": 2,
         "flexibleRuns": 1,
-        "ms": 442,
+        "ms": 340,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
@@ -52,10 +53,6 @@
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 824 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "30364.dat \"Hinge Brick 1 x 2 Locking with Single Finger On End\" (line 825 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
         "3298.dat \"Slope Brick 33 3 x 2\" (line 827 of 7140 - upper left wing.ldr, instance at root line 353) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 850 of 7140 - upper left wing engine.ldr, instance at root line 353)",
-        "107 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3032.dat (line 444), 2654.dat (line 447), 2654.dat (line 448), 2654.dat (line 449), 2654.dat (line 450), 3730.dat (line 453), …",
-        "10 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3816.dat (line 385), 3817.dat (line 386), 3815.dat (line 387), 973ps1.dat (line 389), 3818.dat (line 390), 3819.dat (line 391), …",
-        "10 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3815.dat (line 407), 3816.dat (line 408), 3817.dat (line 409), 973psa.dat (line 411), 3818.dat (line 412), 3819.dat (line 413), …",
-        "4 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 30361aps1.dat (line 429), 30362.dat (line 431), 30362.dat (line 432), 30367aps1.dat (line 434)",
         "2 parts not connected to the main body in 7140-1-x-wingfighter.mpd: 3003.dat (line 467), 3003.dat (line 468)"
       ],
       "warnings": [
@@ -73,7 +70,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 145,
+      "ms": 110,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -103,7 +100,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 32,
+        "ms": 28,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -119,21 +116,21 @@
       "title": "Lunar MPV Vehicle",
       "technic": false,
       "inset": 0.5,
-      "pass": false,
-      "blocking": 1,
+      "pass": true,
+      "blocking": 0,
       "parts": 104,
-      "ms": 250,
+      "ms": 216,
       "levels": {
         "L1": "pass",
         "L2": "pass",
-        "L3": "fail",
+        "L3": "warn",
         "L4": "skipped",
         "step": "pass",
         "pool": "skipped"
       },
       "byCode": {
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 1
+        "L3:separate-model:info": 1
       },
       "l2": {
         "candidatePairs": 255,
@@ -141,7 +138,7 @@
         "fitPairs": 13,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 45,
+        "ms": 42,
         "inset": 0.5,
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
@@ -150,15 +147,13 @@
         "snapEdges": 113,
         "contactEdges": 24,
         "components": 2,
-        "floating": 11,
+        "floating": 0,
         "flexibleRuns": 0,
-        "ms": 43,
+        "ms": 35,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
-      "blockingIssues": [
-        "11 parts not connected to the main body in 1621-1-lunarmpvvehicle.mpd: 3937.dat (line 553), 3938.dat (line 554), 4070.dat (line 555), 4070.dat (line 556), 3794a.dat (line 557), 4733.dat (line 558), …"
-      ],
+      "blockingIssues": [],
       "warnings": [
         "4 parts have no (or only generic) connection data and count as connected by contact: 2346.dat×4"
       ],
@@ -170,9 +165,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 38,
+      "blocking": 36,
       "parts": 1216,
-      "ms": 2478,
+      "ms": 2047,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -188,7 +183,8 @@
         "L3:embedded-no-connection-data:warn": 1,
         "L3:no-connection-data:warn": 1,
         "L3:flexible-run:warn": 3,
-        "L3:floating:block": 12,
+        "L3:separate-model:info": 2,
+        "L3:floating:block": 10,
         "step:floating-at-step:warn": 43
       },
       "l2": {
@@ -197,7 +193,7 @@
         "fitPairs": 443,
         "meshingPairs": 0,
         "collisions": 26,
-        "ms": 677,
+        "ms": 602,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
@@ -206,9 +202,9 @@
         "snapEdges": 1569,
         "contactEdges": 395,
         "components": 12,
-        "floating": 80,
+        "floating": 36,
         "flexibleRuns": 3,
-        "ms": 576,
+        "ms": 457,
         "submodelFloating": 18,
         "repeatsDropped": 9
       },
@@ -239,9 +235,7 @@
         "54383.dat \"Wing 3 x 6 Right\" (line 2322 of 10174 - submodel-66.ldr, instance at root line 440) intersects 47397.dat \"Wing 3 x 12 Left\" (line 2572 of 10174 - submodel-77.ldr, instance at root line 449)",
         "41749.dat \"Slope Brick Round 3 x 8 x 2 Right\" (line 1459 of 10174 - submodel-31.ldr, instance at root line 421) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 426)",
         "41750.dat \"Slope Brick Round 3 x 8 x 2 Left\" (line 1460 of 10174 - submodel-31.ldr, instance at root line 421) intersects 2817.dat \"Plate 2 x 2 with Holes\" (line 1771 of 10174 - submodel-42.ldr, instance at root line 426)",
-        "36 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 3832.dat (line 2048), 3020.dat (line 2050), 3666.dat (line 2051), 3666.dat (line 2052), 41770.dat (line 2053), 41769.dat (line 2054), …",
         "21 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 3029.dat (line 2734), 3029.dat (line 2735), 4162.dat (line 2737), 4162.dat (line 2738), 4162.dat (line 2739), 4162.dat (line 2740), …",
-        "8 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 2817.dat (line 843), 3062b.dat (line 844), 3062b.dat (line 845), 3023.dat (line 847), 42445.dat (line 848), 3023.dat (line 850), …",
         "3 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 2540.dat (line 826), 3068b.dat (line 828), 3660.dat (line 830)",
         "2 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 4740.dat (line 595), 6141.dat (line 596)",
         "2 parts not connected to the main body in 10174-1-imperialat-st-ucs.mpd: 4740.dat (line 595), 6141.dat (line 596)",
@@ -284,20 +278,20 @@
       "title": "Mini Bulldozer",
       "technic": true,
       "inset": 0.5,
-      "pass": false,
-      "blocking": 2,
+      "pass": true,
+      "blocking": 0,
       "parts": 165,
-      "ms": 198,
+      "ms": 121,
       "levels": {
         "L1": "pass",
         "L2": "pass",
-        "L3": "fail",
+        "L3": "pass",
         "L4": "skipped",
         "step": "warn",
         "pool": "skipped"
       },
       "byCode": {
-        "L3:floating:block": 2,
+        "L3:separate-model:info": 2,
         "step:floating-at-step:warn": 4
       },
       "l2": {
@@ -306,7 +300,7 @@
         "fitPairs": 137,
         "meshingPairs": 93,
         "collisions": 0,
-        "ms": 41,
+        "ms": 26,
         "inset": 0.5,
         "exempt": ""
       },
@@ -315,16 +309,13 @@
         "snapEdges": 198,
         "contactEdges": 0,
         "components": 3,
-        "floating": 52,
+        "floating": 0,
         "flexibleRuns": 0,
-        "ms": 6,
+        "ms": 16,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
-      "blockingIssues": [
-        "26 parts not connected to the main body in 8259 - mini bulldozer.ldr: 3873.dat (line 190), 3873.dat (line 191), 3873.dat (line 192), 3873.dat (line 193), 3873.dat (line 194), 3873.dat (line 195), …",
-        "26 parts not connected to the main body in 8259 - mini bulldozer.ldr: 3873.dat (line 190), 3873.dat (line 191), 3873.dat (line 192), 3873.dat (line 193), 3873.dat (line 194), 3873.dat (line 195), …"
-      ],
+      "blockingIssues": [],
       "warnings": [
         "8259 - mini bulldozer.ldr step 28: 52 parts in 2 separate groups until a later step",
         "8259 - mini bulldozer.ldr step 29: 52 parts in 2 separate groups until a later step",
@@ -341,7 +332,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 213,
+      "ms": 161,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -359,7 +350,7 @@
         "fitPairs": 131,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 35,
+        "ms": 28,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
@@ -370,7 +361,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 48,
+        "ms": 38,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -388,7 +379,7 @@
       "pass": false,
       "blocking": 1,
       "parts": 228,
-      "ms": 979,
+      "ms": 781,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -409,7 +400,7 @@
         "fitPairs": 56,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 37,
+        "ms": 34,
         "inset": 0.5,
         "exempt": "3959.dat 71533k03.dat 3483.dat"
       },
@@ -420,7 +411,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 2,
-        "ms": 352,
+        "ms": 277,
         "submodelFloating": 2,
         "repeatsDropped": 0
       },
@@ -446,7 +437,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 238,
+      "ms": 184,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -464,7 +455,7 @@
         "fitPairs": 165,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 46,
+        "ms": 37,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
@@ -475,7 +466,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 49,
+        "ms": 38,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -493,7 +484,7 @@
       "pass": false,
       "blocking": 47,
       "parts": 2196,
-      "ms": 20145,
+      "ms": 16462,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -517,7 +508,7 @@
         "fitPairs": 2200,
         "meshingPairs": 56,
         "collisions": 32,
-        "ms": 237,
+        "ms": 193,
         "inset": 0.5,
         "exempt": "8258 - ls70.dat 8258 - ls40.dat 8258 - ls41.dat"
       },
@@ -528,7 +519,7 @@
         "components": 12,
         "floating": 57,
         "flexibleRuns": 4,
-        "ms": 2040,
+        "ms": 1626,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -615,9 +606,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 14,
+      "blocking": 10,
       "parts": 363,
-      "ms": 571,
+      "ms": 489,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -628,7 +619,8 @@
       },
       "byCode": {
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 14,
+        "L3:floating:block": 10,
+        "L3:separate-model:info": 4,
         "step:floating-at-step:warn": 14
       },
       "l2": {
@@ -637,7 +629,7 @@
         "fitPairs": 5,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 188,
+        "ms": 197,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
@@ -646,19 +638,15 @@
         "snapEdges": 441,
         "contactEdges": 54,
         "components": 15,
-        "floating": 144,
+        "floating": 100,
         "flexibleRuns": 0,
-        "ms": 159,
+        "ms": 125,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
       "blockingIssues": [
         "50 parts not connected to the main body in 374 - main.ldr: 3023.dat (line 38), 3666.dat (line 39), 3666.dat (line 40), 3030.dat (line 41), 3010p0d.dat (line 43), 3009.dat (line 44), …",
         "42 parts not connected to the main body in 374 - main.ldr: 3023.dat (line 110), 3795.dat (line 111), 3020.dat (line 112), 3710.dat (line 114), 3788.dat (line 115), 3788.dat (line 116), …",
-        "12 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 455), 3626bp01.dat (line 456), 3838.dat (line 457), 973d02.dat (line 458), 3815.dat (line 459), 3818.dat (line 460), …",
-        "11 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 428), 3626bp01.dat (line 429), 973d02.dat (line 430), 3815.dat (line 431), 3818.dat (line 432), 3819.dat (line 433), …",
-        "11 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 483), 3626bp01.dat (line 484), 973d02.dat (line 485), 3815.dat (line 486), 3818.dat (line 487), 3819.dat (line 488), …",
-        "10 parts not connected to the main body in 374 - main.ldr: 3834.dat (line 512), 3626bp01.dat (line 513), 973d02.dat (line 514), 3815.dat (line 515), 3818.dat (line 516), 3819.dat (line 517), …",
         "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 301)",
         "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 302)",
         "1 part not connected to the main body in 374 - main.ldr: 3854.dat (line 303)",
@@ -693,9 +681,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 6,
+      "blocking": 4,
       "parts": 368,
-      "ms": 693,
+      "ms": 652,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -708,7 +696,8 @@
         "L1:rotation-rounded:warn": 1,
         "L2:collision:block": 2,
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 4,
+        "L3:separate-model:info": 2,
+        "L3:floating:block": 2,
         "step:floating-at-step:warn": 8
       },
       "l2": {
@@ -717,7 +706,7 @@
         "fitPairs": 4,
         "meshingPairs": 0,
         "collisions": 2,
-        "ms": 311,
+        "ms": 297,
         "inset": 0.5,
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
@@ -726,18 +715,16 @@
         "snapEdges": 558,
         "contactEdges": 8,
         "components": 5,
-        "floating": 116,
+        "floating": 14,
         "flexibleRuns": 0,
-        "ms": 122,
+        "ms": 152,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
       "blockingIssues": [
         "3020.dat \"Plate 2 x 4\" (line 47 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat \"Moved to 3940b\" (line 225 of 928 - space ship.ldr, instance at root line 13)",
         "3034.dat \"Plate 2 x 8\" (line 45 of 928 - space ship.ldr, instance at root line 13) intersects 3940.dat \"Moved to 3940b\" (line 225 of 928 - space ship.ldr, instance at root line 13)",
-        "90 parts not connected to the main body in 928 - main model.ldr: 3947.dat (line 381), 3040b.dat (line 382), 3040b.dat (line 383), 3040b.dat (line 384), 3660.dat (line 385), 3660.dat (line 386), …",
         "13 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 547), 3626bp01.dat (line 548), 3838.dat (line 549), 973p90.dat (line 550), 3815.dat (line 551), 3818.dat (line 552), …",
-        "12 parts not connected to the main body in 928 - main model.ldr: 3842a.dat (line 523), 3626bp01.dat (line 524), 3838.dat (line 525), 973p90.dat (line 526), 3815.dat (line 527), 3818.dat (line 528), …",
         "1 part not connected to the main body in 928 - main model.ldr: 3940.dat (line 225)"
       ],
       "warnings": [
@@ -762,7 +749,7 @@
       "pass": false,
       "blocking": 35,
       "parts": 4040,
-      "ms": 18623,
+      "ms": 16799,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -788,7 +775,7 @@
         "fitPairs": 2639,
         "meshingPairs": 47,
         "collisions": 25,
-        "ms": 348,
+        "ms": 321,
         "inset": 0.5,
         "exempt": "u9190.dat 166.dat 4622303t.dat 4622303r.dat 4622303s.dat 4622303j.dat 4622303e.dat 4622303f.dat 4622303h.dat 92912.dat 4622303k.dat 4622303n.dat 4622303q.dat 4622303m.dat 4622303ac01.dat 4622303bc01.dat 4622303l.dat 4622303g.dat 4622303o.dat 4622303i.dat 4631649b.dat 4622303d.dat 4622303c.dat 4622303a.dat 8110 - 4631649a.dat"
       },
@@ -799,7 +786,7 @@
         "components": 4,
         "floating": 5,
         "flexibleRuns": 4,
-        "ms": 5373,
+        "ms": 4742,
         "submodelFloating": 11,
         "repeatsDropped": 3
       },
@@ -876,9 +863,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 91,
+      "blocking": 82,
       "parts": 1002,
-      "ms": 2772,
+      "ms": 2547,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -894,7 +881,8 @@
         "L3:embedded-official:info": 8,
         "L3:no-connection-data:warn": 1,
         "L3:flexible-run:warn": 1,
-        "L3:floating:block": 64,
+        "L3:separate-model:info": 9,
+        "L3:floating:block": 55,
         "step:floating-at-step:warn": 19
       },
       "l2": {
@@ -903,7 +891,7 @@
         "fitPairs": 27,
         "meshingPairs": 0,
         "collisions": 27,
-        "ms": 501,
+        "ms": 533,
         "inset": 0.5,
         "exempt": "70501c.dat 70501b.dat 70501d.dat 70501a.dat 2343.dat 3848.dat 2530.dat 2561.dat 973.dat 3818.dat 3819.dat 3820.dat 3626bp40.dat 2543.dat 3959.dat 2562.dat 3849.dat 3815b.dat 3816b.dat 3817b.dat 973p32.dat 3626bp35.dat 2542.dat 752.dat 755.dat 754.dat 756.dat 2527.dat 2533c01.dat 973p38.dat 973p31.dat 973p36.dat 2531.dat 3626bp47.dat 2526.dat 6285 - 2528p31.dat 973p34.dat 3626bp49.dat 2544.dat"
       },
@@ -912,9 +900,9 @@
         "snapEdges": 1186,
         "contactEdges": 226,
         "components": 62,
-        "floating": 180,
+        "floating": 74,
         "flexibleRuns": 1,
-        "ms": 1520,
+        "ms": 1373,
         "submodelFloating": 24,
         "repeatsDropped": 16
       },
@@ -946,17 +934,8 @@
         "4070.dat \"Brick 1 x 1 with Headlight\" (line 334) intersects 3040b.dat \"Slope Brick 45 2 x 1\" (line 335)",
         "3040b.dat \"Slope Brick 45 2 x 1\" (line 335) intersects 3008.dat \"Brick 1 x 8\" (line 374)",
         "3455.dat \"Arch 1 x 6\" (line 325) intersects 3040b.dat \"Slope Brick 45 2 x 1\" (line 335)",
-        "38 parts not connected to the main body in 6285 - main.ldr: 3938.dat (line 1017), 3938.dat (line 1018), 3938.dat (line 1020), 4477.dat (line 1025), 4477.dat (line 1026), 3623.dat (line 1028), …",
-        "11 parts not connected to the main body in 6285 - main.ldr: 2543.dat (line 596), 3815b.dat (line 597), 3816b.dat (line 598), 3817b.dat (line 599), 973p38.dat (line 600), 3819.dat (line 601), …",
         "11 parts not connected to the main body in 6285 - main.ldr: 2543.dat (line 654), 3815b.dat (line 655), 3817b.dat (line 656), 3816b.dat (line 657), 973p32.dat (line 658), 3818.dat (line 659), …",
         "11 parts not connected to the main body in 6285 - main.ldr: 3815b.dat (line 715), 3816b.dat (line 716), 3817b.dat (line 717), 973p31.dat (line 718), 3819.dat (line 719), 3818.dat (line 720), …",
-        "10 parts not connected to the main body in 6285 - main.ldr: 3815b.dat (line 696), 3816b.dat (line 697), 3817b.dat (line 698), 973p31.dat (line 699), 3819.dat (line 700), 3818.dat (line 701), …",
-        "10 parts not connected to the main body in 6285 - main.ldr: 3815b.dat (line 616), 3816b.dat (line 617), 3817b.dat (line 618), 973p34.dat (line 619), 3819.dat (line 620), 3818.dat (line 621), …",
-        "8 parts not connected to the main body in 6285 - main.ldr: 2527.dat (line 3597), 2533c01.dat (line 3598), 4600.dat (line 3600), 4600.dat (line 3601), 4624.dat (line 3602), 4624.dat (line 3603), …",
-        "8 parts not connected to the main body in 6285 - main.ldr: 2527.dat (line 3597), 2533c01.dat (line 3598), 4600.dat (line 3600), 4600.dat (line 3601), 4624.dat (line 3602), 4624.dat (line 3603), …",
-        "8 parts not connected to the main body in 6285 - main.ldr: 2527.dat (line 3597), 2533c01.dat (line 3598), 4600.dat (line 3600), 4600.dat (line 3601), 4624.dat (line 3602), 4624.dat (line 3603), …",
-        "8 parts not connected to the main body in 6285 - main.ldr: 2527.dat (line 3597), 2533c01.dat (line 3598), 4600.dat (line 3600), 4600.dat (line 3601), 4624.dat (line 3602), 4624.dat (line 3603), …",
-        "5 parts not connected to the main body in 6285 - main.ldr: 6285 - 2566.dat (line 1979), 6141.dat (line 1980), 6141.dat (line 1981), 4032a.dat (line 1982), 6141.dat (line 1983)",
         "2 parts not connected to the main body in 6285 - main.ldr: 3031.dat (line 239), 6285 - 2540.dat (line 276)",
         "2 parts not connected to the main body in 6285 - main.ldr: 3031.dat (line 241), 6285 - 2540.dat (line 275)",
         "1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 944)",
@@ -978,7 +957,16 @@
         "1 part not connected to the main body in 6285 - main.ldr: 2335.dat (line 1090)",
         "1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1869)",
         "1 part not connected to the main body in 6285 - main.ldr: 3048a.dat (line 1877)",
-        "1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1918)"
+        "1 part not connected to the main body in 6285 - main.ldr: 6285 - 3937.dat (line 1918)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3460.dat (line 1930)",
+        "1 part not connected to the main body in 6285 - main.ldr: 2541.dat (line 520)",
+        "1 part not connected to the main body in 6285 - main.ldr: 2561.dat (line 749)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 3599)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 532)",
+        "1 part not connected to the main body in 6285 - main.ldr: 3062b.dat (line 533)"
       ],
       "warnings": [
         "2343.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
@@ -1024,9 +1012,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 28,
+      "blocking": 26,
       "parts": 444,
-      "ms": 1311,
+      "ms": 1178,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -1039,7 +1027,8 @@
         "L1:rotation-rounded:warn": 8,
         "L2:collision:block": 13,
         "L3:no-connection-data:warn": 1,
-        "L3:floating:block": 15
+        "L3:floating:block": 13,
+        "L3:separate-model:info": 2
       },
       "l2": {
         "candidatePairs": 716,
@@ -1047,7 +1036,7 @@
         "fitPairs": 10,
         "meshingPairs": 0,
         "collisions": 13,
-        "ms": 210,
+        "ms": 196,
         "inset": 0.5,
         "exempt": "4174735a.dat 4006.dat 4328.dat 4079.dat 4188571b.dat 3624.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3626bp04.dat 973p82.dat 3626bp03.dat 3833.dat"
       },
@@ -1056,9 +1045,9 @@
         "snapEdges": 611,
         "contactEdges": 11,
         "components": 16,
-        "floating": 124,
+        "floating": 112,
         "flexibleRuns": 0,
-        "ms": 487,
+        "ms": 412,
         "submodelFloating": 112,
         "repeatsDropped": 13
       },
@@ -1080,8 +1069,6 @@
         "22 parts not connected to the main body in 10020 - main.ldr: 3004.dat (line 82), 3004.dat (line 83), 3063b.dat (line 84), 3063b.dat (line 85), 3176.dat (line 86), 30357.dat (line 87), …",
         "12 parts not connected to the main body in 10020 - main.ldr: 3034.dat (line 92), 3020.dat (line 93), 2878c01.dat (line 94), 2878c01.dat (line 95), 3023.dat (line 96), 3023.dat (line 97), …",
         "6 parts not connected to the main body in 10020 - main.ldr: 3023.dat (line 361), 3023.dat (line 362), 3023.dat (line 364), 6005.dat (line 368), 6005.dat (line 369), 2412a.dat (line 375)",
-        "6 parts not connected to the main body in 10020 - main.ldr: 3624.dat (line 27), 3815.dat (line 28), 3817.dat (line 33), 3816.dat (line 34), 3626bp04.dat (line 35), 973p82.dat (line 36)",
-        "6 parts not connected to the main body in 10020 - main.ldr: 3626bp03.dat (line 48), 3833.dat (line 49), 3815.dat (line 50), 3817.dat (line 55), 3816.dat (line 56), 973p82.dat (line 57)",
         "2 parts not connected to the main body in 10020 - main.ldr: 3819.dat (line 29), 3820.dat (line 31)",
         "2 parts not connected to the main body in 10020 - main.ldr: 3818.dat (line 30), 3820.dat (line 32)",
         "2 parts not connected to the main body in 10020 - main.ldr: 3819.dat (line 51), 3820.dat (line 53)",
