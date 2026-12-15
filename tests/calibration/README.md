@@ -179,3 +179,16 @@ held-out 1–3, and none will be used for tuning in the session that runs it.
 
 Method as for held-out 1–3: the `holdout` Action on main, once, result
 recorded unchanged below. The first model of each set is used, as chosen.
+
+Result, recorded unchanged (holdout Action on main eb26924, which carries the
+J8 changes; raw output in `tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 8081-1 Extreme Cruiser | yes | 590 | FAIL: 7 blocking | L1 rotation 2, L2 collision 5 | 0.9 s |
+| 6397-1 Gas N' Wash Express | | 1076 | FAIL: 28 blocking | L1 rotation 4, L2 collision 4, L3 floating 20 | 3.2 s |
+| 6769-1 Fort Legoredo | | 740 | FAIL: 88 blocking | L2 collision 56, L3 floating 32 | 1.6 s |
+
+0 of 3 pass L1–L3. 8081-1 lists two models on the OMR (1409 and the 1449
+alternate); 1409 was used, as chosen. Triage: `triage.md`, "Triage of
+held-out 4".

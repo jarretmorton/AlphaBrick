@@ -466,3 +466,63 @@ here on.
 
 - **Ball joints.** A pair L3 joins by two sphere-bounded `SNAP_GEN` snaps (LDCad's ball joint: towballs, Technic ball joints, any group) is a nominal fit, compared at 2 LDU (`isBallJoint` in `l3.ts`). L3 joins a ball only when its centre is within 1 LDU of the socket's, so a misplaced ball gets no edge and stays at 0.5. Calibration: no change. The four 8110 issues the proposal counted are not seated balls: the two 6628 towballs are 4.3 and 5.3 LDU from the 2739a socket centres (both drawings match their Shadow data: ball r8 at 6628's x −10, socket at `s/2739as01`'s origin), so they stay blocking as model errors; 62520 and 4519 overlap the 92910 ball because the drive shaft runs through it (62520's centre is the ball's), which is not a ball-and-socket pair (open: 92910's bore has no snap).
 - **Hubs in rims.** No new rule: a hub pinned into a rim pairs pin with peghole, which J4 #3 already compares at 2 LDU. The 8110 hubs blocked because 44772 had no peghole data (next commit).
+
+# Triage of held-out 4 (Dec 15)
+
+Held-out 4 is 8081-1, 6397-1 and 6769-1 (chosen in `README.md` before any
+check). Result recorded unchanged by the holdout Action on main eb26924;
+evidence from `scripts/triage.ts` in `tests/calibration/triage/<set>.txt`
+(the same bytes, embedded first; sha256 rechecked). Nothing below is fixed,
+and nothing will be tuned on it in this session. Where a cause was read off
+the raw file or the snap data, the bullet says so; the rest is from the
+evidence alone.
+
+## Totals
+
+| Set | Blocking | model | checker | data |
+|---|---|---|---|---|
+| 8081-1 Extreme Cruiser (model 1409: 590 parts) | 7 | 5 | 2 | 0 |
+| 6397-1 Gas N' Wash Express | 28 | 16 | 0 | 12 |
+| 6769-1 Fort Legoredo | 88 | 79 | 1 | 8 |
+| **all** | **123** | **100** | **3** | **20** |
+
+## 8081-1 Extreme Cruiser (7)
+
+- model ×3 H: a 3705 axle scaled to 0.935 of its length (L1 rotation ×2, the two instances of `body28.ldr`), and the same axle overlapping its 32126 toggle joint (L2, clears at 0.75).
+- model ×1 M: 3713 bush 2 LDU into the 6536 cross block face (L2, clears at 1); both are female on one axis with nothing through them.
+- model ×1 L: 2780 pin 20 LDU from the nearest 87080 fairing hole, through the panel (L2, clears at 1).
+- checker ×2 L: 32126 toggle joint against the end of a 32278 beam 15 (L2 ×2, clears at 0.75); the file has rounded rotations (0.019 tilt), and no snap joins the two, so the J4 #3 fit rule does not apply. A closer geometry read could make these model.
+
+## 6397-1 Gas N' Wash Express (28)
+
+Same author as 6399-1 (Robert Paciorek, LeoCAD).
+
+- model ×4 H: L1 scaled or skewed parts: two 3742 flowers (axis 1.027–1.036), the 2475 brush holder (1.033) and a 3127a hook plate (1.047).
+- data ×6 M: 3742 flowers on the obsolete 3741 stem (L3 ×6). The obsolete stem's flower pins have no snaps (no Shadow file; the Dec 15 `shadow-extra/parts/3741.dat` adds only its base), so the flowers' R2 sockets pair with nothing.
+- data ×4 M: 2498 car wash brushes on 2497 axles in the 2475 brush holders (L3 ×3), and one holder (L3 ×1). 2475 has no Shadow file; its axle holes are 12.4–13 LDU from the nearest snap.
+- data ×2 M: 3828 steering wheels on 3829a stands: both Shadow snaps are male R4 (same gender M).
+- model ×4 M: 3821 / 3822 doors × the 4212b car base (L2 ×2, clears at 1.5); 3068bp06 tile and 3023 plate × a 4865a panel (L2 ×2, clears at 1.5).
+- model ×8 L: the cart's wheel group and its 2655 plate 1 LDU off their 3020 (L3 ×2), the 3068bp06 / 3023 pair floating (×1), a 4213 roof hinge group 0.75 off a 3823 windscreen (×1), the 4627 / 4628 jack 1.12 off its 4629 finger run (×2), a 3070b tile and a 4626 bucket 1 LDU off (×2).
+
+## 6769-1 Fort Legoredo (88)
+
+- model ×42 H: plates and log courses 2 LDU into each other, in two wings (L2, all clear at 1.5). Read from the file: in `6769 - west.ldr` the 3036 / 3033 plates have their tops at y −152, and one course of 30137 logs and 3005 bricks sits at −174 (bottom −150) beside a course at −176 that rests on them; in `6769 - est.ldr` the bricks' tops are at −144 and the 3029 / 3035 / 3021 plates above them at −150 (bottoms at −142). One author, one consistent offset.
+- model ×5 H: the fireplace bricks inside the 6083 rock panel (L2, clears at 3–8).
+- model ×5 M: 3009 sign bricks × 4282 (L2 ×2, clears at 1), 6231 corners × 4276b / 4275b hinge plates (L2 ×2, 1–1.5), a 30139 barrel lying through the 3857 baseplate (L2, 0.75).
+- model ×4 L: 2546 parrots on log walls and bricks (L2, clears at 0.75): the parrot's pin overlapping the log's top. Not checked against geometry.
+- data ×4 M: 2400 doors in 3581 shutter holders (L3 ×4). 2400 has no Shadow file, so its hinge pins have no snaps.
+- data ×4 L: 3856 shutters in the 3853 window frame, finger runs 2.24 LDU apart (L3 ×4: two shutters, each reported in two scopes). All four alike, so the data may be off, as with 4033 (J8a); not checked.
+- model ×23 M: loose or posed accessories and parts: 30141 rifles leaning on walls, doors and a cannon, or 4.67 LDU off a hand clip (6); 87695 horns 2 LDU off their 2555 clip (2: one group, two scopes); 6126a flames on 2555 clips 1 LDU off their 4070 (2); three 3062b round bricks tilted by the barrel (3); the bar-room hinge groups 2 LDU off (2); a treasure group 4 LDU above its stud and a 3795 28 LDU above (2); a 4611 barred door 1.41 off its 4071 frame (1); a minifig arm at a different tilt from its 973pw2 torso socket (|cos| 0.988, 1); two minifig legs swung or 6.21 off the hips (2); the trapdoor mechanism's 3680 turntable base 12 LDU from its plate (1).
+- checker ×1 L: a 3069bp03 dynamite tile held in a minifig hand: holding a tile by its edge has no snap pair (like the J8d handle on a hook).
+
+## Clusters, ranked (held-out 4; not fixed, for Jarret)
+
+1. **Plates and courses 2 LDU into each other (model, 42).** One file, one offset, read from the raw lines. No change.
+2. **Parts with no Shadow data, or none where it matters (data, 16):** the obsolete 3741 stem's flower pins (6), 2475 brush holder (4), 2400 door (4), 3828 / 3829a steering wheel (both male, 2). The usual procedure (geometry check, then shadow-extra) would apply to each.
+3. **3856 shutters 2.24 off the 3853 frame (data?, 4).** Geometry check first; if the frame's finger run is off, as with 4033, an override.
+4. **Scaled parts (model, 6: L1 ×6 in 8081-1 and 6397-1).** No change.
+5. **Technic contact without a snap (checker?, 2)** and a tile held in a hand (checker, 1, the J8d family). Low yield.
+6. Loose and posed accessories and other placements (model, 52): no change.
+
+Held-out 4 score: 0 of 3 pass L1–L3 (7, 28 and 88 blocking). By cause:
+100 model, 20 data, 3 checker.
