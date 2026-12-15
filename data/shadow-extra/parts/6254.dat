@@ -1,0 +1,10 @@
+0 AlphaBrick shadow supplement for "Minifig Food Ice Cream Scoops"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The Shadow data has only the underside (anti-stud and hole). The top is
+0 // an 8-8sphe ball, radius 6.2, centred at y -18 (checked Dec 15 against
+0 // 6254.dat, Update 2010-01). The anti-stud of a part pressed on top (another
+0 // scoop, or a cone's underside) takes the ball down to where its width is
+0 // the hole's: radius 6 at 1.562 above the centre, so the ball enters 4.64.
+0 // A male R6 from that rim (y -19.562) to the ball's top (y -24.2).
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4.638] [pos=0 -19.562 0]

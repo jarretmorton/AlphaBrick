@@ -317,3 +317,22 @@ describe.skipIf(!haveLibrary || !haveShadow)('87580 jumper has only its centre s
     expect(blocking(r)).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('6254 ice cream scoops: the ball on top', () => {
+  // a scoop on a round plate's stud, a second scoop pressed onto the first one's ball, a cone pressed onto the second
+  const run = async (press: number) => {
+    const s2 = -8 - 19.562 - 8 + press;
+    const cone = s2 - 19.562 - 24 + press;
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 15 0 0 0 ${I} 6141.dat\n1 15 0 -8 0 ${I} 6254.dat\n1 15 0 ${s2} 0 ${I} 6254.dat\n1 4 0 ${cone} 0 ${I} 4589.dat\n0 NOFILE\n`;
+    const doc = parseLDraw(text);
+    return checkModel(doc, new Resolver(defaultLibrarySources(), doc), defaultShadowLibrary());
+  };
+  it('a scoop and a cone pressed onto scoop balls connect, with no collision', async () => {
+    const r = await run(0);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('resting on the ball without pressing it in (4.64 LDU higher) floats', async () => {
+    const r = await run(-4.64);
+    expect(blocking(r)).toContain('L3:floating');
+  });
+});

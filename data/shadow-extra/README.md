@@ -18,6 +18,7 @@ and is meant to be offered upstream.
 | parts/3820.dat | second hand clip at the pre-2018 grip position, where OMR models hold tools (0.669 LDU from the current one) | OMR 374-1, 928-1 |
 | parts/4092a.dat | Train Bogie Plate with Long Pin: the R6 collar under the pin, which fills the hole of a 4093c train base | OMR 10020-1 |
 | parts/87580.dat | Plate 2 x 2 with 1 centre stud (jumper): the Shadow file includes 3022, so it listed four corner studs the part does not have; replaced by the snaps of its own subfiles (3068b, stud2) | user report, Dec 14 |
+| parts/6254.dat | Minifig Food Ice Cream Scoops: the ball on top, as a male R6 where an anti-stud pressed onto it seats (4.64 deep) | AlphaBrick-Builds nasa-rocket, Dec 15 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030, 4032a (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a) |
