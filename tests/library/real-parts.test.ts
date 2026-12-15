@@ -428,3 +428,17 @@ describe.skipIf(!haveLibrary || !haveShadow)('3644 door in the 3581 shutter hold
     expect(blocking(await check([`4 0 0 0 ${I} 3581.dat`, door(-14)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('window glass pivots in train window frames (J8a)', () => {
+  // the pane's origin is its pivot axis; 4033's side holes are at y 34, z -3.5 (6556: z -4)
+  it('3855b and 3855a in 4033 connect (frame holes drawn r 2.5, data R2.5)', async () => {
+    expect(blocking(await check([`15 0 0 0 ${I} 4033.dat`, `47 0 34 -3.5 ${I} 3855b.dat`]))).toEqual([]);
+    expect(blocking(await check([`15 0 0 0 ${I} 4033.dat`, `47 0 34 -3.5 ${I} 3855a.dat`]))).toEqual([]);
+  });
+  it('3855b in 6556 still connects (R2 both)', async () => {
+    expect(blocking(await check([`15 0 0 0 ${I} 6556.dat`, `47 0 34 -4 ${I} 3855b.dat`]))).toEqual([]);
+  });
+  it('a pane 2 LDU below the pivot axis blocks', async () => {
+    expect((await check([`15 0 0 0 ${I} 4033.dat`, `47 0 36 -3.5 ${I} 3855b.dat`])).summary.pass).toBe(false);
+  });
+});

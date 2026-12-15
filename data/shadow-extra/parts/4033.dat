@@ -1,0 +1,15 @@
+0 AlphaBrick shadow supplement for "Train Window  1 x  4 x  3"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Pivot holes (DECISIONS J8a). The Shadow finger run of group win-1-4-3
+0 // has radius 4, but the frame draws its two side holes, where the pane's
+0 // pivot bumps go, with radius 2.5 (4-4cyli at x +-36..40, y 34, z -3.5;
+0 // checked Dec 15). The panes of the group (3855a, 3855b: bumps 2.25 x 2)
+0 // and the other frame (6556: holes drawn r 2) are R2 in Shadow. Restates the
+0 // Shadow data with radius 2.5, and the studs and tubes the clear removes
+0 // (stud2 on top; stud3 under, placed flipped, written out as its snap).
+0 !LDCAD SNAP_CLEAR
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=S 6 4] [pos=0 72 0] [grid=C 4 1 20 0]
+0 !LDCAD SNAP_FGR [group=win-1-4-3] [genderOfs=F] [seq=72] [radius=2.5] [pos=0 34 -3.5] [ori=0 -1 0 1 0 0 0 0 1]
+0 !LDCAD SNAP_INCL [ref=stud2.dat] [grid=C 4 1 20 0]
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 4 4] [pos=0 68 0] [ori=1 0 0 0 -1 0 0 0 -1] [grid=C 3 1 20 0]
