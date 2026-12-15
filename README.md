@@ -1,6 +1,6 @@
 # AlphaBrick
 
-<img width="120" height="120" alt="AlphaBrick icon: Alphy, a small white brick robot with both clip hands raised, on a green baseplate" src="app/public/icon-512.png"/>
+<img width="120" height="120" alt="AlphaBrick icon: the head of Alphy, a small white brick robot with round eyes, a fin and two antennas, on a green baseplate" src="app/public/icon-512.png"/>
 
 **Brick-compatible builds that an AI can work on, and a checker that keeps it honest**
 
@@ -20,13 +20,14 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Part edits**: swap a part for an alternate, recolor it, rotate it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
 - **Reference photos**: the photos a model was built from appear beside it, full screen with swipe.
 - **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
+- **Folders**: the model list is grouped into folders (My builds, Reference, Evals, Held-out), each with a one-line description. **Move to folder…** and **Delete model…** (unlocked models only; you type the model's name to confirm) are on each model.
 - **Model states**: each model is Draft, Ready (it must pass the blocking checks) or Locked (nothing may change it), shown on every model in the list.
 - **Light and dark themes**: light, dark or follow the system, chosen per device.
 - **Add to Home Screen**: installs on a phone as an app, with its own icon.
 
 | Models | 3D | Steps | Parts |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/models.png" width="200" alt="Model list: each build with its Draft, Ready or Locked state and whether its check passes"> | <img src="docs/screenshots/view.png" width="200" alt="3D tab: the Lunar MPV Vehicle with its part, step and submodel counts and how long it took to open"> | <img src="docs/screenshots/steps.png" width="200" alt="Steps tab: Alphy part-built, with the parts of the current step bright and earlier ones faded"> | <img src="docs/screenshots/parts.png" width="200" alt="Parts tab: every part with a checkbox, and BrickLink XML and CSV export buttons"> |
+| <img src="docs/screenshots/models.png" width="200" alt="Model list grouped into folders (My builds, Reference), each build with its Draft, Ready or Locked state and whether its check passes"> | <img src="docs/screenshots/view.png" width="200" alt="3D tab: the Lunar MPV Vehicle with its part, step and submodel counts and how long it took to open"> | <img src="docs/screenshots/steps.png" width="200" alt="Steps tab: Alphy part-built, with the parts of the current step bright and earlier ones faded"> | <img src="docs/screenshots/parts.png" width="200" alt="Parts tab: every part with a checkbox, and BrickLink XML and CSV export buttons"> |
 | **Check** | **Photos** | **Alphy** | **Dark theme** |
 | <img src="docs/screenshots/check.png" width="200" alt="Check tab for an imported Studio model: the overall result, then each issue by level, with Alternates for parts named only in Studio"> | <img src="docs/screenshots/photos.png" width="200" alt="Photos tab: Alphy in 3D above the photos of the real build he was modelled from"> | <img src="docs/screenshots/alphy.png" width="200" alt="Alphy, the mascot, in 3D"> | <img src="docs/screenshots/view-dark.png" width="200" alt="3D tab in the dark theme"> |
 
@@ -94,7 +95,7 @@ The viewer is live at <https://jarretmorton.github.io/AlphaBrick/>. It has a bui
 
 ### Icons
 
-The icon is Alphy, the mascot, on a green baseplate. `app/public/icon.svg` is the master; `favicon.svg` is the same without the studs, which turn to noise at 16–32 px. To regenerate the PNGs, run `npm run icons -w app`.
+The icon is Alphy's head, the mascot, on a green baseplate, cropped close so it still reads at 16 px. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. To regenerate the PNGs, run `npm run icons -w app`.
 
 ### Screenshots
 

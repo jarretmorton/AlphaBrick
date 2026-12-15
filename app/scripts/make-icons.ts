@@ -3,13 +3,15 @@
  * diverge.
  *
  * The mark is Alphy, the AlphaBrick mascot (Jarret's own build, models/alphy
- * in the builds repo): white head with round eyes and a fin, antennas on black
- * ears, a light bluish grey torso with a white grille, white arm bar, both
- * open-O clip hands (61252) raised, on a green baseplate. Cropped to the head,
- * torso and hands so it still reads at 32 px.
+ * in the builds repo): white head with round eyes and a fin, antennas on light
+ * bluish grey ears, a light bluish grey torso with a white grille, white arm
+ * bar, both open-O clip hands (61252) raised, on a green baseplate. Every
+ * icon crops to his head and antennas, without the hands (option 43), so it
+ * still reads at 16 px; the `body` crop (head, torso, hands) is kept for reuse.
  *
- *   app/public/icon.svg            master: rounded tile with baseplate studs
- *   app/public/favicon.svg         rounded tile, plain green (studs are noise at 16-32 px)
+ *   app/public/icon.svg            master: Alphy's head on a rounded tile with baseplate studs
+ *   app/public/favicon.svg         Alphy's head, no hands, plain green (studs are noise at
+ *                                  16-32 px); the tab icon and the header mark
  *   app/public/favicon-32.png      for browsers that ignore SVG favicons
  *   app/public/apple-touch-icon.png  180 px, square and full-bleed (iOS rounds it)
  *   app/public/icon-192.png, icon-512.png  home-screen icons named in site.webmanifest
@@ -37,7 +39,7 @@ const STUD_EDGE = '#3E8A3C';
 const OUTLINE = '#2E6B2D';
 
 /** Alphy in a 100 x 100 box (full body); the crop transform is applied by the caller. */
-function alphy(): string {
+function alphy(opts: { hands: boolean; outline: number } = { hands: true, outline: 0.55 }): string {
   const o = `stroke="${OUTLINE}" stroke-opacity=".6"`;
   const ant = (x: number) =>
     `<line x1="${x}" y1="10" x2="${x}" y2="34" ${o} stroke-width="3.1" stroke-linecap="round"/>` +
@@ -49,8 +51,8 @@ function alphy(): string {
   return [
     ant(34.3),
     ant(65.7),
-    `<path d="${clip(25)}" fill="none" ${o} stroke-width="4.2"/><path d="${clip(75)}" fill="none" ${o} stroke-width="4.2"/>`,
-    `<g ${o} stroke-width=".55" stroke-linejoin="round">`,
+    opts.hands ? `<path d="${clip(25)}" fill="none" ${o} stroke-width="4.2"/><path d="${clip(75)}" fill="none" ${o} stroke-width="4.2"/>` : '',
+    `<g ${o} stroke-width="${opts.outline}" stroke-linejoin="round">`,
     `<polygon points="42.5,17 57,25 57,29 42.5,29" fill="${WHITE}"/>`,
     `<rect x="31" y="31" width="5.5" height="10.5" rx="2.7" fill="${LBG}"/><rect x="63.5" y="31" width="5.5" height="10.5" rx="2.7" fill="${LBG}"/>`,
     `<rect x="33.5" y="27.6" width="33" height="16.2" rx="8.1" fill="${WHITE}"/>`,
@@ -62,10 +64,10 @@ function alphy(): string {
     `<rect x="34" y="54.2" width="32" height="17.4" fill="${LBG}"/>`,
     [54.6, 61.3, 68].map((y) => `<rect x="34" y="${y}" width="32" height="2.7" fill="${WHITE}"/>`).join(''),
     `<rect x="34" y="54.6" width="1.9" height="16.1" fill="${WHITE}"/><rect x="64.1" y="54.6" width="1.9" height="16.1" fill="${WHITE}"/>`,
-    `<rect x="21.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/><rect x="71.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/>`,
+    opts.hands ? `<rect x="21.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/><rect x="71.8" y="52.8" width="6.4" height="17.6" rx=".8" fill="${WHITE}"/>` : '',
     `<rect x="35.5" y="71.6" width="13" height="10" fill="${WHITE}"/><rect x="51.5" y="71.6" width="13" height="10" fill="${WHITE}"/>`,
     `</g>`,
-    `<path d="${clip(25)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/><path d="${clip(75)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/>`,
+    opts.hands ? `<path d="${clip(25)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/><path d="${clip(75)}" fill="none" stroke="${WHITE}" stroke-width="3.1"/>` : '',
   ].join('');
 }
 
@@ -77,7 +79,18 @@ function studs(): string {
   return s;
 }
 
-function svg(opts: { studs: boolean; rounded: boolean }): string {
+/**
+ * The crops: `head` is the head with its antennas, no hands, 2.1x (option 43),
+ * used for every icon; `body` shows head, torso and hands with the legs running
+ * off the bottom (option 8g, the first icon), kept for reuse.
+ */
+const CROPS = {
+  body: { transform: 'translate(-17.5,-6.5) scale(1.35)', hands: true, outline: 0.55 },
+  head: { transform: 'translate(-55,-2.5) scale(2.1)', hands: false, outline: 0.36 },
+} as const;
+
+function svg(opts: { studs: boolean; rounded: boolean; crop: keyof typeof CROPS }): string {
+  const crop = CROPS[opts.crop];
   const clip = opts.rounded ? '<defs><clipPath id="t"><rect width="100" height="100" rx="22"/></clipPath></defs>' : '';
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
@@ -85,16 +98,15 @@ function svg(opts: { studs: boolean; rounded: boolean }): string {
     `<g${opts.rounded ? ' clip-path="url(#t)"' : ''}>` +
     `<rect width="100" height="100" fill="${GREEN}"/>` +
     (opts.studs ? studs() : '') +
-    // crop: head, torso and hands; the legs run off the bottom edge
-    `<g transform="translate(-17.5,-6.5) scale(1.35)">${alphy()}</g>` +
+    `<g transform="${crop.transform}">${alphy({ hands: crop.hands, outline: crop.outline })}</g>` +
     '</g></svg>\n'
   );
 }
 
 mkdirSync(out, { recursive: true });
-const master = svg({ studs: true, rounded: true });
-const favicon = svg({ studs: false, rounded: true });
-const square = svg({ studs: true, rounded: false });
+const master = svg({ studs: true, rounded: true, crop: 'head' });
+const favicon = svg({ studs: false, rounded: true, crop: 'head' });
+const square = svg({ studs: true, rounded: false, crop: 'head' });
 writeFileSync(join(out, 'icon.svg'), master);
 writeFileSync(join(out, 'favicon.svg'), favicon);
 
