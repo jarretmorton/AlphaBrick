@@ -3,14 +3,16 @@ import { GitHubError } from '../lib/github.ts';
 import { deleteModel, moveModel } from '../lib/manage.ts';
 import { demosShown, loadSettings, loadShowDemos, type KV } from '../lib/settings.ts';
 import { DEMO_NOTE, DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
+import { readCheck } from '../lib/check.ts';
+import { runLabel, runsTitle, scoreHistory } from '../lib/verdicts.ts';
 import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { errorBox, h, replace } from './dom.ts';
 
 /** One row: title, slug, state badge (repo models) and check badge, filled in when check.json arrives. */
-function modelLink(source: ModelSource, m: ModelSummary) {
+function modelLink(source: ModelSource, m: ModelSummary, check: () => Promise<unknown | null> = () => source.check(m.slug)) {
   const kind = source.kind;
   const pending = pendingCheckBadge();
-  void loadCheckBadge(() => source.check(m.slug)).then(({ badge }) => pending.replaceWith(badge));
+  void loadCheckBadge(check).then(({ badge }) => pending.replaceWith(badge));
   return h(
     'a',
     { class: 'model-link', href: `#/${kind}/${encodeURIComponent(m.slug)}/view` },
@@ -47,6 +49,37 @@ function setClosed(store: KV, name: string, closed: boolean) {
 
 const short = (sha: string) => sha.slice(0, 7);
 
+/** Folders whose models are test sets with a verdicts.yaml (DECISIONS J9c). */
+export const RECORD_FOLDERS = ['Held-out', 'Reference'];
+
+/**
+ * A test set's score history under its row (J9c): the official run (or the
+ * first, for a reference set), then the latest, with the latest blocking
+ * issues counted by verdict, e.g. "Score 119 → 3, all model errors".
+ * Hidden when the model has no verdicts.yaml.
+ */
+function scoreLine(repo: RepoSource, slug: string, check: Promise<unknown | null>): HTMLElement {
+  const el = h('p', { class: 'score-history', hidden: true });
+  void Promise.all([repo.verdicts(slug), check.catch(() => null)])
+    .then(([rec, json]) => {
+      if (!rec || (!rec.runs.length && !rec.entries.length)) return;
+      const s = scoreHistory(rec, json == null ? null : readCheck(json));
+      if (!s.summary) return;
+      const open = rec.entries.filter((e) => e.verdict === 'open').length;
+      replace(
+        el,
+        h('span', { class: 'score-label' }, 'Score '),
+        h('strong', null, s.summary),
+        s.start ? h('small', { class: 'muted' }, ` · from the ${runLabel(s.start)}${s.latest?.fromCheck ? ' to the latest check' : ''}`) : null,
+        h('small', { class: 'muted' }, ` · ${rec.entries.length} recorded failure${rec.entries.length === 1 ? '' : 's'}${open ? `, ${open} open` : ''}`),
+      );
+      el.title = runsTitle(rec);
+      el.hidden = false;
+    })
+    .catch(() => {});
+  return el;
+}
+
 function failure(err: unknown): HTMLElement {
   const msg = err instanceof Error ? err.message : String(err);
   return h('p', { class: 'error', role: 'alert' }, msg);
@@ -71,6 +104,9 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
   const row = (m: ModelSummary): HTMLLIElement => {
     let li = rows.get(m.slug);
     if (li) return li;
+    const check = repo.check(m.slug);
+    check.catch(() => {});
+    const record = RECORD_FOLDERS.includes(folderOf(m, folders) ?? '') ? scoreLine(repo, m.slug, check) : null;
     const panel = h('div', { class: 'manage', hidden: true });
     const toggle = h(
       'button',
@@ -89,7 +125,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
       },
       '⋯',
     );
-    li = h('li', { 'data-slug': m.slug }, h('div', { class: 'model-row' }, modelLink(repo, m), toggle), panel);
+    li = h('li', { 'data-slug': m.slug }, h('div', { class: 'model-row' }, modelLink(repo, m, () => check), toggle), record, panel);
     rows.set(m.slug, li);
     return li;
   };

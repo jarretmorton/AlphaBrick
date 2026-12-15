@@ -151,6 +151,19 @@ button.manage-toggle { min-width: 36px; padding: 0 8px; font-weight: 700; }
 .badge.check-passing { background: var(--ok-bg); color: var(--ok); }
 .badge.check-failing { background: var(--err-bg); color: var(--err); }
 .badge.check-unchecked, .badge.check-pending, .badge.check-unreadable { background: var(--soft); color: var(--muted); }
+/* test record (DECISIONS J9) */
+.badge.verdict-model-error { background: var(--err-bg); color: var(--err); }
+.badge.verdict-known-limit { background: var(--lock-bg); color: var(--lock-fg); }
+.badge.verdict-open { background: var(--warn-bg); color: var(--warn); }
+.badge.verdict-checker-fixed, .badge.verdict-data-fixed { background: var(--ok-bg); color: var(--ok); }
+.badge.verdict-none, .badge.verdict-unknown { background: var(--soft); color: var(--muted); }
+.verdict { margin-top: 2px; font-size: 0.85rem; }
+.verdict-note { color: var(--muted); }
+.score-history { margin: 2px 0 6px 1.4em; font-size: 0.85rem; }
+.check .score-history, section .score-history { margin-left: 0; }
+.fixed-since { margin-top: 1rem; }
+.fixed-since h3 { margin: 0 0 4px; font-size: 1rem; }
+.fixed-items li { margin-bottom: 4px; }
 .badge.check-pending { opacity: 0.6; }
 
 button, .button, select, input {

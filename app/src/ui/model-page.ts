@@ -25,6 +25,7 @@ import type { Photo } from '../lib/photos.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
+import { isVerdict, runLabel, runsTitle, scoreHistory, VERDICT_DESC, VERDICT_LABEL, VerdictIndex, type VerdictEntry, type VerdictRecord } from '../lib/verdicts.ts';
 import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
 import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
@@ -865,9 +866,10 @@ export class ModelPage {
       if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
       return;
     }
-    const yaml = await this.buildYaml();
+    const [yaml, record] = await Promise.all([this.buildYaml(), this.source.verdicts(this.route.slug).catch((): VerdictRecord | null => null)]);
     for (const e of yaml ? readLooseOk(yaml) : []) if (!this.looseOk.has(groupKey(e.group))) this.looseOk.set(groupKey(e.group), e.approved);
     if (this.route.tab !== 'check') return;
+    const verdicts = record ? new VerdictIndex(record) : null;
     if (!c) {
       p.replaceChildren(h('p', null, 'No check.json next to this model yet. The builds-repo Action writes it after `brick check`.'));
       return;
@@ -893,6 +895,7 @@ export class ModelPage {
         msg,
         i.where ? h('small', null, ` (${i.where})`) : null,
         i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
+        verdicts ? verdictEl(verdicts.match(i), i.severity === 'error') : null,
         i.recommendation && i.group ? this.looseEl(i) : null,
         // a Studio-only or unresolved part: pick an official one right here (DECISIONS J2)
         offersAlternates(i) && this.swappable(refs)
@@ -918,6 +921,7 @@ export class ModelPage {
       c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
         ? h('p', { class: 'hint' }, 'Floating groups the checker has a view on: Approve keeps one as loose by design (saved to build.yaml loose_ok:, then reported as info); Leave keeps it as it is.')
         : null,
+      record ? recordHead(record, c) : null,
       h(
         'ul',
         { class: 'levels' },
@@ -931,6 +935,7 @@ export class ModelPage {
           ),
         ),
       ),
+      verdicts ? fixedSinceEl(verdicts.fixedSince(c)) : null,
     );
   }
 
@@ -1985,4 +1990,58 @@ export class ModelPage {
     this.view?.dispose();
     this.photos.dispose();
   }
+}
+
+// ---- Test record (DECISIONS J9) ---------------------------------------------
+
+/** A check issue's verdict from verdicts.yaml: badge, note, and where it came from. Blocking issues with none say so. */
+function verdictEl(e: VerdictEntry | null, blocking: boolean): HTMLElement | null {
+  if (!e) return blocking ? h('div', { class: 'verdict none' }, h('span', { class: 'badge verdict verdict-none', title: 'Not in verdicts.yaml: not triaged yet' }, 'no verdict')) : null;
+  return h('div', { class: 'verdict' }, verdictBadge(e), e.note ? h('span', { class: 'verdict-note' }, ` ${e.note}`) : null, verdictSource(e));
+}
+
+function verdictBadge(e: VerdictEntry): HTMLElement {
+  const v = e.verdict;
+  return h('span', { class: `badge verdict verdict-${isVerdict(v) ? v : 'unknown'}`, title: isVerdict(v) ? VERDICT_DESC[v] : `Unknown verdict “${v}”` }, isVerdict(v) ? VERDICT_LABEL[v] : v);
+}
+
+/** "(J8a, 260f088, 2026-12-14)" */
+function verdictSource(e: VerdictEntry): HTMLElement | null {
+  const bits = [e.decision, e.commit?.slice(0, 7), e.date].filter(Boolean);
+  return bits.length ? h('small', { class: 'muted' }, ` (${bits.join(', ')})`) : null;
+}
+
+/** The score history above the levels: official (or first) run, then this check. */
+function recordHead(record: VerdictRecord, c: CheckSummary): HTMLElement | null {
+  const s = scoreHistory(record, c);
+  if (!s.summary) return null;
+  return h(
+    'p',
+    { class: 'score-history', title: runsTitle(record) },
+    h('span', { class: 'score-label' }, 'Test record: '),
+    h('strong', null, s.summary),
+    s.start ? h('small', { class: 'muted' }, ` (from the ${runLabel(s.start)} to this check; verdicts.yaml)`) : null,
+  );
+}
+
+/** verdicts.yaml entries no longer in check.json: the failures fixed since (J9c). */
+function fixedSinceEl(entries: VerdictEntry[]): HTMLElement | null {
+  if (!entries.length) return null;
+  const LIMIT = 25;
+  const li = (e: VerdictEntry) => h('li', null, verdictBadge(e), ' ', h('span', { class: 'fixed-message' }, e.message || `${e.code}: ${e.parts.join(', ')}`), e.note ? h('div', { class: 'verdict-note' }, e.note, verdictSource(e)) : verdictSource(e));
+  const ul = h('ul', { class: 'items fixed-items' }, entries.slice(0, LIMIT).map(li));
+  if (entries.length > LIMIT) {
+    const more = h('li', null, h('button', { class: 'small', onclick: () => { more.remove(); append(ul, entries.slice(LIMIT).map(li)); } }, `Show all ${entries.length}`));
+    ul.append(more);
+  }
+  const byVerdict = new Map<string, number>();
+  for (const e of entries) byVerdict.set(e.verdict, (byVerdict.get(e.verdict) ?? 0) + 1);
+  const counts = [...byVerdict].map(([v, n]) => `${n} ${isVerdict(v) ? VERDICT_LABEL[v] : v}`).join(', ');
+  return h(
+    'section',
+    { class: 'fixed-since' },
+    h('h3', null, `Fixed since (${entries.length})`),
+    h('p', { class: 'hint' }, `Failures in verdicts.yaml that this check no longer reports: ${counts}.`),
+    ul,
+  );
 }
