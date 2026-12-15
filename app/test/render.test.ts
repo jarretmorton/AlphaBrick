@@ -228,3 +228,47 @@ describe('settings panel placement on the model page', () => {
     expect(css.slice(media, rule)).toMatch(/^@media \(max-width: 899px\) \{\s*$/);
   });
 });
+
+describe('full screen', () => {
+  async function page(tab: 'view' | 'steps') {
+    const p = new ModelPage({ kind: 'demo', slug: 'small-cart', tab, ...(tab === 'steps' ? { step: 0 } : {}) });
+    document.body.append(p.el);
+    await new Promise((r) => setTimeout(r, 50));
+    return p;
+  }
+  const btn = (p: ModelPage) => p.el.querySelector('.fs-toggle') as HTMLButtonElement;
+  it('the button covers the window with the 3D view, and again or Esc leaves', async () => {
+    const p = await page('view');
+    btn(p).click();
+    expect(p.el.classList.contains('fs')).toBe(true);
+    expect(document.documentElement.classList.contains('fs-lock')).toBe(true);
+    expect(btn(p).getAttribute('aria-label')).toBe('Exit full screen');
+    expect(btn(p).getAttribute('aria-pressed')).toBe('true');
+    btn(p).click();
+    expect(p.el.classList.contains('fs')).toBe(false);
+    btn(p).click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(p.el.classList.contains('fs')).toBe(false);
+    expect(document.documentElement.classList.contains('fs-lock')).toBe(false);
+    p.dispose();
+  });
+  it('on the Steps tab, step controls show over the view and follow the step', async () => {
+    const p = await page('steps');
+    const bar = p.el.querySelector('.fs-steps') as HTMLElement;
+    expect(bar.hidden).toBe(true);
+    p.setFullscreen(true);
+    expect(bar.hidden).toBe(false);
+    expect(bar.textContent).toMatch(/^‹Step 1 of \d+›$/);
+    (bar.querySelector('[aria-label="Next step"]') as HTMLButtonElement).click();
+    expect(bar.textContent).toMatch(/Step 2 of/);
+    p.setFullscreen(false);
+    expect(bar.hidden).toBe(true);
+    p.dispose();
+  });
+  it('leaving the page leaves full screen', async () => {
+    const p = await page('view');
+    p.setFullscreen(true);
+    p.dispose();
+    expect(document.documentElement.classList.contains('fs-lock')).toBe(false);
+  });
+});

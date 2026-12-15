@@ -149,6 +149,15 @@ export class ModelPage {
   /** Parts of the check issue being shown (whole-build instance ids). */
   private issueIds: Set<number> | null = null;
   private keyHandler = (e: KeyboardEvent) => this.onKey(e);
+  /** Full screen: the 3D view fills the window (and the screen, where the browser allows it). */
+  private fullscreen = false;
+  private fsBtn: HTMLButtonElement;
+  /** Step controls over the view in full screen, on the Steps tab. */
+  private fsBar: HTMLElement;
+  /** The browser left full screen on its own (Esc, back gesture): leave ours too. */
+  private fsChange = () => {
+    if (this.fullscreen && !document.fullscreenElement) this.setFullscreen(false);
+  };
   /** Desktop layout (3D view beside the side panel); matches the CSS breakpoint. */
   private wide = matchMedia('(min-width: 900px)');
   /** Re-place an open settings panel when the window crosses the phone/desktop width. */
@@ -176,7 +185,9 @@ export class ModelPage {
     this.infoCard = h('div', { class: 'info-card', hidden: true });
     this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, '⚙');
     this.saveBar = h('div', { class: 'save-bar', hidden: true, role: 'status' });
-    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.saveBar, this.renderBtn);
+    this.fsBtn = h('button', { type: 'button', class: 'fs-toggle', 'aria-label': 'Full screen', title: 'Full screen', 'aria-pressed': 'false', hidden: true, onclick: () => this.setFullscreen(!this.fullscreen) }, icon('fullscreen'));
+    this.fsBar = h('div', { class: 'fs-steps', hidden: true });
+    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.saveBar, this.renderBtn, this.fsBtn, this.fsBar);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
     this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
@@ -199,6 +210,7 @@ export class ModelPage {
     );
     window.__alphabrick = { timing: this.timing };
     document.addEventListener('keydown', this.keyHandler);
+    document.addEventListener('fullscreenchange', this.fsChange);
     window.addEventListener('beforeunload', this.unloadGuard);
     this.wide.addEventListener?.('change', this.wideHandler);
     void this.load();
@@ -267,6 +279,7 @@ export class ModelPage {
       this.view = new View3D(this.stage);
       this.view.applyRender(this.renderSettings);
       this.renderBtn.hidden = false;
+      this.fsBtn.hidden = false;
       this.view.onPick = (p) => this.onPick(p);
       this.view.onTheme = () => this.refreshScenes(); // faded parts blend toward the (new) background
       const m0 = performance.now();
@@ -522,6 +535,10 @@ export class ModelPage {
       this.toggleRenderPanel(false);
       return;
     }
+    if (e.key === 'Escape' && this.fullscreen) {
+      this.setFullscreen(false);
+      return;
+    }
     if (this.route.tab !== 'steps' || !this.model || (e.target as HTMLElement)?.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.go({ step: Math.min(this.stepIndex() + 1, this.stepCount() - 1) }, true);
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.go({ step: Math.max(this.stepIndex() - 1, 0) }, true);
@@ -529,7 +546,42 @@ export class ModelPage {
     e.preventDefault();
   }
 
+  /**
+   * Full screen: the 3D view covers the window (CSS, which works everywhere,
+   * iPhone included), and the browser's own full screen hides its toolbars
+   * where it allows (not iPhone Safari; a Home Screen app has none anyway).
+   * The settings panel closes; on the Steps tab, step controls show over the view.
+   */
+  setFullscreen(on: boolean) {
+    if (on === this.fullscreen) return;
+    this.fullscreen = on;
+    if (on && this.renderPanelEl) this.toggleRenderPanel(false);
+    this.el.classList.toggle('fs', on);
+    document.documentElement.classList.toggle('fs-lock', on);
+    this.fsBtn.replaceChildren(icon(on ? 'exit-fullscreen' : 'fullscreen'));
+    this.fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    this.fsBtn.title = on ? 'Exit full screen (Esc)' : 'Full screen';
+    this.fsBtn.setAttribute('aria-pressed', String(on));
+    if (on && document.fullscreenEnabled && !document.fullscreenElement) this.stage.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => undefined);
+    if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => undefined);
+    this.drawFsBar();
+  }
+
+  private drawFsBar() {
+    const show = this.fullscreen && this.route.tab === 'steps' && !!this.model;
+    this.fsBar.hidden = !show;
+    if (!show) return this.fsBar.replaceChildren();
+    const n = this.stepCount();
+    const k = this.stepIndex();
+    this.fsBar.replaceChildren(
+      h('button', { type: 'button', class: 'step-btn', disabled: k === 0, 'aria-label': 'Previous step', onclick: () => this.go({ step: k - 1 }, true) }, '‹'),
+      h('div', { class: 'step-label' }, h('strong', null, `Step ${k + 1}`), ` of ${n}`),
+      h('button', { type: 'button', class: 'step-btn', disabled: k >= n - 1, 'aria-label': 'Next step', onclick: () => this.go({ step: k + 1 }, true) }, '›'),
+    );
+  }
+
   private renderTabs() {
+    this.drawFsBar();
     this.tabsEl.replaceChildren(
       ...TABS.map((t) =>
         h('a', { href: routeHash({ ...this.route, tab: t.id, step: t.id === 'steps' ? this.route.step : undefined }), role: 'tab', class: t.id === this.route.tab ? 'active' : '', 'aria-selected': String(t.id === this.route.tab) }, t.label),
@@ -1924,6 +1976,8 @@ export class ModelPage {
     this.disposed = true;
     window.removeEventListener('beforeunload', this.unloadGuard);
     document.removeEventListener('keydown', this.keyHandler);
+    document.removeEventListener('fullscreenchange', this.fsChange);
+    if (this.fullscreen) this.setFullscreen(false);
     this.wide.removeEventListener?.('change', this.wideHandler);
     for (const s of this.scenes.values()) s.dispose();
     this.diffScene?.dispose();

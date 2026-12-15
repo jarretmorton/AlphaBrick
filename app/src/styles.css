@@ -289,6 +289,16 @@ ul.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6
 
 /* 3D view settings: gear on the view, panel over its lower part (phone) or top-right corner (desktop) */
 .render-toggle { position: absolute; top: 8px; right: 8px; z-index: 4; width: 40px; min-height: 40px; padding: 0; font-size: 1.25rem; border-radius: 999px; background: var(--float); }
+/* full screen: the 3D view covers the window; the gear's panel closes; step controls on the Steps tab */
+.fs-toggle { position: absolute; top: 8px; right: 56px; z-index: 4; width: 40px; min-height: 40px; padding: 0; display: grid; place-items: center; border-radius: 999px; background: var(--float); }
+.fs-toggle .icon { width: 22px; height: 22px; }
+.model-page.fs .stage { position: fixed; inset: 0; z-index: 1000; width: auto; height: 100dvh; min-height: 0; }
+.model-page.fs .render-toggle { display: none; }
+.model-page.fs .fs-toggle { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
+html.fs-lock, html.fs-lock body { overflow: hidden; }
+.fs-steps { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 999px; background: var(--float); }
+.fs-steps[hidden] { display: none; }
+.fs-steps .step-label { min-width: 7.5em; text-align: center; }
 .render-toggle[aria-expanded='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .render-panel { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: 58%; overflow: auto; z-index: 4; background: var(--float); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 0.85rem; overscroll-behavior: contain; touch-action: pan-y; }
 /* phone: the panel sits under the view; the view stays pinned (a bit shorter) while the settings scroll */

@@ -2,7 +2,7 @@
  * Line icons for the part card's tools (24 x 24, drawn with currentColor).
  * The Color drop is filled with the part's own color.
  */
-export type ToolIcon = 'alternates' | 'color' | 'rotate' | 'connect' | 'delete';
+export type ToolIcon = 'alternates' | 'color' | 'rotate' | 'connect' | 'delete' | 'fullscreen' | 'exit-fullscreen';
 
 const PATHS: Record<ToolIcon, string> = {
   alternates: '<path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/>',
@@ -10,6 +10,8 @@ const PATHS: Record<ToolIcon, string> = {
   rotate: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.5v4h-4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
   connect: '<path d="M12 2.5v7"/><path d="M9 6.8l3 3 3-3"/><rect x="4" y="15" width="16" height="6" rx="1"/><path d="M6.5 15v-2.2h3.5V15M14 15v-2.2h3.5V15"/>',
   delete: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10.2 11v5.5M13.8 11v5.5"/>',
+  fullscreen: '<path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/>',
+  'exit-fullscreen': '<path d="M9 4v5H4"/><path d="M20 9h-5V4"/><path d="M15 20v-5h5"/><path d="M4 15h5v5"/>',
 };
 
 /** An icon as an inline SVG element; `fill` colors the Color drop. */
