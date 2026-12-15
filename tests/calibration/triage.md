@@ -431,3 +431,15 @@ minifig arms) are not geometry-checked yet.
 4. **Window glass in frame fingers, R2 against R4 (checker, 12).** Inspect the finger radius rule for glass panes (3855b in 4033); low risk if the panes' Shadow radius is a pane thickness rather than a pin.
 5. **Single-part data gaps (data, 11):** flower stems on a baseplate (6), seats over the monorail base (4), 3581 hinge brick with a door (1).
 6. **Handle on a hook (checker, 1)** and model errors (18): no change.
+
+## Separate models that rest on nothing (Dec 15)
+
+The L3 rule for separate models in a set's main file now requires them to
+stand on something: within 5 LDU of the model's floor, or touching another
+part within 1 LDU from any side (DECISIONS: Dec 15). Measured across the
+calibration sets, one group fails it:
+
+- model ×1 L: 10174-1 `10174 - submodel-82.ldr` hangs 9.73 LDU above the
+  floor with no other part within 20 LDU. A placement error in the model;
+  it stays blocking (10174-1: 35 to 36).
+
