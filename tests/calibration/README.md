@@ -195,13 +195,13 @@ held-out 4".
 
 ## False alarms per held-out set (J10f, Dec 16)
 
-The share of a held-out run's blocking flags whose verdict is `checker-
-fixed`, `data-fixed` or `known-limit`: the checker's fault, not the model's.
-`open` flags are shown beside, not counted. Each flag of the official run
-(`tests/calibration/holdout/<set>.json`) is matched to its entry in
-AlphaBrick-Builds `models/<slug>/verdicts.yaml` by code and parts, as the
-app does. The verdicts are as of the J10g cleanup pass (Dec 16, AlphaBrick-
-Builds 6ec3a9e); every flag matched an entry.
+The share of a held-out run's blocking flags whose verdict is
+`checker-fixed`, `data-fixed` or `known-limit`: the checker's fault, not the
+model's. `open` flags are shown beside, not counted. Each flag of the
+official run (`tests/calibration/holdout/<set>.json`) is matched to its
+entry in AlphaBrick-Builds `models/<slug>/verdicts.yaml` by code and parts,
+as the app does. The verdicts are as of the J10g cleanup pass (Dec 16,
+AlphaBrick-Builds 6ec3a9e); every flag matched an entry.
 
 | Held-out | Set | Flags | False alarms | Model errors | Open |
 |---|---|---|---|---|---|
@@ -230,8 +230,8 @@ held-out 4 8 data-fixed and 1 known limit.
 Held-out 4 is at 7.3%, under the 10% target, not the 19% (23 of 123) in
 J10f. That figure counted triage's data and checker causes; the data checks
 then found 2400's doors (4) and 3856's shutters (4) to be the model's, and
-the cleanup pass settled the 2 toggle joints in 8081-1 as model. Only held-
-out 4 was scored fresh: sets 1–3 were tuned on before their verdicts were
-written, so their rates are a record, not the measure. The 43 flags still
-open (37 entries) would move the rates by at most 1.7 points (held-out 1),
-15.9 (held-out 2) and 1.6 (held-out 4) if all went to the checker.
+the cleanup pass settled the 2 toggle joints in 8081-1 as model. Only
+held-out 4 was scored fresh: sets 1–3 were tuned on before their verdicts
+were written, so their rates are a record, not the measure. The 43 flags
+still open (37 entries) would move the rates by at most 1.7 points (held-out
+1), 15.9 (held-out 2) and 1.6 (held-out 4) if all went to the checker.
