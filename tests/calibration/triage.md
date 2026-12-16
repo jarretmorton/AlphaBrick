@@ -526,3 +526,16 @@ Same author as 6399-1 (Robert Paciorek, LeoCAD).
 
 Held-out 4 score: 0 of 3 pass L1–L3 (7, 28 and 88 blocking). By cause:
 100 model, 20 data, 3 checker.
+
+## Held-out 4 data checks (Dec 16, J10)
+
+Each family was checked against the current part geometry and Shadow data,
+and an override written only where the data is off (DECISIONS J10a, J10c,
+J10d; the J4 #9 procedure). Held-out 4 is tuning data from here on.
+Counts are `brick check` on the AlphaBrick-Builds model files (embedded
+first, as check.json), before and after.
+
+| Cluster | Parts | Finding | Action |
+|---|---|---|---|
+| J10c | 92910 ball joint frame with the 62520 / 4519 drive shaft through its ball (8110-1, 2) | the ball is an open hollow shell (inside r 18.1) on the frame's z axis, then an r 10 bore (z −6 to −30), then a pin hole drawn as the beam holes are (`peghole.dat` at z −30, r 6, `peghole5.dat` at −50). The Shadow file has the ball (`SNAP_GEN`) and the beam holes but not this hole: data missing. It is not why the two block: the rear frame's 4519 runs through the hole on axis (0.005 off) and passes, but `axleFront.ldr` is placed tilted 5° about x (root line 454) while the frame-side 62520 and the 4519 stay in the root file untilted, so the shaft crosses the hole 2.6–4.4 LDU off its axis and the 62520 end (r 9) reaches 11.6 from the axis inside the r 10 bore (`tests/diagnose/ball-8110-1-92910.txt`). A placement: the shaft half beyond the joint should turn with the axle | `shadow-extra/parts/92910.dat` (the centre hole, R8 2 / R6 16 / R8 2): no count change, 8110-1 31; the 2 are model |
+

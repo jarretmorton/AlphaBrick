@@ -1,0 +1,16 @@
+# 8110-1: parts on the axis of each 92910 ball joint frame, in the frame's own axes (origin = ball centre; the centre pin hole is z -30 to -50)
+# root line 454: 1 16 20 40 40 1 0 0 0 0.996 0.087 0 -0.087 0.996 8110 - axleFront.ldr  (front axle subfile tilted 5 deg about x)
+## rear (axleRear.ldr line 7010)
+92911.dat 8110 - mercedes-benz unimog u 400.ldr:38 id 24: origin 0.000 0.000 0.000 x 0.000 -0.996 0.087 z 0.000 0.087 0.996
+62520.dat 8110 - mercedes-benz unimog u 400.ldr:40 id 25: origin 0.000 0.000 0.000 x 1.000 0.000 0.000 z 0.000 0.087 0.996
+62520.dat 8110 - mercedes-benz unimog u 400.ldr:41 id 26: origin 0.000 0.000 0.000 x 0.000 -1.000 0.000 z 0.000 0.000 -1.000
+62519.dat 8110 - mercedes-benz unimog u 400.ldr:42 id 27: origin 0.000 0.000 0.000 x 1.000 0.000 0.000 z 0.000 0.000 1.000
+4519.dat 8110 - mercedes-benz unimog u 400.ldr:43 id 28: origin 0.000 0.005 -40.008 x 0.000 0.000 1.000 z -1.000 0.000 0.000
+59443.dat 8110 - axlerear.ldr:7008 id 614: origin 0.000 0.000 -70.000 x 1.000 0.000 0.000 z 0.000 0.000 1.000
+## front (axleFront.ldr line 10873)
+92911.dat 8110 - mercedes-benz unimog u 400.ldr:14 id 4: origin 0.000 0.000 0.000 x 0.000 -0.996 0.087 z 0.000 0.087 0.996
+62520.dat 8110 - mercedes-benz unimog u 400.ldr:27 id 14: origin 0.000 0.000 0.000 x 0.000 -0.996 0.087 z 0.000 -0.087 -0.996
+62520.dat 8110 - mercedes-benz unimog u 400.ldr:28 id 15: origin 0.000 0.000 0.000 x 1.000 0.000 0.000 z 0.000 0.087 0.996
+62519.dat 8110 - mercedes-benz unimog u 400.ldr:29 id 16: origin 0.000 0.000 0.000 x -1.000 0.000 0.000 z 0.000 -0.087 -0.996
+4519.dat 8110 - mercedes-benz unimog u 400.ldr:30 id 17: origin 0.000 -3.481 -39.857 x 0.000 -0.087 -0.996 z 1.000 0.000 0.000
+59443.dat 8110 - axlefront.ldr:10837 id 960: origin 0.000 0.000 -70.000 x 1.000 0.000 0.000 z 0.000 0.000 1.000

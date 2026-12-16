@@ -1,0 +1,12 @@
+0 AlphaBrick shadow supplement for "Technic Ball Joint  2.25 Diameter with C-Shape Frame"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The centre pin hole (checked 2026-12-16, J10c). The ball is hollow: an
+0 // open shell (inside radius 18.1) on the z axis, then a radius 10 bore from
+0 // z -6 to -30, then a pin hole drawn as the beam holes are (peghole.dat at
+0 // z -30, 4-4cyli r6 to -48, peghole5.dat at -50: R8 2 deep at each end, R6
+0 // between). The Shadow file gives the ball (SNAP_GEN) and the frame's beam
+0 // holes but not this hole, so an axle through it met nothing. 8110-1's rear
+0 // drive axle runs through it on axis; the front one is 5 deg off (its
+0 // axleFront subfile is tilted, the shaft is not) and still blocks.
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 16   R 8 2] [center=true] [pos=0 0 -40] [ori=1 0 0 0 0 1 0 -1 0]

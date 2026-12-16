@@ -504,3 +504,15 @@ describe.skipIf(!haveLibrary || !haveShadow)('minifig arms at the LeoCAD positio
     expect(blocking(await check([torso, arm('3819.dat', 15.5, -64).replace(' -64 0 ', ' -64 2 ')]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('92910 ball joint frame: the centre pin hole (J10c)', () => {
+  // the hole is drawn on the ball's axis, z -30 to -50 (peghole, 4-4cyli r6, peghole5)
+  const frame = `71 0 0 0 ${I} 92910.dat`;
+  it('an axle through the centre hole connects to the frame (8110-1 rear axle pose)', async () => {
+    expect(blocking(await check([frame, `0 0 0 -40 ${Z} 4519.dat`]))).toEqual([]);
+  });
+  it('an axle tilted 5 deg through the ball centre still blocks (8110-1 front axle pose)', async () => {
+    const tilted = `0 0 -3.481 -39.857 0 0 1 -0.087 0.996 0 -0.996 -0.087 0 4519.dat`;
+    expect(blocking(await check([frame, tilted])).length).toBeGreaterThan(0);
+  });
+});

@@ -24,6 +24,7 @@ and is meant to be offered upstream.
 | parts/s/973s01.dat | Minifig torso (all 973 variants): a second arm socket pair at ±15.5 8 0, where LeoCAD's Minifig Wizard placed arms until 2019 (0.99 LDU from the Shadow sockets, which stay); J8c legacy position | OMR 6399-1 (18 arms), 10020-1 (4), Dec 15 |
 | parts/44772.dat | Wheel Rim 34 x 56 with 6 Spokes and 3 Pegholes: the three pegholes (drawn with `peghole.dat` and `4-4cyli`, which carry no snaps; the rim has no Shadow file), so a hub pinned into the rim pairs as a pin fit (J4 #3, J8b) | OMR 8110-1 (92909 portal hubs), Dec 15 |
 | parts/6254.dat | Minifig Food Ice Cream Scoops: the ball on top, as a male R6 where an anti-stud pressed onto it seats (4.64 deep) | AlphaBrick-Builds nasa-rocket, Dec 15 |
+| parts/92910.dat | Technic Ball Joint 2.25 with C-Shape Frame: the centre pin hole on the ball's axis (drawn with peghole.dat, 4-4cyli and peghole5.dat, z -30 to -50), which the Shadow file leaves out | OMR 8110-1 (drive axles through both frames), Dec 16 (J10c) |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030, 4032a, 309p04 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a), 6399-1 (3741a flower stems on the 309p04 road baseplate) |
