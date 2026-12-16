@@ -1,0 +1,11 @@
+# 6397-1: the 3742 flowers in their 3741 stems' axes (stem origin; pins drawn r 2, 26.57 deg from vertical, edge rings 6.708 LDU below the tips at 0 -24 22, -20.785 -28 -12, 22.517 -32 -13; unchanged since 2000: lcad0801, lcad1101, lcad1301 and the current file agree)
+# ref 3741.dat 6397 - building.ldr:47 id 65 origin 70.000 -16.000 -270.000
+3742.dat 6397 - building.ldr:44 id 62: origin 0.000 -20.522 20.911 x 0.980 -0.082 -0.179 y 0.000 0.910 -0.415 z 0.197 0.407 0.892
+3742.dat 6397 - building.ldr:45 id 63: origin -19.000 -23.808 -11.000 x 0.916 -0.373 -0.149 y 0.399 0.888 0.229 z 0.000 -0.270 1.000
+3742.dat 6397 - building.ldr:46 id 64: origin 21.365 -28.468 -12.590 x 0.921 0.386 0.000 y -0.386 0.893 0.232 z 0.000 -0.232 1.000
+# ref 3741.dat 6397 - building.ldr:48 id 66 origin 190.000 -16.000 -250.000
+3742.dat 6397 - building.ldr:41 id 59: origin 0.000 -20.522 20.911 x 0.884 -0.194 -0.426 y 0.000 0.910 -0.415 z 0.468 0.366 0.804
+3742.dat 6397 - building.ldr:42 id 60: origin -19.000 -23.808 -11.000 x 0.865 -0.280 -0.417 y 0.399 0.888 0.229 z 0.306 -0.365 0.879
+3742.dat 6397 - building.ldr:43 id 61: origin 21.365 -28.468 -12.590 x 0.870 0.436 -0.232 y -0.386 0.893 0.232 z 0.308 -0.112 0.945
+# first-pin flowers (41, 44): 3.6 LDU below the tip, 2.1 deg off the pin axis; socket start 0.44 LDU off the pin axis measured in the pin's axes, 0.69 in the flower's
+# second-pin flowers (42, 45): 4.66 below the tip, 0.05 off axis; third-pin (43, 46): 3.70 below, 0.55 off

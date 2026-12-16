@@ -9,3 +9,12 @@
 0 // R8 bottom 5 LDU that fits between four studs (OMR 6399-1, 3741c01).
 0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 16 0]
 0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 8 5] [pos=0 11 0] [ori=1 0 0 0 -1 0 0 0 -1]
+0 // The three flower pins (checked 2026-12-16, held-out 4 cluster 2): drawn
+0 // as r 2 cylinders tilted 26.57 deg from the vertical, each with an edge
+0 // ring 6.708 LDU below a hemispherical tip (tips at 0 -24 22, -20.785 -28
+0 // -12, 22.517 -32 -13), and no snaps, so 3742 flowers on them met
+0 // nothing. Entered as 3741a's Shadow pins are: from the edge ring, R 2 6
+0 // toward the tip (3741a's pins are tilted 15 deg, 6 to the tip's centre).
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 2 6] [pos=0 -18 19] [ori=-1 0 0 0 0.894427 -0.447214 0 -0.447214 -0.894427]
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 2 6] [pos=-18.187 -22 -10.5] [ori=0.917667 0.387289 -0.0888505 -0.39735 0.894431 -0.205198 0 0.223608 0.974679]
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 2 6] [pos=19.919 -26 -11.5] [ori=0.917667 -0.387289 0.0888505 0.39735 0.894431 -0.205198 0 0.223608 0.974679]

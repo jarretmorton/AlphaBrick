@@ -516,3 +516,22 @@ describe.skipIf(!haveLibrary || !haveShadow)('92910 ball joint frame: the centre
     expect(blocking(await check([frame, tilted])).length).toBeGreaterThan(0);
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('flowers on the obsolete 3741 stem pins (held-out 4 cluster 2)', () => {
+  // each pin seated as 6397-1 seats its second flower: on the pin axis, 4.66 LDU below the tip
+  const pins: [number[], string][] = [
+    [[0, -19.832, 19.916], '-1 0 0 0 0.89443 -0.44721 0 -0.44721 -0.89443'],
+    [[-18.98, -23.832, -10.958], '0.91767 0.38729 -0.08885 -0.39735 0.89443 -0.2052 0 0.22361 0.97468'],
+    [[20.712, -27.832, -11.958], '0.91767 -0.38729 0.08885 0.39735 0.89443 -0.2052 0 0.22361 0.97468'],
+  ];
+  const stem = `2 0 0 0 ${I} 3741.dat`;
+  const flower = ([x, y, z]: number[], m: string, dx = 0) => `14 ${x + dx} ${y} ${z} ${m} 3742.dat`;
+  it('a flower on each of the three pins connects', async () => {
+    expect(blocking(await check([stem, ...pins.map(([o, m]) => flower(o, m))]))).toEqual([]);
+    expect(blocking(await check([...pins.map(([o, m]) => flower(o, m)), stem]))).toEqual([]);
+  });
+  it('a flower 1 LDU off its pin still floats', async () => {
+    expect(blocking(await check([stem, flower(pins[1][0], pins[1][1], 1)]))).toContain('L3:floating');
+    expect(blocking(await check([flower(pins[1][0], pins[1][1], 1), stem]))).toContain('L3:floating');
+  });
+});
