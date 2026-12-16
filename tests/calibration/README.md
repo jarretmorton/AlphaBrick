@@ -192,3 +192,46 @@ J8 changes; raw output in `tests/calibration/holdout/`):
 0 of 3 pass L1–L3. 8081-1 lists two models on the OMR (1409 and the 1449
 alternate); 1409 was used, as chosen. Triage: `triage.md`, "Triage of
 held-out 4".
+
+## False alarms per held-out set (J10f, Dec 16)
+
+The share of a held-out run's blocking flags whose verdict is `checker-
+fixed`, `data-fixed` or `known-limit`: the checker's fault, not the model's.
+`open` flags are shown beside, not counted. Each flag of the official run
+(`tests/calibration/holdout/<set>.json`) is matched to its entry in
+AlphaBrick-Builds `models/<slug>/verdicts.yaml` by code and parts, as the
+app does. The verdicts are as of the J10g cleanup pass (Dec 16, AlphaBrick-
+Builds 6ec3a9e); every flag matched an entry.
+
+| Held-out | Set | Flags | False alarms | Model errors | Open |
+|---|---|---|---|---|---|
+| 1 (Dec 12) | 8258-1 | 654 | 588 (90%) | 54 | 12 |
+| | 374-1 | 29 | 13 (45%) | 16 | 0 |
+| | 928-1 | 16 | 12 (75%) | 4 | 0 |
+| | **all** | **699** | **613 (87.7%)** | **74** | **12** |
+| 2 (Dec 13) | 8110-1 | 48 | 18 (38%) | 30 | 0 |
+| | 6285-1 | 106 | 25 (24%) | 52 | 29 |
+| | 10020-1 | 28 | 6 (21%) | 22 | 0 |
+| | **all** | **182** | **49 (26.9%)** | **104** | **29** |
+| 3 (Dec 14) | 6399-1 | 119 | 36 (30%) | 83 | 0 |
+| | 8270-1 | 2 | 1 (50%) | 1 | 0 |
+| | 6080-1 | 2 | 0 (0%) | 2 | 0 |
+| | **all** | **123** | **37 (30.1%)** | **86** | **0** |
+| 4 (Dec 15) | 8081-1 | 7 | 0 (0%) | 7 | 0 |
+| | 6397-1 | 28 | 8 (29%) | 18 | 2 |
+| | 6769-1 | 88 | 1 (1%) | 87 | 0 |
+| | **all** | **123** | **9 (7.3%)** | **112** | **2** |
+
+By kind, false alarms: held-out 1 596 checker-fixed (588 of them the
+8258-1 hose segments) and 17 data-fixed; held-out 2 22 checker-fixed, 26
+data-fixed and 1 known limit; held-out 3 36 data-fixed and 1 known limit;
+held-out 4 8 data-fixed and 1 known limit.
+
+Held-out 4 is at 7.3%, under the 10% target, not the 19% (23 of 123) in
+J10f. That figure counted triage's data and checker causes; the data checks
+then found 2400's doors (4) and 3856's shutters (4) to be the model's, and
+the cleanup pass settled the 2 toggle joints in 8081-1 as model. Only held-
+out 4 was scored fresh: sets 1–3 were tuned on before their verdicts were
+written, so their rates are a record, not the measure. The 43 flags still
+open (37 entries) would move the rates by at most 1.7 points (held-out 1),
+15.9 (held-out 2) and 1.6 (held-out 4) if all went to the checker.
