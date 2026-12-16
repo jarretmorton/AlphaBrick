@@ -544,3 +544,111 @@ first, as check.json), before and after.
 | 2 | 3828 steering wheels on 3829a stands (6397-1, 2) | Shadow gives the wheel one snap, a male R 4 x 6 at the hub. The hub is drawn as a hole (an inverted r 4 cylinder from y 0 to 6 inside r 6 walls, r 4–6 rings at both ends; unchanged since 2009), and the stand's post is a solid r 4 x 6 cylinder, male in Shadow too: the wheel's data is off (gender). 6397-1 seats both wheels over the whole post, 0.3° and 0.4 LDU off its axis (`tests/diagnose/wheels-6397-1-3828.txt`) | `shadow-extra/parts/3828.dat` (`SNAP_CLEAR`, then the hub as a female R 4 x 6 through hole): 6397-1 22 → 20 |
 | 3 | 3856 shutters in the 3853 window frame (6769-1, 4: two shutter lines in `6769 - north - window.ldr`, which is placed twice), J10a | 3853 draws its outer hinge lugs as r 4 half-rounds on x ±40, z −12 (y 0–4 and 64–68, a bump on each pointing into the gap), where its Shadow runs are (4 60 4); 3856 draws its hinge as r 2 half-rounds on its own x 0, z 0, y 4–64, where its Shadow run is (60). Both were drawn so in 2008 (lcad0801) too; 3856 was last rewritten in 2002 by 6769-1's own author. 6769-1 hangs every shutter at x ±41, z −14 in its frame's axes, whatever its opening angle (46° and 72°): 1 LDU out and 2 back from the lug axis, 2.24 LDU (`tests/diagnose/shutters-6769-1-3856.txt`). Neither side's data is off, so nothing to fix on either (J10a) | none: model (4); tests pin the seat |
 | — | 3069bp03 tile held in a minifig hand (6769-1, 1), J10d | holding a tile by its edge has no snap pair, as with the J8d handle on a hook | none: known limit (J10d) |
+
+## Open verdicts, one cleanup pass (Dec 16, J10g)
+
+The 94 entries left `open` across the held-out sets after the J10e refresh,
+each read against the triage notes above, `tests/calibration/triage/`, and
+a pose check: where the parts sit in each other's frame, and the nearest
+snap pairs, with the drawing read wherever data could be the cause. A
+verdict was given only where that evidence settles it; 37 stay open, each
+with the reason in its `verdicts.yaml` note. Verdicts are written into
+AlphaBrick-Builds last (J9d).
+
+| Set | Open before | Settled | Left open |
+|---|---|---|---|
+| 374-1 | 4 | 4 model | 0 |
+| 6285-1 | 29 | 3 model | 26 |
+| 6397-1 | 12 | 8 data-fixed, 2 model | 2 |
+| 6399-1 | 1 | 1 model | 0 |
+| 6769-1 | 7 | 6 model, 1 known limit | 0 |
+| 8081-1 | 2 | 2 model | 0 |
+| 8110-1 | 13 | 13 model | 0 |
+| 8258-1 | 25 | 16 model | 9 |
+| 928-1 | 1 | 1 model | 0 |
+| **all** | **94** | **57** | **37** |
+
+Settled as model (the data matches the drawing; the model places the part
+off it):
+
+- 374-1, 3854 panes in 3853: the frame's holes are drawn at x ±34, z ±4
+  (since 2009), where the Shadow finger runs are; the four panes' hinges sit
+  at x −35, 34, −35 and 35 (z −5) in their frames, no two alike.
+- 8258-1: the 6536 cross block draws its axle hole along x at the origin and
+  its pin hole along z at y 20, as its data says (b264c4c found the same);
+  the `m-1u'''` axle and pin sit 10.00 LDU off both, in the same direction
+  (2 L2, 1 L3). The 64781 rack's holes come from its drawn primitives
+  (x ±120 pin, ±100 axle); the four rack groups' pins sit at ±110, half a
+  hole off (4 L3). The 32184 pin hole is drawn at its origin; the three
+  32054 pins sit 4.00 off it. 2817's holes are drawn at y 10; 6558 sits at
+  11 (2). 3749 4.00 off, 2780 1.74 off (3). The 62520 joint end is turned
+  25° to the 3737 axle it overlaps.
+- 8110-1: the 55013 axle and its 3713 bush run along the 32316's side, 11.53
+  from its nearest hole (2); the 32013 is coaxial with the valve's pin hole
+  but 9 LDU into it, two female holes with nothing joining them; a 3673 pin
+  2.07 off; the `8110 - 33299.dat` copy 0.41–0.47 off the 6536's axle and
+  turned 2.5° (2); the rigid 99021 hose connector turned 22° into the 2444
+  plate; the 4519 shaft against the 5° axleFront's 59443 (4.35 off, the
+  a487eb7 cause); the CV ball 6.18 from its 92906 socket's centre (the
+  model's other two CV joints sit at 0 and 0.61); 59443 1.00 off the 4695
+  lever axle (drawn and listed at x 0); the 2944 rod eye 1.15 off its axle
+  (drawn and listed at the origin).
+- 6285-1: with the official 3937 data, the `backtop.ldr` hinge's 3938 top is
+  4.33 off the base's finger run, turned 25° (2: collision and group); the
+  model's other three 3937 / 3938 hinges connect at 21.6°. The 2561 musket
+  lies loose in the jolly boat: with the official 2551 data its nearest snap
+  is 10 LDU off, at 40°.
+- 8081-1: each 32126 toggle joint sits one hole pitch past the beam's end
+  hole, swung 34.8°, so its pin lobe clips the beam's rounded end (under
+  0.75 LDU). Nothing joins the two, so no fit rule applies (2).
+- 928-1: 3940b's top studs are a plain 2 x 2 at ±10 (its stud holders are
+  on the bottom); the support sits half a stud off the plates above.
+- 6399-1: the 140-part group is the 138-part station 2 entry (model, Dec 14)
+  plus two 3741ac01 flower stems; it still joins the rest only through a
+  minifig 1.00 off the studs.
+- 6397-1, 6769-1, 8110-1 92910: as in the data checks above.
+
+Left open, with what would settle each:
+
+- **Embedded copies with position-less snap metas (6285-1, 15: the nine
+  2335 flags, five 3937 hinge bases and the 4477 group).** `6285 - 2540.dat`
+  and `6285 - 3937.dat` carry LDCad `SNAP_CYL` / `SNAP_FGR` lines without
+  `pos` or `ori` (the export dropped them), so every snap sits at the
+  part origin. The copy "has its own data", so 260f088 never gives it the
+  official file's. In a scratch copy with those lines removed, 6285-1 goes
+  81 → 66 and these 15 clear. **Checker proposal, for Jarret:** treat a
+  copy's own snap metas as missing when none of them has `pos` (or when
+  they differ from the official file's only by the missing `pos` / `ori`),
+  so it takes the official data under the same 0.5 LDU box check. Risk is
+  low: it widens 260f088 only to copies whose own data is unusable.
+- 6285-1, 6: the 2540 / 3031 groups (2) still float with the official 2540
+  data: the 3031 touches its neighbours only at its edges, and the 4085b
+  clips below it are 20 LDU from the handle. The holder was not found. The
+  4728 flowers on 4070 (2): the flower's stud ends at the headlight brick's
+  back face, outside the S6 receptacle Shadow puts there (z −2 to 10); the
+  part's subfile lines show no receptacle, so either the data adds one or
+  the flowers are 4 LDU out. The 3062b shot (1) lies on the 2533 barrel
+  axis at its mouth; 2533's Shadow lists only the trunnion pins (no bore),
+  and the bore was not read. The `6285 - 2532.dat` peg leg (1): with the
+  official data its hip socket is male, like the 3815b pin it sits on
+  (coaxial, 0.00 off); the drawing is a hole (refit to 3815b in 2019), as
+  3817b's female R 3 x 8 is. **A data candidate (2532, F)** for the next
+  round.
+- 6285-1, 5: sails overlapping by 4 LDU (cloth; the soft-part rule stops at
+  2); the chest lid fingers (2) and the mast in its base (2) are nominal
+  fits (finger runs and the R16 base on axis, 0.00 off), flagged because no
+  rule covers those joint types (cluster 5 declined Dec 13; J8b covers ball
+  joints and hubs). Known limit or a rule is Jarret's call.
+- 8258-1, 9: a vertical 3705 axle 40 LDU off the turntable centre, ending
+  2 LDU into the top's ring, where neither 48168 nor 48452 draws or lists a
+  hole (2); the turntable teeth meshing with a gear (J8b declined the rule;
+  known limit or not is Jarret's call); pins and an axle at 37° through
+  the 2850a cylinder heads' sides, which have no slot snaps (4; slots not
+  read); the 32524 between two 32278 boom beams, with no pin, 10 off their
+  craneArm slide axis (a sliding boom section or a misplaced beam); the
+  6539 driving ring: 32187's Shadow lists only female snaps, no male A 10
+  profile for the ring. **A data candidate (32187)** for the next round.
+- 6397-1, 2: the first-pin flowers, 0.44 / 0.69 LDU off by part order.
+  **Checker proposal, for Jarret:** measure `snapsConnect`'s lateral offset
+  in both parts' axes and take the smaller (or the mean), so a pair's
+  result does not depend on file order.
