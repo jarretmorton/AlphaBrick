@@ -1,0 +1,12 @@
+# 6769-1: the 3856 shutters in the 3853 window frame's axes (frame origin; outer lugs on x +-40, z -12, y 0-4 and 64-68; the shutter's hinge is its x 0, z 0, y 4-64). Both drawings unchanged in that respect since 2008 (lcad0801: 3853 lugs at +-40 -12; 3856 hinge 2-4cyli at 0 4 0)
+# ref 3853.dat 6769 - north - window.ldr:762 id 444 origin 180.000 -248.000 350.000
+3856.dat 6769 - north - window.ldr:763 id 445: origin 41.000 0.000 -14.000 x 0.695 0.000 0.719 y 0.000 1.000 0.000 z -0.719 0.000 0.695
+3856.dat 6769 - north - window.ldr:763 id 450: origin -119.000 0.000 -14.000 x 0.695 0.000 0.719 y 0.000 1.000 0.000 z -0.719 0.000 0.695
+3856.dat 6769 - north - window.ldr:766 id 448: origin -41.000 0.000 -14.000 x 0.309 0.000 -0.951 y 0.000 1.000 0.000 z 0.951 0.000 0.309
+3856.dat 6769 - north - window.ldr:766 id 453: origin -201.000 0.000 -14.000 x 0.309 0.000 -0.951 y 0.000 1.000 0.000 z 0.951 0.000 0.309
+# ref 3853.dat 6769 - north - window.ldr:762 id 449 origin 20.000 -248.000 350.000
+3856.dat 6769 - north - window.ldr:763 id 445: origin 201.000 0.000 -14.000 x 0.695 0.000 0.719 y 0.000 1.000 0.000 z -0.719 0.000 0.695
+3856.dat 6769 - north - window.ldr:763 id 450: origin 41.000 0.000 -14.000 x 0.695 0.000 0.719 y 0.000 1.000 0.000 z -0.719 0.000 0.695
+3856.dat 6769 - north - window.ldr:766 id 448: origin 119.000 0.000 -14.000 x 0.309 0.000 -0.951 y 0.000 1.000 0.000 z 0.951 0.000 0.309
+3856.dat 6769 - north - window.ldr:766 id 453: origin -41.000 0.000 -14.000 x 0.309 0.000 -0.951 y 0.000 1.000 0.000 z 0.951 0.000 0.309
+# in both window instances, every shutter at x +-41, z -14 whatever their opening angle (46 and 72 deg): 1 LDU out and 2 LDU back from the lug axis, 2.24 LDU

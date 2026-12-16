@@ -571,3 +571,15 @@ describe.skipIf(!haveLibrary || !haveShadow)('3828 steering wheel on the 3829a s
     expect(blocking(await check([stand, `0 2 -26.32 -0.24 1 0 0 0 0.6 0.8 0 -0.8 0.6 3828.dat`]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('3856 shutters in the 3853 window frame (held-out 4 cluster 3: data right, no override)', () => {
+  // the frame's outer lugs are drawn on x +-40, z -12 (y 0-4 and 64-68, unchanged since 2008); the shutter's hinge on its x 0, z 0
+  const frame = `6 0 0 0 ${I} 3853.dat`;
+  const shutter = (x: number, z: number) => `7 ${x} 0 ${z} 0.695 0 -0.719 0 1 0 0.719 0 0.695 3856.dat`;
+  it('a shutter on the lug axis, opened 46 deg, connects', async () => {
+    expect(blocking(await check([frame, shutter(40, -12), shutter(-40, -12)]))).toEqual([]);
+  });
+  it('a shutter at x +-41, z -14 (where 6769-1 hangs both) floats', async () => {
+    expect(blocking(await check([frame, shutter(41, -14)]))).toContain('L3:floating');
+  });
+});
