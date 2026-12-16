@@ -535,3 +535,16 @@ describe.skipIf(!haveLibrary || !haveShadow)('flowers on the obsolete 3741 stem 
     expect(blocking(await check([flower(pins[1][0], pins[1][1], 1), stem]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('2475 car wash brush holder: axle cradles and pivot holes (held-out 4 cluster 2)', () => {
+  const holder = `0 0 0 0 ${I} 2475.dat`;
+  it('a 2497 brush axle in the cradles (y 48) connects, with its brush', async () => {
+    expect(blocking(await check([holder, `7 0 48 0 ${I} 2497.dat`, `1 23 48 0 0 -1 0 1 0 0 0 0 1 2498.dat`]))).toEqual([]);
+  });
+  it('an axle through an end pivot hole (y 0) connects', async () => {
+    expect(blocking(await check([holder, `0 100 0 0 ${I} 4519.dat`]))).toEqual([]);
+  });
+  it('a brush axle 1 LDU off the cradles still floats', async () => {
+    expect(blocking(await check([holder, `7 0 49 0 ${I} 2497.dat`]))).toContain('L3:floating');
+  });
+});

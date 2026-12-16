@@ -1,0 +1,14 @@
+# 6397-1: the 2497 brush axles in each 2475 holder's axes (holder origin; pivot holes on its x axis at y 0, axle cradles r 5 at y 48, x +-77 to +-80). Holder 277 is placed scaled (L1, 1.033), so its frame here is not orthonormal
+# ref 2475.dat 6397 - building.ldr:277 id 295 origin -300.000 -96.000 280.000
+2497.dat 6397 - building.ldr:275 id 293: origin 0.000 108.671 16.714 x 1.000 0.000 0.000 y 0.000 0.935 0.251 z 0.000 -0.251 0.968
+2497.dat 6397 - building.ldr:276 id 294: origin 0.000 46.957 0.167 x 1.000 0.000 0.000 y 0.000 0.935 0.251 z 0.000 -0.251 0.968
+2497.dat 6397 - building.ldr:282 id 300: origin -38.000 104.890 -96.101 x 0.000 -0.935 -0.251 y 1.000 0.000 0.000 z 0.000 -0.251 0.968
+# ref 2475.dat 6397 - building.ldr:278 id 296 origin -140.000 -96.000 280.000
+2497.dat 6397 - building.ldr:275 id 293: origin 0.000 48.499 0.581 x -1.000 0.000 0.000 y 0.000 -0.966 -0.259 z 0.000 -0.259 0.966
+2497.dat 6397 - building.ldr:276 id 294: origin 0.000 112.239 17.671 x -1.000 0.000 0.000 y 0.000 -0.966 -0.259 z 0.000 -0.259 0.966
+2497.dat 6397 - building.ldr:282 id 300: origin 38.000 108.334 -95.177 x 0.000 0.966 0.259 y -1.000 0.000 0.000 z 0.000 -0.259 0.966
+# ref 2475.dat 6397 - building.ldr:283 id 301 origin -220.000 -182.000 400.000
+2497.dat 6397 - building.ldr:275 id 293: origin -33.000 86.000 108.000 x 0.000 1.000 0.000 y -1.000 0.000 0.000 z 0.000 0.000 1.000
+2497.dat 6397 - building.ldr:276 id 294: origin 33.000 86.000 108.000 x 0.000 1.000 0.000 y -1.000 0.000 0.000 z 0.000 0.000 1.000
+2497.dat 6397 - building.ldr:282 id 300: origin 0.000 48.000 0.000 x 1.000 0.000 0.000 y 0.000 1.000 0.000 z 0.000 0.000 1.000
+# 283: axle 282 in the cradles exactly. 278: holder swung 15 deg on its pivot (0.966 / 0.259), cradle at world -186.37 292.43, axle 275 at -187 292: 0.76 LDU off. 277: scaled holder, axle 276 about 0.6 off

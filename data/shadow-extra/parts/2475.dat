@@ -1,0 +1,14 @@
+0 AlphaBrick shadow supplement for "Brush Holder Car Wash"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file; the only derived snaps are its two side studs (stud2 at
+0 // +-80 35 0). Checked 2026-12-16 (held-out 4 cluster 2). Each end plate
+0 // (x +-77 to +-80) draws two axle seats on the holder's x axis:
+0 // - a pivot pin hole at y 0: peghole.dat at x +-80 (R8, 2 deep), then
+0 //   4-4cyli r 6 to x +-63.5;
+0 // - the brush axle cradle at y 48: a three-quarter round 3-4cyli r 5
+0 //   through the plate, x +-77 to +-80, where a 2497 axle's R4.5 end sits.
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 14.5] [pos=80 0 0] [ori=0 1 0 -1 0 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 8 2   R 6 14.5] [pos=-80 0 0] [ori=0 -1 0 1 0 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 5 3] [pos=80 48 0] [ori=0 1 0 -1 0 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 5 3] [pos=-80 48 0] [ori=0 -1 0 1 0 0 0 0 1]
