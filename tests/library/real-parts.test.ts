@@ -559,3 +559,15 @@ describe.skipIf(!haveLibrary || !haveShadow)('2400 door in the 3581 shutter hold
     expect(blocking(await check([`6 0 0 0 ${I} 3581.dat`, door(-14)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('3828 steering wheel on the 3829a stand (held-out 4 cluster 2)', () => {
+  // the stand's post: r 4, 6 long, from 0 -22.72 -5.04 toward 0 -26.32 -0.24; the wheel's hub is an r 4 hole, its y 0 to 6
+  const stand = `15 0 0 0 ${I} 3829a.dat`;
+  it('a wheel pushed onto the post connects (seated exactly, and as 6397-1 places it)', async () => {
+    expect(blocking(await check([stand, `0 0 -26.32 -0.24 1 0 0 0 0.6 0.8 0 -0.8 0.6 3828.dat`]))).toEqual([]);
+    expect(blocking(await check([`0 0 -26 0 1 0 0 0 0.595 0.804 0 -0.804 0.595 3828.dat`, stand]))).toEqual([]);
+  });
+  it('a wheel 2 LDU off the post still floats', async () => {
+    expect(blocking(await check([stand, `0 2 -26.32 -0.24 1 0 0 0 0.6 0.8 0 -0.8 0.6 3828.dat`]))).toContain('L3:floating');
+  });
+});

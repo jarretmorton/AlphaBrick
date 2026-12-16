@@ -1,0 +1,6 @@
+# 6397-1: the 3828 wheels in their 3829a stands' axes (stand origin; post r 4 x 6 from 0 -22.72 -5.04 along 0 -0.6 0.8; the wheel's hub is an r 4 hole along its y, 0 to 6)
+# ref 3829a.dat 6397 - car 1.ldr:437 id 801 origin 256.000 -63.235 35.000
+3828.dat 6397 - car 1.ldr:436 id 800: origin 0.000 -26.000 0.000 x 1.000 0.000 0.000 y 0.000 0.595 -0.804 z 0.000 0.804 0.595
+# ref 3829a.dat 6397 - car 2.ldr:501 id 1039 origin -2.000 -39.000 -154.000
+3828.dat 6397 - car 2.ldr:500 id 1038: origin 0.000 -26.000 0.000 x 1.000 0.000 0.000 y 0.000 0.595 -0.804 z 0.000 0.804 0.595
+# both: hub over the whole post, 0.3 deg and 0.4 LDU off its axis: seated

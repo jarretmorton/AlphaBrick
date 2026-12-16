@@ -1,0 +1,11 @@
+0 AlphaBrick shadow supplement for "~Car Steering Wheel"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Hub gender (checked 2026-12-16, held-out 4 cluster 2). The Shadow file
+0 // has one snap, a male R 4 x 6 at the hub. The hub is drawn as a hole: an
+0 // inverted 4-4cyli r 4 from y 0 to 6 inside r 6 walls, with r 4-6 rings at
+0 // both ends (unchanged since 2009). It fits on the 3829a stand's post, a
+0 // solid r 4 x 6 cylinder that is male in Shadow too, so the pair never
+0 // joined. Restates the snap as a female through hole.
+0 !LDCAD SNAP_CLEAR
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 4 6] [slide=true] [pos=0 6 0]
