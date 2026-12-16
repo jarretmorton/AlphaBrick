@@ -1,0 +1,10 @@
+0 AlphaBrick shadow supplement for "Door  1 x  5 x 10 with 1/4 Circle Top"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file; the only derived snaps are its two stud2a handles.
+0 // Checked 2026-12-16 (held-out 4 cluster 2): the hinge edge is drawn as
+0 // radius 2 half-rounds on its x 0, z 0 axis, notched at y 44 to 50 and
+0 // -2 to 4 for the holder's lugs (bumps at y 44 and 4), so one finger runs
+0 // y 4 to 44; the same in the 2008 drawing. The entry the Shadow file of
+0 // 3582 (the 3644 door's hinge) has for the same 40 LDU finger.
+0 !LDCAD SNAP_FGR [genderOfs=M] [seq=40] [radius=2] [pos=0 24 0]

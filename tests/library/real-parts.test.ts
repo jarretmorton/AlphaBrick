@@ -548,3 +548,14 @@ describe.skipIf(!haveLibrary || !haveShadow)('2475 car wash brush holder: axle c
     expect(blocking(await check([holder, `7 0 49 0 ${I} 2497.dat`]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('2400 door in the 3581 shutter holder (held-out 4 cluster 2)', () => {
+  // the door's hinge edge is at its x 0, z 0 (unchanged since 2008); one finger y 4 to 44 between its notches
+  const door = (z: number) => `0 0 0 ${z} 0 0 1 0 1 0 -1 0 0 2400.dat`;
+  it('a door on the lug axis (z -13) connects', async () => {
+    expect(blocking(await check([`6 0 0 0 ${I} 3581.dat`, door(-13)]))).toEqual([]);
+  });
+  it('a door 1 LDU away from the brick (z -14, as 6769-1 hangs all four) floats', async () => {
+    expect(blocking(await check([`6 0 0 0 ${I} 3581.dat`, door(-14)]))).toContain('L3:floating');
+  });
+});
