@@ -3,6 +3,37 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-15: after held-out 4 (J10)
+
+- **J10a, J8a reworded:** fix the data on whichever side the geometry shows
+  is off. The 4033 frame fix (5c5fa25, frame holes drawn at radius 2.5, data
+  said 4) stands; changing the pane would have unpaired it from 6556.
+- **J10b, minifig arms (J8c) on the shared torso subfile: approved.** The
+  second socket pair on s/973s01 at +-15.5 8 0 (LeoCAD Minifig Wizard,
+  2009-2019) covers every torso that uses it; listing torso prints one by
+  one adds risk, not control. Arms placed exactly that far off now pass.
+- **J10c, the 92910 ball joint's hollow centre (8110, 2 open):** the usual
+  geometry check; an override only if the data is off.
+- **J10d, held-out 4:** clusters 2 (missing data, 16) and 3 (3856 shutters in
+  3853, 4) go through the usual procedure; the 3069bp03 tile held in a
+  minifig hand is a known limit, like J8d.
+- **J10e, test records:** refresh every verdicts.yaml mechanically now: add
+  the latest run, add each unrecorded failure as `open` ("not triaged
+  yet"). Verdicts change only in triage.
+- **J10f, success measure (plan Sections 8 and 11 amended):** score false
+  alarms, the share of a fresh held-out set's blocking flags whose verdict is
+  `checker-fixed`, `data-fixed` or `open`-pending-data, i.e. not
+  `model-error`; held-out 4 is at 19% (23 of 123). Target: under 10% on a
+  fresh set. Report it per set from verdicts.yaml.
+- **J10g, the 93 open verdicts:** one cleanup pass in the next checker
+  round, from the triage notes and evidence; anything still unclear stays
+  open with the reason.
+- **J10h, deliberately broken models (the catch test): approved, before
+  held-out 5.** Passing models broken on purpose (a part moved, a pin
+  removed, bricks overlapped, a sub-assembly floated), each expected to be
+  flagged; the catch rate is reported beside the false-alarm rate. Jarret
+  picks the breaks with Claude before anything runs.
+
 ## 2026-12-15: the test record in the app (J9)
 
 - **J9a, where:** a `verdicts.yaml` beside each test model in the builds repo
