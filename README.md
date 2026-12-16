@@ -96,7 +96,7 @@ The viewer is live at <https://jarretmorton.github.io/AlphaBrick/>. It has a bui
 
 ### Icons
 
-The icon is Alphy, the mascot, on a green baseplate: head, torso and raised clip hands, moved up so the bottom-right corner, where Android adds the browser's badge, stays clear. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. Android home screens use the full-square maskable versions. To regenerate the PNGs, run `npm run icons -w app`.
+The icon is Alphy, the mascot, on a green baseplate: head, torso and raised clip hands, moved up so the bottom-right corner, where Android adds the browser's badge, stays clear. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. Android home screens use `icon-maskable-*.png`, the only icons in the manifest: the same picture at two-thirds size on a baseplate that runs to the edges, because Android shows only the middle two-thirds of a web app's icon (without it, Alphy came out zoomed 1.5×). To regenerate the PNGs, run `npm run icons -w app`.
 
 ### Screenshots
 

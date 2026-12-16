@@ -15,8 +15,14 @@
  *   app/public/favicon-32.png      for browsers that ignore SVG favicons
  *   app/public/apple-touch-icon.png  180 px, square and full-bleed (iOS rounds it)
  *   app/public/icon-192.png, icon-512.png  home-screen icons named in site.webmanifest
- *   app/public/icon-maskable-192.png, -512.png  the same full-bleed, "maskable" in the
- *                                  manifest: Android applies its own launcher shape
+ *   app/public/icon-maskable-192.png, -512.png  the manifest's only icons, "any maskable":
+ *                                  the same picture shrunk to 2/3 on a baseplate that runs
+ *                                  to the edges. Android treats a web app's icon as a full
+ *                                  108 dp adaptive layer and shows only the middle 72 dp, so
+ *                                  the full-size picture came out 1.5x zoomed on the home
+ *                                  screen; at 2/3 the launcher's crop is exactly the 73 frame.
+ *                                  Both purposes, because Edge on Android may pick the "any"
+ *                                  icon and crop it the same way (HarkenJot found the same).
  *
  *   node scripts/make-icons.ts
  *
@@ -73,10 +79,10 @@ function alphy(opts: { hands: boolean; outline: number } = { hands: true, outlin
   ].join('');
 }
 
-function studs(): string {
+function studs(from = 10, to = 100): string {
   let s = '';
-  for (let x = 10; x < 100; x += 16)
-    for (let y = 10; y < 100; y += 16)
+  for (let x = from; x < to; x += 16)
+    for (let y = from; y < to; y += 16)
       s += `<circle cx="${x}" cy="${y}" r="4.6" fill="${STUD}" stroke="${STUD_EDGE}" stroke-width=".7"/>`;
   return s;
 }
@@ -94,16 +100,23 @@ const CROPS = {
   head: { transform: 'translate(-55,-2.5) scale(2.1)', hands: false, outline: 0.36 },
 } as const;
 
-function svg(opts: { studs: boolean; rounded: boolean; crop: keyof typeof CROPS }): string {
+/** Android's adaptive-icon viewport: the middle 72 dp of a 108 dp layer. */
+const ADAPTIVE = 72 / 108;
+
+function svg(opts: { studs: boolean; rounded: boolean; crop: keyof typeof CROPS; adaptive?: boolean }): string {
   const crop = CROPS[opts.crop];
+  // adaptive: the whole picture at 2/3 about the centre, studs carried out past the edges
+  const inner = opts.adaptive ? `<g transform="translate(50,50) scale(${ADAPTIVE}) translate(-50,-50)">` : '';
   const clip = opts.rounded ? '<defs><clipPath id="t"><rect width="100" height="100" rx="22"/></clipPath></defs>' : '';
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
     clip +
     `<g${opts.rounded ? ' clip-path="url(#t)"' : ''}>` +
     `<rect width="100" height="100" fill="${GREEN}"/>` +
-    (opts.studs ? studs() : '') +
+    inner +
+    (opts.studs ? (opts.adaptive ? studs(-38, 150) : studs()) : '') +
     `<g transform="${crop.transform}">${alphy({ hands: crop.hands, outline: crop.outline })}</g>` +
+    (opts.adaptive ? '</g>' : '') +
     '</g></svg>\n'
   );
 }
@@ -112,6 +125,7 @@ mkdirSync(out, { recursive: true });
 const master = svg({ studs: true, rounded: true, crop: 'up' });
 const favicon = svg({ studs: false, rounded: true, crop: 'up' });
 const square = svg({ studs: true, rounded: false, crop: 'up' });
+const adaptive = svg({ studs: true, rounded: false, crop: 'up', adaptive: true });
 writeFileSync(join(out, 'icon.svg'), master);
 writeFileSync(join(out, 'favicon.svg'), favicon);
 
@@ -127,8 +141,8 @@ await png(favicon, 32, 'favicon-32.png');
 await png(square, 180, 'apple-touch-icon.png');
 await png(master, 192, 'icon-192.png');
 await png(master, 512, 'icon-512.png');
-// maskable: full-bleed squares; Android applies its own launcher shape
-await png(square, 192, 'icon-maskable-192.png');
-await png(square, 512, 'icon-maskable-512.png');
+// the manifest's icons: 2/3 size, so Android's adaptive crop shows the 73 frame
+await png(adaptive, 192, 'icon-maskable-192.png');
+await png(adaptive, 512, 'icon-maskable-512.png');
 await browser.close();
 console.log('wrote icon.svg, favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-192.png, icon-maskable-512.png to app/public/');
