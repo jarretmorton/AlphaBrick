@@ -22,9 +22,10 @@ what to do; nothing here needs a reply.
   yet"). Verdicts change only in triage.
 - **J10f, success measure (plan Sections 8 and 11 amended):** score false
   alarms, the share of a fresh held-out set's blocking flags whose verdict is
-  `checker-fixed`, `data-fixed` or `open`-pending-data, i.e. not
-  `model-error`; held-out 4 is at 19% (23 of 123). Target: under 10% on a
-  fresh set. Report it per set from verdicts.yaml.
+  `checker-fixed`, `data-fixed` or `known-limit` (the checker's fault, not
+  the model's); `open` flags are reported beside it, not counted. Held-out 4
+  is at 19% (23 of 123). Target: under 10% on a fresh set. Report it per set
+  from verdicts.yaml.
 - **J10g, the 93 open verdicts:** one cleanup pass in the next checker
   round, from the triage notes and evidence; anything still unclear stays
   open with the reason.
