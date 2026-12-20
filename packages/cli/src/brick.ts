@@ -18,7 +18,7 @@ interface Command {
   run(a: Args): Promise<number>;
 }
 const commands: Record<string, Command> = { check, render, pack, find, pool, parts, diff, part: partbuild };
-const VALUED = ['inset', 'out', 'size', 'step', 'limit', 'python'];
+const VALUED = ['camera', 'inset', 'out', 'size', 'step', 'limit', 'python'];
 
 const USAGE = `brick: brick-compatible CAD checks and tools
 

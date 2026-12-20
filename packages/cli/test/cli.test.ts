@@ -11,7 +11,7 @@ import { search } from '../src/commands/find.ts';
 import { pack } from '../src/commands/pack.ts';
 import { partRows, toBrickLinkXml, toCsv } from '../src/commands/parts.ts';
 import { encodePng } from '../src/png.ts';
-import { renderView, VIEWS } from '../src/raster.ts';
+import { cameraView, renderView, VIEWS } from '../src/raster.ts';
 import { parseCsv } from '../src/rebrickable.ts';
 
 const fixturePath = new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url);
@@ -91,6 +91,23 @@ describe('render', () => {
     const [r, g, b] = px(32, 56);
     expect(r).toBeGreaterThan(g + 40);
     expect(r).toBeGreaterThan(b + 40);
+  });
+
+  it('--camera: fixed framing, so a nearer camera draws the model bigger and the target lands mid-frame', () => {
+    const { doc, resolver } = load(fixture);
+    const parts = flattenModel(doc, resolver).parts;
+    const bg = [245, 245, 242];
+    const drawn = (img: { rgb: Uint8Array }) => {
+      let n = 0;
+      for (let i = 0; i < img.rgb.length; i += 3) if (Math.abs(img.rgb[i] - bg[0]) + Math.abs(img.rgb[i + 1] - bg[1]) + Math.abs(img.rgb[i + 2] - bg[2]) > 12) n++;
+      return n;
+    };
+    const far = renderView(parts, resolver, colors, cameraView('0,20,0,30,2000,0,-24,0'), { width: 64, height: 64 });
+    const near = renderView(parts, resolver, colors, cameraView('0,20,0,30,600,0,-24,0'), { width: 64, height: 64 });
+    expect(drawn(near)).toBeGreaterThan(drawn(far) * 4);
+    const mid = [...near.rgb.subarray((32 * 64 + 32) * 3, (32 * 64 + 32) * 3 + 3)];
+    expect(Math.abs(mid[0] - bg[0]) + Math.abs(mid[1] - bg[1]) + Math.abs(mid[2] - bg[2])).toBeGreaterThan(12);
+    expect(() => cameraView('1,2,3')).toThrow(/yaw,pitch,roll,fov,dist,tx,ty,tz/);
   });
 });
 
