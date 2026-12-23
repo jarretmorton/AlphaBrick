@@ -7,6 +7,7 @@ import { parseArgs, type Args } from './args.ts';
 import * as check from './commands/check.ts';
 import * as diff from './commands/diff.ts';
 import * as find from './commands/find.ts';
+import * as fitCamera from './commands/fit-camera.ts';
 import * as pack from './commands/pack.ts';
 import * as partbuild from './commands/partbuild.ts';
 import * as parts from './commands/parts.ts';
@@ -17,8 +18,8 @@ interface Command {
   help: string;
   run(a: Args): Promise<number>;
 }
-const commands: Record<string, Command> = { check, render, pack, find, pool, parts, diff, part: partbuild };
-const VALUED = ['camera', 'inset', 'out', 'size', 'step', 'limit', 'python'];
+const commands: Record<string, Command> = { check, render, 'fit-camera': fitCamera, pack, find, pool, parts, diff, part: partbuild };
+const VALUED = ['camera', 'photo', 'trust', 'start', 'inset', 'out', 'size', 'step', 'limit', 'python'];
 
 const USAGE = `brick: brick-compatible CAD checks and tools
 

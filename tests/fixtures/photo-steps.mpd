@@ -1,0 +1,49 @@
+0 FILE main.ldr
+0 Colored blocks with no symmetry, for the photo tests
+0 Name: main.ldr
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Model
+0 !COLOUR Blue CODE 1 VALUE #0055BF EDGE #333333
+0 !COLOUR Red CODE 4 VALUE #C91A09 EDGE #333333
+0 !COLOUR Yellow CODE 14 VALUE #F2CD37 EDGE #333333
+0 !COLOUR Green CODE 2 VALUE #237841 EDGE #333333
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 4 20 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 4 40 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 1 60 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 1 0 0 20 1 0 0 0 1 0 0 0 1 testbrick.dat
+0 STEP
+1 14 0 -24 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 14 0 -48 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 2 60 -24 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+1 16 0 -24 20 1 0 0 0 1 0 0 0 1 post.ldr
+0 STEP
+0 NOFILE
+0 FILE post.ldr
+0 A post
+0 Name: post.ldr
+0 !LDRAW_ORG Model
+1 2 0 0 0 1 0 0 0 1 0 0 0 1 testbrick.dat
+0 NOFILE
+0 FILE parts/testbrick.dat
+0 Test Brick 1 x 1 (cube 20 x 24 x 20)
+0 Name: testbrick.dat
+0 Author: AlphaBrick tests
+0 !LDRAW_ORG Unofficial_Part
+0 BFC CERTIFY CCW
+1 16 0 12 0 10 0 0 0 12 0 0 0 10 box.dat
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 20] [pos=0 24 0]
+0 NOFILE
+0 FILE p/box.dat
+0 Box (unit cube -1..1)
+0 Name: box.dat
+0 !LDRAW_ORG Primitive
+0 BFC CERTIFY CCW
+4 16 1 1 1 1 1 -1 -1 1 -1 -1 1 1
+4 16 -1 -1 -1 1 -1 -1 1 -1 1 -1 -1 1
+4 16 1 1 1 1 -1 1 1 -1 -1 1 1 -1
+4 16 -1 -1 -1 -1 -1 1 -1 1 1 -1 1 -1
+4 16 -1 1 1 -1 -1 1 1 -1 1 1 1 1
+4 16 1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1
+0 NOFILE
