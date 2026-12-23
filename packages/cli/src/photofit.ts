@@ -639,7 +639,7 @@ function random(seed: number): () => number {
 }
 
 export interface FitOptions {
-  /** Start here instead of trying every direction. */
+  /** Also search closely around this camera, besides every direction. */
   start?: Camera;
   log?: (line: string) => void;
 }
@@ -689,15 +689,15 @@ export function fitCamera(full: Soup, photo: Image, opts: FitOptions = {}): FitR
       const x = p.map((v, i) => (k ? v + (rnd() + rnd() - 1) * 3 * WIDE[i] : v)) as Pose;
       for (const y of [x, cover(x)]) starts.push({ x: y, cost: c0(y) });
     }
-  } else {
-    const logScale = Math.log(0.4 / soup.radius);
-    for (const pitch of [-15, 5, 25, 45, 70])
-      for (let yaw = -180; yaw < 180; yaw += pitch === 70 ? 30 : 20)
-        for (const roll of [-18, 0, 18]) {
-          const x = cover([yaw, pitch, roll, Math.log(28), 0, 0, logScale]);
-          starts.push({ x, cost: c0(x) });
-        }
   }
+  // every direction, with a start too: a wrong one must not end worse than none
+  const logScale = Math.log(0.4 / soup.radius);
+  for (const pitch of [-15, 5, 25, 45, 70])
+    for (let yaw = -180; yaw < 180; yaw += pitch === 70 ? 30 : 20)
+      for (const roll of [-18, 0, 18]) {
+        const x = cover([yaw, pitch, roll, Math.log(28), 0, 0, logScale]);
+        starts.push({ x, cost: c0(x) });
+      }
   log(`${starts.length} starts, best ${Math.min(...starts.map((s) => s.cost)).toFixed(2)}`);
   // each round: refine the best few that differ, at a finer size
   const round = (sc: Scorer, keep: number, steps: Pose, maxEvals: number, cap: number) => {

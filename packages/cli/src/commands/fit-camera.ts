@@ -13,8 +13,8 @@ export const help = `brick fit-camera <model> [--photo refs/<file>] [--trust <fi
   --camera). --photo: which photo, when refs/ has several (default: the front
   view, else the first). --trust names parts whose real size you are sure of (a
   minifig, a 1 x 1 round), as check.json names them; they count 3x.
-  --start begins near a camera (yaw,pitch,roll,fov,dist,tx,ty,tz) instead of
-  trying every direction. Any refs/camera.txt already there is not used as a
+  --start is a hint (yaw,pitch,roll,fov,dist,tx,ty,tz): it is searched closely
+  as well as every other direction. Any refs/camera.txt already there is not used as a
   hint, and is replaced. --no-write only prints.
   Prints the score, and warns when no camera fits well.`;
 

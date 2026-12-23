@@ -23,8 +23,8 @@ The AlphaBrick command line (Plan Section 7).
 `brick fit-camera <model> [--photo refs/<file>] [--trust <file:line>,...]`
 lines the model's render up with a photo (JPEG or PNG) and writes the camera
 to `refs/camera.txt`: comment lines naming the photo and the render command,
-then the `--camera` spec. It tries every direction (`--start <camera>` begins
-near one instead), then refines the best few. `--no-write` only prints.
+then the `--camera` spec. It tries every direction (`--start <camera>` adds a
+closer look around one), then refines the best few. `--no-write` only prints.
 
 - **Colors:** each photo pixel is background (sampled from the image border),
   one of the model's own colors, lit or in shade, or something else. Colors

@@ -130,8 +130,10 @@ describe('camera fit', () => {
     expect(r.score.outline).toBeGreaterThan(0.97);
   });
 
-  it('recovers it with no start at all', () => {
+  it('recovers it with no start at all, and from a start on the wrong side', () => {
     const r = fitCamera(soup, render(truth));
+    const wrong = fitCamera(soup, render(truth), { start: parseCamera('-140,60,-10,40,400,0,-20,0') });
+    expect(cornerError(truth, wrong.camera)).toBeLessThan(3);
     console.log('no start: corners', cornerError(truth, r.camera).toFixed(2), 'px', `${(r.ms / 1000).toFixed(1)} s`);
     expect(Math.max(...[0, 1, 2].map((i) => angle(r.camera[i], truth[i])))).toBeLessThan(2);
     expect(cornerError(truth, r.camera)).toBeLessThan(3);
