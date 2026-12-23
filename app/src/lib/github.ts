@@ -285,6 +285,20 @@ export class GitHubClient {
     return this.toError(res, what);
   }
 
+  /**
+   * Adds one new file through the contents API, as its own commit. Never
+   * replaces a file: GitHub refuses a path that exists (kind 'conflict').
+   */
+  async createFile(branch: string, path: string, bytes: Uint8Array, message: string): Promise<string> {
+    const j = await this.json<{ commit: { sha: string } }>(
+      `/contents/${path.split('/').map(encodeURIComponent).join('/')}`,
+      path,
+      { method: 'PUT', body: { message, content: toBase64(bytes), branch } },
+      true,
+    );
+    return j.commit.sha;
+  }
+
   /** The branch commits go to: the configured one, else the repo's default. */
   async branch(): Promise<string> {
     return this.settings.branch || (await this.repoInfo()).defaultBranch;

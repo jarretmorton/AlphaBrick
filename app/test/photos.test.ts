@@ -148,7 +148,8 @@ describe('Photos tab', () => {
     stubRepo({ 'models/rover/packed.mpd': CART, 'models/rover/build.yaml': 'title: Rover\n' });
     const page = new ModelPage({ kind: 'repo', slug: 'rover', tab: 'photos' });
     await until(() => /No photos/.test(page.el.querySelector('.panel')!.textContent ?? ''));
-    expect(page.el.querySelector('.panel')!.textContent).toBe('No photos in models/rover/refs/ yet.');
+    expect(page.el.querySelector('.photos-note')!.textContent).toBe('No photos in models/rover/refs/ yet.');
+    expect(page.el.querySelector('.photos-missing')!.textContent).toBe('missing: front, side, top');
     page.dispose();
     const demo = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'photos' });
     await until(() => /Demo models/.test(demo.el.querySelector('.panel')!.textContent ?? ''));

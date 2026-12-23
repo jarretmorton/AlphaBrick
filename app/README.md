@@ -160,6 +160,16 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   size (scroll around), Escape, × or a tap outside to close. Each image is
   fetched once per page. A folder with photos but no model yet shows them under
   its notes.
+- **Add photos** (DECISIONS J11a), on the Photos tab of an unlocked model: pick
+  one or more JPEG, PNG or WebP photos and tag each front, side, top or other
+  (guessed from the file name). It asks for three views, the original file
+  rather than a screenshot, and a part of known size as a ruler, but saves
+  whatever you have. Each photo is one commit through the GitHub contents API:
+  `refs/front.jpg`, `side.jpg`, `top.jpg`, then `front-2.jpg`; “other” keeps
+  its own name in lowercase with hyphens. Nothing is ever replaced, and the
+  lock is read again before each photo. The tab notes the views still missing
+  (“missing: side, top”), read from the words in the file names (left and
+  right count as side). The check Action shrinks big ones afterwards.
 - **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
   Tap an issue to highlight its parts in red and zoom to them (with some of
   their neighbours, so a single small part can be found). Issues carry part

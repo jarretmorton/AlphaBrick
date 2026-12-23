@@ -21,7 +21,8 @@ import { saveEdits } from '../lib/save.ts';
 import { colorCode, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
-import type { Photo } from '../lib/photos.ts';
+import { addPhotos } from '../lib/add-photos.ts';
+import { missingNote, type Photo } from '../lib/photos.ts';
 import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
@@ -32,6 +33,7 @@ import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
 import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
+import { addPhotosPanel } from './add-photos.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
@@ -839,10 +841,24 @@ export class ModelPage {
       if (standalone || this.route.tab === 'photos') loading.replaceWith(errorBox(err, this.errorActions(err)));
       return;
     }
+    // null: build.yaml could not be read, so whether the model is locked is not known
+    const locked = this.route.kind === 'demo' ? false : await this.source.build(this.route.slug).then((b) => b?.locked === true, () => null);
     if (this.disposed || (!standalone && (this.route.tab !== 'photos' || !p.contains(loading)))) return;
+    const add = this.addPhotosFor(photos, locked, () => {
+      this.photoList = null; // saved: list refs/ again
+      p.replaceChildren();
+      void this.panelPhotos(p, standalone);
+    });
+    // which of the three views are still to come (J11a); a locked model takes no more photos
+    const missing = this.route.kind === 'repo' && !locked ? missingNote(photos.map((x) => x.name)) : '';
+    const missingEl = missing ? h('p', { class: 'hint photos-missing' }, missing) : null;
     if (!photos.length) {
       loading.replaceWith(
-        h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+        ...[
+          h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+          missingEl,
+          add,
+        ].filter((x): x is HTMLElement => !!x),
       );
       return;
     }
@@ -851,8 +867,22 @@ export class ModelPage {
         standalone ? h('h3', null, 'Photos') : null,
         photoGrid(photos, this.route.slug, this.photos),
         h('p', { class: 'hint photos-note' }, `${photos.length} photo${photos.length === 1 ? '' : 's'} from refs/. Tap one to enlarge; tap it again for full size.`),
+        missingEl,
+        add,
       ].filter((x): x is HTMLElement => !!x),
     );
+  }
+
+  /** "Add photos" (J11a), or why there is none: a locked model is never changed. */
+  private addPhotosFor(photos: Photo[], locked: boolean | null, done: () => void): HTMLElement | null {
+    const source = this.source;
+    if (!(source instanceof RepoSource) || locked == null) return null;
+    if (locked) return h('p', { class: 'hint' }, 'This model is locked, so no photos can be added.');
+    return addPhotosPanel({
+      existing: photos.map((x) => x.name),
+      save: (list, onSaved) => addPhotos(source.client, this.route.slug, list, onSaved),
+      done,
+    });
   }
 
   // ---- Check tab ----------------------------------------------------------

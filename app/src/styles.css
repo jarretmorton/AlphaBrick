@@ -402,6 +402,15 @@ button.danger { color: var(--err); border-color: var(--err-line); }
 .photo-label { display: block; padding: 4px 6px; font-size: 0.8rem; color: var(--fg); text-align: left; }
 @keyframes photo-pulse { 50% { opacity: 0.5; } }
 .no-model .photos h3 { font-size: 0.95rem; margin: 12px 0 4px; }
+.add-photos { margin: 12px 0; }
+.add-photos h3 { font-size: 0.95rem; margin: 0 0 4px; }
+.add-photos p { margin: 4px 0; }
+.add-photos:has(h3) { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+.add-photos-guide { margin: 4px 0 8px; padding-left: 1.2em; font-size: 0.9rem; }
+.add-photos-list { list-style: none; margin: 8px 0; padding: 0; }
+.add-photos-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.add-photos-list img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: var(--stage); flex: none; }
+.add-photos-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
 body.lb-open { overflow: hidden; }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.92); display: flex; flex-direction: column; color: #fff; touch-action: pan-y; }
 .lightbox .lb-frame { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 48px 8px 0; overflow: auto; }
