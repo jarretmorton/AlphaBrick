@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { CHECKER_VERSION } from '@alphabrick/check';
 import { parseArgs, type Args } from './args.ts';
 import * as check from './commands/check.ts';
+import * as compare from './commands/compare.ts';
 import * as diff from './commands/diff.ts';
 import * as find from './commands/find.ts';
 import * as fitCamera from './commands/fit-camera.ts';
@@ -18,7 +19,7 @@ interface Command {
   help: string;
   run(a: Args): Promise<number>;
 }
-const commands: Record<string, Command> = { check, render, 'fit-camera': fitCamera, pack, find, pool, parts, diff, part: partbuild };
+const commands: Record<string, Command> = { check, render, 'fit-camera': fitCamera, compare, pack, find, pool, parts, diff, part: partbuild };
 const VALUED = ['camera', 'photo', 'trust', 'start', 'inset', 'out', 'size', 'step', 'limit', 'python'];
 
 const USAGE = `brick: brick-compatible CAD checks and tools

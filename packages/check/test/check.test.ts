@@ -18,7 +18,7 @@ async function check(text: string, opts = {}): Promise<CheckReport> {
   const doc = parseLDraw(text);
   return checkModel(doc, new Resolver([], doc), new ShadowLibrary(null), { colors: new Set([1, 4, 14, 16, 24]), ...opts });
 }
-const codes = (r: CheckReport, level: keyof CheckReport['levels']) => r.levels[level].issues.map((i) => `${i.severity}:${i.code}`);
+const codes = (r: CheckReport, level: Exclude<keyof CheckReport['levels'], 'L5'>) => r.levels[level].issues.map((i) => `${i.severity}:${i.code}`);
 
 describe('checkModel', () => {
   it('passes the stacked-bricks fixture', async () => {

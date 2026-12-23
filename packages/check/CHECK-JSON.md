@@ -13,19 +13,22 @@ working, and `version` stays 1.
   "summary": { "pass": false, "blocking": 3, "warnings": 12, "parts": 1293, "submodels": 66, "steps": 500, "ms": 5447 },
   "levels": {
     "L1": { "status": "warn", "issues": [ /* Issue */ ], "stats": { /* numbers */ } },
-    "L2": { ... }, "L3": { ... }, "L4": { ... }, "step": { ... }, "pool": { ... }
+    "L2": { ... }, "L3": { ... }, "L4": { ... },
+    "L5": { ... }, // only with a refs/camera.txt
+    "step": { ... }, "pool": { ... }
   }
 }
 ```
 
 `summary.pass` is true when L1–L3 have no `block` issue. A level's `status` is
-`fail` (a block), `warn`, `pass` or `skipped`.
+`fail` (a block), `warn`, `pass`, `skipped`, or `info` (measured, not judged:
+L5 only).
 
 ## Issue
 
 | Field | Type | When |
 |---|---|---|
-| `level` | `L1` `L2` `L3` `L4` `step` `pool` | always |
+| `level` | `L1` `L2` `L3` `L4` `L5` `step` `pool` | always |
 | `severity` | `block` `warn` `info` | always |
 | `code` | string, below | always |
 | `message` | string | always |
@@ -128,8 +131,43 @@ approved groups. An entry that matches no floating group warns
 | L4 | `not-produced` | warn | part/color combination never produced (Rebrickable) |
 | L4 | `unknown-color` | warn | color with no Rebrickable equivalent |
 | L4 | `unmapped` | warn | part with no Rebrickable number |
+| L5 | `photo-match` | info | the photo score in one line (below) |
 | step | `floating-at-step` | warn | parts held only by a later step |
 | pool | `overage` | warn | more parts than the pool's sets hold |
+
+## L5: the photo match (DECISIONS J11c)
+
+Present only when the model folder has a `refs/camera.txt` (`brick fit-camera`
+writes it). It is advisory: always `status: "info"` with one `info` issue, so
+it never blocks, never warns and is not counted in `summary`.
+
+```json
+"L5": {
+  "status": "info",
+  "issues": [{ "level": "L5", "severity": "info", "code": "photo-match", "message": "outline overlap 0.60 (0.46 color by color), edges 6.5 px apart, against refs/sled-photo.jpg" }],
+  "stats": {
+    "photo": "refs/sled-photo.jpg", "camera": "56.61,29.07,15.43,12.69,975.97,-15.09,-50,6",
+    "outline": 0.597, "colorIou": 0.456, "edge": 6.48,
+    "renderToPhoto": 6.06, "photoToRender": 6.9, "cost": 23.85
+  },
+  "colors": [{ "name": "Reddish Brown", "codes": [70], "iou": 0.63 }],
+  "note": "(the same line as the issue)"
+}
+```
+
+- `outline`: overlap (IoU, 0-1) of the model's outline with every photo pixel
+  in one of the model's colors. An object in the photo that is not in the
+  model but shares a color lowers it.
+- `colors`: the same per color, `colorIou` their mean, weighted by how much
+  of the render each covers. Colors a photo cannot tell apart share an entry.
+- `edge`: the mean two-way edge distance, the mean of `renderToPhoto` and
+  `photoToRender`, in px with the photo's long side scaled to 1000; each
+  distance is capped at 15.
+- `cost`: what `brick fit-camera` minimises: `renderToPhoto + photoToRender +
+  20 x (1 - colorIou)`. Lower is better.
+
+When the photo or `camera.txt` cannot be read, `status` is `skipped` and
+`note` says why.
 
 ## Stats worth reading
 

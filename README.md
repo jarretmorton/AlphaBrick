@@ -19,6 +19,7 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Loose parts review**: some parts are loose by design, like treasure in a chest. The checker recommends which floating groups look deliberate and which look like mistakes. **Approve** records a group in `build.yaml`, and from then on it reports as info, not as a failure.
 - **Part edits**: swap a part for an alternate, recolor it, rotate it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
 - **Reference photos**: the photos a model was built from appear beside it, full screen with swipe.
+- **Photo match**: `brick fit-camera` works out where a photo was taken from, and `brick compare` scores the model against it (outline overlap per color, edge distance) and draws photo, render and blend side by side.
 - **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
 - **Test record**: each held-out and reference set shows its score history in its folder, from the official run to the latest check ("119 → 3, all model errors"). On the Check tab each issue carries its verdict (model error, open, known limit…) and a note from the set's `verdicts.yaml`, and the failures fixed since are listed below.
 - **Folders**: the model list is grouped into folders (My builds, Reference, Evals, Held-out), each with a one-line description. **Move to folder…** and **Delete model…** (unlocked models only; you type the model's name to confirm) are on each model.
@@ -56,7 +57,7 @@ There are two repos:
 | L3 Connectivity | Each model and submodel is one connected body; floating parts are listed | Blocks |
 | L4 Real-world | The part and color combination was actually produced; building from a set's parts doesn't go over its inventory | Warns |
 | Steps | L2 and L3 hold at every step of the build | Warns |
-| L5 Visual | Renders compared with the source photo | Advisory |
+| L5 Visual | The render compared with the source photo, from the photo's own camera: outline overlap and edge distance | Advisory |
 | L6 Physical | Built in real bricks, and logged | Logged |
 
 Connections come from the [LDCad Shadow Library](https://github.com/RolandMelkert/LDCadShadowLibrary), plus overrides in [`data/shadow-extra/`](data/shadow-extra/) and [`connections/`](connections/) for parts it lacks (such as the SPIKE Prime hub, motors and sensors).
@@ -79,7 +80,7 @@ GitHub doesn't let a web page read a token's expiry, so you type the expiry date
 npm install
 npm test                          # parser, checker and CLI tests
 npm run typecheck
-npm run brick -- check <model>    # the CLI from source: check, render, pack, find, pool, parts, diff
+npm run brick -- check <model>    # the CLI from source: check, render, fit-camera, compare, pack, find, pool, parts, diff
 npm run dev -w app                # viewer dev server
 npm test -w app                   # viewer tests
 npm run build -w app              # type-check, then build to app/dist

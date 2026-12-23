@@ -1,4 +1,4 @@
-export type Level = 'L1' | 'L2' | 'L3' | 'L4' | 'step' | 'pool';
+export type Level = 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'step' | 'pool';
 export type Severity = 'block' | 'warn' | 'info';
 
 export interface PartRef {
@@ -38,11 +38,14 @@ export interface Issue {
 }
 
 export interface LevelResult {
-  status: 'pass' | 'fail' | 'warn' | 'skipped';
+  /** `info`: measured, not judged (L5). */
+  status: 'pass' | 'fail' | 'warn' | 'skipped' | 'info';
   issues: Issue[];
   /** Free-form measurements (pair tests, timings...). */
   stats?: Record<string, number | string>;
   note?: string;
+  /** L5: outline overlap (IoU, 0-1) per color class; colors a photo cannot tell apart share one. */
+  colors?: { name: string; codes: number[]; iou: number }[];
 }
 
 export interface CheckReport {
@@ -59,7 +62,8 @@ export interface CheckReport {
     steps: number;
     ms: number;
   };
-  levels: Record<Level, LevelResult>;
+  /** L5 (photo match, advisory) only when the model has refs/camera.txt. */
+  levels: Record<Exclude<Level, 'L5'>, LevelResult> & { L5?: LevelResult };
 }
 
 export const CHECKER_VERSION = '0.1.0';

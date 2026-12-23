@@ -1,13 +1,16 @@
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkModel, DEFAULT_INSET, type CheckReport, type Issue } from '@alphabrick/check';
 import { str, type Args } from '../args.ts';
 import { brickLinkColor, libraryColors, loadModel, partMap } from '../context.ts';
+import { cameraFile } from '../photo.ts';
+import { photoLevelResult } from '../photolevel.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
 import { ldrawCatalog } from './find.ts';
 
 export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all]
-  Runs L1–L4, step and pool checks. Writes check.json next to model.mpd in a
+  Runs L1–L4, step and pool checks, and with a refs/camera.txt scores the
+  model against its photo (L5, information only). Writes check.json next to model.mpd in a
   models/<slug>/ folder (unless --no-write). Exit code 1 if L1–L3 fail.`;
 
 export async function run(a: Args): Promise<number> {
@@ -33,6 +36,8 @@ export async function run(a: Args): Promise<number> {
     report.levels.L4.note = 'Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)';
   if (ctx.build.pool?.length && !pool) report.levels.pool.note = 'Rebrickable dumps not fetched; pool not checked';
 
+  if (existsSync(cameraFile(ctx))) report.levels.L5 = await photoLevelResult(ctx);
+
   const out = str(a, 'out') ?? (ctx.isBuildFolder && !a.flags['no-write'] ? join(ctx.dir, 'check.json') : undefined);
   if (out) writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
   if (a.flags.json) console.log(JSON.stringify(report, null, 2));
@@ -40,7 +45,7 @@ export async function run(a: Args): Promise<number> {
   return report.summary.pass ? 0 : 1;
 }
 
-const NAMES: Record<string, string> = { L1: 'L1 file', L2: 'L2 collisions', L3: 'L3 connectivity', L4: 'L4 real-world', step: 'step', pool: 'pool' };
+const NAMES: Record<string, string> = { L1: 'L1 file', L2: 'L2 collisions', L3: 'L3 connectivity', L4: 'L4 real-world', L5: 'L5 photo match', step: 'step', pool: 'pool' };
 
 export function formatReport(r: CheckReport, all = false): string {
   const lines = [`brick check ${r.model}`];
