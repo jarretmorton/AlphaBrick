@@ -3,6 +3,43 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-23: building from photos (J11)
+
+From the sled photo build (AlphaBrick-Builds models/sled-presents): three
+versions came out about 1.5x too big because nothing fixed the scale, parts
+were named by eye from a low-resolution screenshot, no version had a score,
+and the camera fit, colour masks and shape search were throwaway scripts.
+`brick render --camera` (6d6a0e6) is the first piece. All seven approved:
+
+- **J11a, capture guide in the app:** adding photos to a model asks for
+  three views (front, side, top), the original-resolution file, and a known
+  part in frame as a ruler (a minifig, a 2 x 4 brick). It is a request, not
+  a gate: one or two photos, or a screenshot, still go ahead; the build
+  notes which views were missing and what that leaves unknown.
+- **J11b, `brick fit-camera <model> <photo>`:** fits the camera to the
+  photo from the model's outline and edges, using known sizes as rulers
+  (stud pitch 20 LDU, minifig head, 1 x 1 rounds), and writes
+  `refs/camera.txt` (the `--camera` spec plus the photo it belongs to).
+- **J11c, `brick compare <model>`, a photo score:** renders at
+  `refs/camera.txt` and reports outline overlap per colour and the mean
+  edge distance. L5 gets a number in `check.json`; it stays advisory (no
+  gate) until J11g shows what a good score is.
+- **J11d, rough shapes first, then parts:** fit simple blocks to the photo
+  for the proportions (length, wall height, width) before choosing parts;
+  then place parts by colour region (project each grid cell into the photo).
+- **J11e, part recognition by rendering:** render the likely parts at the
+  fitted camera and compare them with the photo, from a short list of
+  common techniques (sideways walls, round-corner fronts, curved slopes),
+  rather than naming parts from memory.
+- **J11f, confirm before building:** for a photo build Claude first lists
+  the parts it sees and what it is guessing about the hidden structure;
+  Jarret confirms, then the build starts (builds repo CLAUDE.md, rule 4).
+- **J11g, a photo-build test set:** OMR models rendered from random cameras
+  as synthetic photos, the pipeline run on them, and scored on parts found,
+  placement error and overlap; some held out, as for the checker.
+- **Order:** J11b and J11c first (most of the code exists as prototypes),
+  then J11a, then J11g for a baseline, then J11d and J11e measured against it.
+
 ## 2026-12-15: after held-out 4 (J10)
 
 - **J10a, J8a reworded:** fix the data on whichever side the geometry shows
