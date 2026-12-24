@@ -30,6 +30,7 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 | Finger (FGR) runs centred on `pos` | hinge fingers never overlapped | 1621-1 |
 | Parts with no snap data, or only GEN snaps, connect by contact (≤ 0.5 LDU) with a warning | e.g. tyres on wheel shortcuts | 889-1 |
 | Main model may hold separate whole-submodel instances (info) | sets ship a vehicle and a minifig side by side | 7140-1 |
+| Such an instance must stay put under gravity (J20): on the ground, or on level faces below it with its weight over them; a touch or a clash does not count | a lifted minifig brushing the steering stand passed | catch test, breaks 4 and 12 |
 | Library-first resolution | packed OMR files embed old part versions | all |
 | `data/shadow-extra/` supplements (CC BY-SA 4.0) | 3023 bottom, 4871 hole missing in the Shadow library | 1621-1 |
 

@@ -100,13 +100,14 @@ describe('checkModel', () => {
     expect(l3[0].message).toContain('8 LDU above the floor');
   });
 
-  it('L3: a separate model touching the main body from the side, off the floor, is info', async () => {
+  it('L3: a separate model touching the main body from the side, off the floor, floats (J20)', async () => {
     const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
     const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
-    // a brick against the body's side face, 30 LDU up (hanging, like a minifig in rigging)
+    // a brick against the body's side face, 30 LDU up (a touch does not hold it up)
     const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 20 -30 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
     const r = await check(text);
-    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['info:separate-model']);
+    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['block:floating']);
+    expect(r.levels.L3.issues[0].message).toContain('which does not hold it up');
   });
 
   it('L3: a separate model a baseplate thickness (4 LDU) above the floor is info', async () => {
@@ -124,6 +125,34 @@ describe('checkModel', () => {
     const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 10 -96 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
     const r = await check(text);
     expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['info:separate-model']);
+  });
+
+  it('L3: a separate model whose weight is past the edge of what it sits on floats (J20)', async () => {
+    const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
+    const at = async (x: number) => {
+      const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 ${x} -96 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
+      return (await check(text)).levels.L3.issues.map((i) => `${i.severity}:${i.code}`);
+    };
+    // testbrick is 20 LDU wide: at 9 its centre is over the body, at 11 it is not
+    expect(await at(9)).toEqual(['info:separate-model']);
+    expect(await at(11)).toEqual(['block:floating']);
+  });
+
+  it('L3: a separate model clashing with the main body, with nothing under it, floats (J20)', async () => {
+    const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 15 -30 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
+    const r = await check(text);
+    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['block:floating']);
+  });
+
+  it('L3: a separate model level with the main body is on the ground, though another part pokes lower (J20)', async () => {
+    const cart = `0 FILE cart.ldr\n0 Cart\n0 Name: cart.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
+    const body = [0, -24, -48, -72].map((y) => `1 14 0 ${y} 0 ${I} testbrick.dat`).join('\n');
+    const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n${body}\n1 16 200 0 0 ${I} cart.ldr\n1 16 400 7 0 ${I} cart.ldr\n0 NOFILE\n${cart}${library}`;
+    const r = await check(text);
+    expect(r.levels.L3.issues.map((i) => `${i.severity}:${i.code}`)).toEqual(['info:separate-model', 'info:separate-model']);
   });
 
   it('L3: a brick not attached to anything is floating', async () => {

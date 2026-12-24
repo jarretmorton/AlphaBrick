@@ -25,8 +25,14 @@ caught (77%)**. Two of the three misses were expected; break 4 was not.
 | 11 | 8260-1 | 32524 beam moved 30 LDU | collision, nothing floating | caught, as expected |
 | 12 | 8260-1 | subModel-3 lifted 8 LDU | its 7 parts floating | caught by 6 collisions; its parts are not reported floating, and 3 others are (32523, 2780, 32523 at `:36`-`:38`) |
 
-Three results differ from what was expected: 4, 8 and 12. Their causes have not
-been traced.
+Three results differ from what was expected: 4, 8 and 12.
+
+**Traced afterwards: 4 and 12 share one cause.** A loose sub-model counted as
+resting, and so as a separate model, when it touched any part from any side. The
+minifig's legs pass 0.3 LDU from the steering stand (3829c01); subModel-3 collides
+with its neighbours. Since J20 it must stay put under gravity, and both copies are
+reported as expected (11 and 7 parts floating). This does not change the result
+above, which measured the checker before that fix.
 
 **A scoring mistake, corrected without a second run.** The script first printed
 3 of 13. It compared file names exactly, while the checker reports them in
