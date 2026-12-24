@@ -194,6 +194,28 @@ J8 changes; raw output in `tests/calibration/holdout/`):
 alternate); 1409 was used, as chosen. Triage: `triage.md`, "Triage of
 held-out 4".
 
+## Held-out result 5 (Dec 24, after J17b and J20)
+
+Chosen before any of them was checked or downloaded, from the full OMR set
+list (1501 sets, read Dec 24) and the chosen sets' OMR pages (author, notes,
+model ids). None was used in calibration, held-out 1–4 or the catch test, and
+none will be used for tuning in the session that runs it.
+
+| Set | OMR set:model | Why |
+|---|---|---|
+| 42122-1 Jeep Wrangler | 1361:1675 | Technic, 2021: a modern studless steered vehicle, the nearest to the rover; every Technic set so far was 2011 or older |
+| 10185-1 Green Grocer | 867:999 | System, Modular Buildings 2008: a large detailed building, a theme not used before |
+| 6195-1 Neptune Discovery Lab | 5818:1873 | System, Aquazone 1995: minifigs with gear, domes and small vehicles, a theme not used before |
+
+Three authors, none of them the author of a held-out 3 or 4 set. The Harry
+Potter sets were considered for the third place and passed over because
+their OMR notes say the minifigs are missing. Each page lists one model. The
+OMR notes for 10185-1 and 6195-1 say some parts are missing from the file.
+
+Method as for held-out 1–4: the `holdout` Action on main, once, result
+recorded unchanged below. The checker is c2f670c, the one AlphaBrick-Builds
+pins; only `report.json` and this file have changed since.
+
 ## False alarms per held-out set (J10f, Dec 16)
 
 The share of a held-out run's blocking flags whose verdict is
