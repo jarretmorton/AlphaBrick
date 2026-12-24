@@ -663,7 +663,8 @@ check). Result recorded unchanged by the holdout Action on main 50e0949
 `tests/calibration/triage/<set>.txt` (the same bytes, sha256 rechecked,
 embedded first), plus a pose check: where the parts sit in each other's frame,
 against what the part files and Shadow data draw. Nothing below is fixed, and
-nothing was tuned on it. Counts are flags.
+nothing was tuned on it. Counts are flags. "Loose on purpose" counts as a false
+alarm (`known-limit`, J21, decided after the triage).
 
 ## Totals
 
@@ -746,7 +747,7 @@ nothing was tuned on it. Counts are flags.
    hole (1), the 4210a nozzle's neck and shoulder (1).
 5. **Items the set leaves loose (33).** Food in crates, tools, letters in post
    boxes, a crystal, an octopus. J3 blocks them until Jarret approves each group.
-   How they count in the rate is open.
+   They count as false alarms (J21).
 6. **A walking minifig (unsettled, 1).** J20 counts only level faces, so a figure
    with one flat foot and one swung foot can float by a small margin (1.56 LDU
    here) although the second foot touches the ground.

@@ -229,29 +229,37 @@ checker c2f670c; raw output in `tests/calibration/holdout/`):
 held-out 3's 6399-1 and held-out 4's 6397-1. Triage: `triage.md`, "Triage of
 held-out 5".
 
-**False alarms: 24 of 165 (14.5%), with 36 unsettled. Over the 10% target.**
+**False alarms: 57 of 165 (34.5%), with 3 unsettled. Over the 10% target.**
 
 | Set | Flags | False alarms | Model errors | Unsettled |
 |---|---|---|---|---|
 | 42122-1 | 7 | 0 (0%) | 7 | 0 |
-| 10185-1 | 119 | 16 (13%) | 72 | 31 |
-| 6195-1 | 39 | 8 (21%) | 26 | 5 |
-| **all** | **165** | **24 (14.5%)** | **105** | **36** |
+| 10185-1 | 119 | 46 (39%) | 72 | 1 |
+| 6195-1 | 39 | 11 (28%) | 26 | 2 |
+| **all** | **165** | **57 (34.5%)** | **105** | **3** |
 
-- All 24 false alarms are connection data that is missing or too narrow;
-  none is a checker rule. Their fixes are not in, so `verdicts.yaml` has them as
+- 33 of the 57 are items the set leaves loose on purpose (fruit in crates,
+  tools, letters). The model is right, so they count as false alarms
+  (`known-limit`, J21), though blocking them until approved is by design. The
+  choice was made after the run: it was first reported as 24 of 165 (14.5%) with
+  36 unsettled.
+- The other 24 (14.5%) are connection data that is missing or too narrow; none
+  is a wrong checker rule. Their fixes are not in, so `verdicts.yaml` has them as
   `open` with a note starting "false alarm"; J10f's own figure for held-out 4
   also counted causes before the fixes.
 - 10 of the 24 are one cause, window panes and glass in the 60594 frame.
-  Without them the rate would be 14 of 165 (8.5%).
-- 33 of the 36 unsettled flags are items the set leaves loose on purpose
-  (fruit in crates, tools, letters). Whether those count is Jarret's call. As
-  false alarms, the rate would be 57 of 165 (34.5%); as model errors, which is how
-  earlier rounds judged loose accessories, it stays at 14.5%.
-- The other 3 are low-confidence calls (J17a). With all 36 against the
+- The 3 unsettled are low-confidence calls (J17a). With all 3 against the
   checker, the rate would be 60 of 165 (36.4%).
 
 ## False alarms per held-out set (J10f, Dec 16)
+
+**Since this table (J21, Dec 24):** items a set leaves loose on purpose count as
+false alarms. Re-judging sets 1–4 moved 7 flags from model error: held-out 4's
+6769-1 6 (a barrel on its side, three round bricks in its mouth, two rifles
+leaning on a door) and held-out 2's 6285-1 1 (a musket lying in the jolly boat).
+With the 2 flags J17b cleared, held-out 4 is 17 of 123 (13.8%), over the
+target, not the 7.3% below. Its 13 low-confidence model calls (J17a) still count
+as model errors here; with them against the checker it would be 24.4%.
 
 The share of a held-out run's blocking flags whose verdict is
 `checker-fixed`, `data-fixed` or `known-limit`: the checker's fault, not the
