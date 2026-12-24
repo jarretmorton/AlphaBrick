@@ -126,8 +126,8 @@ approved groups. An entry that matches no floating group warns
 | L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |
 | L3 | `flexible-run` | warn | a run of hose or tube segments checked as one body (J4 #1) |
 | L3 | `no-connection-data` | warn | parts connected by contact only |
-| L3 | `embedded-official` | info | an embedded copy named for an official part (`<model> - 2540.dat`) whose bounding box agrees within 0.5 LDU: checked with the official part's connection data and description (has `subject`) |
-| L3 | `embedded-no-connection-data` | warn | an embedded part with no connection data of its own that could not be matched (no official part of that name, or boxes differ by more than 0.5 LDU; has `subject`) |
+| L3 | `embedded-official` | info | an embedded copy named for an official part (`<model> - 2540.dat`) whose bounding box agrees within 0.5 LDU: checked with the official part's connection data and description. Applies when the copy has no connection data of its own, or only snap lines without a position (has `subject`) |
+| L3 | `embedded-no-connection-data` | warn | an embedded part with no connection data of its own, or named for an official part and with only snap lines without a position, that could not be matched (no official part of that name, or boxes differ by more than 0.5 LDU; has `subject`) |
 | L4 | `not-produced` | warn | part/color combination never produced (Rebrickable) |
 | L4 | `unknown-color` | warn | color with no Rebrickable equivalent |
 | L4 | `unmapped` | warn | part with no Rebrickable number |

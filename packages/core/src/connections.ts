@@ -324,6 +324,19 @@ export class ConnectionModel {
     return (f ? inlineMetas(f).length > 0 : false) || (this.shadow.get(n)?.length ?? 0) > 0;
   }
 
+  /**
+   * True when a file's connection metas are all its own inline snap lines and
+   * none has a position (J17b): some tools drop `pos` and `ori` when they embed
+   * a part, which leaves every snap at the part origin. A snap may also sit at
+   * the origin by design, so this alone does not make the data wrong.
+   */
+  hasOnlyUnplacedData(name: string): boolean {
+    const n = canonicalName(name);
+    const f = this.resolver.get(n)?.file;
+    const own = f ? inlineMetas(f).filter((m) => m.type !== 'SNAP_CLEAR') : [];
+    return own.length > 0 && own.every((m) => !m.params.pos) && !this.shadow.get(n)?.length;
+  }
+
   /** Snaps of a part (call preload first). */
   snaps(name: string, depth = 0): Snap[] {
     const n = canonicalName(name);

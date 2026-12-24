@@ -262,6 +262,25 @@ describe.skipIf(!haveLibrary || !haveShadow)('embedded copies of official parts 
     expect(l3(r, 'embedded-no-connection-data')[0].message).toContain('differs from official 3001.dat by 2');
     expect(l3(r, 'no-connection-data')[0].message).toContain('main - 3001.dat');
   });
+  // the official box with its underside sockets as snap lines (J17b)
+  const box = (h: number) => `4 16 -40 0 -20 40 0 -20 40 0 20 -40 0 20\n4 16 -40 ${h} -20 40 ${h} -20 40 ${h} 20 -40 ${h} 20\n3 16 -40 -4 0 -40 -4 0.01 -40 -4 0.02`;
+  const sockets = (pos: string) => `0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=S 6 4] ${pos}[grid=C 4 C 2 20 20]`;
+  it('a copy whose own snap lines have no position takes the official data', async () => {
+    const r = await run(`${box(24)}\n${sockets('')}`);
+    expect(l3(r, 'embedded-official').map((i) => i.subject)).toEqual(['main - 3001.dat']);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a copy with a position on any snap line keeps its own data', async () => {
+    const r = await run(`${box(24)}\n${sockets('[pos=0 24 0] ')}\n${sockets('')}`);
+    expect(r.levels.L3.issues.filter((i) => i.code.startsWith('embedded-'))).toEqual([]);
+    expect(blocking(r)).toEqual([]);
+  });
+  it('a copy without positions whose box differs by more than 0.5 LDU keeps its own data and warns', async () => {
+    const r = await run(`${box(26)}\n${sockets('')}`);
+    expect(l3(r, 'embedded-official')).toEqual([]);
+    expect(l3(r, 'embedded-no-connection-data')[0].message).toContain('have no positions: main - 3001.dat (bounding box differs from official 3001.dat by 2');
+    expect(l3(r, 'no-connection-data')).toEqual([]);
+  });
 });
 
 describe.skipIf(!haveLibrary || !haveShadow)('soft parts at the compliant inset (held-out 2 cluster 4)', () => {

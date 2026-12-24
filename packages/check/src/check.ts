@@ -114,6 +114,8 @@ export const EMBEDDED_BOX_TOLERANCE = 0.5;
  * for an official part ("<model> - <part>.dat") whose bounding box agrees with
  * the official part's within 0.5 LDU takes that part's Shadow data and
  * description, listed as info; any other warns (DECISIONS, Dec 13 late night).
+ * A copy so named whose own snap lines all lack a position counts as having
+ * none (J17b); if the boxes differ it keeps them, with a warning.
  */
 async function embeddedOfficial(resolver: Resolver, cm: ConnectionModel, placed: string[]): Promise<{ official: Map<string, string>; issues: Issue[] }> {
   const official = new Map<string, string>();
@@ -123,8 +125,10 @@ async function embeddedOfficial(resolver: Resolver, cm: ConnectionModel, placed:
     return m.triangleCount ? [...m.min, ...m.max] : null;
   };
   for (const part of placed.sort()) {
-    if (resolver.get(part)?.origin !== 'inline' || cm.hasOwnData(part)) continue;
+    if (resolver.get(part)?.origin !== 'inline') continue;
     const m = EMBEDDED_NAME.exec(canonicalName(part));
+    const unplaced = m != null && cm.hasOnlyUnplacedData(part);
+    if (cm.hasOwnData(part) && !unplaced) continue;
     let why = 'no official part of that name';
     if (m) {
       const name = `${m[1]}${m[2]}`;
@@ -150,7 +154,10 @@ async function embeddedOfficial(resolver: Resolver, cm: ConnectionModel, placed:
         why = Number.isFinite(diff) ? `bounding box differs from official ${name} by ${r3(diff)} LDU` : `no geometry to compare with official ${name}`;
       }
     } else why = 'not named for an official part';
-    issues.push({ level: 'L3', severity: 'warn', code: 'embedded-no-connection-data', subject: part, message: `embedded part without connection data: ${part} (${why}); it connects only by its studs and by contact` });
+    const message = unplaced
+      ? `embedded part whose connection points have no positions: ${part} (${why}); they are all taken to be at its origin`
+      : `embedded part without connection data: ${part} (${why}); it connects only by its studs and by contact`;
+    issues.push({ level: 'L3', severity: 'warn', code: 'embedded-no-connection-data', subject: part, message });
   }
   return { official, issues };
 }
