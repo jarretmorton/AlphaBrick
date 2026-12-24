@@ -1,0 +1,8 @@
+0 AlphaBrick shadow supplement for "Minifig Sextant"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The wide end. The Shadow file has only the two bar sections of the handle.
+0 // Checked 2026-12-24 (held-out 5 cluster 4): the end is drawn as a stud-sized
+0 // tube (4-4cylo r 6, r 4 inside, x 12 to 22, open at x 22). OMR 10185-1 sets
+0 // it in the underside of a 6141, on axis. Listed as a stud on its rim.
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4] [pos=18 0 0] [ori=0 -1 0 1 0 0 0 0 1]

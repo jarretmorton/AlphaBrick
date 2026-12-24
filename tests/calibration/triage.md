@@ -754,3 +754,22 @@ alarm (`known-limit`, J21, decided after the triage).
 7. Model errors (105): no change. The largest are the Green Grocer's heater
    inside its wall (28), scaled parts (20, and 2 floating groups from them) and
    fire escape 1 off its studs (6).
+
+## Held-out 5 data fixes (Dec 24)
+
+Approved by Jarret on Dec 24. Each was checked against the drawn geometry
+first (J10a). Held-out 5 is tuning data from here on. Counts are
+the flags on the same files: 10185-1 119 → 103, 6195-1 39 → 31, 42122-1 7.
+The 24 cleared are the 24 judged data false alarms and no others; none of
+the other AlphaBrick-Builds models changed. Tests pin each joint and that the
+same part 1.5 LDU off still floats.
+
+| Cluster | Parts | What the drawing shows | Entry in `data/shadow-extra/parts/` |
+|---|---|---|---|
+| 1 | 60608 panes, 86210 glass in the 60594 frame (10) | a slot from z 0 to 7, so the hinge axis can sit from z 4 to 5; Shadow has only z 5 | `60594.dat`: the same four runs at z 4 |
+| 2 | 6090 visor on 6088 (4) | pivot dimples at y 7.4; 6090's header says y 7.5 | `6088.dat`: the visor run at y 7.5 |
+| 3 | 6141 and 3957a between four studs (3) | the plates' stud grid | the generated gaps, on all 23 plain plates from 2 x 2 up that lacked them |
+| 4 | 30154 (3), 4220 (2), 2607bc01 (1), 4210a (1) | an r 6 tube end; two r 3 bars; a pin hole through at y 10; a barrel from r 4 to r 3 | one file each (`2607b.dat` for 2607bc01) |
+
+6195-1's two robotic arm groups are still reported (a model error at the first
+joint) and now include the jaw or magnet holder that joined them.

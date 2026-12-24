@@ -1,0 +1,13 @@
+0 AlphaBrick shadow supplement for "Window  1 x  4 x  3 without Shutter Tabs"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // A second hinge position for panes and glass. The Shadow finger runs sit at
+0 // z 5 only. Checked 2026-12-24 (held-out 5 cluster 1): the frame draws a slot
+0 // from z 0 to 7 behind a lip at z 0, and the 60608 pane's r 4 corner tabs and
+0 // the 86210 glass fit in it with their axis anywhere from z 4 to 5. OMR
+0 // 10185-1 puts all ten at z 4, the slot's front end. The Shadow runs at z 5
+0 // stay; these are the same four at z 4.
+0 !LDCAD SNAP_FGR [genderOfs=F] [seq=72] [radius=2] [pos=0 8 4] [ori=0 -1 0 1 0 0 0 0 1]
+0 !LDCAD SNAP_FGR [genderOfs=F] [seq=72] [radius=2] [pos=0 60 4] [ori=0 -1 0 1 0 0 0 0 1]
+0 !LDCAD SNAP_FGR [genderOfs=F] [seq=60] [radius=2] [pos=32 34 4]
+0 !LDCAD SNAP_FGR [genderOfs=F] [seq=60] [radius=2] [pos=-32 34 4]

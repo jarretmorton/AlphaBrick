@@ -1,0 +1,7 @@
+0 AlphaBrick shadow supplement for "~Arm Piece with Grab Jaw Holder (Obsolete)"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file for the obsolete drawing. Checked 2026-12-24 (held-out 5
+0 // cluster 4): it draws the two r 3 jaw bars where its replacement 4220a does
+0 // (4-4cylo, x +-1.25 to +-7.5, on the x axis), so this is 4220a's entry.
+0 !LDCAD SNAP_CYL [gender=M] [caps=two] [secs=R 3 5.5] [slide=true] [pos=-7 0 0] [ori=0 -1 0 0 0 1 -1 0 0] [grid=1 2 1 0 -8.5 0]

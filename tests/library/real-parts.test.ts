@@ -608,3 +608,22 @@ describe.skipIf(!haveLibrary || !haveShadow)('3856 shutters in the 3853 window f
     expect(blocking(await check([frame, shutter(41, -14)]))).toContain('L3:floating');
   });
 });
+
+// Poses from OMR 10185-1 and 6195-1, in the first part's axes (Dec 24)
+describe.skipIf(!haveLibrary || !haveShadow)('held-out 5 data fixes: parts that join now', () => {
+  const cases: [string, string, (off: number) => string][] = [
+    ['60608 pane at z 4 in the 60594 frame', `15 0 0 0 ${I} 60594.dat`, (o) => `15 -32 4 ${4 - o} 0 0 -1 0 1 0 1 0 0 60608.dat`],
+    ['86210 glass at z 4 in the 60594 frame', `15 0 0 0 ${I} 60594.dat`, (o) => `47 0 8 ${4 - o} ${I} 86210.dat`],
+    ['6090 visor on the 6088 helmet', `15 0 0 0 ${I} 6088.dat`, (o) => `33 0 ${8 + o} 0 ${I} 6090.dat`],
+    ['6141 between the studs of a 3022', `4 0 0 0 ${I} 3022.dat`, (o) => `14 ${o} -8 0 ${I} 6141.dat`],
+    ['6141 between the studs of a 3020', `4 0 0 0 ${I} 3020.dat`, (o) => `14 ${20 + o} -8 0 ${I} 6141.dat`],
+    ['30154 sextant end in a 6141', `72 0 0 0 ${I} 6141.dat`, (o) => `72 ${o} 24 0 0 0 1 -1 0 0 0 -1 0 30154.dat`],
+    ['4221 jaw on the 4220 holder', `14 0 0 0 ${I} 4220.dat`, (o) => `0 0 0 ${-o} ${I} 4221.dat`],
+    ['2607bc01 magnet holder on a 6217a pin', `14 0 0 0 ${I} 6217a.dat`, (o) => `0 ${o} 10 -12 -1 0 0 0 -1 0 0 0 1 2607bc01.dat`],
+    ['4210a nozzle through a 4590 hollow stud', `7 0 0 0 ${I} 4590.dat`, (o) => `0 ${-30 + o} -10 10 1 0 0 0 0 1 0 -1 0 4210a.dat`],
+  ];
+  it.each(cases)('%s, and not 1.5 LDU off', async (_name, base, part) => {
+    expect(blocking(await check([base, part(0)]))).not.toContain('L3:floating');
+    expect(blocking(await check([base, part(1.5)]))).toContain('L3:floating');
+  });
+});

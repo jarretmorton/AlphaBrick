@@ -28,9 +28,16 @@ and is meant to be offered upstream.
 | parts/2475.dat | Brush Holder Car Wash (no Shadow file): at each end, the pivot pin hole on its x axis (peghole.dat, then r 6) and the three-quarter round r 5 cradle at y 48 where a 2497 brush axle's end sits | OMR 6397-1 (car wash brushes), Dec 16 |
 | parts/2400.dat | Door 1 x 5 x 10 with 1/4 Circle Top (no Shadow file): the hinge finger between its two notches (y 4 to 44 on the x 0, z 0 edge), as 3582's Shadow entry for the 3644 door | OMR 6769-1 (doors in 3581 holders), Dec 16 |
 | parts/3828.dat | Car Steering Wheel (old): the hub restated as a female R 4 x 6 through hole; Shadow has it male, like the 3829a stand's post it fits on, so the pair never joined | OMR 6397-1 (two cars), Dec 16 |
+| parts/60594.dat | Window 1 x 4 x 3 without Shutter Tabs: a second hinge position for panes and glass, z 4, the front end of the drawn slot (Shadow has z 5) | OMR 10185-1 (10 panes and glasses), Dec 24 |
+| parts/6088.dat | Minifig Helmet with Underwater Antenna (no Shadow file): the visor pivots, where 6090's header places it | OMR 6195-1 (6090 visors), Dec 24 |
+| parts/30154.dat | Minifig Sextant: its stud-sized end | OMR 10185-1 (lamps), Dec 24 |
+| parts/4220.dat | Arm Piece with Grab Jaw Holder (obsolete drawing, no Shadow file): the two r 3 jaw bars, as 4220a's | OMR 6195-1 (4221 jaws), Dec 24 |
+| parts/2607b.dat | Magnet Holder 2 x 3 (2025 drawing, no Shadow file): the pin hole and underside socket, as 2607's | OMR 6195-1 (2607bc01 on an arm), Dec 24 |
+| parts/4210a.dat | Minifig Hose Nozzle: the barrel between the handle and the tip | OMR 6195-1 (nozzle through a 4590 stud), Dec 24 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030, 4032a, 309p04 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a), 6399-1 (3741a flower stems on the 309p04 road baseplate) |
+| parts/3022, 3020, 3021, 3795, 3034, 3832, 2445, 91988, 4282, 11212, 3031, 3035, 3029, 3958, 3036, 3033, 3028, 3456, 3027, 3026, 41539, 728, 92438 (.dat) | the same gaps on every other plain plate from 2 x 2 up (`gaps` mode) | OMR 10185-1 (6141 and 3957a on 3022 and 3020), Dec 24 |
 
 Generated blocks come from `node scripts/shadow-extra.ts <mode> <part>...`,
 which reads the part's own geometry and Shadow data and writes only what is

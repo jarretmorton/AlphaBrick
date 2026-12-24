@@ -1,0 +1,9 @@
+0 AlphaBrick shadow supplement for "Minifig Tool Hose Nozzle with Handle"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The barrel. The Shadow file has the handle, the back end and the tip (r 4,
+0 // z 23 to 26), not what lies between. Checked 2026-12-24 (held-out 5 cluster
+0 // 4): an r 4 shoulder from z 4 to 7.25, then a cone narrowing to r 3 at z 23.
+0 // OMR 6195-1 pushes it through the r 4 bore of a 4590's hollow stud, tip out
+0 // the far side. The cone is listed at its mean radius, 3.5.
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 4 3.25   R 3.5 15.75   R 4 3] [slide=true] [pos=0 0 4] [ori=1 0 0 0 0 1 0 -1 0]

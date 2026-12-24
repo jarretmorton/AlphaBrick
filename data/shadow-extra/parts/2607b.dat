@@ -1,0 +1,10 @@
+0 AlphaBrick shadow supplement for "Magnet Holder  2 x  3 Technic Brick"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file for the 2025 drawing; 2607bc01 takes this entry through its
+0 // subfile. Checked 2026-12-24 (held-out 5 cluster 4): the pin hole is drawn
+0 // along z at y 10, right through (peghole at z +-10, r 6 between), and the
+0 // underside socket is a 12 x 12 square from y 18 to 24, both where 2607's
+0 // Shadow entries are.
+0 !LDCAD SNAP_INCL [ref=connhole.dat] [pos=0 10 0] [ori=1 0 0 0 0 1 0 -1 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=S 6 4] [pos=0 24 0]
