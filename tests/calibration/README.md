@@ -244,9 +244,9 @@ held-out 5".
   choice was made after the run: it was first reported as 24 of 165 (14.5%) with
   36 unsettled.
 - The other 24 (14.5%) are connection data that is missing or too narrow; none
-  is a wrong checker rule. Their fixes are not in, so `verdicts.yaml` has them as
-  `open` with a note starting "false alarm"; J10f's own figure for held-out 4
-  also counted causes before the fixes.
+  is a wrong checker rule. They were fixed after the run (7bf8bb6,
+  `triage.md`, "Held-out 5 data fixes"), so held-out 5 is tuning data now and
+  this rate is not measured again.
 - 10 of the 24 are one cause, window panes and glass in the 60594 frame.
 - The 3 unsettled are low-confidence calls (J17a). With all 3 against the
   checker, the rate would be 60 of 165 (36.4%).

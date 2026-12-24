@@ -761,7 +761,8 @@ Approved by Jarret on Dec 24. Each was checked against the drawn geometry
 first (J10a). Held-out 5 is tuning data from here on. Counts are
 the flags on the same files: 10185-1 119 → 103, 6195-1 39 → 31, 42122-1 7.
 The 24 cleared are the 24 judged data false alarms and no others; none of
-the other AlphaBrick-Builds models changed. Tests pin each joint and that the
+the other AlphaBrick-Builds models changed. In calibration only 10174-1 moved,
+38 → 33: five 4740 dishes on 6141s that stand between studs. Tests pin each joint and that the
 same part 1.5 LDU off still floats.
 
 | Cluster | Parts | What the drawing shows | Entry in `data/shadow-extra/parts/` |
