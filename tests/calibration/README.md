@@ -216,6 +216,41 @@ Method as for held-out 1–4: the `holdout` Action on main, once, result
 recorded unchanged below. The checker is c2f670c, the one AlphaBrick-Builds
 pins; only `report.json` and this file have changed since.
 
+Result, recorded unchanged (holdout Action on main 50e0949, which carries
+checker c2f670c; raw output in `tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 42122-1 Jeep Wrangler | yes | 668 | FAIL: 7 blocking | L1 duplicate 2, L2 collision 4, L3 floating 1 | 0.8 s |
+| 10185-1 Green Grocer | | 2405 | FAIL: 119 blocking | L1 rotation 20, L2 collision 43, L3 floating 56 | 1.7 s |
+| 6195-1 Neptune Discovery Lab | | 501 | FAIL: 39 blocking | L2 collision 12, L3 floating 27 | 1.0 s |
+
+0 of 3 pass L1–L3. 10185-1's file history shows a later edit by the author of
+held-out 3's 6399-1 and held-out 4's 6397-1. Triage: `triage.md`, "Triage of
+held-out 5".
+
+**False alarms: 24 of 165 (14.5%), with 36 unsettled. Over the 10% target.**
+
+| Set | Flags | False alarms | Model errors | Unsettled |
+|---|---|---|---|---|
+| 42122-1 | 7 | 0 (0%) | 7 | 0 |
+| 10185-1 | 119 | 16 (13%) | 72 | 31 |
+| 6195-1 | 39 | 8 (21%) | 26 | 5 |
+| **all** | **165** | **24 (14.5%)** | **105** | **36** |
+
+- All 24 false alarms are connection data that is missing or too narrow;
+  none is a checker rule. Their fixes are not in, so `verdicts.yaml` has them as
+  `open` with a note starting "false alarm"; J10f's own figure for held-out 4
+  also counted causes before the fixes.
+- 10 of the 24 are one cause, window panes and glass in the 60594 frame.
+  Without them the rate would be 14 of 165 (8.5%).
+- 33 of the 36 unsettled flags are items the set leaves loose on purpose
+  (fruit in crates, tools, letters). Whether those count is Jarret's call. As
+  false alarms, the rate would be 57 of 165 (34.5%); as model errors, which is how
+  earlier rounds judged loose accessories, it stays at 14.5%.
+- The other 3 are low-confidence calls (J17a). With all 36 against the
+  checker, the rate would be 60 of 165 (36.4%).
+
 ## False alarms per held-out set (J10f, Dec 16)
 
 The share of a held-out run's blocking flags whose verdict is

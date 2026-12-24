@@ -1,0 +1,20 @@
+# Triage evidence: 42122-1
+resolution: embedded first (brick check); inset 0.5; library colors loaded
+summary: FAIL 7 blocking, 668 parts, 20 submodels
+header: 0 Name: 42122 - main.ldr
+header: 0 Author: Philippe Hurbain [Philo]
+header: 0 !LDRAW_ORG Model
+header: 0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+embedded part files: 21 (42122 - 42135.dat, 42122 - 65489.dat, 42122 - 65487.dat, 42122 - 70695.dat, 42122 - 44874.dat, 42122 - ldclqropeseg.dat, 42122 - 32526p01.dat, 42122 - 32523p02.dat, 42122 - 71709.dat, 42122 - 71682.dat, s/42122 - 32526s01.dat, s/42122 - 32523s01.dat, …)
+
+## L1 (2 blocking)
+- duplicate ×2: 32062.dat "Technic Axle 2 Notched" (official; first at line 1119 of 42122 - mudguard1.ldr, via 42122 - mudguard1.ldr): axis lengths 1.000 / 1.000 / 1.000, axis cosines 0 / 0 / 0
+
+## L2 (4 blocking)
+- 32062.dat "Technic Axle 2 Notched" (official, line 1119 of 42122 - mudguard1.ldr) × 32062.dat "Technic Axle 2 Notched" (official, line 1120 of 42122 - mudguard1.ldr); same file; clears at inset 2; box overlap 12.0 × 36.1 × 36.1 LDU
+- 4519.dat "Technic Axle 3" (official, line 853 of 42122 - front.ldr) × 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (official, line 234 of 42122 - main.ldr); different files; clears at inset 1.5; box overlap 19.5 × 13.7 × 13.7 LDU
+- 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (official, line 207 of 42122 - main.ldr) × 4519.dat "Technic Axle 3" (official, line 852 of 42122 - front.ldr); different files; clears at inset 1.5; box overlap 19.5 × 13.7 × 13.7 LDU
+- 32062.dat "Technic Axle 2 Notched" (official, line 1189 of 42122 - mudguard2.ldr) × 32062.dat "Technic Axle 2 Notched" (official, line 1190 of 42122 - mudguard2.ldr); same file; clears at inset 2; box overlap 12.0 × 36.1 × 36.1 LDU
+
+## L3 (1 blocking groups)
+- #1 42122 - main.ldr: 1 parts (32016.dat "Technic Angle Connector #3 (157.5 degree)"); in (root); no snap data: 0/1; gap to rest 0.00 LDU (32016.dat line 192 ↔ 60483.dat "Technic Beam 2 Liftarm" line 190); nearest snap pair: 32016.dat [cylF R6x1 A6x19] ↔ 60483.dat line 190 [cylF A6x20]: same gender F, axial overlap 0.00

@@ -654,3 +654,102 @@ Left open, with what would settle each:
   in both parts' axes and take the smaller (or the mean), so a pair's
   result does not depend on file order.
   **Landed Dec 24 (J17b, 4e00fb7),** taking the smaller: both clear, 20 → 18.
+
+# Triage of held-out 5 (Dec 24)
+
+Held-out 5 is 42122-1, 10185-1 and 6195-1 (chosen in `README.md` before any
+check). Result recorded unchanged by the holdout Action on main 50e0949
+(checker c2f670c); evidence from `scripts/triage.ts` in
+`tests/calibration/triage/<set>.txt` (the same bytes, sha256 rechecked,
+embedded first), plus a pose check: where the parts sit in each other's frame,
+against what the part files and Shadow data draw. Nothing below is fixed, and
+nothing was tuned on it. Counts are flags.
+
+## Totals
+
+| Set | Blocking | model | checker | data | loose on purpose | unsettled |
+|---|---|---|---|---|---|---|
+| 42122-1 Jeep Wrangler | 7 | 7 | 0 | 0 | 0 | 0 |
+| 10185-1 Green Grocer | 119 | 72 | 0 | 16 | 30 | 1 |
+| 6195-1 Neptune Discovery Lab | 39 | 26 | 0 | 8 | 3 | 2 |
+| **all** | **165** | **105** | **0** | **24** | **33** | **3** |
+
+## 42122-1 Jeep Wrangler (7)
+
+- model ×4 H (L1 2, L2 2): 32062 axle listed twice at the same place.
+- model ×2 M (L2 2): the 4519 axle runs 4.56 LDU off the 32009 liftarm's axle hole, through its wall.
+- model ×1 H (L3 1): the 32016 connector butts against the 60483 with nothing through both; the same joint at the other end of the winch has an 18651 axle pin, missing here.
+
+## 10185-1 Green Grocer (119)
+
+- data ×8 M (L3 8): 60608 pane at z 4 in the 60594 frame; the drawn slot (z 0-7) lets the r 4 hinge sit from z 4 to 5, the data accepts only z 5.
+- data ×3 M (L3 3): the 30154 sextant's hollow r 6 end sits in the 6141 on axis (0.00 off); 30154 has no snap for that end.
+- data ×2 M (L3 2): 86210 glass at z 4 in the 60594 frame; the drawn slot (z 0-7) lets it sit from z 4 to 5, the data accepts only z 5.
+- data ×1 H (L3 1): the 6141 stands between the four studs of a 3022; 3022 has no snap for that gap (as 309p04, held-out 3).
+- data ×1 H (L3 1): the 6141 under the cat stands between the studs of a 3020; 3020 has no snap for that gap.
+- data ×1 H (L3 1): the 3957a antenna base stands between the four studs of a 3022; 3022 has no snap for that gap.
+- unsettled ×1 (L3 1): minifig 4 stands on a tile with one foot flat and the other leg swung 43 degrees; its centre of mass is 1.56 LDU outside the flat foot, so J20 floats it, but the swung foot touches the tile too.
+- loose on purpose ×19 (L3 19): food lying in a crate or basket.
+- loose on purpose ×4 (L3 4): a letter tile lying in a post box.
+- loose on purpose ×4 (L3 4): a tool standing in a crate.
+- loose on purpose ×3 (L3 3): a slope or tile lying in a barrel.
+- model ×27 H (L2 27): the heater sits 2-3 LDU inside the wall behind it.
+- model ×20 H (L1 20): part scaled by 1.02-1.06 on at least one axis.
+- model ×5 H (L2 5): fire escape 1 sits 3.16 LDU off its studs, into the wall.
+- model ×4 H (L2 4): 3008 brick 2 LDU off the studs of its row, into its neighbours.
+- model ×3 M (L2 3): the leaning 6020 ladder's top end runs into the fire escape above.
+- model ×3 M (L3 3): the 30046 pane is at z -5 in the 30044 frame; both parts draw the pivot at z 4 or -4, 1 LDU off.
+- model ×2 M (L2 2): the 4095 bar ends 3 LDU inside the wall bricks.
+- model ×2 H (L2 1, L3 1): the 60616a door hangs at x 28 in its 60596 frame; the part file says x 32, z 5.
+- model ×2 H (L3 2): the minifig's parts are scaled by 1.02-1.06 (see L1), which moves its joints apart.
+- model ×1 M (L2 1): the 6020 ladder's clip is on the 62113 bar's axis but 3 LDU into its cross rail.
+- model ×1 H (L3 1): fire escape 1 sits 3.16 LDU off its studs.
+- model ×1 H (L3 1): the heater sits 2-3 LDU inside the wall, off its studs.
+- model ×1 H (L3 1): 3008 brick 2 LDU off the studs of its row.
+
+## 6195-1 Neptune Discovery Lab (39)
+
+- data ×4 M (L3 4): the 6090 visor is 0.5-0.6 LDU from its place on the 6088 helmet (y 7.4-7.5, placed at 8), within the tolerance; 6088 has no snap for the visor.
+- data ×2 H (L3 2): the 4221 jaw is on the 4220 holder's r 3 bar exactly; the obsolete 4220 has no snaps for its bars.
+- data ×1 M (L3 1): the 4210a nozzle stands through the 4590's hollow stud on axis (0.00 off); its neck and shoulder have no snap that matches the bore.
+- data ×1 H (L3 1): the 2607bc01 magnet holder's pin hole is on the 6217a pin exactly; 2607bc01 has no snap for the hole.
+- unsettled ×1 (L2 1): the 2449 slope is on its stud exactly (0.00 off) and meets the 6024 canyon wall by about 2 LDU along the slope; whether the rock is drawn too full or the brick belongs elsewhere was not settled.
+- unsettled ×1 (L3 1): the 74948p02 compass has its tube between the 6040's studs, for which it has no snap, but sits 2 LDU low; missing data and a placement error both fit.
+- loose on purpose ×2 (L3 2): a crystal lying in a container.
+- loose on purpose ×1 (L3 1): an octopus lying on the baseplate.
+- model ×5 H (L2 4, L3 1): the branch port sits 2 LDU off the 6042's side studs and axle hole.
+- model ×4 H (L3 4): the side door's 2582 hinge is 2 LDU off the 4625 axis (drawn at z 6, placed at 4).
+- model ×2 M (L2 2): the entrance ramp's 3021 is tilted 20 degrees into the 6024 rock (clears at 2).
+- model ×2 H (L2 2): the 2596 door's clips are 7 LDU off the 2662 frame's hinge pins, into them.
+- model ×2 H (L2 1, L3 1): the 6134 hinge top is 2.61 LDU off the 3937 base's axis.
+- model ×2 M (L3 2): the robotic arm's first joint is 1 LDU off the 30014 finger axis (drawn at z -23, placed at -22).
+- model ×2 H (L3 2): the 2596 door's clips are 7 LDU off the 2662 frame's hinge pins.
+- model ×2 H (L3 2): the 59275a flipper is 2 LDU off the 4623 bar (drawn at z -22, placed at -20).
+- model ×1 H (L2 1): the side door's 3032 passes 12 LDU into the 2357 corner brick.
+- model ×1 M (L2 1): the container's magnet holder runs through the 2418b canopy (clears at 4).
+- model ×1 H (L3 1): the 6019 clip is 2 LDU off the 2540 handle.
+- model ×1 H (L3 1): nothing is above or below the 3297 slope; it only touches its neighbours' sides.
+- model ×1 M (L3 1): the 2569 antenna stands on top of the 4085c clip; the clip does not reach its shaft.
+
+## Clusters, ranked (held-out 5; not fixed, for Jarret)
+
+1. **Panes and glass in the 60594 window frame (data, 10).** The frame's Shadow
+   run is one axis at z 5. The drawing has a slot from z 0 to 7 with a lip at
+   z 0, so the panes' r 4 hinge can sit anywhere from z 4 to 5, and 10185-1
+   puts every one at 4. The usual geometry check, then a second position at z 4.
+2. **Helmet visor on 6088 (data, 4).** 6088 has no snap for the visor. The part
+   files give its place (6090: y 7.5 on 6088; 6088: rotation point y 7.4).
+3. **Parts standing between four studs (data, 3).** 3022 and 3020 lack the gap
+   snaps that 309p04 got after held-out 3. Other plain plates may lack them too.
+4. **Parts with no snap where they join (data, 7 flags):** the 30154 sextant's
+   r 6 end (3), the 4220 jaw holder's bars (2), the 2607bc01 magnet holder's pin
+   hole (1), the 4210a nozzle's neck and shoulder (1).
+5. **Items the set leaves loose (33).** Food in crates, tools, letters in post
+   boxes, a crystal, an octopus. J3 blocks them until Jarret approves each group.
+   How they count in the rate is open.
+6. **A walking minifig (unsettled, 1).** J20 counts only level faces, so a figure
+   with one flat foot and one swung foot can float by a small margin (1.56 LDU
+   here) although the second foot touches the ground.
+7. Model errors (105): no change. The largest are the Green Grocer's heater
+   inside its wall (28), scaled parts (20, and 2 floating groups from them) and
+   fire escape 1 off its studs (6).
