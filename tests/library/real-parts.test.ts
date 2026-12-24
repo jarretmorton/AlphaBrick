@@ -549,6 +549,12 @@ describe.skipIf(!haveLibrary || !haveShadow)('flowers on the obsolete 3741 stem 
     expect(blocking(await check([stem, ...pins.map(([o, m]) => flower(o, m))]))).toEqual([]);
     expect(blocking(await check([...pins.map(([o, m]) => flower(o, m)), stem]))).toEqual([]);
   });
+  it('the 6397-1 flower 0.44 LDU off its pin by one axis and 0.69 by the other connects in both file orders (J17b)', async () => {
+    const placed = '2 190 -16 -250 0 0 1 0 1 0 -1 0 0 3741.dat';
+    const tilted = '14 210.911 -36.522 -250 -0.426 -0.415 0.804 -0.194 0.91 0.366 -0.884 0 -0.468 3742.dat';
+    expect(blocking(await check([placed, tilted]))).toEqual([]);
+    expect(blocking(await check([tilted, placed]))).toEqual([]);
+  });
   it('a flower 1 LDU off its pin still floats', async () => {
     expect(blocking(await check([stem, flower(pins[1][0], pins[1][1], 1)]))).toContain('L3:floating');
     expect(blocking(await check([flower(pins[1][0], pins[1][1], 1), stem]))).toContain('L3:floating');

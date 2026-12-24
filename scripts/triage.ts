@@ -201,7 +201,12 @@ for (const i of l3) {
           const c = x.snap.axis[0] * y.snap.axis[0] + x.snap.axis[1] * y.snap.axis[1] + x.snap.axis[2] * y.snap.axis[2];
           const d = [y.start[0] - x.start[0], y.start[1] - x.start[1], y.start[2] - x.start[2]];
           const along = d[0] * x.snap.axis[0] + d[1] * x.snap.axis[1] + d[2] * x.snap.axis[2];
-          const lat = Math.hypot(d[0] - along * x.snap.axis[0], d[1] - along * x.snap.axis[1], d[2] - along * x.snap.axis[2]);
+          // the smaller of the offsets from either axis, as snapsConnect counts it (J17b)
+          const latFrom = ({ snap: { axis } }: typeof x) => {
+            const t = d[0] * axis[0] + d[1] * axis[1] + d[2] * axis[2];
+            return Math.hypot(d[0] - t * axis[0], d[1] - t * axis[1], d[2] - t * axis[2]);
+          };
+          const lat = Math.min(latFrom(x), latFrom(y));
           const dir = Math.sign(c);
           const [y0, y1] = [along, along + dir * y.total].sort((u, v) => u - v);
           const overlap = Math.min(x.total, y1) - Math.max(0, y0);

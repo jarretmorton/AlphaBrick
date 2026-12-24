@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, parseSnapMeta, Resolver, ShadowLibrary, snapsFromMeta, type Snap } from '@alphabrick/core';
-import { checkModel, fixedColors, isBallJoint, isFit, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
+import { checkModel, DEFAULT_L3, fixedColors, isBallJoint, isFit, snapsConnect, studioPartCandidates, trianglesCross, type CheckReport, type PoolData } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
 /** The fixture's library files (test brick with snaps, box primitive). */
@@ -180,6 +180,25 @@ describe('L3 square sockets (J4 #5)', () => {
   it('but not a larger one', async () => {
     const r = await check(model(['4 0 0 0', '1 0 -24 0']).replace('[secs=R 6 4]', '[secs=R 20 4]').replace('[secs=R 6 20] [pos=0 24 0]', '[secs=S 16 4] [pos=0 24 0]'));
     expect(codes(r, 'L3')).toContain('block:floating');
+  });
+});
+
+describe('lateral offset from either axis (J17b)', () => {
+  // a pin along -Y at the origin, and a hole on an axis tilted 2 degrees towards +X that starts 15 LDU up it
+  const tilt = (2 * Math.PI) / 180;
+  const at = (part: number, gender: 'M' | 'F', start: [number, number, number], axis: [number, number, number]) => {
+    const snap: Snap = { kind: 'cyl', gender, origin: start, axis, t0: 0, secs: [{ shape: 'R', radius: 4, length: 20 }], caps: 'none', source: 'test' };
+    return { part, snap, start, total: 20 };
+  };
+  const pin = at(0, 'M', [0, 0, 0], [0, -1, 0]);
+  const hole = (x: number) => at(1, 'F', [x, -15, 0], [Math.sin(tilt), -Math.cos(tilt), 0]);
+  const both = (x: number) => [snapsConnect(pin, hole(x), DEFAULT_L3), snapsConnect(hole(x), pin, DEFAULT_L3)];
+  it('over the limit from one axis and under it from the other connects, in both orders', () => {
+    expect(both(0.7)).toEqual([true, true]); // 0.70 from the pin's axis, 0.18 from the hole's
+    expect(both(-0.3)).toEqual([true, true]); // 0.30 and 0.82
+  });
+  it('over the limit from both axes does not connect, in either order', () => {
+    expect(both(1.3)).toEqual([false, false]); // 1.30 and 0.78
   });
 });
 

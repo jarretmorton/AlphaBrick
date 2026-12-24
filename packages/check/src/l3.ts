@@ -13,7 +13,7 @@ import { ref } from './l1.ts';
 import type { Issue } from './report.ts';
 
 export interface L3Tolerances {
-  /** Max distance between axes (LDU). */
+  /** Max distance between axes (LDU), the smaller of the two measured from each part's axis (J17b). */
   lateral: number;
   /** Min |cos| between axes. */
   parallel: number;
@@ -98,8 +98,18 @@ function compatible(male: { shape: string; radius: number }, female: { shape: st
   return false;
 }
 
-/** Do two placed snaps connect? */
+/**
+ * Do two placed snaps connect? On axes a few degrees apart, the lateral offset
+ * differs with the axis it is measured from (0.44 or 0.69 LDU for a 6397-1
+ * flower on its pin). The pair is measured from each axis and joins if either
+ * passes, so the order of parts in the file can't change the result (J17b).
+ */
 export function snapsConnect(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boolean {
+  return connectsAlong(x, y, tol) || connectsAlong(y, x, tol);
+}
+
+/** snapsConnect with offsets and overlap measured along x's axis. */
+function connectsAlong(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boolean {
   const a = x.snap;
   const b = y.snap;
   if (a.kind === 'gen' || b.kind === 'gen') {
