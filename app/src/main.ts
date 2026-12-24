@@ -19,7 +19,7 @@ export function parseRoute(hash: string): Route {
   if ((seg[0] === 'repo' || seg[0] === 'demo') && seg[1]) {
     const tab = (TABS.some((t) => t.id === seg[2]) ? seg[2] : 'view') as Tab;
     const step = q.get('step');
-    return { page: 'model', kind: seg[0], slug: seg[1], tab, file: q.get('file') ?? undefined, step: step && /^\d+$/.test(step) ? Math.max(0, Number(step) - 1) : undefined };
+    return { page: 'model', kind: seg[0], slug: seg[1], tab, file: q.get('file') ?? undefined, step: step && /^\d+$/.test(step) ? Math.max(0, Number(step) - 1) : undefined, ...(seg[0] === 'repo' && q.get('draft') ? { draft: true } : {}) };
   }
   return { page: 'home' };
 }
@@ -61,7 +61,7 @@ function render() {
   updateBanner();
   for (const [k, a] of Object.entries(navLinks)) a.classList.toggle('active', k === r.page || (k === 'home' && r.page === 'model'));
   document.body.classList.toggle('on-model', r.page === 'model');
-  if (r.page === 'model' && modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug) {
+  if (r.page === 'model' && modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft) {
     modelPage.update(r);
     return;
   }

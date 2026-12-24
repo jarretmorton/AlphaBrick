@@ -8,10 +8,13 @@ import { normalizeName, type FileSource } from '@alphabrick/core';
 /**
  * GitHub mirror of the official library (CC BY 4.0, LDraw.org), the copy
  * three.js's LDraw examples load from; raw.githubusercontent.com allows
- * cross-origin reads. It can trail the official library: a part newer than
- * the mirror previews as missing, but saves and checks normally.
+ * cross-origin reads. It trails the official library, so the site ships the
+ * files it lacks (SITE_PARTS, scripts/build-app-parts.ts).
  */
 export const LIBRARY_BASE = 'https://raw.githubusercontent.com/gkjohnson/ldraw-parts-library/master/complete/ldraw/';
+
+/** Part files the mirror lacks, served with the app: a folder with index.json, the list of its files. */
+export const SITE_PARTS = 'ldraw/';
 
 type FetchLike = (input: string) => Promise<Response>;
 
@@ -20,6 +23,9 @@ export class LibrarySource implements FileSource {
   enabled = false;
   readonly base: string;
   private fetchImpl: FetchLike;
+  /** Full URL of the app's SITE_PARTS folder; set before the first read. */
+  site: string | null = null;
+  private siteFiles: Promise<Set<string>> | null = null;
   constructor(base = LIBRARY_BASE, fetchImpl?: FetchLike) {
     this.base = base.endsWith('/') ? base : `${base}/`;
     this.fetchImpl = fetchImpl ?? ((u) => fetch(u));
@@ -33,12 +39,23 @@ export class LibrarySource implements FileSource {
   }
   async read(path: string): Promise<string | null> {
     if (!this.enabled || path.startsWith('models/')) return null;
+    const own = this.site && (await (this.siteFiles ??= this.listSite())).has(path) ? this.site : null;
     let res: Response;
     try {
-      res = await this.fetchImpl(this.base + path.split('/').map(encodeURIComponent).join('/'));
+      res = await this.fetchImpl((own ?? this.base) + path.split('/').map(encodeURIComponent).join('/'));
     } catch {
       return null;
     }
     return res.ok ? res.text() : null;
+  }
+
+  /** Empty when the site has none (a local build): the mirror still serves the rest. */
+  private async listSite(): Promise<Set<string>> {
+    try {
+      const res = await this.fetchImpl(`${this.site}index.json`);
+      return new Set(res.ok ? ((await res.json()) as string[]) : []);
+    } catch {
+      return new Set();
+    }
   }
 }

@@ -3,11 +3,11 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { apply, canonicalName, invert, isSubmodel, parseLDraw, type Mat, type Vec3, type PartInstance, type RefLine } from '@alphabrick/core';
+import { apply, canonicalName, identity, invert, isSubmodel, mergeModels, parseLDraw, type Mat, type Vec3, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
-import { LibrarySource } from '../lib/library.ts';
+import { LibrarySource, SITE_PARTS } from '../lib/library.ts';
 import { loadModel, partsByStep, type LoadedModel } from '../lib/model.ts';
 import { checkedAs, issueInstanceIds, offersAlternates, refInstanceIds } from '../lib/issue-parts.ts';
 import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
@@ -17,8 +17,11 @@ import type { ConnectCandidate } from '../lib/connect.ts';
 import { boxCentre, parseStep, rotateAbout, worldBox, type RotateAxis } from '../lib/edit.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
+import { DraftSession, draftBlocked, type DraftStatus, type RemoteChange } from '../lib/draft.ts';
+import { addPartLine, changeSummary, partChanges } from '../lib/draft-edit.ts';
+import { LiveCheck, type LiveResult } from '../lib/live-check.ts';
 import { saveEdits } from '../lib/save.ts';
-import { colorCode, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
+import { applyEdits, colorCode, editKind, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
 import { buildPartRows, toBrickLinkXml, toCsv, type PartMap, type PartRow } from '../lib/parts.ts';
 import { backgroundFor, effectiveEdges, loadRender, saveRender, type RenderSettings } from '../lib/render-settings.ts';
 import { addPhotos } from '../lib/add-photos.ts';
@@ -35,6 +38,8 @@ import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
 import { addPhotosPanel } from './add-photos.ts';
 import { buildWithClaude } from './new-model.ts';
+import { draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
+import { partPalette, type Palette } from './palette.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
@@ -56,10 +61,13 @@ export interface ModelRoute {
   tab: Tab;
   file?: string;
   step?: number;
+  /** The model's shared draft instead of the saved version. */
+  draft?: boolean;
 }
 
 export function routeHash(r: ModelRoute): string {
   const q = new URLSearchParams();
+  if (r.draft) q.set('draft', '1');
   if (r.file) q.set('file', r.file);
   if (r.step != null) q.set('step', String(r.step + 1));
   const qs = q.toString();
@@ -141,13 +149,13 @@ export class ModelPage {
   /** Redraw each loose-review box on the Check tab, by group key. */
   private looseDraws = new Map<string, (note?: Node) => void>();
   /** One entry per step, for Undo: the lines as they were before it, or a loose approval it added. */
-  private undoStack: ({ lines: { ref: RefLine; part: string; matrix: Mat; color: number; hidden: string | null }[] } | { loose: string })[] = [];
+  private undoStack: ({ before: string; after: string } | { lines: { ref: RefLine; part: string; matrix: Mat; color: number; hidden: string | null }[] } | { loose: string })[] = [];
   /** The open tool panel (Alternates, Color, Rotate or Connect). */
   private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
   private saving = false;
   private unloadGuard = (e: BeforeUnloadEvent) => {
-    if (this.edits.size || this.pendingLoose.size) e.preventDefault();
+    if (this.edits.size || this.pendingLoose.size || this.draft?.dirty) e.preventDefault();
   };
   private highlight: Set<string> | null = null;
   /** Parts of the check issue being shown (whole-build instance ids). */
@@ -217,6 +225,11 @@ export class ModelPage {
     document.addEventListener('fullscreenchange', this.fsChange);
     window.addEventListener('beforeunload', this.unloadGuard);
     this.wide.addEventListener?.('change', this.wideHandler);
+    this.library.site = new URL(SITE_PARTS, document.baseURI).href;
+    if (route.draft) {
+      this.draftBarEl = h('div', { class: 'draft-bar', role: 'status' }, 'Opening the shared draft…');
+      this.el.querySelector('.model-bar')!.append(this.draftBarEl);
+    }
     void this.load();
     void this.loadBadges();
   }
@@ -249,6 +262,7 @@ export class ModelPage {
       return;
     }
     const r = checkResult(check.value);
+    if (this.route.draft) return replace(this.badgesEl, state, h('span', { class: 'badge draft-badge' }, 'shared draft'));
     replace(this.badgesEl, state, checkBadge(r));
     const line = blockingLine(r);
     if (line && !this.el.classList.contains('empty')) {
@@ -260,26 +274,27 @@ export class ModelPage {
   private async load() {
     try {
       const t = this.timing;
-      const result = await this.source.packed(this.route.slug);
-      t.fetch = performance.now() - t.start;
-      if (this.disposed) return;
-      if (result.kind === 'none') {
-        this.showNoModel(result.build);
-        return;
+      if (this.route.draft) {
+        if (!(await this.loadDraft())) return;
+      } else {
+        const result = await this.source.packed(this.route.slug);
+        t.fetch = performance.now() - t.start;
+        if (this.disposed) return;
+        if (result.kind === 'none') {
+          this.showNoModel(result.build);
+          return;
+        }
+        const { text, file } = result;
+        t.bytes = text.length;
+        this.packedFile = file;
+        this.model = await loadModel(text, file, { library: this.library });
       }
-      const { text, file } = result;
-      t.bytes = text.length;
-      this.packedFile = file;
-      if (this.disposed) return;
-      this.model = await loadModel(text, file, { library: this.library });
-      t.parse = performance.now() - t.start - t.fetch;
+      if (!this.model) return;
+      t.parse = performance.now() - t.start - t.fetch!;
       if (this.disposed) return;
       this.modelTitle = this.model.files[0]?.title;
       this.showTitle();
-      if (this.model.files.length > 1) {
-        this.fileSelect.replaceChildren(...this.model.files.map((f) => h('option', { value: f.isMain ? '' : f.name }, f.isMain ? `Whole build` : `Submodel: ${f.title}`)));
-        this.fileSelect.hidden = false;
-      }
+      this.drawFileSelect();
       this.view = new View3D(this.stage);
       this.view.applyRender(this.renderSettings);
       this.renderBtn.hidden = false;
@@ -300,13 +315,22 @@ export class ModelPage {
       t.total = performance.now() - t.start;
       this.overlay.remove();
       this.renderPanel();
+      this.startDraft();
     } catch (err) {
       if (this.disposed) return;
       window.__alphabrick = { timing: this.timing, error: String(err) };
       this.overlay.replaceChildren(errorBox(err, this.errorActions(err)));
       this.overlay.classList.add('failed');
+      if (this.draftBarEl) this.draftBarEl.hidden = true;
       this.renderPanel();
     }
+  }
+
+  private drawFileSelect() {
+    const files = this.model!.files;
+    this.fileSelect.replaceChildren(...files.map((f) => h('option', { value: f.isMain ? '' : f.name }, f.isMain ? `Whole build` : `Submodel: ${f.title}`)));
+    this.fileSelect.value = this.route.file ?? '';
+    this.fileSelect.hidden = files.length < 2;
   }
 
   /** A model folder with build.yaml but no model.mpd yet (e.g. a draft awaiting photos). */
@@ -327,6 +351,7 @@ export class ModelPage {
         h('h2', null, title),
         h('p', { class: 'no-model-label' }, h('strong', null, 'No model yet.'), ` models/${this.route.slug}/ has a build.yaml but no model.mpd.`),
         build.notes ? h('div', { class: 'notes' }, h('h3', null, 'Notes'), ...build.notes.split('\n').map((para) => h('p', null, para))) : null,
+        this.route.kind === 'repo' ? draftCard({ href: routeHash({ ...this.route, tab: 'view', draft: true }), blocked: build.locked ? 'This model is locked.' : null, empty: true }) : null,
         (photosEl = h('div', { class: 'photos' })),
       ),
     );
@@ -455,6 +480,19 @@ export class ModelPage {
   }
 
   private stateFn(): (p: PartInstance) => InstanceState {
+    const base = this.baseState();
+    if (!this.draft || this.route.tab === 'steps' || this.issueIds) return base;
+    // a part someone else just changed shows green for a moment; colliding parts stay red
+    const [red, green] = [this.lineKeys(this.collided), this.lineKeys(this.flash)];
+    if (!red.size && !green.size) return base;
+    return (p) => {
+      const k = `${p.file}|${p.line}`;
+      const tint = green.has(k) ? 0x16a34a : red.has(k) ? 0xef4444 : null;
+      return tint == null ? base(p) : { ...base(p), fade: 0, tint };
+    };
+  }
+
+  private baseState(): (p: PartInstance) => InstanceState {
     const tab = this.route.tab;
     if (tab === 'steps') {
       const step = this.stepIndex();
@@ -471,7 +509,8 @@ export class ModelPage {
     }
     if (this.picked) {
       const id = this.picked.id;
-      return (p) => ({ visible: true, fade: p.id === id ? 0 : 0.7 });
+      const fade = this.palette ? 0.35 : 0.7;
+      return (p) => ({ visible: true, fade: p.id === id ? 0 : fade });
     }
     return () => ({ visible: true });
   }
@@ -522,6 +561,12 @@ export class ModelPage {
           : null,
       );
       this.infoCard.hidden = false;
+    }
+    if (this.palette) {
+      this.infoCard.hidden = true;
+      this.adding = null;
+      this.addPoint = p ? (this.current?.lastPoint ?? null) : null;
+      this.drawPaletteTarget();
     }
     if (this.route.tab !== 'steps') this.render();
   }
@@ -629,6 +674,7 @@ export class ModelPage {
     const parts = m.flatten(this.fileName());
     const missing = [...m.missing.keys()];
     append(p, [
+      this.draft ? draftHelp({ repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
       h(
         'dl',
         { class: 'stats' },
@@ -656,6 +702,11 @@ export class ModelPage {
       h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
       h('p', { class: 'hint' }, 'Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan · tap a part for its name.'),
     ]);
+    if (this.source instanceof RepoSource && !this.draft) {
+      const slot = h('div');
+      p.prepend(slot);
+      void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ ...this.route, tab: 'view', draft: true }), blocked: draftBlocked(y), leaving: () => !(this.edits.size || this.pendingLoose.size) || confirm('Your unsaved changes here are not carried into the shared draft. Leave them?') })));
+    }
   }
 
   // ---- Steps tab ----------------------------------------------------------
@@ -890,15 +941,17 @@ export class ModelPage {
   // ---- Check tab ----------------------------------------------------------
 
   private async panelCheck(p: HTMLElement) {
-    p.append(h('p', { class: 'muted' }, 'Loading check.json…'));
+    const live = !!this.draft;
+    p.append(h('p', { class: 'muted' }, live ? 'Checking the draft…' : 'Loading check.json…'));
     let c: CheckSummary | null;
     try {
-      c = await this.checkSummary();
+      c = live ? (this.liveResult?.summary ?? null) : await this.checkSummary();
+      if (live && !c) return this.liveError ? replace(p, h('p', { class: 'warn' }, `The draft could not be checked: ${this.liveError}`)) : undefined; // drawn again when the check is done
     } catch (err) {
       if (this.route.tab === 'check') p.replaceChildren(errorBox(err, this.errorActions(err)));
       return;
     }
-    const [yaml, record] = await Promise.all([this.buildYaml(), this.source.verdicts(this.route.slug).catch((): VerdictRecord | null => null)]);
+    const [yaml, record] = await Promise.all([this.buildYaml(), live ? null : this.source.verdicts(this.route.slug).catch((): VerdictRecord | null => null)]);
     for (const e of yaml ? readLooseOk(yaml) : []) if (!this.looseOk.has(groupKey(e.group))) this.looseOk.set(groupKey(e.group), e.approved);
     if (this.route.tab !== 'check') return;
     const verdicts = record ? new VerdictIndex(record) : null;
@@ -928,7 +981,7 @@ export class ModelPage {
         i.where ? h('small', null, ` (${i.where})`) : null,
         i.step != null ? h('button', { class: 'small step-link', onclick: () => this.go({ tab: 'steps', file: i.model && i.model !== this.model!.doc.main ? i.model : undefined, step: i.step! - 1 }) }, `Step ${i.step}`) : null,
         verdicts ? verdictEl(verdicts.match(i), i.severity === 'error') : null,
-        i.recommendation && i.group ? this.looseEl(i) : null,
+        i.recommendation && i.group && !live ? this.looseEl(i) : null,
         // a Studio-only or unresolved part: pick an official one right here (DECISIONS J2)
         offersAlternates(i) && this.swappable(refs)
           ? h('button', { type: 'button', class: 'small alt-link', title: 'Pick an official part for these', onclick: () => void this.openIssuePicker(i, refs, li) }, 'Alternates…')
@@ -950,7 +1003,8 @@ export class ModelPage {
       h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL'),
       meta.length ? h('p', { class: 'muted' }, meta.join(' · ')) : null,
       h('p', { class: 'hint' }, 'Tap an issue to show its parts in 3D.'),
-      c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
+      live ? h('p', { class: 'hint' }, 'Checked here as you build. Steps, real-world parts and the pool are checked when you save the finished version.') : null,
+      !live && c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
         ? h('p', { class: 'hint' }, 'Floating groups the checker has a view on: Approve keeps one as loose by design (saved to build.yaml loose_ok:, then reported as info); Leave keeps it as it is.')
         : null,
       record ? recordHead(record, c) : null,
@@ -1285,6 +1339,11 @@ export class ModelPage {
    */
   private async act(refs: RefLine[], change: () => void | Promise<unknown>) {
     const m = this.model!;
+    if (this.draft) {
+      const r = await change();
+      this.commitLines(refs);
+      return r;
+    }
     const snap = refs.map((ref) => ({ ref, part: ref.file, matrix: ref.matrix, color: ref.color, hidden: m.hidden.get(ref) ?? null }));
     for (const ref of refs) if (!this.edits.has(ref)) this.edits.set(ref, { file: this.fileOfRef(ref), part: ref.file, matrix: ref.matrix, color: ref.color });
     this.undoStack.push({ lines: snap });
@@ -1298,6 +1357,12 @@ export class ModelPage {
   private undo() {
     const step = this.undoStack.pop();
     if (!step || !this.model) return;
+    if ('before' in step) {
+      // take back only this step: what Claude changed since stays
+      this.showText(mergeModels(step.after, step.before, this.draft!.text, 'mine').text);
+      this.draft!.edit(this.draftText);
+      return;
+    }
     if ('loose' in step) {
       this.pendingLoose.delete(step.loose);
       this.looseDraws.get(step.loose)?.();
@@ -1325,7 +1390,7 @@ export class ModelPage {
   }
 
   /** Rebuild the scenes after lines changed, keeping the picked part and the camera. */
-  private afterEdit() {
+  private afterEdit(pickedRef?: RefLine | null) {
     const m = this.model!;
     for (const [r, e] of this.edits) if (r.file === e.part && r.color === e.color && r.matrix.every((v, i) => Math.abs(v - e.matrix[i]) < 1e-6) && !m.hidden.has(r)) this.edits.delete(r);
     for (const s of this.scenes.values()) s.dispose();
@@ -1334,7 +1399,8 @@ export class ModelPage {
     const scene = this.sceneFor(this.fileName());
     this.current = scene;
     this.view?.setModel(scene, false);
-    this.picked = old ? (scene.parts.find((q) => q.file === old.file && q.line === old.line) ?? null) : null;
+    const at = pickedRef === undefined ? old : pickedRef ? { file: this.textRefs.get(pickedRef)?.file, line: pickedRef.line } : null;
+    this.picked = at ? (scene.parts.find((q) => q.file === at.file && q.line === at.line) ?? null) : null;
     if (!this.picked) this.infoCard.hidden = true;
     this.render();
     this.drawSaveBar();
@@ -1354,7 +1420,403 @@ export class ModelPage {
     }));
   }
 
-  // ---- tool panel (Alternates, Color, Rotate, Connect): one at a time ----
+  // ---- the shared draft ---------------------------------------------------
+
+  /** The shared draft being edited (route.draft): edits save by themselves, and Claude's appear here. */
+  private draft: DraftSession | null = null;
+  private draftBarEl: HTMLElement | null = null;
+  /** The draft text the view shows. */
+  private draftText = '';
+  /** What the text says for every model line, to tell which ones a tool changed. */
+  private textRefs = new Map<RefLine, { file: string; ordinal: number; part: string; matrix: Mat; color: number }>();
+  private live: LiveCheck | null = null;
+  private liveResult: LiveResult | null = null;
+  private liveError: string | null = null;
+  /** Lines of parts in a collision, and of parts just changed by someone else. */
+  private collided = new Set<RefLine>();
+  private flash = new Set<RefLine>();
+  private flashTimer: ReturnType<typeof setTimeout> | undefined;
+  private noteTimer: ReturnType<typeof setTimeout> | undefined;
+  private finishing = false;
+  private visibility = () => this.draft?.setVisible(document.visibilityState !== 'hidden');
+
+  private async loadDraft(): Promise<boolean> {
+    const { client } = this.source as RepoSource;
+    const slug = this.route.slug;
+    const [draft, packed] = await Promise.all([
+      DraftSession.open({ client, slug, store: localStorage, summary: (a, b) => this.changesText(a, b) }),
+      client.text(`models/${slug}/packed.mpd`),
+    ]);
+    this.timing.fetch = performance.now() - this.timing.start;
+    this.timing.bytes = draft.text.length + (packed?.length ?? 0);
+    if (this.disposed) return false;
+    this.library.enabled = true; // a draft can hold parts packed.mpd does not
+    this.model = await loadModel(draft.text, 'model.mpd', { fallback: packed ? [parseLDraw(packed)] : [], library: this.library });
+    if (this.disposed) return false;
+    this.draft = draft;
+    this.draftText = draft.text;
+    this.readTextRefs();
+    const yaml = await this.buildYaml();
+    this.live = new LiveCheck({ packed, looseOk: yaml ? readLooseOk(yaml) : [] });
+    this.live.onResult = (r) => this.onLive(r);
+    this.live.onError = (e) => {
+      this.liveError = e;
+      this.drawDraftBar();
+      if (this.route.tab === 'check') this.renderPanel();
+    };
+    return true;
+  }
+
+  private startDraft() {
+    const d = this.draft;
+    if (!d || this.disposed) return;
+    d.hooks = { status: () => this.drawDraftBar(), prepare: (t) => this.model!.prepare(t), remote: (c) => this.onRemote(c) };
+    d.start();
+    this.drawDraftBar();
+    this.live!.run(this.draftText);
+    document.addEventListener('visibilitychange', this.visibility);
+    void import('../lib/color-data.ts').then((c) => c.loadColorList()).then((l) => l.forEach((c) => {
+      if (!this.colorNames.has(c.code)) this.colorNames.set(c.code, c.name);
+      this.model?.colors.add(c);
+    }));
+  }
+
+  private readTextRefs() {
+    this.textRefs.clear();
+    for (const f of this.model!.files)
+      this.model!.doc.files.get(f.name)!.refs.forEach((r, ordinal) => this.textRefs.set(r, { file: f.name, ordinal, part: r.file, matrix: r.matrix, color: r.color }));
+  }
+
+  private lineKeys(refs: Set<RefLine>): Set<string> {
+    return new Set([...refs].map((r) => `${this.textRefs.get(r)?.file}|${r.line}`));
+  }
+
+  private changesText(before: string, after: string): string {
+    return changeSummary(partChanges(before, after), (c) => (this.model ? this.colorName(c) : `color ${c}`));
+  }
+
+  /** Show a newer draft text, keeping the picked part and any open tool on their lines. */
+  private showText(text: string, lines?: Map<number, number>, pick?: number) {
+    const m = this.model!;
+    const picked = this.picked ? this.refOf(this.picked) : null;
+    if (!m.setText(text, lines)) {
+      // a part drawn inside the file changed: start the view again from the draft, which is saved or kept on this device
+      this.draftText = text;
+      void this.reloadDraft(text);
+      return;
+    }
+    this.draftText = text;
+    this.readTextRefs();
+    if (this.route.file && !m.files.some((f) => f.name === this.route.file)) this.go({ file: undefined, step: undefined }, true);
+    this.drawFileSelect();
+    this.issueIds = null; // numbered for the old text
+    for (const s of [this.collided, this.flash]) for (const r of s) if (!this.textRefs.has(r)) s.delete(r);
+    if (this.connecting && !this.textRefs.has(this.connecting.ref)) this.closeTool();
+    const want = pick != null ? [...this.textRefs.keys()].find((r) => r.line === pick) : picked;
+    this.afterEdit(want && this.textRefs.has(want) ? want : null);
+    // the part an open tool was working on is gone
+    if (picked && !this.picked && !this.palette) this.closeTool();
+    if (this.palette) this.drawPaletteTarget();
+    if (this.route.tab === 'steps' || this.route.tab === 'view') this.renderPanel();
+    this.live?.run(text);
+  }
+
+  private async reloadDraft(text: string): Promise<void> {
+    const packed = await (this.source as RepoSource).client.text(`models/${this.route.slug}/packed.mpd`).catch(() => null);
+    const m = await loadModel(text, 'model.mpd', { fallback: packed ? [parseLDraw(packed)] : [], library: this.library });
+    if (this.disposed) return;
+    this.closeTool();
+    this.collider = null;
+    this.model = m;
+    this.collided.clear();
+    this.flash.clear();
+    this.draftText = this.draft!.text;
+    if (this.draftText !== text) return this.reloadDraft(this.draftText);
+    this.readTextRefs();
+    this.drawFileSelect();
+    this.afterEdit(null);
+    this.renderPanel();
+    this.live?.run(text);
+  }
+
+  /** The tools changed these lines in memory: make it the draft's text, as one undoable step. */
+  private commitLines(refs: RefLine[]) {
+    const m = this.model!;
+    const edits: LineEdit[] = refs.flatMap((ref) => {
+      const t = this.textRefs.get(ref);
+      if (!t) return [];
+      return [{ target: { file: t.file, main: t.file === m.doc.main, ordinal: t.ordinal, color: t.color, matrix: t.matrix, from: t.part }, part: ref.file, matrix: ref.matrix, deleted: m.hidden.has(ref), color: ref.color }];
+    });
+    const real = edits.filter((e) => editKind(e) !== 'none');
+    if (!real.length) {
+      m.invalidate();
+      return;
+    }
+    const before = this.draftText;
+    const { text, removed } = applyEdits(before, real);
+    const lines = new Map<number, number>();
+    let gone = 0;
+    for (let i = 1, n = before.split('\n').length; i <= n; i++) {
+      if (removed[gone] === i) gone++;
+      else lines.set(i, i - gone);
+    }
+    this.takeEdit(text, lines);
+  }
+
+  private takeEdit(text: string, lines?: Map<number, number>, pick?: number) {
+    this.undoStack.push({ before: this.draftText, after: text });
+    this.showText(text, lines, pick);
+    this.draft!.edit(text);
+  }
+
+  /** Someone else's edits, already merged into the draft. */
+  private onRemote(c: RemoteChange) {
+    const changes = partChanges(c.before, c.after);
+    const lines = new Set([...changes.added, ...changes.changed.map((x) => x.after)].map((r) => r.line));
+    this.showText(c.after);
+    this.flash = new Set([...this.textRefs.keys()].filter((r) => lines.has(r.line)));
+    this.render();
+    clearTimeout(this.flashTimer);
+    this.flashTimer = setTimeout(() => {
+      this.flash.clear();
+      if (!this.disposed) this.render();
+    }, 4000);
+    const said = changeSummary(changes, (n) => this.colorName(n), 4, (part) => this.model!.partName(part));
+    const text = remoteText(c, said, (part) => this.model!.partName(part));
+    if (text) this.note(text, c.conflicts.length ? 0 : 10_000);
+  }
+
+  /** A message over the view; `ms` 0 keeps it until it is closed. */
+  private note(content: string | Node, ms: number) {
+    clearTimeout(this.noteTimer);
+    const close = () => (this.saveBar.hidden = true);
+    this.drawSaveBar(h('span', { class: 'draft-note' }, content, ' ', h('button', { type: 'button', class: 'small', onclick: close }, 'OK')));
+    if (ms) this.noteTimer = setTimeout(close, ms);
+  }
+
+  private onLive(r: LiveResult) {
+    if (r.text !== this.draftText) return; // a newer text is on its way
+    this.liveResult = r;
+    this.liveError = null;
+    this.collided = this.issueRefs('L2');
+    this.render();
+    this.drawDraftBar();
+    if (this.route.tab === 'check') this.renderPanel();
+  }
+
+  /** The model lines named by a level's blocking issues. */
+  private issueRefs(level: string, floating = false): Set<RefLine> {
+    const keys = new Set<string>();
+    for (const i of this.liveResult?.summary.levels.find((l) => l.id === level)?.items ?? [])
+      if (i.severity === 'error' && (!floating || i.group)) for (const p of i.refs ?? []) keys.add(`${p.file}|${p.line}`);
+    return new Set([...this.textRefs].filter(([r, t]) => keys.has(`${t.file}|${r.line}`)).map(([r]) => r));
+  }
+
+  /** Show the parts behind a count in the draft bar; again to go back. */
+  private showProblems(level: string) {
+    const keys = this.lineKeys(this.issueRefs(level, level === 'L3'));
+    const ids = this.model!.flatten(this.model!.doc.main).filter((p) => keys.has(`${p.file}|${p.line}`)).map((p) => p.id);
+    if (!ids.length || this.isShown(ids)) this.issueIds = null;
+    else {
+      if (this.route.file) this.go({ file: undefined }, true);
+      this.issueIds = new Set(ids);
+    }
+    this.render();
+    this.drawDraftBar();
+  }
+
+  private drawDraftBar() {
+    const d = this.draft;
+    if (!d || !this.draftBarEl) return;
+    replace(
+      this.draftBarEl,
+      ...draftBar({
+        status: d.status as DraftStatus,
+        live: this.liveResult?.text === this.draftText ? this.liveResult : null,
+        liveError: this.liveError,
+        showing: !!this.issueIds,
+        canUndo: this.undoStack.length > 0,
+        busy: this.finishing,
+        add: () => void this.openPalette(),
+        undo: () => this.undo(),
+        problems: (l) => this.showProblems(l),
+        openCheck: () => this.go({ tab: 'check', step: undefined }),
+        finish: () => void this.finishDraft(),
+      }),
+    );
+  }
+
+  private async finishDraft() {
+    const d = this.draft!;
+    const slug = this.route.slug;
+    const live = this.liveResult?.text === this.draftText ? this.liveResult : null;
+    const bad = live ? live.collisions + live.loose + live.other : 0;
+    if (!confirm(`Save the finished version to models/${slug} as one commit under your name? The full check runs on it.${bad ? `\n\nThe draft has ${bad} blocking problem${bad === 1 ? '' : 's'} right now.` : ''}`)) return;
+    this.finishing = true;
+    this.drawDraftBar();
+    try {
+      const r = await d.finish((a, b) => `${slug}: ${this.changesText(a, b) || 'edit the model'}\n\nBuilt in the shared draft (${d.branch}). Saved from the AlphaBrick app.`);
+      this.note(
+        !r.changed
+          ? 'Nothing to save: the finished version already has all of this.'
+          : `Saved as commit ${r.commit.slice(0, 7)}. The full check takes a few minutes; you can keep building here.${r.conflicts.length ? ` ${r.conflicts.length} line${r.conflicts.length === 1 ? '' : 's'} had also changed in the saved version: the draft’s stayed.` : ''}`,
+        0,
+      );
+    } catch (e) {
+      this.note(h('span', { class: 'error', role: 'alert' }, h('strong', null, 'Not saved. '), (e as Error).message), 0);
+    } finally {
+      this.finishing = false;
+      this.drawDraftBar();
+    }
+  }
+
+  private async discardDraft() {
+    if (!confirm('Drop everything in this shared draft, yours and Claude’s, and go back to the saved version? The saved version is not changed.')) return;
+    try {
+      this.closeTool();
+      await this.draft!.discard();
+      this.undoStack = [];
+      this.note('The draft is back to the saved version.', 10_000);
+    } catch (e) {
+      this.note(h('span', { class: 'error', role: 'alert' }, h('strong', null, 'Not discarded. '), (e as Error).message), 0);
+    }
+  }
+
+  // ---- parts palette --------------------------------------------------------
+
+  private palette: Palette | null = null;
+  /** Where the part to build on was tapped (model coordinates). */
+  private addPoint: Vec3 | null = null;
+  /** The part just added, and the other places it could go. */
+  private adding: { id: string; color: number; list: ConnectCandidate[]; at: number } | null = null;
+
+  private async openPalette() {
+    if (this.palette) return this.closeTool();
+    const map = await loadPartMap();
+    if (!this.model || this.disposed) return;
+    const m = this.model;
+    const used = new Map<string, number>();
+    for (const p of m.flatten()) used.set(p.part, (used.get(p.part) ?? 0) + 1);
+    const palette = partPalette({
+      index: loadPartIndex(),
+      colors: import('../lib/color-data.ts').then((c) => c.loadColorList()),
+      inModel: [...used].sort((a, b) => b[1] - a[1]).map(([p]) => canonicalName(p).replace(/\.dat$/, '')),
+      rbColor: (c) => {
+        const rb = map?.colors?.[String(c)]?.[0];
+        return typeof rb === 'number' ? rb : null;
+      },
+      store: localStorage,
+      add: (id, color) => this.addPart(id, color),
+      close: () => this.closeTool(),
+    });
+    this.addPoint = null;
+    this.showTool(palette.el);
+    this.palette = palette;
+    this.drawPaletteTarget();
+    this.render();
+  }
+
+  private drawPaletteTarget() {
+    const p = this.picked;
+    const m = this.model!;
+    this.palette?.setTarget(p ? `Goes on: ${m.partName(p.part)} (${m.colors.get(p.color).name.toLowerCase()}). Tap another part to build there instead.` : 'Tap a part in the model to build on it. With none picked, the new part goes beside the model.');
+  }
+
+  /** Add a part on the picked one, at the spot that was tapped, or beside the model. */
+  private async addPart(id: string, color: number): Promise<void> {
+    const m = this.model!;
+    const palette = this.palette!;
+    const part = `${id}.dat`;
+    await m.resolver.loadTree(part);
+    if (!m.resolver.get(part)) throw new Error(`the app could not load part ${id}. Check the number and your connection.`);
+    const target = this.picked;
+    let list: ConnectCandidate[] = [];
+    if (target) {
+      const [lib, { connectionModel }, { makeCollider }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts'), import('../lib/collide.ts')]);
+      this.connectLib = lib;
+      const cm = await connectionModel(m.resolver);
+      await Promise.all([cm.preload(part), cm.preload(target.part)]);
+      this.collider ??= makeCollider(m.resolver);
+      const g = partGeometry(m, target.part);
+      const box = worldBox(target.matrix, g);
+      const top: Vec3 = [(box.min[0] + box.max[0]) / 2, box.min[1], (box.min[2] + box.max[2]) / 2];
+      const others = this.current!.parts;
+      list = lib.connectCandidates({
+        world: identity(),
+        local: identity(),
+        snaps: cm.snaps(part),
+        target: { world: target.matrix, snaps: cm.snaps(target.part), tap: this.addPoint ?? top },
+        collides: (w: Mat) => this.collider!({ part, matrix: w }, others),
+      });
+    }
+    if (this.disposed || this.palette !== palette) return;
+    this.adding = { id, color, list, at: -1 };
+    if (list.length) this.placeAt(0);
+    else {
+      this.putPart(id, color, this.besideModel(part));
+      palette.setStatus(
+        h('span', null, target ? `${m.partName(part)} has no point that fits there, so it is beside the model. Use Connect to join it.` : `${m.partName(part)} added beside the model.`),
+        this.undoAdd(),
+      );
+    }
+  }
+
+  private undoAdd() {
+    return h('button', { type: 'button', class: 'small', onclick: () => {
+      this.undo();
+      this.adding = null;
+      this.palette?.setStatus('Taken back.');
+    } }, 'Undo');
+  }
+
+  /** Put the part being added at its i-th fit. */
+  private placeAt(i: number) {
+    const a = this.adding!;
+    const again = a.at >= 0;
+    if (again) this.undo();
+    a.at = i;
+    const c = a.list[i];
+    this.putPart(a.id, a.color, c.world);
+    const n = a.list.length;
+    const turn = this.connectLib!.nextRotation(a.list, c);
+    this.palette!.setStatus(
+      h('span', null, h('strong', null, `Spot ${i + 1} of ${n}: `), `${c.links} connection${c.links === 1 ? '' : 's'}${c.collides ? ', but it collides with another part' : ''}.`),
+      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => this.placeAt((i + 1) % n) }, 'Other spot'),
+      h('button', { type: 'button', class: 'small', disabled: !turn, onclick: () => this.placeAt(a.list.indexOf(turn!)) }, 'Rotate 90°'),
+      this.undoAdd(),
+    );
+  }
+
+  private putPart(id: string, color: number, matrix: Mat) {
+    const keep = this.adding;
+    const before = this.draftText;
+    const { text, line } = addPartLine(before, this.fileName(), `${id}.dat`, color, matrix);
+    const lines = new Map<number, number>();
+    for (let i = 1, n = before.split('\n').length; i <= n; i++) lines.set(i, i < line ? i : i + 1);
+    this.addPoint = null; // the next part goes on top of this one
+    const empty = !this.textRefs.size;
+    this.takeEdit(text, lines, line);
+    this.view?.reveal(boxCentre(worldBox(matrix, partGeometry(this.model!, `${id}.dat`))));
+    if (empty) this.view?.fit();
+    this.adding = keep;
+  }
+
+  /** Standing on the model's ground, just past its right side, on the stud grid. */
+  private besideModel(part: string): Mat {
+    const m = this.model!;
+    const g = partGeometry(m, part);
+    const boxes = this.current!.parts.map((p) => worldBox(p.matrix, partGeometry(m, p.part)));
+    const at = identity();
+    if (!boxes.length) return at;
+    const max = (k: number) => Math.max(...boxes.map((b) => b.max[k]));
+    const min = (k: number) => Math.min(...boxes.map((b) => b.min[k]));
+    at[0] = Math.ceil((max(0) - g.min[0] + 10) / 10) * 10;
+    at[1] = Math.round((max(1) - g.max[1]) * 100) / 100;
+    at[2] = Math.round((min(2) + max(2)) / 2 / 10) * 10;
+    return at;
+  }
+
+  // ---- tool panel (Alternates, Color, Rotate, Connect, Add part): one at a time ----
 
   private showTool(el: HTMLElement) {
     this.closeTool();
@@ -1389,6 +1851,11 @@ export class ModelPage {
     if (!this.toolEl) return;
     this.toolEl.remove();
     this.toolEl = null;
+    if (this.palette) {
+      this.palette = null;
+      this.adding = null;
+      this.render();
+    }
     this.el.classList.remove('rp-open');
     this.view?.setInsetRight(0);
   }
@@ -1921,6 +2388,10 @@ export class ModelPage {
   }
 
   private drawSaveBar(note?: Node) {
+    if (this.draft) {
+      this.drawDraftBar();
+      if (!note) return;
+    }
     const lines = this.edits.size;
     const loose = [...this.pendingLoose.values()];
     const n = lines + loose.length;
@@ -2011,6 +2482,15 @@ export class ModelPage {
 
   dispose() {
     this.disposed = true;
+    if (this.draft) {
+      // left the page inside the app: send what is not saved yet, and keep it on the device in case that fails
+      if (this.draft.dirty) void this.draft.save().catch(() => {});
+      this.draft.stop();
+    }
+    this.live?.stop();
+    clearTimeout(this.flashTimer);
+    clearTimeout(this.noteTimer);
+    document.removeEventListener('visibilitychange', this.visibility);
     window.removeEventListener('beforeunload', this.unloadGuard);
     document.removeEventListener('keydown', this.keyHandler);
     document.removeEventListener('fullscreenchange', this.fsChange);

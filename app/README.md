@@ -74,7 +74,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   name (`data/part-index.json`). Tapping one swaps it in at once, keeping
   color, position and rotation, for this part or all parts of that part and
   color in the model; its geometry comes from a GitHub copy of the LDraw
-  library (`src/lib/library.ts`). Pictures are Rebrickable's part renders.
+  library (`src/lib/library.ts`), and for the parts that copy lacks from
+  `ldraw/` on the site, built by `scripts/build-app-parts.ts` on deploy. Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
 - **Delete, Rotate and Connect**: the card also has **Rotate** (turns
@@ -136,6 +137,26 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `alphy: delete 26604 (black); move and rotate 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.
+- **Shared draft** (`#/repo/<slug>/view?draft=1`, from the 3D tab): one working
+  copy of a model that you and Claude both edit. It lives on the branch
+  `drafts/<slug>` of the builds repo and changes only that model's
+  `model.mpd`. Your edits save about a second after you stop; the page asks
+  GitHub for the branch every 3 s (unchanged answers don't count against the
+  rate limit), so a change pushed there shows by itself, flashing green.
+  Edits to different parts are combined part by part
+  (`packages/core/src/merge.ts`); when both changed the same part, yours stays
+  and a message names it. Edits not saved yet are kept on the device through a
+  reload or a lost connection. **Undo** takes back only your own steps.
+  Collisions and loose groups are counted in the bar by the checker's own L1
+  to L3 code, run in a worker (`src/lib/live-check.ts`). **Save finished**
+  makes one commit on the main branch, where the full check runs; **Discard
+  draft** goes back to the saved version. Locked and imported models need a
+  copy first. A model with no `model.mpd` yet offers **Start building**.
+- **Add part** (in a shared draft): search every official part by number or
+  name, pick a color, tap. The part goes on the tapped part, or on the last
+  one added, at the first spot its connections fit without a collision;
+  **Other spot** and **Rotate 90°** step through the rest. With nothing to
+  fit, it stands beside the model.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), color by (color / top-level submodel / step,
