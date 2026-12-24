@@ -621,6 +621,7 @@ Left open, with what would settle each:
   they differ from the official file's only by the missing `pos` / `ori`),
   so it takes the official data under the same 0.5 LDU box check. Risk is
   low: it widens 260f088 only to copies whose own data is unusable.
+  **Landed Dec 24 (J17b, cb91cd2):** 81 → 66, and these 15 clear.
 - 6285-1, 6: the 2540 / 3031 groups (2) still float with the official 2540
   data: the 3031 touches its neighbours only at its edges, and the 4085b
   clips below it are 20 LDU from the handle. The holder was not found. The
@@ -652,3 +653,4 @@ Left open, with what would settle each:
   **Checker proposal, for Jarret:** measure `snapsConnect`'s lateral offset
   in both parts' axes and take the smaller (or the mean), so a pair's
   result does not depend on file order.
+  **Landed Dec 24 (J17b, 4e00fb7),** taking the smaller: both clear, 20 → 18.
