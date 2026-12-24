@@ -1,0 +1,162 @@
+# The catch test (DECISIONS J10h): 13 breaks chosen by Jarret on 2026-12-24,
+# with the results expected of the checker. Frozen before the run: do not edit
+# after results.json exists. Run by scripts/catch-test.ts; the reasons for each
+# break are in ../catch-test-proposal.md (same numbers; 6b was added later).
+#
+# line    line of the set's model.mpd in AlphaBrick-Builds, counted in the whole file
+# from    that line today; the script stops if it differs
+# to      the new line, or `delete` (left blank, so later lines keep their
+#         numbers) or `duplicate` (a second copy right after it)
+# broken  the broken part; for a deleted pin, the parts it leaves floating; for a
+#         moved sub-assembly, its parts. Caught = a blocking issue names one of
+#         them, at any level.
+# expect  what the checker should report. `missed`: no blocking issue names a
+#         broken part. Otherwise a list: a blocking issue of that code naming all
+#         of `parts` (`only: true`: exactly one issue of that code, with no other
+#         parts). `floating` also covers `submodel-floating`.
+# never   codes that should not appear as blocking
+# note    what is likely but not part of the expectation, or how the edit was read
+breaks:
+  - id: "1"
+    set: omr-889-1-radar-truck
+    what: 3021 plate sunk half a plate into the plate above it
+    line: 35
+    from: "1 7 20 8 10 0 0 1 0 1 0 -1 0 0 3021.dat"
+    to: "1 7 20 4 10 0 0 1 0 1 0 -1 0 0 3021.dat"
+    broken: ["889 - Truck.ldr:35"]
+    expect: [{ code: collision, parts: ["889 - Truck.ldr:35"] }]
+
+  - id: "2"
+    set: omr-889-1-radar-truck
+    what: 3956 bracket shifted 1 LDU sideways
+    line: 49
+    from: "1 7 0 -24 80 1 0 0 0 1 0 0 0 1 3956.dat"
+    to: "1 7 1 -24 80 1 0 0 0 1 0 0 0 1 3956.dat"
+    broken: ["889 - Truck.ldr:49"]
+    expect: [{ code: floating, parts: ["889 - Truck.ldr:49"] }]
+
+  - id: "3"
+    set: omr-889-1-radar-truck
+    what: 3022 plate in the radar dish duplicated in place
+    line: 66
+    from: "1 7 0 14 10 1 0 0 0 1 0 0 0 1 3022.dat"
+    to: duplicate
+    broken: ["889 - Truck - Radar dish.ldr:66", "889 - Truck - Radar dish.ldr:67"]
+    expect: [{ code: duplicate, parts: ["889 - Truck - Radar dish.ldr:66", "889 - Truck - Radar dish.ldr:67"] }]
+
+  - id: "4"
+    set: omr-889-1-radar-truck
+    what: the minifig lifted 24 LDU off its seat
+    line: 15
+    from: "1 16 0 0 0 1 0 0 0 1 0 0 0 1 889 - Minifig.ldr"
+    to: "1 16 0 -24 0 1 0 0 0 1 0 0 0 1 889 - Minifig.ldr"
+    broken: &minifig
+      - "889 - Minifig.ldr:82"
+      - "889 - Minifig.ldr:83"
+      - "889 - Minifig.ldr:84"
+      - "889 - Minifig.ldr:85"
+      - "889 - Minifig.ldr:86"
+      - "889 - Minifig.ldr:87"
+      - "889 - Minifig.ldr:88"
+      - "889 - Minifig.ldr:89"
+      - "889 - Minifig.ldr:90"
+      - "889 - Minifig.ldr:91"
+      - "889 - Minifig.ldr:92"
+    expect: [{ code: floating, parts: *minifig, only: true }]
+    never: [collision]
+
+  - id: "5"
+    set: omr-1621-1-lunar-mpv-vehicle
+    what: 3022 plate stretched 5% (matrix x row times 1.05)
+    line: 24
+    from: "1 15 0 -8 0 1 0 0 0 1 0 0 0 1 3022.dat"
+    to: "1 15 0 -8 0 1.05 0 0 0 1 0 0 0 1 3022.dat"
+    broken: ["1621 - Vehicle - Front.ldr:24"]
+    expect: [{ code: rotation, parts: ["1621 - Vehicle - Front.ldr:24"] }]
+
+  - id: "6a"
+    set: omr-1621-1-lunar-mpv-vehicle
+    what: 3749 axle pin of a wheel deleted
+    line: 60
+    from: "1 7 -20 26 20 -1 0 0 0 1 0 0 0 -1 3749.dat"
+    to: delete
+    broken: ["1621 - Vehicle - Wheel 1.ldr:70", "1621 - Vehicle - Wheel 1.ldr:71"]
+    expect: missed
+    note: the 2346 tyre has no connection data, so the parts it touches count as connected
+
+  - id: "6b"
+    set: omr-8256-1-go-kart
+    what: 3749 axle pin of a wheel deleted
+    line: 95
+    from: "1 19 110 0 -270 1 0 0 0 -1 0 0 0 -1 3749.dat"
+    to: delete
+    broken: ["8256 - main.ldr:163", "8256 - main.ldr:164"]
+    expect: [{ code: floating, parts: ["8256 - main.ldr:163", "8256 - main.ldr:164"] }]
+
+  - id: "7"
+    set: omr-1621-1-lunar-mpv-vehicle
+    what: 6141 round plate given colour 9999, which does not exist
+    line: 30
+    from: "1 36 90 -24 -10 1 0 0 0 1 0 0 0 1 6141.dat"
+    to: "1 9999 90 -24 -10 1 0 0 0 1 0 0 0 1 6141.dat"
+    broken: ["1621 - Vehicle - Front.ldr:30"]
+    expect: [{ code: color, parts: ["1621 - Vehicle - Front.ldr:30"] }]
+
+  - id: "8"
+    set: omr-8256-1-go-kart
+    what: 3705 axle moved 2 LDU across its own axis
+    line: 18
+    from: "1 0 90 0 20 1 0 0 0 0 1 0 -1 0 3705.dat"
+    to: "1 0 90 2 20 1 0 0 0 0 1 0 -1 0 3705.dat"
+    broken: ["8256 - main.ldr:18"]
+    expect:
+      - { code: collision, parts: ["8256 - main.ldr:18"] }
+      - { code: floating, parts: ["8256 - main.ldr:18", "8256 - main.ldr:70", "8256 - main.ldr:161", "8256 - main.ldr:162"] }
+    note: the axle runs along x, not z as the proposal says
+
+  - id: "9"
+    set: omr-8256-1-go-kart
+    what: 4019 gear turned half a tooth (11.25 degrees) about its own axis
+    line: 30
+    from: "1 71 -20 0 -20 0 0 -1 0.574 -0.819 0 -0.819 -0.574 0 4019.dat"
+    to: "1 71 -20 0 -20 0 0 -1 0.72275 -0.691281 0 -0.691281 -0.72275 0 4019.dat"
+    broken: ["8256 - main.ldr:30"]
+    expect: missed
+    note: known gear limit; either direction gives the same teeth, turned about +x here
+
+  - id: "10"
+    set: omr-8256-1-go-kart
+    what: 44294 axle mirrored (first matrix row negated)
+    line: 16
+    from: "1 71 -20 0 20 -1 0 0 0 0 -1 0 -1 0 44294.dat"
+    to: "1 71 -20 0 20 1 0 0 0 0 -1 0 -1 0 44294.dat"
+    broken: ["8256 - main.ldr:16"]
+    expect: [{ code: mirrored, parts: ["8256 - main.ldr:16"] }]
+
+  - id: "11"
+    set: omr-8260-1-tractor
+    what: 32524 beam moved half its width into the beam beside it
+    line: 26
+    from: "1 72 40 0 0 0 -1 0 1 0 0 0 0 1 32524.dat"
+    to: "1 72 10 0 0 0 -1 0 1 0 0 0 0 1 32524.dat"
+    broken: ["8260 - Tractor.ldr:26"]
+    expect: [{ code: collision, parts: ["8260 - Tractor.ldr:26"] }]
+    never: [floating]
+    note: the proposal also expected floating parts; measuring the model says none
+
+  - id: "12"
+    set: omr-8260-1-tractor
+    what: the subModel-3 sub-assembly lifted 8 LDU
+    line: 34
+    from: "1 1 -15 -40 20 1 0 0 0 1 0 0 0 1 8260 - subModel-3.ldr"
+    to: "1 1 -15 -48 20 1 0 0 0 1 0 0 0 1 8260 - subModel-3.ldr"
+    broken: &submodel3
+      - "8260 - subModel-3.ldr:165"
+      - "8260 - subModel-3.ldr:166"
+      - "8260 - subModel-3.ldr:168"
+      - "8260 - subModel-3.ldr:169"
+      - "8260 - subModel-3.ldr:170"
+      - "8260 - subModel-3.ldr:172"
+      - "8260 - subModel-3.ldr:173"
+    expect: [{ code: floating, parts: *submodel3 }]
+    note: collisions are likely but not part of the expectation
