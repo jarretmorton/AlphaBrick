@@ -38,9 +38,18 @@ export interface Soup {
   share?: number[];
 }
 
+/**
+ * A printed color under this much of the model's surface counts as its part's
+ * own color. As a class of its own it would claim photo pixels it cannot be:
+ * the black of a face print took a whole dark blue shirt.
+ */
+const PRINT_SHARE = 0.01;
+
 export function modelSoup(parts: PartInstance[], resolver: Resolver, colors: Map<number, ColorDef>, rulers: Set<number> = new Set()): Soup {
   const verts: number[] = [], index: number[] = [], code: number[] = [], ruler: number[] = [];
   const area = new Map<number, number>();
+  const areas: number[] = [];
+  const own: number[] = []; // each triangle's part color
   const known = new Map<string, number>(); // triangles share corners: each is projected once
   for (const p of parts) {
     const mesh = partMesh(resolver, p.part);
@@ -62,12 +71,22 @@ export function modelSoup(parts: PartInstance[], resolver: Resolver, colors: Map
         index.push(i);
       }
       code.push(c);
+      own.push(p.color);
       ruler.push(rulers.has(p.id) ? 1 : 0);
+      areas.push(a);
       area.set(c, (area.get(c) ?? 0) + a);
     }
   }
+  const least = PRINT_SHARE * areas.reduce((s, a) => s + a, 0);
+  const small = new Set([...area].filter(([, a]) => a < least).map(([c]) => c));
+  code.forEach((c, t) => {
+    if (c === own[t] || !small.has(c)) return;
+    code[t] = own[t];
+    area.set(own[t], (area.get(own[t]) ?? 0) + areas[t]);
+    area.set(c, area.get(c)! - areas[t]);
+  });
   const classes = colorClasses(
-    [...area].sort((a, b) => b[1] - a[1]).map(([c]) => {
+    [...area].filter(([c]) => code.includes(c)).sort((a, b) => b[1] - a[1]).map(([c]) => {
       const def = colors.get(c);
       return { code: c, name: def?.name.replace(/_/g, ' ') ?? `color ${c}`, rgb: c >= 0x2000000 ? [(c >> 16) & 255, (c >> 8) & 255, c & 255] : def ? hexRgb(def.value) : [160, 160, 160] };
     }),

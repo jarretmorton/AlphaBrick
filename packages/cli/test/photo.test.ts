@@ -82,6 +82,23 @@ describe('reading photos', () => {
   });
 });
 
+describe('small printed colors', () => {
+  // a dark blue block, and a yellow one with a speck of black print on its front
+  const quad = (c: number, p: number[]) => `4 ${c} ${p.join(' ')}`;
+  const box = (x: number, y: number, z: number) =>
+    [[-x, -y, -z, x, -y, -z, x, y, -z, -x, y, -z], [-x, -y, z, x, -y, z, x, y, z, -x, y, z], [-x, -y, -z, -x, y, -z, -x, y, z, -x, -y, z], [x, -y, -z, x, y, -z, x, y, z, x, -y, z], [-x, -y, -z, x, -y, -z, x, -y, z, -x, -y, z], [-x, y, -z, x, y, -z, x, y, z, -x, y, z]].map((q) => quad(16, q)).join('\n');
+  const model = (print: number, last = '') => {
+    const text = `0 FILE main.ldr\n1 272 0 0 0 1 0 0 0 1 0 0 0 1 body.dat\n1 14 0 -40 0 1 0 0 0 1 0 0 0 1 head.dat\n${last}\n0 FILE body.dat\n0 !LDRAW_ORG Unofficial_Part\n${box(20, 20, 10)}\n0 FILE head.dat\n0 !LDRAW_ORG Unofficial_Part\n${box(12, 12, 10)}\n${quad(0, [-print, -print, -10.1, print, -print, -10.1, print, print, -10.1, -print, print, -10.1])}\n0 FILE speck.dat\n0 !LDRAW_ORG Unofficial_Part\n${box(2, 2, 2)}\n`;
+    const d = parseLDraw(text);
+    const r = new Resolver([], d);
+    return modelSoup(flattenModel(d, r).parts, r, d.colors);
+  };
+  const codes = (s: ReturnType<typeof model>) => s.classes.flatMap((c) => c.codes).sort((a, b) => a - b);
+  it('count as the part they are printed on', () => expect(codes(model(2))).toEqual([14, 272]));
+  it('stay when they cover enough to see', () => expect(codes(model(10))).toEqual([0, 14, 272]));
+  it('small parts keep their color', () => expect(codes(model(2, '1 4 30 0 0 1 0 0 0 1 0 0 0 1 speck.dat'))).toEqual([4, 14, 272]));
+});
+
 describe('color masks', () => {
   const classes = colorClasses([
     { code: 4, name: 'Red', rgb: [201, 26, 9] },
