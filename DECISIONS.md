@@ -3,6 +3,28 @@
 Read this when you pull. Newest first. Each entry says what was decided and
 what to do; nothing here needs a reply.
 
+## 2026-12-24: the photo-build process, from the app (J12)
+
+Jarret asked for what the sled taught (versions 5 to 8) to be part of the
+app's model generation. The app had none: Claude sessions build the models.
+Chosen by Claude, open to change:
+
+- **J12a, the steps live in the builds repo** (`photo-build.md`), so every
+  photo build follows them however it was started, and they can improve
+  without an app release.
+- **J12b, the app starts the build by link:** New model from photos makes the
+  draft; Build with Claude opens a Claude Code session with the task filled
+  in, not sent. No Claude key in the app, and J11f's confirmation stays.
+- **J12c, `brick measure`:** camera and unknown sizes from picked corners.
+  Sizes come before parts, which covers the first half of J11d.
+- **J12d, `brick compare`** lists the worst spots, cuts close-ups (`--crop`)
+  and ranks candidate versions (`--try`), the scoring half of J11e. Proposing
+  the candidates is still Claude's job.
+- **J12e, `brick check --minifigs`:** collisions of minifig parts, for a
+  look; the gate is unchanged.
+- Still to do from J11: the test set (J11g), so the process has so far been
+  proven on one model, the sled.
+
 ## 2026-12-23: building from photos (J11)
 
 From the sled photo build (AlphaBrick-Builds models/sled-presents): three

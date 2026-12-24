@@ -4,11 +4,12 @@ import { join, relative } from 'node:path';
 import { flattenModel, modelFiles, type PartInstance } from '@alphabrick/core';
 import type { ModelContext } from './context.ts';
 import { readImage, type Image } from './image.ts';
-import { cameraSpec, modelSoup, parseCamera, scoreCamera, type Camera, type PhotoScore } from './photofit.ts';
+import { cameraSpec, comparePhoto, modelSoup, parseCamera, type Camera, type Mismatch, type PhotoScore } from './photofit.ts';
 
 const PHOTO_RE = /\.(jpe?g|png)$/i;
 
-export const cameraFile = (ctx: ModelContext) => join(ctx.dir, 'refs', 'camera.txt');
+export const cameraPath = (dir: string) => join(dir, 'refs', 'camera.txt');
+export const cameraFile = (ctx: ModelContext) => cameraPath(ctx.dir);
 
 /** The camera spec and the photo it belongs to ("refs/<file>") from camera.txt. */
 export function readCameraFile(text: string): { camera: Camera; photo?: string } {
@@ -31,7 +32,7 @@ export function writeCameraFile(o: { photo: string; width: number; height: numbe
 }
 
 /** The photo to use: the one asked for, else the only one, else a front view, else the first by name. */
-export function findPhoto(ctx: ModelContext, asked?: string): string {
+export function findPhoto(ctx: { dir: string }, asked?: string): string {
   if (asked) {
     for (const f of [join(ctx.dir, asked), join(ctx.dir, 'refs', asked), asked]) if (existsSync(f)) return f;
     throw new Error(`no photo ${asked} in ${ctx.dir}`);
@@ -73,6 +74,8 @@ export interface PhotoMatch {
   photo: Image;
   parts: PartInstance[];
   score: PhotoScore;
+  /** Where photo and model differ most, worst first. */
+  worst: Mismatch[];
 }
 
 /** Scores the model against its photo at refs/camera.txt. */
@@ -83,7 +86,7 @@ export async function photoMatch(ctx: ModelContext): Promise<PhotoMatch> {
   const path = findPhoto(ctx, named);
   const photo = readImage(path);
   const parts = await modelParts(ctx);
-  return { camera, photoName: relative(ctx.dir, path).replace(/\\/g, '/'), photo, parts, score: scoreCamera(modelSoup(parts, ctx.resolver, ctx.colors), photo, camera) };
+  return { camera, photoName: relative(ctx.dir, path).replace(/\\/g, '/'), photo, parts, ...comparePhoto(modelSoup(parts, ctx.resolver, ctx.colors), photo, camera) };
 }
 
 export function scoreLines(s: PhotoScore): string[] {

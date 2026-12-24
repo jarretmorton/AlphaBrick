@@ -61,6 +61,12 @@ describe('checkModel', () => {
     expect(String(r.levels.L2.stats?.exempt)).toContain('oldlink.dat');
   });
 
+  it('L2: minifig parts are exempt unless asked for (J12)', async () => {
+    const text = model(['4 0 0 0', '1 10 0 0']).replaceAll('testbrick.dat', 'minifigtest.dat').replace(/0 FILE parts\/minifigtest\.dat\n0 [^\n]*/, '0 FILE parts/minifigtest.dat\n0 Minifig Sack');
+    expect(codes(await check(text), 'L2')).toEqual([]);
+    expect(codes(await check(text, { l2Minifigs: true }), 'L2')).toEqual(['block:collision']);
+  });
+
   it('L2: a collision inside a submodel placed twice names each instance', async () => {
     const sub = `0 FILE sub.ldr\n0 Sub\n0 Name: sub.ldr\n0 !LDRAW_ORG Model\n1 4 0 0 0 ${I} testbrick.dat\n1 1 10 0 0 ${I} testbrick.dat\n0 NOFILE\n`;
     const text = `0 FILE main.ldr\n0 Test\n0 Name: main.ldr\n0 !LDRAW_ORG Model\n1 16 0 0 0 ${I} sub.ldr\n1 16 0 0 100 ${I} sub.ldr\n0 NOFILE\n${sub}${library}`;

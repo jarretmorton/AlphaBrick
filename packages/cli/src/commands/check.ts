@@ -8,10 +8,12 @@ import { photoLevelResult } from '../photolevel.ts';
 import { poolData, realWorld } from '../rebrickable.ts';
 import { ldrawCatalog } from './find.ts';
 
-export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all]
+export const help = `brick check <model> [--inset LDU] [--json] [--out file] [--no-write] [--all] [--minifigs]
   Runs L1–L4, step and pool checks, and with a refs/camera.txt scores the
   model against its photo (L5, information only). Writes check.json next to model.mpd in a
-  models/<slug>/ folder (unless --no-write). Exit code 1 if L1–L3 fail.`;
+  models/<slug>/ folder (unless --no-write). Exit code 1 if L1–L3 fail.
+  --minifigs: look for collisions of minifig parts too (a hand in a bar, a box
+  in a sack), which the gate leaves out. For a look only: writes no check.json.`;
 
 export async function run(a: Args): Promise<number> {
   const target = a._[0];
@@ -22,6 +24,7 @@ export async function run(a: Args): Promise<number> {
   const pool = ctx.build.pool?.length ? poolData(ctx.build.pool) : undefined;
   const report = await checkModel(ctx.doc, ctx.resolver, ctx.shadow, {
     inset,
+    l2Minifigs: !!a.flags.minifigs,
     // without the library's LDConfig, the model's own !COLOUR lines are not a full table
     colors: libraryColors().size ? new Set(ctx.colors.keys()) : new Set(),
     realWorld: haveMap ? realWorld([...ctx.doc.files.values()].flatMap((f) => f.refs.map((r) => r.file))) : undefined,
@@ -38,7 +41,7 @@ export async function run(a: Args): Promise<number> {
 
   if (existsSync(cameraFile(ctx))) report.levels.L5 = await photoLevelResult(ctx);
 
-  const out = str(a, 'out') ?? (ctx.isBuildFolder && !a.flags['no-write'] ? join(ctx.dir, 'check.json') : undefined);
+  const out = str(a, 'out') ?? (ctx.isBuildFolder && !a.flags['no-write'] && !a.flags.minifigs ? join(ctx.dir, 'check.json') : undefined);
   if (out) writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
   if (a.flags.json) console.log(JSON.stringify(report, null, 2));
   else console.log(formatReport(report, !!a.flags.all) + (out ? `\nwrote ${out}` : ''));

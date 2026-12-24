@@ -61,6 +61,13 @@ export function resolveModelPath(arg: string): { file: string; dir: string; isBu
   throw new Error(`no model found for "${arg}" (looked for a file, a folder with model.mpd, or models/${arg}/model.mpd)`);
 }
 
+/** A model folder by path or slug, for work on its photos before there is a model.mpd. */
+export function photoFolder(arg: string): { dir: string; buildsRoot?: string; locked: boolean } {
+  const dir = [arg, join('models', arg)].find((d) => existsSync(d) && statSync(d).isDirectory());
+  if (!dir) throw new Error(`no folder "${arg}" or models/${arg}`);
+  return { dir, buildsRoot: findBuildsRoot(dir), locked: !!readBuildYaml(dir).locked };
+}
+
 export function readBuildYaml(dir: string): BuildYaml {
   const p = join(dir, 'build.yaml');
   if (!existsSync(p)) return {};

@@ -9,6 +9,7 @@ import * as compare from './commands/compare.ts';
 import * as diff from './commands/diff.ts';
 import * as find from './commands/find.ts';
 import * as fitCamera from './commands/fit-camera.ts';
+import * as measure from './commands/measure.ts';
 import * as pack from './commands/pack.ts';
 import * as partbuild from './commands/partbuild.ts';
 import * as parts from './commands/parts.ts';
@@ -19,8 +20,8 @@ interface Command {
   help: string;
   run(a: Args): Promise<number>;
 }
-const commands: Record<string, Command> = { check, render, 'fit-camera': fitCamera, compare, pack, find, pool, parts, diff, part: partbuild };
-const VALUED = ['camera', 'photo', 'trust', 'start', 'inset', 'out', 'size', 'step', 'limit', 'python'];
+const commands: Record<string, Command> = { check, render, measure, 'fit-camera': fitCamera, compare, pack, find, pool, parts, diff, part: partbuild };
+const VALUED = ['camera', 'points', 'at', 'on', 'crop', 'try', 'photo', 'trust', 'start', 'inset', 'out', 'size', 'step', 'limit', 'python'];
 
 const USAGE = `brick: brick-compatible CAD checks and tools
 

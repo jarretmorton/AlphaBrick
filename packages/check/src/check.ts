@@ -87,6 +87,8 @@ export interface CheckOptions {
   noSteps?: boolean;
   /** Parts excluded from L2 (flexible parts and the like). */
   l2Exempt?: (part: string) => boolean;
+  /** Judge minifig parts in L2 too (figures, sacks, handlebars), which are exempt because posed joints overlap. */
+  l2Minifigs?: boolean;
   /** Label for the report (path of the model). */
   label?: string;
   /** Calibration: also measure the inset needed to clear each collision. */
@@ -199,7 +201,7 @@ export async function checkModel(
   const usable = parts.filter((p) => p.origin !== 'missing').map(pose);
 
   const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
-  const exempt = opts.l2Exempt ?? ((part: string) => flexible(part) || segment(part));
+  const exempt = opts.l2Exempt ?? ((part: string) => (opts.l2Minifigs ? FLEXIBLE_DESCRIPTION.test(description(part)) : flexible(part)) || segment(part));
   const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
 
   // generated hose paths (LDCad PATH_CAP / PATH_POINT metas): their tube ends join the hose run (held-out 2 cluster 4)

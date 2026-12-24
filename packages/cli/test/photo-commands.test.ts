@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { flattenModel, parseLDraw, Resolver } from '@alphabrick/core';
 import { decodePng } from '../src/image.ts';
 import { readCameraFile } from '../src/photo.ts';
+import { parseCamera } from '../src/photofit.ts';
+import { projectPoint } from '../src/photopoints.ts';
 import { encodePng } from '../src/png.ts';
 import { cameraView, renderView } from '../src/raster.ts';
 
@@ -52,6 +54,52 @@ describe('commands', () => {
     expect(gone.levels.L5).toMatchObject({ status: 'skipped', issues: [] });
     expect(gone.levels.L5.note).toMatch(/gone\.jpg/);
     expect(gone.summary).toMatchObject({ pass: r.summary.pass, blocking: r.summary.blocking, warnings: r.summary.warnings });
+  });
+
+  it('compare lists where a moved part is off, cuts a close-up, and ranks other versions without writing', () => {
+    const camera = `# Camera that matches refs/blocks-front.png\n${truth}\n`;
+    writeFileSync(join(model, 'refs', 'camera.txt'), camera);
+    // the same photo, but one part sits 24 LDU higher in this version
+    const moved = fixture.split('\n').map((l, i) => (i === 15 ? l.replace(/^(1 \S+ \S+ )(\S+)/, (_, a, y) => a + (Number(y) - 24)) : l)).join('\n');
+    expect(moved).not.toBe(fixture);
+    writeFileSync(join(model, 'model.mpd'), moved);
+    writeFileSync(join(dir, 'right.mpd'), fixture);
+    try {
+      const out = run('compare', 'blocks', '--no-write');
+      const [, first] = out.split('differs most at')[1].split('\n');
+      expect(out.split('differs most at')[1]).toContain('main.ldr:16');
+      const crop = first.trim().split(/\s+/)[0];
+      run('compare', 'blocks', '--crop', crop, '--out', 'close.png');
+      const png = decodePng(readFileSync(join(dir, 'close.png')));
+      const [, , w, h] = crop.split(',').map(Number);
+      expect((png.width - 6) / 2 / w).toBe(png.height / h);
+      expect(png.height / h).toBeGreaterThan(1);
+      expect(() => run('compare', 'blocks', '--crop', '700,0,200,50')).toThrow(/inside the 800 x 600 photo/);
+
+      const table = run('compare', 'blocks', '--try', 'right.mpd').trim().split('\n').slice(-2);
+      expect(table.map((l) => l.trim().split(/\s+/).pop())).toEqual(['right.mpd', 'blocks']);
+      expect(readFileSync(join(model, 'refs', 'camera.txt'), 'utf8')).toBe(camera);
+    } finally {
+      writeFileSync(join(model, 'model.mpd'), fixture);
+    }
+  });
+
+  it('measure works from picked corners before there is a model, then places pixels on a plane', () => {
+    const fresh = join(dir, 'models', 'fresh');
+    mkdirSync(join(fresh, 'refs'), { recursive: true });
+    writeFileSync(join(fresh, 'build.yaml'), 'title: Fresh\nstatus: draft\nlocked: false\n');
+    writeFileSync(join(fresh, 'refs', 'front.png'), encodePng(800, 600, im.rgb));
+    const cam = parseCamera(truth);
+    const px = (p: number[]) => projectPoint(cam, [800, 600], p).map((v) => v.toFixed(1));
+    const box = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1 ? 40 : -40, i & 2 ? -48 : 0, i & 4 ? 30 : -30]);
+    writeFileSync(join(fresh, 'refs', 'points.txt'), `h = 40\n${box.map((p) => `${px(p).join(' ')}  ${p[0]} ${p[1] ? '-h' : '0'} ${p[2]}  corner`).join('\n')}\n`);
+    expect(run('measure', 'fresh')).toMatch(/h +48\.\d|h +47\.[89]/);
+    expect(readCameraFile(readFileSync(join(fresh, 'refs', 'camera.txt'), 'utf8')).photo).toBe('refs/front.png');
+    const at = run('measure', 'fresh', '--at', px([40, -20, 10]).join(','), '--on', 'x=40').trim().split(/\s+/).slice(-3).map(Number);
+    [40, -20, 10].forEach((v, i) => expect(Math.abs(at[i] - v)).toBeLessThan(0.5));
+
+    writeFileSync(join(fresh, 'build.yaml'), 'locked: true\n');
+    expect(() => run('measure', 'fresh')).toThrow(/is locked/);
   });
 
   it('a locked model gets no camera.txt', () => {

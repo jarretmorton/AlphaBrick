@@ -29,6 +29,8 @@ export interface Soup {
   index: Uint32Array;
   /** Color class of each triangle. */
   cls: Uint8Array;
+  /** Part id of each triangle. */
+  part: Int32Array;
   /** 1 for triangles of a trusted part (--trust). */
   ruler: Uint8Array;
   classes: ColorClass[];
@@ -49,6 +51,7 @@ export function modelSoup(parts: PartInstance[], resolver: Resolver, colors: Map
   const verts: number[] = [], index: number[] = [], code: number[] = [], ruler: number[] = [];
   const area = new Map<number, number>();
   const areas: number[] = [];
+  const part: number[] = [];
   const own: number[] = []; // each triangle's part color
   const known = new Map<string, number>(); // triangles share corners: each is projected once
   for (const p of parts) {
@@ -72,6 +75,7 @@ export function modelSoup(parts: PartInstance[], resolver: Resolver, colors: Map
       }
       code.push(c);
       own.push(p.color);
+      part.push(p.id);
       ruler.push(rulers.has(p.id) ? 1 : 0);
       areas.push(a);
       area.set(c, (area.get(c) ?? 0) + a);
@@ -103,6 +107,7 @@ export function modelSoup(parts: PartInstance[], resolver: Resolver, colors: Map
     verts: Float32Array.from(verts),
     index: Uint32Array.from(index),
     cls: Uint8Array.from(code, (c) => of.get(c) ?? 0),
+    part: Int32Array.from(part),
     ruler: Uint8Array.from(ruler),
     classes,
     center: [0, 1, 2].map((k) => (lo[k] + hi[k]) / 2) as [number, number, number],
@@ -141,7 +146,7 @@ export function visibleSoup(s: Soup, side = 420): Soup {
       return moved.get(v)!;
     }),
   );
-  return { ...s, share: s.share ?? share, count: keep.length, verts: Float32Array.from(verts), index: Uint32Array.from(index), cls: Uint8Array.from(keep, (t) => s.cls[t]), ruler: Uint8Array.from(keep, (t) => s.ruler[t]) };
+  return { ...s, share: s.share ?? share, count: keep.length, verts: Float32Array.from(verts), index: Uint32Array.from(index), cls: Uint8Array.from(keep, (t) => s.cls[t]), part: Int32Array.from(keep, (t) => s.part[t]), ruler: Uint8Array.from(keep, (t) => s.ruler[t]) };
 }
 
 // ---- drawing it: which triangle each pixel shows ------------------------------
@@ -451,6 +456,23 @@ export interface PhotoScore {
   rulerEdge?: number;
 }
 
+/** A spot where photo and model differ. */
+export interface Mismatch {
+  /** The spot, as fractions of the photo's width and height. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** How much, for ranking: px of difference per row. */
+  amount: number;
+  /** Ids of the parts there, the most affected first. */
+  parts: number[];
+}
+/** An edge this near its counterpart (px at 1000) is right. */
+const FINE = 3;
+/** What a pixel of the wrong color counts, next to px of edge distance. */
+const WRONG_COLOR = 0.5;
+
 export class Scorer {
   readonly soup: Soup;
   readonly photo: PhotoLevel;
@@ -537,6 +559,54 @@ export class Scorer {
       edge: (a + b) / 2,
       ...(ruler != null ? { rulerEdge: ruler } : {}),
     };
+  }
+
+  /**
+   * The spots where photo and model differ most: windows a sixth of the
+   * model across, scored by edges without a counterpart and pixels of the
+   * wrong color, picked worst first without overlapping.
+   */
+  worst(cam: Camera, count = 5): Mismatch[] {
+    const { colors } = this.score(cam);
+    const { soup, photo, f, edges } = this;
+    const { w, h, labels, unit } = photo;
+    const trusted = new Map(colors.map((c) => [c.name, c.iou]));
+    const sure = soup.classes.map((c) => trusted.get(c.name) ?? 0); // a color the photo hides everywhere says little
+    const off = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      const p = labels[i], t = f.tri[i];
+      if (p === OTHER) continue;
+      if (edges[i]) off[i] += Math.max(0, Math.min(photo.dist[i] * unit, EDGE_CAP) - FINE);
+      const r = t < 0 ? -1 : soup.cls[t], q = p < OTHER ? p : -1;
+      if (r !== q) off[i] += WRONG_COLOR * Math.min(r < 0 ? 1 : sure[r], q < 0 ? 1 : sure[q]);
+    }
+    photo.edges.forEach((i, e) => (off[i] += Math.max(0, Math.min(this.d[i] * unit, EDGE_CAP) - FINE) * photo.edgeWeight[e]));
+    // running sums, so any window is four reads
+    const W = w + 1, sum = new Float64Array(W * (h + 1));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) sum[(y + 1) * W + x + 1] = off[y * w + x] + sum[y * W + x + 1] + sum[(y + 1) * W + x] - sum[y * W + x];
+    const b = box(f.tri, w, h, (v) => v >= 0);
+    if (!b) return [];
+    const side = Math.max(16, Math.round((b.size * h) / 5)), step = Math.max(2, side >> 3);
+    const at: { x: number; y: number; s: number }[] = [];
+    for (let y = 0; y + side <= h; y += step)
+      for (let x = 0; x + side <= w; x += step) at.push({ x, y, s: sum[(y + side) * W + x + side] - sum[y * W + x + side] - sum[(y + side) * W + x] + sum[y * W + x] });
+    at.sort((p, q) => q.s - p.s);
+    const out: Mismatch[] = [];
+    const taken: typeof at = [];
+    for (const p of at) {
+      if (taken.length >= count || p.s <= side) break; // under a pixel's worth per row: nothing to see
+      if (taken.some((q) => Math.abs(p.x - q.x) < side && Math.abs(p.y - q.y) < side)) continue;
+      taken.push(p);
+      const by = new Map<number, number>();
+      for (let y = p.y; y < p.y + side; y++)
+        for (let x = p.x; x < p.x + side; x++) {
+          const i = y * w + x, id = f.tri[i] < 0 ? -1 : soup.part[f.tri[i]];
+          if (id >= 0) by.set(id, (by.get(id) ?? 0) + 0.02 + off[i]);
+        }
+      const parts = [...by].sort((m, n) => n[1] - m[1]).slice(0, 3).map(([id]) => id);
+      out.push({ x: p.x / w, y: p.y / h, w: side / w, h: side / h, amount: p.s / side, parts });
+    }
+    return out;
   }
 
   /** The part of the frame with any edge in it, rendered or photographed. */
@@ -760,3 +830,10 @@ export function scoreCamera(model: Soup, photo: Image, cam: Camera): PhotoScore 
 
 /** Score above which the model's proportions, rather than the camera, are probably off. */
 export const POOR_COST = 18;
+
+/** The score, and where the differences are. */
+export function comparePhoto(model: Soup, photo: Image, cam: Camera): { score: PhotoScore; worst: Mismatch[] } {
+  const soup = model.share ? model : visibleSoup(model);
+  const s = new Scorer(soup, photoLevel(photo, soup, SCORE_SIDE));
+  return { score: s.score(cam), worst: s.worst(cam) };
+}

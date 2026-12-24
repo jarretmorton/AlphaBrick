@@ -4,10 +4,11 @@ The AlphaBrick command line (Plan Section 7).
 
 | Command | Does |
 |---|---|
-| `brick check <model>` | L1–L4, step and pool checks; exit 1 on an L1–L3 failure; writes `check.json` in a build folder (schema: [packages/check/CHECK-JSON.md](../check/CHECK-JSON.md)) |
+| `brick check <model>` | L1–L4, step and pool checks; exit 1 on an L1–L3 failure; `--minifigs` also looks for collisions of minifig parts; writes `check.json` in a build folder (schema: [packages/check/CHECK-JSON.md](../check/CHECK-JSON.md)) |
 | `brick render <model>` | 4 PNG views in `renders/` (software rasteriser: no browser or GPU needed) |
+| `brick measure <model>` | solves the camera and unknown sizes from corners picked in a photo, before there is a model; or places pixels on a plane (below) |
 | `brick fit-camera <model>` | finds the camera a photo in `refs/` was taken from and writes `refs/camera.txt` (below) |
-| `brick compare <model>` | scores the model against its photo at `refs/camera.txt`; writes `renders/compare.png` (photo, render, blend) |
+| `brick compare <model>` | scores the model against its photo at `refs/camera.txt`; writes `renders/compare.png` (photo, render, blend); lists where they differ most; `--crop` for a close-up, `--try` to rank other versions |
 | `brick pack <model>` | `packed.mpd`: the model plus every library file it uses, and the colors it uses |
 | `brick find <query>` | search the LDraw library and the Rebrickable catalog by name, number or category |
 | `brick pool <set>` | a set's inventory as a parts pool, spares included |
@@ -44,6 +45,29 @@ closer look around one), then refines the best few. `--no-write` only prints.
 `brick compare` prints the same score for the camera in `refs/camera.txt`,
 and `brick check` records it as L5 in `check.json`. It is advisory: neither
 fails on it.
+
+## Measuring a photo
+
+`fit-camera` needs a model with the right proportions. `measure` does not: it
+works from corners picked by hand in the photo, listed in `refs/points.txt`:
+
+```
+# corners in refs/front.jpg
+w = 28                       # an unknown size, with a first guess
+seat = -30
+312.7 451.7  -w-8 -4 60      near wall, back bottom
+415 416.7    -20 seat 40     box, bottom corner
+```
+
+Each line is the pixel, then the corner's place in the model (LDU, -Y up),
+then a label. It solves the camera and the unknowns together (least squares, with
+far-off points counting less), writes `refs/camera.txt`, and prints each
+unknown with how far it could be off, and the points that do not fit. Leave
+free every size you are not sure of. A point that does not fit is a wrong
+pixel or a wrong idea about the build.
+
+`brick measure <model> --at 312,451 --on x=-33` then says where a pixel is in
+the model if it lies on that plane.
 
 ## Install, pinned
 
