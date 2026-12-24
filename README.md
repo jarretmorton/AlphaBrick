@@ -18,8 +18,8 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Check results**: see the result per level, from file errors to collisions to parts that aren't attached. Tap an issue to highlight its parts in red and zoom to them.
 - **Loose parts review**: some parts are loose by design, like treasure in a chest. The checker recommends which floating groups look deliberate and which look like mistakes. **Approve** records a group in `build.yaml`, and from then on it reports as info, not as a failure.
 - **Part edits**: swap a part for an alternate, recolor it, rotate it, connect it to another part using the LDCad Shadow Library's connection data, or delete it. **Save** commits every change at once. An imported or locked model is never overwritten: the save makes a new version, `<slug>-v2`.
-- **Reference photos**: the photos a model was built from appear beside it, full screen with swipe. **Add photos** saves new ones from the phone, each tagged front, side, top or other, and the tab notes which views are still missing.
-- **Photo match**: `brick fit-camera` works out where a photo was taken from, and `brick compare` scores the model against it (outline overlap per color, edge distance) and draws photo, render and blend side by side.
+- **Reference photos**: the photos a model was built from appear beside it, full screen with swipe. **New model from photos** on the front page makes a draft with your photos in it, and **Build with Claude** opens a Claude Code session with the task filled in. **Add photos** saves more from the phone, each tagged front, side, top or other, and the tab notes which views are still missing.
+- **Photo match**: `brick fit-camera` works out where a photo was taken from, and `brick compare` scores the model against it (outline overlap per color, edge distance) and draws photo, render and blend side by side, listing the spots that differ most. `brick measure` reads real sizes off a photo before any part is chosen.
 - **Diff**: compare two commits of a model, with parts marked added, removed, moved or recolored.
 - **Test record**: each held-out and reference set shows its score history in its folder, from the official run to the latest check ("119 → 3, all model errors"). On the Check tab each issue carries its verdict (model error, open, known limit…) and a note from the set's `verdicts.yaml`, and the failures fixed since are listed below.
 - **Folders**: the model list is grouped into folders (My builds, Reference, Evals, Held-out), each with a one-line description. **Move to folder…** and **Delete model…** (unlocked models only; you type the model's name to confirm) are on each model.
@@ -80,7 +80,7 @@ GitHub doesn't let a web page read a token's expiry, so you type the expiry date
 npm install
 npm test                          # parser, checker and CLI tests
 npm run typecheck
-npm run brick -- check <model>    # the CLI from source: check, render, fit-camera, compare, pack, find, pool, parts, diff
+npm run brick -- check <model>    # the CLI from source: check, render, measure, fit-camera, compare, pack, find, pool, parts, diff
 npm run dev -w app                # viewer dev server
 npm test -w app                   # viewer tests
 npm run build -w app              # type-check, then build to app/dist

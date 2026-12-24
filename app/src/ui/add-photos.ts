@@ -14,6 +14,11 @@ export interface AddPhotosOptions {
   save(photos: TaggedPhoto[], onSaved: (p: TaggedPhoto) => void): Promise<unknown>;
   /** After photos were saved and the form closed. */
   done(): void;
+  /** Part of a larger form: open from the start, without its own heading. */
+  form?: boolean;
+  saveLabel?(n: number): string;
+  /** Cancelled with nothing saved. */
+  cancel?(): void;
 }
 
 const TAGS: PhotoTag[] = [...VIEWS, 'other'];
@@ -50,11 +55,12 @@ export function addPhotosPanel(o: AddPhotosOptions): HTMLElement {
   const close = () => {
     [...picked].forEach(drop);
     error = refused = '';
-    open = false;
+    open = !!o.form;
     if (saved) {
       saved = 0;
       o.done();
-    } else draw();
+    } else if (o.cancel) o.cancel();
+    else draw();
   };
   const save = async () => {
     saving = true;
@@ -89,7 +95,7 @@ export function addPhotosPanel(o: AddPhotosOptions): HTMLElement {
     return s;
   };
 
-  let open = false;
+  let open = !!o.form;
   function draw() {
     if (!open) {
       replace(el, h('button', { type: 'button', class: 'add-photos-open', onclick: () => ((open = true), draw()) }, 'Add photos'));
@@ -99,7 +105,7 @@ export function addPhotosPanel(o: AddPhotosOptions): HTMLElement {
     const n = picked.length;
     replace(
       el,
-      h('h3', null, 'Add photos'),
+      o.form ? null : h('h3', null, 'Add photos'),
       h('p', null, 'The best set to build from. Send what you have; none of it is required.'),
       h(
         'ul',
@@ -132,7 +138,7 @@ export function addPhotosPanel(o: AddPhotosOptions): HTMLElement {
         'div',
         { class: 'actions' },
         h('button', { type: 'button', class: n ? '' : 'primary', disabled: saving, onclick: () => input.click() }, n ? 'Choose more…' : 'Choose photos…'),
-        n ? h('button', { type: 'button', class: 'primary add-photos-save', disabled: saving, onclick: () => void save() }, saving ? `Saving, ${n} to go…` : `Save ${n} photo${n === 1 ? '' : 's'}`) : null,
+        n ? h('button', { type: 'button', class: 'primary add-photos-save', disabled: saving, onclick: () => void save() }, saving ? `Saving, ${n} to go…` : (o.saveLabel?.(n) ?? `Save ${n} photo${n === 1 ? '' : 's'}`)) : null,
         h('button', { type: 'button', disabled: saving, onclick: close }, saved ? 'Close' : 'Cancel'),
       ),
     );

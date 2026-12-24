@@ -406,6 +406,13 @@ button.danger { color: var(--err); border-color: var(--err-line); }
 .add-photos h3 { font-size: 0.95rem; margin: 0 0 4px; }
 .add-photos p { margin: 4px 0; }
 .add-photos:has(h3) { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+.new-model { margin: 4px 0 14px; }
+.new-model:has(h3) { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.new-model h3 { font-size: 0.95rem; margin: 0 0 8px; }
+.new-model label { display: block; margin: 0 0 10px; font-size: 0.9rem; }
+.new-model label input, .new-model label textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--fg); font: inherit; font-size: 1rem; }
+.new-model .add-photos { border: 0; padding: 0; margin: 0; }
+.build-with-claude { margin: 12px 0; }
 .add-photos-guide { margin: 4px 0 8px; padding-left: 1.2em; font-size: 0.9rem; }
 .add-photos-list { list-style: none; margin: 8px 0; padding: 0; }
 .add-photos-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }

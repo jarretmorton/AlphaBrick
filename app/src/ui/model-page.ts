@@ -34,6 +34,7 @@ import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
 import { addPhotosPanel } from './add-photos.ts';
+import { buildWithClaude } from './new-model.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
@@ -868,6 +869,7 @@ export class ModelPage {
         photoGrid(photos, this.route.slug, this.photos),
         h('p', { class: 'hint photos-note' }, `${photos.length} photo${photos.length === 1 ? '' : 's'} from refs/. Tap one to enlarge; tap it again for full size.`),
         missingEl,
+        this.source instanceof RepoSource && locked === false ? buildWithClaude(this.source.client.settings.repo, this.route.slug, !standalone) : null,
         add,
       ].filter((x): x is HTMLElement => !!x),
     );

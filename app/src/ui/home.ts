@@ -1,12 +1,14 @@
 import { deleteBlock, folderNames, folderOf, groupByFolder, moveBlock, UNFILED, type Folder, type FolderGroup } from '../lib/folders.ts';
 import { GitHubError } from '../lib/github.ts';
 import { deleteModel, moveModel } from '../lib/manage.ts';
+import { createFromPhotos } from '../lib/new-model.ts';
 import { demosShown, loadSettings, loadShowDemos, type KV } from '../lib/settings.ts';
 import { DEMO_NOTE, DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
 import { readCheck } from '../lib/check.ts';
 import { runLabel, runsTitle, scoreHistory } from '../lib/verdicts.ts';
 import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { errorBox, h, replace } from './dom.ts';
+import { newModelPanel } from './new-model.ts';
 
 /** One row: title, slug, state badge (repo models) and check badge, filled in when check.json arrives. */
 function modelLink(source: ModelSource, m: ModelSummary, check: () => Promise<unknown | null> = () => source.check(m.slug)) {
@@ -296,6 +298,7 @@ export function homePage(): HTMLElement {
     Promise.all([repo.list(), repo.folders().catch(() => [] as Folder[])])
       .then(([models, folders]) => {
         repoBox.lastElementChild!.remove();
+        repoBox.append(newModelPanel((o) => createFromPhotos(repo.client, o), (slug) => (location.hash = `#/repo/${encodeURIComponent(slug)}/photos`)));
         if (!models.length) repoBox.append(h('p', { class: 'muted' }, 'No folders under models/ yet.'));
         else repoBox.append(repoList(repo, models, folders));
       })

@@ -160,6 +160,14 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   size (scroll around), Escape, × or a tap outside to close. Each image is
   fetched once per page. A folder with photos but no model yet shows them under
   its notes.
+- **New model from photos** (DECISIONS J12), on the home page: a name, notes
+  for Claude and tagged photos. One commit makes `models/<slug>/` with a draft
+  `build.yaml` (folder My builds) and the photos in `refs/`, then its Photos
+  tab opens. **Build with Claude** there (any unlocked model with photos;
+  "Match to photos with Claude" once there is a model) opens a new Claude Code
+  session on the builds repo with the task filled in, not sent; **Copy the
+  task** is the fallback. The task points to `photo-build.md` in the builds
+  repo, which holds the steps. The app has no Claude key and starts nothing.
 - **Add photos** (DECISIONS J11a), on the Photos tab of an unlocked model: pick
   one or more JPEG, PNG or WebP photos and tag each front, side, top or other
   (guessed from the file name). It asks for three views, the original file
