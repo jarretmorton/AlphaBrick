@@ -1,0 +1,936 @@
+{
+  "run": "2026-12-24T21:57:44.316Z",
+  "checker": "4e00fb7e6e3572816dbbc4b07f34c984def24f0f",
+  "breaksCommit": "eae915c74be6c866352ecf77553da97918842740",
+  "builds": "05a33d5efbda9931b9374756d374ee0f5e176930",
+  "caught": 3,
+  "of": 13,
+  "results": [
+    {
+      "id": "1",
+      "set": "omr-889-1-radar-truck",
+      "what": "3021 plate sunk half a plate into the plate above it",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking collision issue names 889 - Truck.ldr:35"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 28 of 889 - truck.ldr, instance at root line 14) intersects 3021.dat \"Plate 2 x 3\" (line 35 of 889 - truck.ldr, instance at root line 14)",
+          "parts": [
+            "889 - truck.ldr:28",
+            "889 - truck.ldr:35"
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "1 part not connected to the main body in 889 - rader truck.ldr: 3021.dat (line 35)",
+          "parts": [
+            "889 - truck.ldr:35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "set": "omr-889-1-radar-truck",
+      "what": "3956 bracket shifted 1 LDU sideways",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking floating issue names 889 - Truck.ldr:49"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "6 parts not connected to the main body in 889 - rader truck.ldr: 3938.dat (line 50), 3937.dat (line 65), 3022.dat (line 66), 3024.dat (line 67), 3960.dat (line 68), 3959.dat (line 69)",
+          "parts": [
+            "889 - truck.ldr:50",
+            "889 - truck - radar dish.ldr:65",
+            "889 - truck - radar dish.ldr:66",
+            "889 - truck - radar dish.ldr:67",
+            "889 - truck - radar dish.ldr:68",
+            "889 - truck - radar dish.ldr:69"
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "1 part not connected to the main body in 889 - rader truck.ldr: 3956.dat (line 49)",
+          "parts": [
+            "889 - truck.ldr:49"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "set": "omr-889-1-radar-truck",
+      "what": "3022 plate in the radar dish duplicated in place",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking duplicate issue names 889 - Truck - Radar dish.ldr:66, 889 - Truck - Radar dish.ldr:67"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 3022.dat at the same place",
+          "parts": [
+            "889 - truck - radar dish.ldr:66",
+            "889 - truck - radar dish.ldr:67"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3022.dat \"Plate 2 x 2\" (line 66 of 889 - truck - radar dish.ldr, instance at root line 14) intersects 3022.dat \"Plate 2 x 2\" (line 67 of 889 - truck - radar dish.ldr, instance at root line 14)",
+          "parts": [
+            "889 - truck - radar dish.ldr:66",
+            "889 - truck - radar dish.ldr:67"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "set": "omr-889-1-radar-truck",
+      "what": "the minifig lifted 24 LDU off its seat",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking floating issue names 889 - Minifig.ldr:82, 889 - Minifig.ldr:83, 889 - Minifig.ldr:84, 889 - Minifig.ldr:85, 889 - Minifig.ldr:86, 889 - Minifig.ldr:87, 889 - Minifig.ldr:88, 889 - Minifig.ldr:89, 889 - Minifig.ldr:90, 889 - Minifig.ldr:91, 889 - Minifig.ldr:92"
+      ],
+      "naming": [],
+      "collateral": []
+    },
+    {
+      "id": "5",
+      "set": "omr-1621-1-lunar-mpv-vehicle",
+      "what": "3022 plate stretched 5% (matrix x row times 1.05)",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking rotation issue names 1621 - Vehicle - Front.ldr:24"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3022.dat matrix is not a rotation (scaled or skewed; error 0.1025)",
+          "parts": [
+            "1621 - vehicle - front.ldr:24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a",
+      "set": "omr-1621-1-lunar-mpv-vehicle",
+      "what": "3749 axle pin of a wheel deleted",
+      "caught": false,
+      "asExpected": true,
+      "differences": [],
+      "naming": [],
+      "collateral": []
+    },
+    {
+      "id": "6b",
+      "set": "omr-8256-1-go-kart",
+      "what": "3749 axle pin of a wheel deleted",
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "2 parts not connected to the main body in 8256 - main.ldr: 55982.dat (line 163), 58090.dat (line 164)",
+          "parts": [
+            "8256 - main.ldr:163",
+            "8256 - main.ldr:164"
+          ]
+        }
+      ],
+      "collateral": []
+    },
+    {
+      "id": "7",
+      "set": "omr-1621-1-lunar-mpv-vehicle",
+      "what": "6141 round plate given colour 9999, which does not exist",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking color issue names 1621 - Vehicle - Front.ldr:30"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "color",
+          "message": "color 9999 is not defined in LDConfig (1 parts)",
+          "parts": [
+            "1621 - vehicle - front.ldr:30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "set": "omr-8256-1-go-kart",
+      "what": "3705 axle moved 2 LDU across its own axis",
+      "caught": true,
+      "asExpected": false,
+      "differences": [
+        "no blocking floating issue names 8256 - main.ldr:18, 8256 - main.ldr:70, 8256 - main.ldr:161, 8256 - main.ldr:162"
+      ],
+      "naming": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "59443.dat \"Technic Axle Joiner Inline Smooth\" (line 17) intersects 3705.dat \"Technic Axle 4\" (line 18)",
+          "parts": [
+            "8256 - main.ldr:17",
+            "8256 - main.ldr:18"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 18) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 70)",
+          "parts": [
+            "8256 - main.ldr:18",
+            "8256 - main.ldr:70"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 18) intersects 55982.dat \"Wheel Rim 14 x 18 with Axlehole\" (line 161)",
+          "parts": [
+            "8256 - main.ldr:18",
+            "8256 - main.ldr:161"
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "3 parts not connected to the main body in 8256 - main.ldr: 3705.dat (line 18), 55982.dat (line 161), 58090.dat (line 162)",
+          "parts": [
+            "8256 - main.ldr:18",
+            "8256 - main.ldr:161",
+            "8256 - main.ldr:162"
+          ]
+        }
+      ],
+      "collateral": [
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "1 part not connected to the main body in 8256 - main.ldr: 3713.dat (line 70)",
+          "parts": [
+            "8256 - main.ldr:70"
+          ]
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 4: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 5: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 6: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 7: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 8: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 9: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 10: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 11: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 12: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 13: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 14: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 15: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 16: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 17: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 18: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 19: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 20: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 21: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 22: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 23: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 24: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 25: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 26: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 27: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 28: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 29: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 30: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 31: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 32: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 33: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 34: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 35: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 36: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 37: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 38: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 39: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 40: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 41: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 42: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 43: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 44: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8256 - main.ldr step 45: 2 parts in 2 separate groups until a later step",
+          "parts": []
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "set": "omr-8256-1-go-kart",
+      "what": "4019 gear turned half a tooth (11.25 degrees) about its own axis",
+      "caught": false,
+      "asExpected": true,
+      "differences": [],
+      "naming": [],
+      "collateral": []
+    },
+    {
+      "id": "10",
+      "set": "omr-8256-1-go-kart",
+      "what": "44294 axle mirrored (first matrix row negated)",
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "44294.dat is mirrored (det -1.000)",
+          "parts": [
+            "8256 - main.ldr:16"
+          ]
+        }
+      ],
+      "collateral": []
+    },
+    {
+      "id": "11",
+      "set": "omr-8260-1-tractor",
+      "what": "32524 beam moved half its width into the beam beside it",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking collision issue names 8260 - Tractor.ldr:26"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32524.dat \"Technic Beam 7\" (line 8) intersects 32524.dat \"Technic Beam 7\" (line 26)",
+          "parts": [
+            "8260 - tractor.ldr:8",
+            "8260 - tractor.ldr:26"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32524.dat \"Technic Beam 7\" (line 26) intersects 4716.dat \"Technic Worm Gear 2L\" (line 29)",
+          "parts": [
+            "8260 - tractor.ldr:26",
+            "8260 - tractor.ldr:29"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3713.dat \"Technic Bush with Two Flanges\" (line 13) intersects 32524.dat \"Technic Beam 7\" (line 26)",
+          "parts": [
+            "8260 - tractor.ldr:13",
+            "8260 - tractor.ldr:26"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32184.dat \"Technic Cross Block 1 x 3 (Axle/Pin/Axle)\" (line 20) intersects 32524.dat \"Technic Beam 7\" (line 26)",
+          "parts": [
+            "8260 - tractor.ldr:20",
+            "8260 - tractor.ldr:26"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32184.dat \"Technic Cross Block 1 x 3 (Axle/Pin/Axle)\" (line 131 of 8260 - submodel-1.ldr, instance at root line 22) intersects 32524.dat \"Technic Beam 7\" (line 26)",
+          "parts": [
+            "8260 - submodel-1.ldr:131",
+            "8260 - tractor.ldr:26"
+          ]
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 17: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 18: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 19: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 20: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 21: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 22: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 23: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 24: 1 part in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 25: 1 part in 1 separate group until a later step",
+          "parts": []
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "set": "omr-8260-1-tractor",
+      "what": "the subModel-3 sub-assembly lifted 8 LDU",
+      "caught": false,
+      "asExpected": false,
+      "differences": [
+        "no blocking floating issue names 8260 - subModel-3.ldr:165, 8260 - subModel-3.ldr:166, 8260 - subModel-3.ldr:168, 8260 - subModel-3.ldr:169, 8260 - subModel-3.ldr:170, 8260 - subModel-3.ldr:172, 8260 - subModel-3.ldr:173"
+      ],
+      "naming": [],
+      "collateral": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32250.dat \"Technic Beam 3 x 5 x 0.5 Liftarm Bent 90 Quarter Ellipse\" (line 165 of 8260 - submodel-3.ldr, instance at root line 34) intersects 32062.dat \"Technic Axle 2 Notched\" (line 40)",
+          "parts": [
+            "8260 - submodel-3.ldr:165",
+            "8260 - tractor.ldr:40"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 169 of 8260 - submodel-3.ldr, instance at root line 34) intersects 32523.dat \"Technic Beam 3\" (line 36)",
+          "parts": [
+            "8260 - submodel-3.ldr:169",
+            "8260 - tractor.ldr:36"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 169 of 8260 - submodel-3.ldr, instance at root line 34) intersects 32250.dat \"Technic Beam 3 x 5 x 0.5 Liftarm Bent 90 Quarter Ellipse\" (line 45)",
+          "parts": [
+            "8260 - submodel-3.ldr:169",
+            "8260 - tractor.ldr:45"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32184.dat \"Technic Cross Block 1 x 3 (Axle/Pin/Axle)\" (line 131 of 8260 - submodel-1.ldr, instance at root line 22) intersects 3705.dat \"Technic Axle 4\" (line 170 of 8260 - submodel-3.ldr, instance at root line 34)",
+          "parts": [
+            "8260 - submodel-1.ldr:131",
+            "8260 - submodel-3.ldr:170"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 170 of 8260 - submodel-3.ldr, instance at root line 34) intersects 32523.dat \"Technic Beam 3\" (line 36)",
+          "parts": [
+            "8260 - submodel-3.ldr:170",
+            "8260 - tractor.ldr:36"
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3705.dat \"Technic Axle 4\" (line 170 of 8260 - submodel-3.ldr, instance at root line 34) intersects 32250.dat \"Technic Beam 3 x 5 x 0.5 Liftarm Bent 90 Quarter Ellipse\" (line 45)",
+          "parts": [
+            "8260 - submodel-3.ldr:170",
+            "8260 - tractor.ldr:45"
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "3 parts not connected to the main body in 8260 - tractor.ldr: 32523.dat (line 36), 2780.dat (line 37), 32523.dat (line 38)",
+          "parts": [
+            "8260 - tractor.ldr:36",
+            "8260 - tractor.ldr:37",
+            "8260 - tractor.ldr:38"
+          ]
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 11: 7 parts in 1 separate group until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 12: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 13: 13 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 14: 14 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 15: 14 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 16: 14 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 17: 14 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 18: 14 parts in 3 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 19: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 20: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 21: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 22: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 23: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 24: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 25: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 26: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 27: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 28: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 29: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "message": "8260 - tractor.ldr step 30: 10 parts in 2 separate groups until a later step",
+          "parts": []
+        }
+      ]
+    }
+  ]
+}
