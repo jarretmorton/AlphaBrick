@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/42122---jeep-wrangler.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 7,
+    "warnings": 45,
+    "parts": 668,
+    "submodels": 20,
+    "steps": 153,
+    "ms": 800
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 32062.dat at the same place",
+          "parts": [
+            {
+              "id": 569,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard1.ldr",
+              "line": 1119
+            },
+            {
+              "id": 570,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard1.ldr",
+              "line": 1120
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 32062.dat at the same place",
+          "parts": [
+            {
+              "id": 621,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard2.ldr",
+              "line": 1189
+            },
+            {
+              "id": 622,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard2.ldr",
+              "line": 1190
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 668,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32062.dat \"Technic Axle 2 Notched\" (line 1119 of 42122 - mudguard1.ldr, instance at root line 348) intersects 32062.dat \"Technic Axle 2 Notched\" (line 1120 of 42122 - mudguard1.ldr, instance at root line 348)",
+          "parts": [
+            {
+              "id": 569,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard1.ldr",
+              "line": 1119
+            },
+            {
+              "id": 570,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard1.ldr",
+              "line": 1120
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4519.dat \"Technic Axle 3\" (line 853 of 42122 - front.ldr, instance at root line 213) intersects 32009.dat \"Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double\" (line 234)",
+          "parts": [
+            {
+              "id": 300,
+              "part": "4519.dat",
+              "color": 14,
+              "file": "42122 - front.ldr",
+              "line": 853
+            },
+            {
+              "id": 340,
+              "part": "32009.dat",
+              "color": 14,
+              "file": "42122 - main.ldr",
+              "line": 234
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32009.dat \"Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double\" (line 207) intersects 4519.dat \"Technic Axle 3\" (line 852 of 42122 - front.ldr, instance at root line 213)",
+          "parts": [
+            {
+              "id": 270,
+              "part": "32009.dat",
+              "color": 14,
+              "file": "42122 - main.ldr",
+              "line": 207
+            },
+            {
+              "id": 299,
+              "part": "4519.dat",
+              "color": 14,
+              "file": "42122 - front.ldr",
+              "line": 852
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32062.dat \"Technic Axle 2 Notched\" (line 1189 of 42122 - mudguard2.ldr, instance at root line 372) intersects 32062.dat \"Technic Axle 2 Notched\" (line 1190 of 42122 - mudguard2.ldr, instance at root line 372)",
+          "parts": [
+            {
+              "id": 621,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard2.ldr",
+              "line": 1189
+            },
+            {
+              "id": 622,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42122 - mudguard2.ldr",
+              "line": 1190
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1297,
+        "testedPairs": 1260,
+        "fitPairs": 872,
+        "meshingPairs": 0,
+        "collisions": 4,
+        "ms": 94,
+        "inset": 0.5,
+        "exempt": "42122 - 70695.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 32523p02.dat",
+          "message": "embedded 42122 - 32523p02.dat checked with the connection data and description of official 32523p02.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 32526p01.dat",
+          "message": "embedded 42122 - 32526p01.dat checked with the connection data and description of official 32526p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 42135.dat",
+          "message": "embedded 42122 - 42135.dat checked with the connection data and description of official 42135.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 44874.dat",
+          "message": "embedded 42122 - 44874.dat checked with the connection data and description of official 44874.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 65487.dat",
+          "message": "embedded 42122 - 65487.dat checked with the connection data and description of official 65487.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 65489.dat",
+          "message": "embedded 42122 - 65489.dat checked with the connection data and description of official 65489.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 70695.dat",
+          "message": "embedded 42122 - 70695.dat checked with the connection data and description of official 70695.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 71682.dat",
+          "message": "embedded 42122 - 71682.dat checked with the connection data and description of official 71682.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42122 - 71709.dat",
+          "message": "embedded 42122 - 71709.dat checked with the connection data and description of official 71709.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42122 - ropelq-1.ldr",
+          "message": "embedded part without connection data: 42122 - ropelq-1.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "42122 - main.ldr",
+          "message": "8 parts have no (or only generic) connection data and count as connected by contact: 22977.dat×2, 42122 - ropelq-1.ldr×1, 42122 - 70695.dat×5",
+          "parts": [
+            {
+              "id": 195,
+              "part": "22977.dat",
+              "color": 494,
+              "file": "42122 - main.ldr",
+              "line": 168
+            },
+            {
+              "id": 199,
+              "part": "22977.dat",
+              "color": 494,
+              "file": "42122 - main.ldr",
+              "line": 172
+            },
+            {
+              "id": 236,
+              "part": "42122 - ropelq-1.ldr",
+              "color": 0,
+              "file": "42122 - winch.ldr",
+              "line": 567
+            },
+            {
+              "id": 657,
+              "part": "42122 - 70695.dat",
+              "color": 256,
+              "file": "42122 - main.ldr",
+              "line": 384
+            },
+            {
+              "id": 659,
+              "part": "42122 - 70695.dat",
+              "color": 256,
+              "file": "42122 - main.ldr",
+              "line": 386
+            },
+            {
+              "id": 661,
+              "part": "42122 - 70695.dat",
+              "color": 256,
+              "file": "42122 - main.ldr",
+              "line": 388
+            },
+            {
+              "id": 662,
+              "part": "42122 - 70695.dat",
+              "color": 256,
+              "file": "42122 - main.ldr",
+              "line": 389
+            },
+            {
+              "id": 663,
+              "part": "42122 - 70695.dat",
+              "color": 256,
+              "file": "42122 - main.ldr",
+              "line": 390
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42122 - main.ldr",
+          "message": "1 part not connected to the main body in 42122 - main.ldr: 32016.dat (line 192)",
+          "parts": [
+            {
+              "id": 258,
+              "part": "32016.dat",
+              "color": 72,
+              "file": "42122 - main.ldr",
+              "line": 192
+            }
+          ],
+          "group": "42122 - main.ldr: 1 part #e44b41d1",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Angle Connector #3 (157.5 degree))"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 2044,
+        "snapEdges": 882,
+        "contactEdges": 17,
+        "components": 2,
+        "floating": 1,
+        "flexibleRuns": 0,
+        "ms": 298,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 35,
+          "message": "42122 - main.ldr step 35: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 36,
+          "message": "42122 - main.ldr step 36: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 37,
+          "message": "42122 - main.ldr step 37: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 38,
+          "message": "42122 - main.ldr step 38: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 39,
+          "message": "42122 - main.ldr step 39: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 40,
+          "message": "42122 - main.ldr step 40: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 41,
+          "message": "42122 - main.ldr step 41: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 42,
+          "message": "42122 - main.ldr step 42: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 43,
+          "message": "42122 - main.ldr step 43: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 44,
+          "message": "42122 - main.ldr step 44: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 45,
+          "message": "42122 - main.ldr step 45: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 46,
+          "message": "42122 - main.ldr step 46: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 47,
+          "message": "42122 - main.ldr step 47: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 48,
+          "message": "42122 - main.ldr step 48: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 49,
+          "message": "42122 - main.ldr step 49: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 50,
+          "message": "42122 - main.ldr step 50: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 51,
+          "message": "42122 - main.ldr step 51: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 52,
+          "message": "42122 - main.ldr step 52: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 53,
+          "message": "42122 - main.ldr step 53: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 54,
+          "message": "42122 - main.ldr step 54: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 55,
+          "message": "42122 - main.ldr step 55: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 56,
+          "message": "42122 - main.ldr step 56: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 57,
+          "message": "42122 - main.ldr step 57: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 58,
+          "message": "42122 - main.ldr step 58: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 59,
+          "message": "42122 - main.ldr step 59: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 60,
+          "message": "42122 - main.ldr step 60: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 61,
+          "message": "42122 - main.ldr step 61: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 62,
+          "message": "42122 - main.ldr step 62: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 63,
+          "message": "42122 - main.ldr step 63: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 64,
+          "message": "42122 - main.ldr step 64: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 65,
+          "message": "42122 - main.ldr step 65: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 66,
+          "message": "42122 - main.ldr step 66: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 67,
+          "message": "42122 - main.ldr step 67: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 68,
+          "message": "42122 - main.ldr step 68: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 69,
+          "message": "42122 - main.ldr step 69: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 70,
+          "message": "42122 - main.ldr step 70: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 71,
+          "message": "42122 - main.ldr step 71: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 72,
+          "message": "42122 - main.ldr step 72: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 73,
+          "message": "42122 - main.ldr step 73: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 74,
+          "message": "42122 - main.ldr step 74: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 75,
+          "message": "42122 - main.ldr step 75: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - main.ldr",
+          "step": 76,
+          "message": "42122 - main.ldr step 76: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42122 - roofbars.ldr",
+          "step": 3,
+          "message": "42122 - roofbars.ldr step 3: 5 parts in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

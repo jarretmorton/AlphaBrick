@@ -1,0 +1,1427 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6195---neptune-discovery-lab.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 39,
+    "warnings": 31,
+    "parts": 501,
+    "submodels": 40,
+    "steps": 106,
+    "ms": 970
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 501,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6024.dat \"Baseplate 32 x 32 Canyon with Island\" (line 469 of 6195 - building.ldr, instance at root line 9) intersects 2449.dat \"Slope Brick 75 2 x 1 x 3 Inverted\" (line 477 of 6195 - building.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 1,
+              "part": "6024.dat",
+              "color": 9,
+              "file": "6195 - building.ldr",
+              "line": 469
+            },
+            {
+              "id": 8,
+              "part": "2449.dat",
+              "color": 0,
+              "file": "6195 - building.ldr",
+              "line": 477
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6024.dat \"Baseplate 32 x 32 Canyon with Island\" (line 469 of 6195 - building.ldr, instance at root line 9) intersects 3021.dat \"Plate 2 x 3\" (line 773 of 6195 - entrance support.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 1,
+              "part": "6024.dat",
+              "color": 9,
+              "file": "6195 - building.ldr",
+              "line": 469
+            },
+            {
+              "id": 50,
+              "part": "3021.dat",
+              "color": 0,
+              "file": "6195 - entrance support.ldr",
+              "line": 773
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2662.dat \"Door Frame 2 x 10 x 12\" (line 710 of 6195 - building.ldr, instance at root line 9) intersects 2596.dat \"Door 1 x 9 x 11\" (line 1005 of 6195 - front door left.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 253,
+              "part": "2662.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 710
+            },
+            {
+              "id": 271,
+              "part": "2596.dat",
+              "color": 33,
+              "file": "6195 - front door left.ldr",
+              "line": 1005
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2357.dat \"Brick 2 x 2 Corner\" (line 535 of 6195 - building.ldr, instance at root line 9) intersects 3032.dat \"Plate 4 x 6\" (line 877 of 6195 - side door left.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 64,
+              "part": "2357.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 535
+            },
+            {
+              "id": 208,
+              "part": "3032.dat",
+              "color": 0,
+              "file": "6195 - side door left.ldr",
+              "line": 877
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2609dc01.dat \"Magnet Holder Tile 2 x 2 with Short Arms with Black Magnet\" (line 830 of 6195 - container.ldr, instance at root line 9) intersects 2418b.dat \"Windscreen 6 x 6 Octagonal Canopy with Axlehole\" (line 861 of 6195 - gate stand roof.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 181,
+              "part": "2609dc01.dat",
+              "color": 0,
+              "file": "6195 - container.ldr",
+              "line": 830
+            },
+            {
+              "id": 189,
+              "part": "2418b.dat",
+              "color": 33,
+              "file": "6195 - gate stand roof.ldr",
+              "line": 861
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6024.dat \"Baseplate 32 x 32 Canyon with Island\" (line 468 of 6195 - building.ldr, instance at root line 9) intersects 3021.dat \"Plate 2 x 3\" (line 772 of 6195 - entrance support.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 0,
+              "part": "6024.dat",
+              "color": 9,
+              "file": "6195 - building.ldr",
+              "line": 468
+            },
+            {
+              "id": 49,
+              "part": "3021.dat",
+              "color": 0,
+              "file": "6195 - entrance support.ldr",
+              "line": 772
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2662.dat \"Door Frame 2 x 10 x 12\" (line 711 of 6195 - building.ldr, instance at root line 9) intersects 2596.dat \"Door 1 x 9 x 11\" (line 1019 of 6195 - front door right.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 254,
+              "part": "2662.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 711
+            },
+            {
+              "id": 273,
+              "part": "2596.dat",
+              "color": 33,
+              "file": "6195 - front door right.ldr",
+              "line": 1019
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6042.dat \"Brick 2 x 2 x 3.333 Octagonal With Side Studs\" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 6043.dat \"Brick 2 x 2 x 3.333 Octagonal Corner\" (line 902 of 6195 - branch port.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 196,
+              "part": "6042.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 658
+            },
+            {
+              "id": 222,
+              "part": "6043.dat",
+              "color": 14,
+              "file": "6195 - branch port.ldr",
+              "line": 902
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6042.dat \"Brick 2 x 2 x 3.333 Octagonal With Side Studs\" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 3704.dat \"Technic Axle 2\" (line 904 of 6195 - branch port.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 196,
+              "part": "6042.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 658
+            },
+            {
+              "id": 224,
+              "part": "3704.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 904
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6042.dat \"Brick 2 x 2 x 3.333 Octagonal With Side Studs\" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 903 of 6195 - branch port.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 196,
+              "part": "6042.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 658
+            },
+            {
+              "id": 223,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 903
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6037.dat \"Brick 2 x 2 x 3.333 Octagonal\" (line 630 of 6195 - building.ldr, instance at root line 9) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 903 of 6195 - branch port.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 166,
+              "part": "6037.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 630
+            },
+            {
+              "id": 223,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 903
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6134.dat \"Hinge 2 x 2 Top\" (line 809 of 6195 - chute slope upper.ldr, instance at root line 9) intersects 3937.dat \"Hinge 1 x 2 Base\" (line 553 of 6195 - building.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 76,
+              "part": "6134.dat",
+              "color": 4,
+              "file": "6195 - chute slope upper.ldr",
+              "line": 809
+            },
+            {
+              "id": 87,
+              "part": "3937.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 553
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1034,
+        "testedPairs": 896,
+        "fitPairs": 40,
+        "meshingPairs": 0,
+        "collisions": 12,
+        "ms": 224,
+        "inset": 0.5,
+        "exempt": "4210a.dat 59275a.dat 57467.dat 74948p02.dat 6088.dat 6090.dat 3626bpaa.dat 973pag.dat 3815b.dat 3818.dat 3819.dat 3820.dat 3816c.dat 3817c.dat 3626bp69.dat 3626bpab.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6195 - main.ldr",
+          "message": "3 parts have no (or only generic) connection data and count as connected by contact: 2609dc01.dat×2, 3492c01.dat×1",
+          "parts": [
+            {
+              "id": 125,
+              "part": "2609dc01.dat",
+              "color": 0,
+              "file": "6195 - container.ldr",
+              "line": 830
+            },
+            {
+              "id": 181,
+              "part": "2609dc01.dat",
+              "color": 0,
+              "file": "6195 - container.ldr",
+              "line": 830
+            },
+            {
+              "id": 313,
+              "part": "3492c01.dat",
+              "color": 33,
+              "file": "6195 - crane arm end.ldr",
+              "line": 1052
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6195 - main.ldr",
+          "message": "6195 - vehicle.ldr stand apart from the main body (separate model in this file); 32 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6195 - main.ldr",
+          "message": "6195 - minifig 1.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6195 - main.ldr",
+          "message": "6195 - minifig 2.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6195 - main.ldr",
+          "message": "6195 - minifig 3.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6195 - main.ldr",
+          "message": "6195 - minifig 3.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "7 parts not connected to the main body in 6195 - main.ldr: 4032a.dat (line 896), 2420.dat (line 898), 3710.dat (line 900), 6043.dat (line 902), 4032a.dat (line 903), 3704.dat (line 904), …",
+          "parts": [
+            {
+              "id": 219,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 896
+            },
+            {
+              "id": 220,
+              "part": "2420.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 898
+            },
+            {
+              "id": 221,
+              "part": "3710.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 900
+            },
+            {
+              "id": 222,
+              "part": "6043.dat",
+              "color": 14,
+              "file": "6195 - branch port.ldr",
+              "line": 902
+            },
+            {
+              "id": 223,
+              "part": "4032a.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 903
+            },
+            {
+              "id": 224,
+              "part": "3704.dat",
+              "color": 0,
+              "file": "6195 - branch port.ldr",
+              "line": 904
+            },
+            {
+              "id": 225,
+              "part": "4070.dat",
+              "color": 38,
+              "file": "6195 - branch port.ldr",
+              "line": 905
+            }
+          ],
+          "group": "6195 - branch port.ldr: 7 parts #f873219f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 2 x 2 Round with Axlehole, Plate 2 x 2 Corner)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "7 parts not connected to the main body in 6195 - main.ldr: 30015.dat (line 144), 30015.dat (line 180), 3612.dat (line 216), 3612.dat (line 250), 3612.dat (line 284), 3612.dat (line 318), …",
+          "parts": [
+            {
+              "id": 387,
+              "part": "30015.dat",
+              "color": 38,
+              "file": "6195 - robotic arm segment 1l.ldr",
+              "line": 144
+            },
+            {
+              "id": 388,
+              "part": "30015.dat",
+              "color": 38,
+              "file": "6195 - robotic arm segment 2l.ldr",
+              "line": 180
+            },
+            {
+              "id": 389,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 3l.ldr",
+              "line": 216
+            },
+            {
+              "id": 390,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 4l.ldr",
+              "line": 250
+            },
+            {
+              "id": 391,
+              "part": "3612.dat",
+              "color": 0,
+              "file": "6195 - robotic arm segment 5l.ldr",
+              "line": 284
+            },
+            {
+              "id": 392,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 6l.ldr",
+              "line": 318
+            },
+            {
+              "id": 393,
+              "part": "6217a.dat",
+              "color": 14,
+              "file": "6195 - robotic arm top left.ldr",
+              "line": 370
+            }
+          ],
+          "group": "6195 - robotic arm segment 1l.ldr: 7 parts #3a81f8fe",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Arm Piece with 2 and 3 Fingers Rotated, 4 × Arm Piece with 2 and 3 Fingers Aligned)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "7 parts not connected to the main body in 6195 - main.ldr: 30015.dat (line 162), 30015.dat (line 198), 3612.dat (line 233), 3612.dat (line 267), 3612.dat (line 301), 3612.dat (line 335), …",
+          "parts": [
+            {
+              "id": 395,
+              "part": "30015.dat",
+              "color": 38,
+              "file": "6195 - robotic arm segment 1r.ldr",
+              "line": 162
+            },
+            {
+              "id": 396,
+              "part": "30015.dat",
+              "color": 38,
+              "file": "6195 - robotic arm segment 2r.ldr",
+              "line": 198
+            },
+            {
+              "id": 397,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 3r.ldr",
+              "line": 233
+            },
+            {
+              "id": 398,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 4r.ldr",
+              "line": 267
+            },
+            {
+              "id": 399,
+              "part": "3612.dat",
+              "color": 0,
+              "file": "6195 - robotic arm segment 5r.ldr",
+              "line": 301
+            },
+            {
+              "id": 400,
+              "part": "3612.dat",
+              "color": 14,
+              "file": "6195 - robotic arm segment 6r.ldr",
+              "line": 335
+            },
+            {
+              "id": 401,
+              "part": "4220.dat",
+              "color": 14,
+              "file": "6195 - robotic arm top right.ldr",
+              "line": 352
+            }
+          ],
+          "group": "6195 - robotic arm segment 1r.ldr: 7 parts #05cba625",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Arm Piece with 2 and 3 Fingers Rotated, 4 × Arm Piece with 2 and 3 Fingers Aligned)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "3 parts not connected to the main body in 6195 - main.ldr: 6134.dat (line 809), 2431.dat (line 811), 2431.dat (line 812)",
+          "parts": [
+            {
+              "id": 76,
+              "part": "6134.dat",
+              "color": 4,
+              "file": "6195 - chute slope upper.ldr",
+              "line": 809
+            },
+            {
+              "id": 77,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "6195 - chute slope upper.ldr",
+              "line": 811
+            },
+            {
+              "id": 78,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "6195 - chute slope upper.ldr",
+              "line": 812
+            }
+          ],
+          "group": "6195 - chute slope upper.ldr: 3 parts #82b9d995",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 2 x 2 Top, 2 × Tile 1 x 4 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "3 parts not connected to the main body in 6195 - main.ldr: 2582pa0.dat (line 410), 2412b.dat (line 411), 2412b.dat (line 412)",
+          "parts": [
+            {
+              "id": 433,
+              "part": "2582pa0.dat",
+              "color": 14,
+              "file": "6195 - side door printed.ldr",
+              "line": 410
+            },
+            {
+              "id": 434,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door printed.ldr",
+              "line": 411
+            },
+            {
+              "id": 435,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door printed.ldr",
+              "line": 412
+            }
+          ],
+          "group": "6195 - side door printed.ldr: 3 parts #08922cd5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Panel 2 x 4 x 3.333 with Submarine Pattern, 2 × Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "3 parts not connected to the main body in 6195 - main.ldr: 2582.dat (line 425), 2412b.dat (line 426), 2412b.dat (line 427)",
+          "parts": [
+            {
+              "id": 436,
+              "part": "2582.dat",
+              "color": 33,
+              "file": "6195 - side door transparent.ldr",
+              "line": 425
+            },
+            {
+              "id": 437,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door transparent.ldr",
+              "line": 426
+            },
+            {
+              "id": 438,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door transparent.ldr",
+              "line": 427
+            }
+          ],
+          "group": "6195 - side door transparent.ldr: 3 parts #ceb5547b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Panel 2 x 4 x 3.333, 2 × Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "3 parts not connected to the main body in 6195 - main.ldr: 2582pa0.dat (line 410), 2412b.dat (line 411), 2412b.dat (line 412)",
+          "parts": [
+            {
+              "id": 439,
+              "part": "2582pa0.dat",
+              "color": 14,
+              "file": "6195 - side door printed.ldr",
+              "line": 410
+            },
+            {
+              "id": 440,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door printed.ldr",
+              "line": 411
+            },
+            {
+              "id": 441,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door printed.ldr",
+              "line": 412
+            }
+          ],
+          "group": "6195 - side door printed.ldr: 3 parts #08922cd5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Panel 2 x 4 x 3.333 with Submarine Pattern, 2 × Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "3 parts not connected to the main body in 6195 - main.ldr: 2582.dat (line 425), 2412b.dat (line 426), 2412b.dat (line 427)",
+          "parts": [
+            {
+              "id": 442,
+              "part": "2582.dat",
+              "color": 33,
+              "file": "6195 - side door transparent.ldr",
+              "line": 425
+            },
+            {
+              "id": 443,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door transparent.ldr",
+              "line": 426
+            },
+            {
+              "id": 444,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6195 - side door transparent.ldr",
+              "line": 427
+            }
+          ],
+          "group": "6195 - side door transparent.ldr: 3 parts #ceb5547b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Panel 2 x 4 x 3.333, 2 × Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "2 parts not connected to the main body in 6195 - main.ldr: 2596.dat (line 1005), 2432.dat (line 1006)",
+          "parts": [
+            {
+              "id": 271,
+              "part": "2596.dat",
+              "color": 33,
+              "file": "6195 - front door left.ldr",
+              "line": 1005
+            },
+            {
+              "id": 272,
+              "part": "2432.dat",
+              "color": 14,
+              "file": "6195 - front door left.ldr",
+              "line": 1006
+            }
+          ],
+          "group": "6195 - front door left.ldr: 2 parts #ea3a37ef",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Door 1 x 9 x 11, Tile 1 x 2 with Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "2 parts not connected to the main body in 6195 - main.ldr: 2596.dat (line 1019), 2432.dat (line 1020)",
+          "parts": [
+            {
+              "id": 273,
+              "part": "2596.dat",
+              "color": 33,
+              "file": "6195 - front door right.ldr",
+              "line": 1019
+            },
+            {
+              "id": 274,
+              "part": "2432.dat",
+              "color": 14,
+              "file": "6195 - front door right.ldr",
+              "line": 1020
+            }
+          ],
+          "group": "6195 - front door right.ldr: 2 parts #cb75152c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Door 1 x 9 x 11, Tile 1 x 2 with Handle)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "2 parts not connected to the main body in 6195 - main.ldr: 6019.dat (line 454), 2569.dat (line 455)",
+          "parts": [
+            {
+              "id": 454,
+              "part": "6019.dat",
+              "color": 0,
+              "file": "6195 - vehicle antenna.ldr",
+              "line": 454
+            },
+            {
+              "id": 455,
+              "part": "2569.dat",
+              "color": 38,
+              "file": "6195 - vehicle antenna.ldr",
+              "line": 455
+            }
+          ],
+          "group": "6195 - vehicle antenna.ldr: 2 parts #98c53177",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 with Clip Horizontal (Thick U-Clip))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 30385.dat (line 829)",
+          "parts": [
+            {
+              "id": 124,
+              "part": "30385.dat",
+              "color": 383,
+              "file": "6195 - container.ldr",
+              "line": 829
+            }
+          ],
+          "group": "6195 - container.ldr: 1 part #71c2a94f",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Rock 1 x 1 Crystal 5 Point) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 3297.dat (line 627)",
+          "parts": [
+            {
+              "id": 163,
+              "part": "3297.dat",
+              "color": 14,
+              "file": "6195 - building.ldr",
+              "line": 627
+            }
+          ],
+          "group": "6195 - building.ldr: 1 part #dd96febb",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick 33 3 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 4210a.dat (line 635)",
+          "parts": [
+            {
+              "id": 170,
+              "part": "4210a.dat",
+              "color": 7,
+              "file": "6195 - building.ldr",
+              "line": 635
+            }
+          ],
+          "group": "6195 - building.ldr: 1 part #f7740372",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Tool Hose Nozzle with Handle) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 30385.dat (line 829)",
+          "parts": [
+            {
+              "id": 180,
+              "part": "30385.dat",
+              "color": 383,
+              "file": "6195 - container.ldr",
+              "line": 829
+            }
+          ],
+          "group": "6195 - container.ldr: 1 part #71c2a94f",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Rock 1 x 1 Crystal 5 Point) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 59275a.dat (line 685)",
+          "parts": [
+            {
+              "id": 230,
+              "part": "59275a.dat",
+              "color": 1,
+              "file": "6195 - building.ldr",
+              "line": 685
+            }
+          ],
+          "group": "6195 - building.ldr: 1 part #9d0cf353",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flipper Thin)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 59275a.dat (line 686)",
+          "parts": [
+            {
+              "id": 231,
+              "part": "59275a.dat",
+              "color": 1,
+              "file": "6195 - building.ldr",
+              "line": 686
+            }
+          ],
+          "group": "6195 - building.ldr: 1 part #9d0cf353",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flipper Thin)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 2569.dat (line 689)",
+          "parts": [
+            {
+              "id": 234,
+              "part": "2569.dat",
+              "color": 38,
+              "file": "6195 - building.ldr",
+              "line": 689
+            }
+          ],
+          "group": "6195 - building.ldr: 1 part #ce1c5c1a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Antenna 8H Whip)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 2607bc01.dat (line 371)",
+          "parts": [
+            {
+              "id": 394,
+              "part": "2607bc01.dat",
+              "color": 0,
+              "file": "6195 - robotic arm top left.ldr",
+              "line": 371
+            }
+          ],
+          "group": "6195 - robotic arm top left.ldr: 1 part #f792ecbc",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Magnet Holder 2 x 3 Technic Brick with Black Magnet)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 4221.dat (line 353)",
+          "parts": [
+            {
+              "id": 402,
+              "part": "4221.dat",
+              "color": 0,
+              "file": "6195 - robotic arm top right.ldr",
+              "line": 353
+            }
+          ],
+          "group": "6195 - robotic arm top right.ldr: 1 part #b57d26b7",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Arm Piece Grab Jaw)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 4221.dat (line 354)",
+          "parts": [
+            {
+              "id": 403,
+              "part": "4221.dat",
+              "color": 0,
+              "file": "6195 - robotic arm top right.ldr",
+              "line": 354
+            }
+          ],
+          "group": "6195 - robotic arm top right.ldr: 1 part #b57d26b7",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Arm Piece Grab Jaw)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 74948p02.dat (line 397)",
+          "parts": [
+            {
+              "id": 417,
+              "part": "74948p02.dat",
+              "color": 0,
+              "file": "6195 - rear door.ldr",
+              "line": 397
+            }
+          ],
+          "group": "6195 - rear door.ldr: 1 part #03034be7",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Compass with White and Yellow Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 6086.dat (line 11)",
+          "parts": [
+            {
+              "id": 456,
+              "part": "6086.dat",
+              "color": 0,
+              "file": "6195 - main.ldr",
+              "line": 11
+            }
+          ],
+          "group": "6195 - main.ldr: 1 part #4fef9f30",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Animal Octopus) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1067)",
+          "parts": [
+            {
+              "id": 458,
+              "part": "6090.dat",
+              "color": 33,
+              "file": "6195 - minifig 1.ldr",
+              "line": 1067
+            }
+          ],
+          "group": "6195 - minifig 1.ldr: 1 part #10dffb50",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Helmet Visor Underwater) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1093)",
+          "parts": [
+            {
+              "id": 469,
+              "part": "6090.dat",
+              "color": 0,
+              "file": "6195 - minifig 2.ldr",
+              "line": 1093
+            }
+          ],
+          "group": "6195 - minifig 2.ldr: 1 part #02259e65",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Helmet Visor Underwater) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1116)",
+          "parts": [
+            {
+              "id": 480,
+              "part": "6090.dat",
+              "color": 0,
+              "file": "6195 - minifig 3.ldr",
+              "line": 1116
+            }
+          ],
+          "group": "6195 - minifig 3.ldr: 1 part #75188d14",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Helmet Visor Underwater) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6195 - main.ldr",
+          "message": "1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1116)",
+          "parts": [
+            {
+              "id": 491,
+              "part": "6090.dat",
+              "color": 0,
+              "file": "6195 - minifig 3.ldr",
+              "line": 1116
+            }
+          ],
+          "group": "6195 - minifig 3.ldr: 1 part #75188d14",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Helmet Visor Underwater) not joined to their figure; touches the model"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 5820,
+        "snapEdges": 608,
+        "contactEdges": 12,
+        "components": 33,
+        "floating": 58,
+        "flexibleRuns": 0,
+        "ms": 395,
+        "submodelFloating": 79,
+        "repeatsDropped": 48
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 1,
+          "message": "6195 - vehicle.ldr step 1: 6 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 2,
+          "message": "6195 - vehicle.ldr step 2: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 3,
+          "message": "6195 - vehicle.ldr step 3: 13 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 4,
+          "message": "6195 - vehicle.ldr step 4: 16 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 8,
+          "message": "6195 - vehicle.ldr step 8: 17 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 9,
+          "message": "6195 - vehicle.ldr step 9: 18 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 10,
+          "message": "6195 - vehicle.ldr step 10: 18 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 11,
+          "message": "6195 - vehicle.ldr step 11: 18 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 12,
+          "message": "6195 - vehicle.ldr step 12: 30 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - vehicle.ldr",
+          "step": 13,
+          "message": "6195 - vehicle.ldr step 13: 30 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 1,
+          "message": "6195 - building.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 10,
+          "message": "6195 - building.ldr step 10: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 11,
+          "message": "6195 - building.ldr step 11: 3 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 12,
+          "message": "6195 - building.ldr step 12: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 13,
+          "message": "6195 - building.ldr step 13: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 14,
+          "message": "6195 - building.ldr step 14: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 15,
+          "message": "6195 - building.ldr step 15: 5 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 16,
+          "message": "6195 - building.ldr step 16: 6 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 17,
+          "message": "6195 - building.ldr step 17: 7 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 18,
+          "message": "6195 - building.ldr step 18: 7 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 19,
+          "message": "6195 - building.ldr step 19: 7 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 20,
+          "message": "6195 - building.ldr step 20: 7 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 21,
+          "message": "6195 - building.ldr step 21: 17 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 22,
+          "message": "6195 - building.ldr step 22: 17 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 23,
+          "message": "6195 - building.ldr step 23: 17 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 24,
+          "message": "6195 - building.ldr step 24: 17 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 25,
+          "message": "6195 - building.ldr step 25: 21 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - building.ldr",
+          "step": 26,
+          "message": "6195 - building.ldr step 26: 21 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - side door right.ldr",
+          "step": 1,
+          "message": "6195 - side door right.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6195 - entrance support.ldr",
+          "step": 1,
+          "message": "6195 - entrance support.ldr step 1: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

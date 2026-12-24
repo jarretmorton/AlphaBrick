@@ -1,0 +1,10 @@
+# livewire set 5818 model 1873: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28386
+## downloadModel: HTTP 200, 67071 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6195 - Neptune Discovery Lab.mpd (38112 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6195 - Neptune Discovery Lab.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"IfsqotX0y3X3tnPZ0pEi","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1873/6195-1.png?v=1796066086
+## viewModel: HTTP 200, 16298 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1873,"mainModelName":"6195-1.mpd"}},{"name":"sync-action-modals","params":{"id":"IfsqotX0y3X3tnPZ0pEi","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1873/6195-1.png?v=1796066086

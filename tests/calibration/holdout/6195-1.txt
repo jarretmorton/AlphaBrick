@@ -1,0 +1,87 @@
+brick 0.1.0 (50e0949f6b87)
+brick check .cache/alphabrick/omr/6195---neptune-discovery-lab.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     12 issues
+  L3 connectivity  FAIL     28 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     30 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 39 blocking, 31 warnings; 501 parts, 40 submodels, 106 steps, 1.0 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 6024.dat "Baseplate 32 x 32 Canyon with Island" (line 469 of 6195 - building.ldr, instance at root line 9) intersects 2449.dat "Slope Brick 75 2 x 1 x 3 Inverted" (line 477 of 6195 - building.ldr, instance at root line 9)
+  ✗ L2 collision: 6024.dat "Baseplate 32 x 32 Canyon with Island" (line 469 of 6195 - building.ldr, instance at root line 9) intersects 3021.dat "Plate 2 x 3" (line 773 of 6195 - entrance support.ldr, instance at root line 9)
+  ✗ L2 collision: 2662.dat "Door Frame 2 x 10 x 12" (line 710 of 6195 - building.ldr, instance at root line 9) intersects 2596.dat "Door 1 x 9 x 11" (line 1005 of 6195 - front door left.ldr, instance at root line 9)
+  ✗ L2 collision: 2357.dat "Brick 2 x 2 Corner" (line 535 of 6195 - building.ldr, instance at root line 9) intersects 3032.dat "Plate 4 x 6" (line 877 of 6195 - side door left.ldr, instance at root line 9)
+  ✗ L2 collision: 2609dc01.dat "Magnet Holder Tile 2 x 2 with Short Arms with Black Magnet" (line 830 of 6195 - container.ldr, instance at root line 9) intersects 2418b.dat "Windscreen 6 x 6 Octagonal Canopy with Axlehole" (line 861 of 6195 - gate stand roof.ldr, instance at root line 9)
+  ✗ L2 collision: 6024.dat "Baseplate 32 x 32 Canyon with Island" (line 468 of 6195 - building.ldr, instance at root line 9) intersects 3021.dat "Plate 2 x 3" (line 772 of 6195 - entrance support.ldr, instance at root line 9)
+  ✗ L2 collision: 2662.dat "Door Frame 2 x 10 x 12" (line 711 of 6195 - building.ldr, instance at root line 9) intersects 2596.dat "Door 1 x 9 x 11" (line 1019 of 6195 - front door right.ldr, instance at root line 9)
+  ✗ L2 collision: 6042.dat "Brick 2 x 2 x 3.333 Octagonal With Side Studs" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 6043.dat "Brick 2 x 2 x 3.333 Octagonal Corner" (line 902 of 6195 - branch port.ldr, instance at root line 9)
+  ✗ L2 collision: 6042.dat "Brick 2 x 2 x 3.333 Octagonal With Side Studs" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 3704.dat "Technic Axle 2" (line 904 of 6195 - branch port.ldr, instance at root line 9)
+  ✗ L2 collision: 6042.dat "Brick 2 x 2 x 3.333 Octagonal With Side Studs" (line 658 of 6195 - building.ldr, instance at root line 9) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 903 of 6195 - branch port.ldr, instance at root line 9)
+  ✗ L2 collision: 6037.dat "Brick 2 x 2 x 3.333 Octagonal" (line 630 of 6195 - building.ldr, instance at root line 9) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 903 of 6195 - branch port.ldr, instance at root line 9)
+  ✗ L2 collision: 6134.dat "Hinge 2 x 2 Top" (line 809 of 6195 - chute slope upper.ldr, instance at root line 9) intersects 3937.dat "Hinge 1 x 2 Base" (line 553 of 6195 - building.ldr, instance at root line 9)
+  ✗ L3 floating: 7 parts not connected to the main body in 6195 - main.ldr: 4032a.dat (line 896), 2420.dat (line 898), 3710.dat (line 900), 6043.dat (line 902), 4032a.dat (line 903), 3704.dat (line 904), …
+  ✗ L3 floating: 7 parts not connected to the main body in 6195 - main.ldr: 30015.dat (line 144), 30015.dat (line 180), 3612.dat (line 216), 3612.dat (line 250), 3612.dat (line 284), 3612.dat (line 318), …
+  ✗ L3 floating: 7 parts not connected to the main body in 6195 - main.ldr: 30015.dat (line 162), 30015.dat (line 198), 3612.dat (line 233), 3612.dat (line 267), 3612.dat (line 301), 3612.dat (line 335), …
+  ✗ L3 floating: 3 parts not connected to the main body in 6195 - main.ldr: 6134.dat (line 809), 2431.dat (line 811), 2431.dat (line 812)
+  ✗ L3 floating: 3 parts not connected to the main body in 6195 - main.ldr: 2582pa0.dat (line 410), 2412b.dat (line 411), 2412b.dat (line 412)
+  ✗ L3 floating: 3 parts not connected to the main body in 6195 - main.ldr: 2582.dat (line 425), 2412b.dat (line 426), 2412b.dat (line 427)
+  ✗ L3 floating: 3 parts not connected to the main body in 6195 - main.ldr: 2582pa0.dat (line 410), 2412b.dat (line 411), 2412b.dat (line 412)
+  ✗ L3 floating: 3 parts not connected to the main body in 6195 - main.ldr: 2582.dat (line 425), 2412b.dat (line 426), 2412b.dat (line 427)
+  ✗ L3 floating: 2 parts not connected to the main body in 6195 - main.ldr: 2596.dat (line 1005), 2432.dat (line 1006)
+  ✗ L3 floating: 2 parts not connected to the main body in 6195 - main.ldr: 2596.dat (line 1019), 2432.dat (line 1020)
+  ✗ L3 floating: 2 parts not connected to the main body in 6195 - main.ldr: 6019.dat (line 454), 2569.dat (line 455)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 30385.dat (line 829)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 3297.dat (line 627)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 4210a.dat (line 635)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 30385.dat (line 829)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 59275a.dat (line 685)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 59275a.dat (line 686)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 2569.dat (line 689)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 2607bc01.dat (line 371)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 4221.dat (line 353)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 4221.dat (line 354)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 74948p02.dat (line 397)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 6086.dat (line 11)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1067)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1093)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1116)
+  ✗ L3 floating: 1 part not connected to the main body in 6195 - main.ldr: 6090.dat (line 1116)
+  ! L3 no-connection-data: 3 parts have no (or only generic) connection data and count as connected by contact: 2609dc01.dat×2, 3492c01.dat×1
+  ! step floating-at-step: 6195 - vehicle.ldr step 1: 6 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 2: 5 parts in 1 separate group until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 3: 13 parts in 1 separate group until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 4: 16 parts in 1 separate group until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 8: 17 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 9: 18 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 10: 18 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 11: 18 parts in 6 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 12: 30 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6195 - vehicle.ldr step 13: 30 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6195 - building.ldr step 10: 3 parts in 1 separate group until a later step
+  ! step floating-at-step: 6195 - building.ldr step 11: 3 parts in 1 separate group until a later step
+  ! step floating-at-step: 6195 - building.ldr step 12: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 13: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 14: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 15: 5 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 16: 6 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 17: 7 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 18: 7 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 19: 7 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 20: 7 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 21: 17 parts in 9 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 22: 17 parts in 9 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 23: 17 parts in 9 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 24: 17 parts in 9 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 25: 21 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6195 - building.ldr step 26: 21 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6195 - side door right.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6195 - entrance support.ldr step 1: 1 part in 1 separate group until a later step
+  · L3 separate-model: 6195 - vehicle.ldr stand apart from the main body (separate model in this file); 32 of its parts are reported on their own
+  · L3 separate-model: 6195 - minifig 1.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6195 - minifig 2.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6195 - minifig 3.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 6195 - minifig 3.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+wrote tests/calibration/holdout/6195-1.json
+exit 1

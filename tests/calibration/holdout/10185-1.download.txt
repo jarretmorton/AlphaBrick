@@ -1,0 +1,10 @@
+# livewire set 867 model 999: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28050
+## downloadModel: HTTP 200, 275649 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 10185 - Green Grocer.mpd (194808 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"10185 - Green Grocer.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"MLw5sPWCrHOIE3d6urao","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/999/10185-1.png?v=1795738496
+## viewModel: HTTP 200, 15956 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":999,"mainModelName":"10185-1.mpd"}},{"name":"sync-action-modals","params":{"id":"MLw5sPWCrHOIE3d6urao","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/999/10185-1.png?v=1795738496

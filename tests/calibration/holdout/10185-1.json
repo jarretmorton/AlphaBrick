@@ -1,0 +1,4213 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/10185---green-grocer.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 119,
+    "warnings": 119,
+    "parts": 2405,
+    "submodels": 155,
+    "steps": 389,
+    "ms": 1667
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2431.dat rotation is imprecise (error 0.0537); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 297,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 435
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "33085.dat rotation is imprecise (error 0.0027); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 578,
+              "part": "33085.dat",
+              "color": 14,
+              "file": "10185 - ground floor.ldr",
+              "line": 647
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "22667.dat rotation is imprecise (error 0.0585); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 586,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 653
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "22667.dat rotation is imprecise (error 0.0076); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 589,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 656
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "22667.dat rotation is imprecise (error 0.0404); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 591,
+              "part": "22667.dat",
+              "color": 27,
+              "file": "10185 - ground floor.ldr",
+              "line": 658
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3836.dat rotation is imprecise (error 0.0460); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 763,
+              "part": "3836.dat",
+              "color": 70,
+              "file": "10185 - ground floor.ldr",
+              "line": 741
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 986,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2491
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 987,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2493
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 988,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2494
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30374.dat rotation is imprecise (error 0.0302); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 990,
+              "part": "30374.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2513
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "4735.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 991,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2514
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4735.dat rotation is imprecise (error 0.0302); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 992,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2516
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4735.dat rotation is imprecise (error 0.0302); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 993,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2517
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1283,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3034
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1284,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3035
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1286,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3038
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1287,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3039
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1293,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3065
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)",
+          "parts": [
+            {
+              "id": 1295,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3068
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2350,
+              "part": "3818.dat",
+              "color": 19,
+              "file": "10185 - minifig 1.ldr",
+              "line": 44
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2351,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 1.ldr",
+              "line": 45
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2352,
+              "part": "3819.dat",
+              "color": 19,
+              "file": "10185 - minifig 1.ldr",
+              "line": 46
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2353,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 1.ldr",
+              "line": 47
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "59363.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2375,
+              "part": "59363.dat",
+              "color": 70,
+              "file": "10185 - minifig 2.ldr",
+              "line": 65
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3626bp01.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2376,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "10185 - minifig 2.ldr",
+              "line": 66
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "973.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2377,
+              "part": "973.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 67
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3815b.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2378,
+              "part": "3815b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 68
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3819.dat matrix is not a rotation (scaled or skewed; error 0.1102)",
+          "parts": [
+            {
+              "id": 2379,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 69
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3820.dat matrix is not a rotation (scaled or skewed; error 0.1102)",
+          "parts": [
+            {
+              "id": 2380,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 2.ldr",
+              "line": 70
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3816b.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2381,
+              "part": "3816b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 71
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3817b.dat matrix is not a rotation (scaled or skewed; error 0.0813)",
+          "parts": [
+            {
+              "id": 2382,
+              "part": "3817b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 72
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3818.dat matrix is not a rotation (scaled or skewed; error 0.1102)",
+          "parts": [
+            {
+              "id": 2383,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 73
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "rotation",
+          "message": "3820.dat matrix is not a rotation (scaled or skewed; error 0.1304)",
+          "parts": [
+            {
+              "id": 2384,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 2.ldr",
+              "line": 74
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3878.dat rotation is imprecise (error 0.0109); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2385,
+              "part": "3878.dat",
+              "color": 0,
+              "file": "10185 - minifig 3.ldr",
+              "line": 92
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3626bp01.dat rotation is imprecise (error 0.0109); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2386,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "10185 - minifig 3.ldr",
+              "line": 93
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2389,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "10185 - minifig 3.ldr",
+              "line": 96
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2390,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 3.ldr",
+              "line": 97
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2393,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "10185 - minifig 3.ldr",
+              "line": 100
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2394,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 3.ldr",
+              "line": 101
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2399,
+              "part": "3818.dat",
+              "color": 73,
+              "file": "10185 - minifig 4.ldr",
+              "line": 123
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2400,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 4.ldr",
+              "line": 124
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2403,
+              "part": "3819.dat",
+              "color": 73,
+              "file": "10185 - minifig 4.ldr",
+              "line": 127
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2404,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 4.ldr",
+              "line": 128
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 2405,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "30374.dat \"Bar 4L Lightsaber Blade\" (line 2513 of 10185 - first floor - fire escape 1 - handrail.ldr, instance at root line 15) intersects 3010.dat \"Brick 1 x 4\" (line 2144 of 10185 - first floor.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 990,
+              "part": "30374.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2513
+            },
+            {
+              "id": 1148,
+              "part": "3010.dat",
+              "color": 378,
+              "file": "10185 - first floor.ldr",
+              "line": 2144
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4095.dat \"Bar 6.6L with Stop\" (line 3042 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 3622.dat \"Brick 1 x 3\" (line 2310 of 10185 - first floor.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 1290,
+              "part": "4095.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3042
+            },
+            {
+              "id": 1404,
+              "part": "3622.dat",
+              "color": 378,
+              "file": "10185 - first floor.ldr",
+              "line": 2310
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4095.dat \"Bar 6.6L with Stop\" (line 3042 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 3622.dat \"Brick 1 x 3\" (line 2351 of 10185 - first floor.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 1290,
+              "part": "4095.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3042
+            },
+            {
+              "id": 1450,
+              "part": "3622.dat",
+              "color": 378,
+              "file": "10185 - first floor.ldr",
+              "line": 2351
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4282.dat \"Plate 2 x 16\" (line 2452 of 10185 - first floor - fire escape 1.ldr, instance at root line 15) intersects 3010.dat \"Brick 1 x 4\" (line 2031 of 10185 - first floor.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 969,
+              "part": "4282.dat",
+              "color": 71,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2452
+            },
+            {
+              "id": 1010,
+              "part": "3010.dat",
+              "color": 378,
+              "file": "10185 - first floor.ldr",
+              "line": 2031
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 1997 of 10185 - first floor.ldr, instance at root line 15) intersects 4282.dat \"Plate 2 x 16\" (line 2452 of 10185 - first floor - fire escape 1.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 955,
+              "part": "3023.dat",
+              "color": 71,
+              "file": "10185 - first floor.ldr",
+              "line": 1997
+            },
+            {
+              "id": 969,
+              "part": "4282.dat",
+              "color": 71,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2452
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4282.dat \"Plate 2 x 16\" (line 1991 of 10185 - first floor.ldr, instance at root line 15) intersects 3795.dat \"Plate 2 x 6\" (line 2453 of 10185 - first floor - fire escape 1.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 950,
+              "part": "4282.dat",
+              "color": 72,
+              "file": "10185 - first floor.ldr",
+              "line": 1991
+            },
+            {
+              "id": 970,
+              "part": "3795.dat",
+              "color": 72,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2453
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3587 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat \"Brick 1 x 8\" (line 3592 of 10185 - second floor.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1781,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3587
+            },
+            {
+              "id": 1797,
+              "part": "3008.dat",
+              "color": 19,
+              "file": "10185 - second floor.ldr",
+              "line": 3592
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "62113.dat \"Bar 1 x 4 x 3 with End Protrusions\" (line 3033 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 6020.dat \"Bar 7 x 3 with Double Clips\" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 1282,
+              "part": "62113.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2.ldr",
+              "line": 3033
+            },
+            {
+              "id": 1294,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3066
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6020.dat \"Bar 7 x 3 with Double Clips\" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 3023.dat \"Moved to 3023b\" (line 3807 of 10185 - second floor - fire escape.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1294,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3066
+            },
+            {
+              "id": 1562,
+              "part": "3023.dat",
+              "color": 71,
+              "file": "10185 - second floor - fire escape.ldr",
+              "line": 3807
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6020.dat \"Bar 7 x 3 with Double Clips\" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 2445.dat \"Plate 2 x 12\" (line 3809 of 10185 - second floor - fire escape.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1294,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3066
+            },
+            {
+              "id": 1563,
+              "part": "2445.dat",
+              "color": 71,
+              "file": "10185 - second floor - fire escape.ldr",
+              "line": 3809
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6020.dat \"Bar 7 x 3 with Double Clips\" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 4865a.dat \"Panel 1 x 2 x 1 with Square Corners\" (line 3811 of 10185 - second floor - fire escape.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1294,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 2 - ladder.ldr",
+              "line": 3066
+            },
+            {
+              "id": 1564,
+              "part": "4865a.dat",
+              "color": 0,
+              "file": "10185 - second floor - fire escape.ldr",
+              "line": 3811
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1784,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4120
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4125 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1788,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4125
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1789,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4126
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4128 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1791,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4128
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1792,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4129
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4131 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1794,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4131
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 41677.dat \"Technic Beam 2 x 0.5 Liftarm\" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1735,
+              "part": "3020.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4050
+            },
+            {
+              "id": 1795,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4132
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4865a.dat \"Panel 1 x 2 x 1 with Square Corners\" (line 2455 of 10185 - first floor - fire escape 1.ldr, instance at root line 15) intersects 3010.dat \"Brick 1 x 4\" (line 2031 of 10185 - first floor.ldr, instance at root line 15)",
+          "parts": [
+            {
+              "id": 971,
+              "part": "4865a.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2455
+            },
+            {
+              "id": 1010,
+              "part": "3010.dat",
+              "color": 378,
+              "file": "10185 - first floor.ldr",
+              "line": 2031
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 2555.dat \"Tile 1 x 1 with Clip\" (line 4133 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1796,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4133
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1784,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4120
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4124 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1787,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4124
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1789,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4126
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4127 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1790,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4127
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1792,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4129
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4130 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1793,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4130
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 3957a.dat \"Antenna 4H with Rounded Top\" (line 4122 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1583,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3435
+            },
+            {
+              "id": 1786,
+              "part": "3957a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4122
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1702,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3532
+            },
+            {
+              "id": 1784,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4120
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1702,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3532
+            },
+            {
+              "id": 1789,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4126
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1702,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3532
+            },
+            {
+              "id": 1792,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4129
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 41677.dat \"Technic Beam 2 x 0.5 Liftarm\" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1702,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3532
+            },
+            {
+              "id": 1795,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4132
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3005.dat \"Brick 1 x 1\" (line 3563 of 10185 - second floor.ldr, instance at root line 16) intersects 3957a.dat \"Antenna 4H with Rounded Top\" (line 4121 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1732,
+              "part": "3005.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3563
+            },
+            {
+              "id": 1785,
+              "part": "3957a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4121
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1784,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4120
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4125 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1788,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4125
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1789,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4126
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4128 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1791,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4128
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat \"Technic Beam 3 x 0.5 Liftarm\" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1792,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4129
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat \"Technic Bush 1/2 Smooth with Axle Hole Reduced\" (line 4131 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1794,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4131
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3710.dat \"Plate 1 x 4\" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 41677.dat \"Technic Beam 2 x 0.5 Liftarm\" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1733,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "10185 - second floor - wall element 3.ldr",
+              "line": 4048
+            },
+            {
+              "id": 1795,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4132
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3592 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat \"Brick 1 x 8\" (line 3671 of 10185 - second floor.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1797,
+              "part": "3008.dat",
+              "color": 19,
+              "file": "10185 - second floor.ldr",
+              "line": 3592
+            },
+            {
+              "id": 1907,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3671
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60596.dat \"Door 1 x 4 x 6 Frame\" (line 667 of 10185 - ground floor.ldr, instance at root line 14) intersects 60616a.dat \"Door 1 x 4 x 6 Smooth with Square Handle Plinth\" (line 668 of 10185 - ground floor.ldr, instance at root line 14)",
+          "parts": [
+            {
+              "id": 600,
+              "part": "60596.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 667
+            },
+            {
+              "id": 601,
+              "part": "60616a.dat",
+              "color": 47,
+              "file": "10185 - ground floor.ldr",
+              "line": 668
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3586 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat \"Brick 1 x 8\" (line 3592 of 10185 - second floor.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1780,
+              "part": "3008.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3586
+            },
+            {
+              "id": 1797,
+              "part": "3008.dat",
+              "color": 19,
+              "file": "10185 - second floor.ldr",
+              "line": 3592
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3008.dat \"Brick 1 x 8\" (line 3592 of 10185 - second floor.ldr, instance at root line 16) intersects 3010.dat \"Brick 1 x 4\" (line 3661 of 10185 - second floor.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 1797,
+              "part": "3008.dat",
+              "color": 19,
+              "file": "10185 - second floor.ldr",
+              "line": 3592
+            },
+            {
+              "id": 1897,
+              "part": "3010.dat",
+              "color": 378,
+              "file": "10185 - second floor.ldr",
+              "line": 3661
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 4244,
+        "testedPairs": 3850,
+        "fitPairs": 66,
+        "meshingPairs": 0,
+        "collisions": 43,
+        "ms": 650,
+        "inset": 0.5,
+        "exempt": "33172.dat 33183.dat 33125.dat 33085.dat 22667.dat 33051.dat 3835.dat 4522.dat 3837.dat 3836.dat 30154.dat 3626b.dat 30377.dat 6126a.dat 6266.dat 2343.dat 30088.dat 3900.dat 30126.dat 4079.dat 4485.dat 3626bp01.dat 30133.dat 973p9x.dat 41879a.dat 3818.dat 3820.dat 3819.dat 59363.dat 973.dat 3815b.dat 3816b.dat 3817b.dat 3878.dat 973p9y.dat 59362.dat 973p8z.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "10185 - main model.ldr",
+          "message": "13 parts have no (or only generic) connection data and count as connected by contact: 60601.dat×11, 6251p07.dat×1, 30133.dat×1",
+          "parts": [
+            {
+              "id": 1080,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - rear window 1.ldr",
+              "line": 2697
+            },
+            {
+              "id": 1192,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - rear window 1.ldr",
+              "line": 2697
+            },
+            {
+              "id": 1361,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - rear window 1.ldr",
+              "line": 2697
+            },
+            {
+              "id": 1363,
+              "part": "6251p07.dat",
+              "color": 15,
+              "file": "10185 - first floor - cat.ldr",
+              "line": 3190
+            },
+            {
+              "id": 1440,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - jutty - window 2.ldr",
+              "line": 3305
+            },
+            {
+              "id": 1442,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - jutty - window 2.ldr",
+              "line": 3305
+            },
+            {
+              "id": 1444,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - jutty - window 2.ldr",
+              "line": 3305
+            },
+            {
+              "id": 1446,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - first floor - jutty - window 2.ldr",
+              "line": 3305
+            },
+            {
+              "id": 1931,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - second floor - front window 2.ldr",
+              "line": 4419
+            },
+            {
+              "id": 1933,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - second floor - front window 2.ldr",
+              "line": 4419
+            },
+            {
+              "id": 2226,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - roof - rear window.ldr",
+              "line": 5104
+            },
+            {
+              "id": 2228,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "10185 - roof - rear window.ldr",
+              "line": 5104
+            },
+            {
+              "id": 2347,
+              "part": "30133.dat",
+              "color": 4,
+              "file": "10185 - minifig 1.ldr",
+              "line": 41
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10185 - main model.ldr",
+          "message": "10185 - roof.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "25 parts not connected to the main body in 10185 - main model.ldr: 4282.dat (line 2452), 3795.dat (line 2453), 4865a.dat (line 2455), 2555.dat (line 2456), 2555.dat (line 2457), 2555.dat (line 2458), …",
+          "parts": [
+            {
+              "id": 969,
+              "part": "4282.dat",
+              "color": 71,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2452
+            },
+            {
+              "id": 970,
+              "part": "3795.dat",
+              "color": 72,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2453
+            },
+            {
+              "id": 971,
+              "part": "4865a.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2455
+            },
+            {
+              "id": 972,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2456
+            },
+            {
+              "id": 973,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2457
+            },
+            {
+              "id": 974,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2458
+            },
+            {
+              "id": 975,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2459
+            },
+            {
+              "id": 976,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2460
+            },
+            {
+              "id": 977,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2461
+            },
+            {
+              "id": 978,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2462
+            },
+            {
+              "id": 979,
+              "part": "2555.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2463
+            },
+            {
+              "id": 980,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2464
+            },
+            {
+              "id": 981,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2465
+            },
+            {
+              "id": 982,
+              "part": "62113.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2467
+            },
+            {
+              "id": 983,
+              "part": "62113.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2468
+            },
+            {
+              "id": 984,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1.ldr",
+              "line": 2469
+            },
+            {
+              "id": 985,
+              "part": "6020.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2490
+            },
+            {
+              "id": 986,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2491
+            },
+            {
+              "id": 987,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2493
+            },
+            {
+              "id": 988,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2494
+            },
+            {
+              "id": 989,
+              "part": "4095.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - ladder.ldr",
+              "line": 2495
+            },
+            {
+              "id": 990,
+              "part": "30374.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2513
+            },
+            {
+              "id": 991,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2514
+            },
+            {
+              "id": 992,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2516
+            },
+            {
+              "id": 993,
+              "part": "4735.dat",
+              "color": 0,
+              "file": "10185 - first floor - fire escape 1 - handrail.ldr",
+              "line": 2517
+            }
+          ],
+          "group": "10185 - first floor - fire escape 1.ldr: 25 parts #8d5d9e17",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (3 × Minifig Mechanical Arm with Clips Parallel) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10185 - main model.ldr",
+          "message": "10185 - ground floor - minifig 2 with baby buggy.ldr stand apart from the main body (separate model in this file); 9 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "13 parts not connected to the main body in 10185 - main model.ldr: 6632.dat (line 4120), 3957a.dat (line 4121), 3957a.dat (line 4122), 32123a.dat (line 4124), 32123a.dat (line 4125), 6632.dat (line 4126), …",
+          "parts": [
+            {
+              "id": 1784,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4120
+            },
+            {
+              "id": 1785,
+              "part": "3957a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4121
+            },
+            {
+              "id": 1786,
+              "part": "3957a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4122
+            },
+            {
+              "id": 1787,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4124
+            },
+            {
+              "id": 1788,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4125
+            },
+            {
+              "id": 1789,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4126
+            },
+            {
+              "id": 1790,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4127
+            },
+            {
+              "id": 1791,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4128
+            },
+            {
+              "id": 1792,
+              "part": "6632.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4129
+            },
+            {
+              "id": 1793,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4130
+            },
+            {
+              "id": 1794,
+              "part": "32123a.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4131
+            },
+            {
+              "id": 1795,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4132
+            },
+            {
+              "id": 1796,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - heater.ldr",
+              "line": 4133
+            }
+          ],
+          "group": "10185 - second floor - heater.ldr: 13 parts #f786b280",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (3 × Technic Beam 3 x 0.5 Liftarm, 6 × Technic Bush 1/2 Smooth with Axle Hole Reduced)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "11 parts not connected to the main body in 10185 - main model.ldr: 6141.dat (line 4639), 4733.dat (line 4640), 59900.dat (line 4642), 2555.dat (line 4643), 2555.dat (line 4644), 2555.dat (line 4645), …",
+          "parts": [
+            {
+              "id": 2051,
+              "part": "6141.dat",
+              "color": 71,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4639
+            },
+            {
+              "id": 2052,
+              "part": "4733.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4640
+            },
+            {
+              "id": 2053,
+              "part": "59900.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4642
+            },
+            {
+              "id": 2054,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4643
+            },
+            {
+              "id": 2055,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4644
+            },
+            {
+              "id": 2056,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4645
+            },
+            {
+              "id": 2057,
+              "part": "2555.dat",
+              "color": 71,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4646
+            },
+            {
+              "id": 2058,
+              "part": "30126.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4648
+            },
+            {
+              "id": 2059,
+              "part": "30126.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4649
+            },
+            {
+              "id": 2060,
+              "part": "30126.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4650
+            },
+            {
+              "id": 2061,
+              "part": "30126.dat",
+              "color": 72,
+              "file": "10185 - second floor - jutty - roof decoration.ldr",
+              "line": 4651
+            }
+          ],
+          "group": "10185 - second floor - jutty - roof decoration.ldr: 11 parts #5deee627",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round, Brick 1 x 1 with Studs on Four Sides)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10185 - main model.ldr",
+          "message": "10185 - minifig 3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "10 parts not connected to the main body in 10185 - main model.ldr: 3626bp01.dat (line 119), 59362.dat (line 120), 973p8z.dat (line 121), 3815b.dat (line 122), 3818.dat (line 123), 3820.dat (line 124), …; 10185 - minifig 4.ldr stand apart but rest on nothing: lowest point 12 LDU above the floor, it touches 3068b.dat (line 183), which does not hold it up",
+          "parts": [
+            {
+              "id": 2395,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "10185 - minifig 4.ldr",
+              "line": 119
+            },
+            {
+              "id": 2396,
+              "part": "59362.dat",
+              "color": 70,
+              "file": "10185 - minifig 4.ldr",
+              "line": 120
+            },
+            {
+              "id": 2397,
+              "part": "973p8z.dat",
+              "color": 73,
+              "file": "10185 - minifig 4.ldr",
+              "line": 121
+            },
+            {
+              "id": 2398,
+              "part": "3815b.dat",
+              "color": 1,
+              "file": "10185 - minifig 4.ldr",
+              "line": 122
+            },
+            {
+              "id": 2399,
+              "part": "3818.dat",
+              "color": 73,
+              "file": "10185 - minifig 4.ldr",
+              "line": 123
+            },
+            {
+              "id": 2400,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 4.ldr",
+              "line": 124
+            },
+            {
+              "id": 2401,
+              "part": "3816b.dat",
+              "color": 1,
+              "file": "10185 - minifig 4.ldr",
+              "line": 125
+            },
+            {
+              "id": 2402,
+              "part": "3817b.dat",
+              "color": 1,
+              "file": "10185 - minifig 4.ldr",
+              "line": 126
+            },
+            {
+              "id": 2403,
+              "part": "3819.dat",
+              "color": 73,
+              "file": "10185 - minifig 4.ldr",
+              "line": 127
+            },
+            {
+              "id": 2404,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 4.ldr",
+              "line": 128
+            }
+          ],
+          "group": "10185 - minifig 4.ldr: 10 parts #9cd6c576",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "a minifig placed loose (standing or seated), touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "10185 - main model.ldr",
+          "message": "10185 - minifig 1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "8 parts not connected to the main body in 10185 - main model.ldr: 59363.dat (line 65), 3626bp01.dat (line 66), 973.dat (line 67), 3815b.dat (line 68), 3819.dat (line 69), 3816b.dat (line 71), …",
+          "parts": [
+            {
+              "id": 2375,
+              "part": "59363.dat",
+              "color": 70,
+              "file": "10185 - minifig 2.ldr",
+              "line": 65
+            },
+            {
+              "id": 2376,
+              "part": "3626bp01.dat",
+              "color": 14,
+              "file": "10185 - minifig 2.ldr",
+              "line": 66
+            },
+            {
+              "id": 2377,
+              "part": "973.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 67
+            },
+            {
+              "id": 2378,
+              "part": "3815b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 68
+            },
+            {
+              "id": 2379,
+              "part": "3819.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 69
+            },
+            {
+              "id": 2381,
+              "part": "3816b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 71
+            },
+            {
+              "id": 2382,
+              "part": "3817b.dat",
+              "color": 378,
+              "file": "10185 - minifig 2.ldr",
+              "line": 72
+            },
+            {
+              "id": 2383,
+              "part": "3818.dat",
+              "color": 15,
+              "file": "10185 - minifig 2.ldr",
+              "line": 73
+            }
+          ],
+          "group": "10185 - minifig 2.ldr: 8 parts #e36cd058",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "a minifig placed loose (standing or seated), touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 638), 33183.dat (line 639)",
+          "parts": [
+            {
+              "id": 569,
+              "part": "33172.dat",
+              "color": 25,
+              "file": "10185 - ground floor.ldr",
+              "line": 638
+            },
+            {
+              "id": 570,
+              "part": "33183.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 639
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 2 parts #ce571362",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Carrot, Minifig Food Carrot Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 640), 33183.dat (line 641)",
+          "parts": [
+            {
+              "id": 571,
+              "part": "33172.dat",
+              "color": 25,
+              "file": "10185 - ground floor.ldr",
+              "line": 640
+            },
+            {
+              "id": 572,
+              "part": "33183.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 641
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 2 parts #ce571362",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Carrot, Minifig Food Carrot Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 642), 33183.dat (line 643)",
+          "parts": [
+            {
+              "id": 573,
+              "part": "33172.dat",
+              "color": 25,
+              "file": "10185 - ground floor.ldr",
+              "line": 642
+            },
+            {
+              "id": 574,
+              "part": "33183.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 643
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 2 parts #ce571362",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Carrot, Minifig Food Carrot Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 30154.dat (line 1826), 3062b.dat (line 1827)",
+          "parts": [
+            {
+              "id": 861,
+              "part": "30154.dat",
+              "color": 72,
+              "file": "10185 - ground floor - lamp front.ldr",
+              "line": 1826
+            },
+            {
+              "id": 862,
+              "part": "3062b.dat",
+              "color": 46,
+              "file": "10185 - ground floor - lamp front.ldr",
+              "line": 1827
+            }
+          ],
+          "group": "10185 - ground floor - lamp front.ldr: 2 parts #0fca518b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 1 x 1 Round with Hollow Stud)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 30154.dat (line 1826), 3062b.dat (line 1827)",
+          "parts": [
+            {
+              "id": 864,
+              "part": "30154.dat",
+              "color": 72,
+              "file": "10185 - ground floor - lamp front.ldr",
+              "line": 1826
+            },
+            {
+              "id": 865,
+              "part": "3062b.dat",
+              "color": 46,
+              "file": "10185 - ground floor - lamp front.ldr",
+              "line": 1827
+            }
+          ],
+          "group": "10185 - ground floor - lamp front.ldr: 2 parts #0fca518b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 1 x 1 Round with Hollow Stud)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 6141.dat (line 3189), 6251p07.dat (line 3190)",
+          "parts": [
+            {
+              "id": 1362,
+              "part": "6141.dat",
+              "color": 14,
+              "file": "10185 - first floor - cat.ldr",
+              "line": 3189
+            },
+            {
+              "id": 1363,
+              "part": "6251p07.dat",
+              "color": 15,
+              "file": "10185 - first floor - cat.ldr",
+              "line": 3190
+            }
+          ],
+          "group": "10185 - first floor - cat.ldr: 2 parts #7baf8d72",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "2 parts not connected to the main body in 10185 - main model.ldr: 3957a.dat (line 5235), 3960.dat (line 5236)",
+          "parts": [
+            {
+              "id": 2329,
+              "part": "3957a.dat",
+              "color": 71,
+              "file": "10185 - roof - umbrella.ldr",
+              "line": 5235
+            },
+            {
+              "id": 2330,
+              "part": "3960.dat",
+              "color": 320,
+              "file": "10185 - roof - umbrella.ldr",
+              "line": 5236
+            }
+          ],
+          "group": "10185 - roof - umbrella.ldr: 2 parts #2b2ba41a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 4 x 4 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 54200.dat (line 428)",
+          "parts": [
+            {
+              "id": 281,
+              "part": "54200.dat",
+              "color": 14,
+              "file": "10185 - ground floor.ldr",
+              "line": 428
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #4c6be968",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick 31 1 x 1 x 0.667)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 54200.dat (line 429)",
+          "parts": [
+            {
+              "id": 282,
+              "part": "54200.dat",
+              "color": 71,
+              "file": "10185 - ground floor.ldr",
+              "line": 429
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #c56697b5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick 31 1 x 1 x 0.667)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 2431.dat (line 435)",
+          "parts": [
+            {
+              "id": 297,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 435
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #5bf302d8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 4 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1272)",
+          "parts": [
+            {
+              "id": 447,
+              "part": "3069bp0c.dat",
+              "color": 15,
+              "file": "10185 - ground floor - post boxes.ldr",
+              "line": 1272
+            }
+          ],
+          "group": "10185 - ground floor - post boxes.ldr: 1 part #9158d271",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Letter and Seal Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1273)",
+          "parts": [
+            {
+              "id": 448,
+              "part": "3069bp0c.dat",
+              "color": 15,
+              "file": "10185 - ground floor - post boxes.ldr",
+              "line": 1273
+            }
+          ],
+          "group": "10185 - ground floor - post boxes.ldr: 1 part #9158d271",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Letter and Seal Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1272)",
+          "parts": [
+            {
+              "id": 454,
+              "part": "3069bp0c.dat",
+              "color": 15,
+              "file": "10185 - ground floor - post boxes.ldr",
+              "line": 1272
+            }
+          ],
+          "group": "10185 - ground floor - post boxes.ldr: 1 part #9158d271",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Letter and Seal Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1273)",
+          "parts": [
+            {
+              "id": 455,
+              "part": "3069bp0c.dat",
+              "color": 15,
+              "file": "10185 - ground floor - post boxes.ldr",
+              "line": 1273
+            }
+          ],
+          "group": "10185 - ground floor - post boxes.ldr: 1 part #9158d271",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Letter and Seal Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33125.dat (line 644)",
+          "parts": [
+            {
+              "id": 575,
+              "part": "33125.dat",
+              "color": 484,
+              "file": "10185 - ground floor.ldr",
+              "line": 644
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #a4d8b016",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Croissant with Rounded Ends) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33125.dat (line 645)",
+          "parts": [
+            {
+              "id": 576,
+              "part": "33125.dat",
+              "color": 484,
+              "file": "10185 - ground floor.ldr",
+              "line": 645
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #a4d8b016",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Croissant with Rounded Ends) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 646)",
+          "parts": [
+            {
+              "id": 577,
+              "part": "33085.dat",
+              "color": 14,
+              "file": "10185 - ground floor.ldr",
+              "line": 646
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #adf1218c",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Banana) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 647)",
+          "parts": [
+            {
+              "id": 578,
+              "part": "33085.dat",
+              "color": 14,
+              "file": "10185 - ground floor.ldr",
+              "line": 647
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #adf1218c",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Banana) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 648)",
+          "parts": [
+            {
+              "id": 579,
+              "part": "33085.dat",
+              "color": 14,
+              "file": "10185 - ground floor.ldr",
+              "line": 648
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #adf1218c",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Banana) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 651)",
+          "parts": [
+            {
+              "id": 584,
+              "part": "22667.dat",
+              "color": 27,
+              "file": "10185 - ground floor.ldr",
+              "line": 651
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #09bbff32",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 652)",
+          "parts": [
+            {
+              "id": 585,
+              "part": "22667.dat",
+              "color": 27,
+              "file": "10185 - ground floor.ldr",
+              "line": 652
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #09bbff32",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 653)",
+          "parts": [
+            {
+              "id": 586,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 653
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #b314ce97",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 654)",
+          "parts": [
+            {
+              "id": 587,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 654
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #b314ce97",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 655)",
+          "parts": [
+            {
+              "id": 588,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 655
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #b314ce97",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 656)",
+          "parts": [
+            {
+              "id": 589,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "10185 - ground floor.ldr",
+              "line": 656
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #b314ce97",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 657)",
+          "parts": [
+            {
+              "id": 590,
+              "part": "22667.dat",
+              "color": 27,
+              "file": "10185 - ground floor.ldr",
+              "line": 657
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #09bbff32",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 658)",
+          "parts": [
+            {
+              "id": 591,
+              "part": "22667.dat",
+              "color": 27,
+              "file": "10185 - ground floor.ldr",
+              "line": 658
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #09bbff32",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 659)",
+          "parts": [
+            {
+              "id": 592,
+              "part": "33051.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 659
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #e094120b",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Apple) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 660)",
+          "parts": [
+            {
+              "id": 593,
+              "part": "33051.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 660
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #e094120b",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Apple) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 661)",
+          "parts": [
+            {
+              "id": 594,
+              "part": "33051.dat",
+              "color": 10,
+              "file": "10185 - ground floor.ldr",
+              "line": 661
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #e094120b",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Apple) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60616a.dat (line 668)",
+          "parts": [
+            {
+              "id": 601,
+              "part": "60616a.dat",
+              "color": 47,
+              "file": "10185 - ground floor.ldr",
+              "line": 668
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #f1167c2d",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Door 1 x 4 x 6 Smooth with Square Handle Plinth)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3835.dat (line 738)",
+          "parts": [
+            {
+              "id": 760,
+              "part": "3835.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 738
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #752df01d",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Tool Handaxe) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 4522.dat (line 739)",
+          "parts": [
+            {
+              "id": 761,
+              "part": "4522.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 739
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #d861e5a1",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Tool Mallet (Obsolete)) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3837.dat (line 740)",
+          "parts": [
+            {
+              "id": 762,
+              "part": "3837.dat",
+              "color": 0,
+              "file": "10185 - ground floor.ldr",
+              "line": 740
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #18272f17",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Shovel) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3836.dat (line 741)",
+          "parts": [
+            {
+              "id": 763,
+              "part": "3836.dat",
+              "color": 70,
+              "file": "10185 - ground floor.ldr",
+              "line": 741
+            }
+          ],
+          "group": "10185 - ground floor.ldr: 1 part #9356ea4b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Pushbroom)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 2890)",
+          "parts": [
+            {
+              "id": 1200,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - first floor - rear window 2.ldr",
+              "line": 2890
+            }
+          ],
+          "group": "10185 - first floor - rear window 2.ldr: 1 part #5341407c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 2891)",
+          "parts": [
+            {
+              "id": 1201,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - first floor - rear window 2.ldr",
+              "line": 2891
+            }
+          ],
+          "group": "10185 - first floor - rear window 2.ldr: 1 part #5341407c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 86210.dat (line 2989)",
+          "parts": [
+            {
+              "id": 1259,
+              "part": "86210.dat",
+              "color": 47,
+              "file": "10185 - first floor - jutty - window 1.ldr",
+              "line": 2989
+            }
+          ],
+          "group": "10185 - first floor - jutty - window 1.ldr: 1 part #f8a3e86a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 Opening)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3008.dat (line 3592)",
+          "parts": [
+            {
+              "id": 1797,
+              "part": "3008.dat",
+              "color": 19,
+              "file": "10185 - second floor.ldr",
+              "line": 3592
+            }
+          ],
+          "group": "10185 - second floor.ldr: 1 part #6c587d86",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 1 x 8)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)",
+          "parts": [
+            {
+              "id": 1834,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4235
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)",
+          "parts": [
+            {
+              "id": 1835,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4236
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)",
+          "parts": [
+            {
+              "id": 1837,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4235
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)",
+          "parts": [
+            {
+              "id": 1838,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4236
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)",
+          "parts": [
+            {
+              "id": 1840,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4235
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)",
+          "parts": [
+            {
+              "id": 1841,
+              "part": "60608.dat",
+              "color": 15,
+              "file": "10185 - second floor - front window 1.ldr",
+              "line": 4236
+            }
+          ],
+          "group": "10185 - second floor - front window 1.ldr: 1 part #82887682",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane with Thick Corner Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 86210.dat (line 4314)",
+          "parts": [
+            {
+              "id": 1861,
+              "part": "86210.dat",
+              "color": 47,
+              "file": "10185 - second floor - jutty - window 1.ldr",
+              "line": 4314
+            }
+          ],
+          "group": "10185 - second floor - jutty - window 1.ldr: 1 part #d38645ee",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Glass for Window 1 x 4 x 3 Opening)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)",
+          "parts": [
+            {
+              "id": 1964,
+              "part": "30046.dat",
+              "color": 0,
+              "file": "10185 - second floor - jutty - window 2.ldr",
+              "line": 4457
+            }
+          ],
+          "group": "10185 - second floor - jutty - window 2.ldr: 1 part #c894b56e",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Window 1 x 2 x 2.667 Pane Lattice Diamond with Rounded Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)",
+          "parts": [
+            {
+              "id": 1966,
+              "part": "30046.dat",
+              "color": 0,
+              "file": "10185 - second floor - jutty - window 2.ldr",
+              "line": 4457
+            }
+          ],
+          "group": "10185 - second floor - jutty - window 2.ldr: 1 part #c894b56e",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Window 1 x 2 x 2.667 Pane Lattice Diamond with Rounded Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)",
+          "parts": [
+            {
+              "id": 1968,
+              "part": "30046.dat",
+              "color": 0,
+              "file": "10185 - second floor - jutty - window 2.ldr",
+              "line": 4457
+            }
+          ],
+          "group": "10185 - second floor - jutty - window 2.ldr: 1 part #c894b56e",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Window 1 x 2 x 2.667 Pane Lattice Diamond with Rounded Top) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - main model.ldr",
+          "message": "1 part not connected to the main body in 10185 - main model.ldr: 3820.dat (line 70)",
+          "parts": [
+            {
+              "id": 2380,
+              "part": "3820.dat",
+              "color": 14,
+              "file": "10185 - minifig 2.ldr",
+              "line": 70
+            }
+          ],
+          "group": "10185 - minifig 2.ldr: 1 part #3c8ace8e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Hand) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "10185 - ground floor - lamp front.ldr",
+          "message": "1 part not connected to the main body in 10185 - ground floor - lamp front.ldr: 6141.dat (line 1825)",
+          "parts": [
+            {
+              "id": 0,
+              "part": "6141.dat",
+              "color": 72,
+              "file": "10185 - ground floor - lamp front.ldr",
+              "line": 1825
+            }
+          ],
+          "group": "10185 - ground floor - lamp front.ldr: 1 part #172a552d",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 21200,
+        "snapEdges": 3388,
+        "contactEdges": 4,
+        "components": 60,
+        "floating": 124,
+        "flexibleRuns": 0,
+        "ms": 575,
+        "submodelFloating": 126,
+        "repeatsDropped": 64
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 1,
+          "message": "10185 - ground floor.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 10,
+          "message": "10185 - ground floor.ldr step 10: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 11,
+          "message": "10185 - ground floor.ldr step 11: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 12,
+          "message": "10185 - ground floor.ldr step 12: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 13,
+          "message": "10185 - ground floor.ldr step 13: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 14,
+          "message": "10185 - ground floor.ldr step 14: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 15,
+          "message": "10185 - ground floor.ldr step 15: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 16,
+          "message": "10185 - ground floor.ldr step 16: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 17,
+          "message": "10185 - ground floor.ldr step 17: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 18,
+          "message": "10185 - ground floor.ldr step 18: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 19,
+          "message": "10185 - ground floor.ldr step 19: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 20,
+          "message": "10185 - ground floor.ldr step 20: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 21,
+          "message": "10185 - ground floor.ldr step 21: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 22,
+          "message": "10185 - ground floor.ldr step 22: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 23,
+          "message": "10185 - ground floor.ldr step 23: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 24,
+          "message": "10185 - ground floor.ldr step 24: 7 parts in 7 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 25,
+          "message": "10185 - ground floor.ldr step 25: 29 parts in 26 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 26,
+          "message": "10185 - ground floor.ldr step 26: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 27,
+          "message": "10185 - ground floor.ldr step 27: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 28,
+          "message": "10185 - ground floor.ldr step 28: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 29,
+          "message": "10185 - ground floor.ldr step 29: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 30,
+          "message": "10185 - ground floor.ldr step 30: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 31,
+          "message": "10185 - ground floor.ldr step 31: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 32,
+          "message": "10185 - ground floor.ldr step 32: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 33,
+          "message": "10185 - ground floor.ldr step 33: 30 parts in 27 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 34,
+          "message": "10185 - ground floor.ldr step 34: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 35,
+          "message": "10185 - ground floor.ldr step 35: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 36,
+          "message": "10185 - ground floor.ldr step 36: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 37,
+          "message": "10185 - ground floor.ldr step 37: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 38,
+          "message": "10185 - ground floor.ldr step 38: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 39,
+          "message": "10185 - ground floor.ldr step 39: 34 parts in 31 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 40,
+          "message": "10185 - ground floor.ldr step 40: 38 parts in 33 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 41,
+          "message": "10185 - ground floor.ldr step 41: 38 parts in 33 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 42,
+          "message": "10185 - ground floor.ldr step 42: 38 parts in 33 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 43,
+          "message": "10185 - ground floor.ldr step 43: 38 parts in 33 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor.ldr",
+          "step": 44,
+          "message": "10185 - ground floor.ldr step 44: 38 parts in 33 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 6,
+          "message": "10185 - first floor.ldr step 6: 22 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 7,
+          "message": "10185 - first floor.ldr step 7: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 8,
+          "message": "10185 - first floor.ldr step 8: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 9,
+          "message": "10185 - first floor.ldr step 9: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 10,
+          "message": "10185 - first floor.ldr step 10: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 11,
+          "message": "10185 - first floor.ldr step 11: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 12,
+          "message": "10185 - first floor.ldr step 12: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 13,
+          "message": "10185 - first floor.ldr step 13: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 14,
+          "message": "10185 - first floor.ldr step 14: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 15,
+          "message": "10185 - first floor.ldr step 15: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 16,
+          "message": "10185 - first floor.ldr step 16: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 17,
+          "message": "10185 - first floor.ldr step 17: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 18,
+          "message": "10185 - first floor.ldr step 18: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 19,
+          "message": "10185 - first floor.ldr step 19: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 20,
+          "message": "10185 - first floor.ldr step 20: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 21,
+          "message": "10185 - first floor.ldr step 21: 27 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 22,
+          "message": "10185 - first floor.ldr step 22: 27 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 23,
+          "message": "10185 - first floor.ldr step 23: 27 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 24,
+          "message": "10185 - first floor.ldr step 24: 28 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 25,
+          "message": "10185 - first floor.ldr step 25: 28 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 26,
+          "message": "10185 - first floor.ldr step 26: 28 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 27,
+          "message": "10185 - first floor.ldr step 27: 28 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 28,
+          "message": "10185 - first floor.ldr step 28: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 29,
+          "message": "10185 - first floor.ldr step 29: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 30,
+          "message": "10185 - first floor.ldr step 30: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 31,
+          "message": "10185 - first floor.ldr step 31: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 32,
+          "message": "10185 - first floor.ldr step 32: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 33,
+          "message": "10185 - first floor.ldr step 33: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 34,
+          "message": "10185 - first floor.ldr step 34: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - first floor.ldr",
+          "step": 35,
+          "message": "10185 - first floor.ldr step 35: 30 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 16,
+          "message": "10185 - second floor.ldr step 16: 13 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 17,
+          "message": "10185 - second floor.ldr step 17: 14 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 18,
+          "message": "10185 - second floor.ldr step 18: 14 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 19,
+          "message": "10185 - second floor.ldr step 19: 20 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 20,
+          "message": "10185 - second floor.ldr step 20: 20 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 21,
+          "message": "10185 - second floor.ldr step 21: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 22,
+          "message": "10185 - second floor.ldr step 22: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 23,
+          "message": "10185 - second floor.ldr step 23: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 24,
+          "message": "10185 - second floor.ldr step 24: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 25,
+          "message": "10185 - second floor.ldr step 25: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 26,
+          "message": "10185 - second floor.ldr step 26: 21 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 27,
+          "message": "10185 - second floor.ldr step 27: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 28,
+          "message": "10185 - second floor.ldr step 28: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 29,
+          "message": "10185 - second floor.ldr step 29: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 30,
+          "message": "10185 - second floor.ldr step 30: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 31,
+          "message": "10185 - second floor.ldr step 31: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 32,
+          "message": "10185 - second floor.ldr step 32: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor.ldr",
+          "step": 33,
+          "message": "10185 - second floor.ldr step 33: 24 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 1,
+          "message": "10185 - roof.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 2,
+          "message": "10185 - roof.ldr step 2: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 3,
+          "message": "10185 - roof.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 4,
+          "message": "10185 - roof.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 6,
+          "message": "10185 - roof.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof.ldr",
+          "step": 21,
+          "message": "10185 - roof.ldr step 21: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor - post boxes.ldr",
+          "step": 3,
+          "message": "10185 - ground floor - post boxes.ldr step 3: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - ground floor - entrance - top structure.ldr",
+          "step": 1,
+          "message": "10185 - ground floor - entrance - top structure.ldr step 1: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - second floor - jutty - roof element 5.ldr",
+          "step": 1,
+          "message": "10185 - second floor - jutty - roof element 5.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof - floor 2.ldr",
+          "step": 1,
+          "message": "10185 - roof - floor 2.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "10185 - roof - grill.ldr",
+          "step": 1,
+          "message": "10185 - roof - grill.ldr step 1: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

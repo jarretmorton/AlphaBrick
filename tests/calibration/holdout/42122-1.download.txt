@@ -1,0 +1,10 @@
+# livewire set 1361 model 1675: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28058
+## downloadModel: HTTP 200, 209593 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 42122 - Jeep Wrangler.mpd (145255 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"42122 - Jeep Wrangler.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"yTWl6BxMQ0Ek9zZLwxfp","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1675/42122-1.png?v=1795741407
+## viewModel: HTTP 200, 15969 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1675,"mainModelName":"42122-1.mpd"}},{"name":"sync-action-modals","params":{"id":"yTWl6BxMQ0Ek9zZLwxfp","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1675/42122-1.png?v=1795741407

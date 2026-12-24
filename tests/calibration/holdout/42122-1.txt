@@ -1,0 +1,73 @@
+brick 0.1.0 (50e0949f6b87)
+brick check .cache/alphabrick/omr/42122---jeep-wrangler.mpd
+  L1 file          FAIL     2 issues
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     3 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     43 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 7 blocking, 45 warnings; 668 parts, 20 submodels, 153 steps, 0.8 s (inset 0.5 LDU)
+
+  ✗ L1 duplicate: duplicate 32062.dat at the same place
+  ✗ L1 duplicate: duplicate 32062.dat at the same place
+  ✗ L2 collision: 32062.dat "Technic Axle 2 Notched" (line 1119 of 42122 - mudguard1.ldr, instance at root line 348) intersects 32062.dat "Technic Axle 2 Notched" (line 1120 of 42122 - mudguard1.ldr, instance at root line 348)
+  ✗ L2 collision: 4519.dat "Technic Axle 3" (line 853 of 42122 - front.ldr, instance at root line 213) intersects 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (line 234)
+  ✗ L2 collision: 32009.dat "Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double" (line 207) intersects 4519.dat "Technic Axle 3" (line 852 of 42122 - front.ldr, instance at root line 213)
+  ✗ L2 collision: 32062.dat "Technic Axle 2 Notched" (line 1189 of 42122 - mudguard2.ldr, instance at root line 372) intersects 32062.dat "Technic Axle 2 Notched" (line 1190 of 42122 - mudguard2.ldr, instance at root line 372)
+  ✗ L3 floating: 1 part not connected to the main body in 42122 - main.ldr: 32016.dat (line 192)
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42122 - ropelq-1.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 no-connection-data: 8 parts have no (or only generic) connection data and count as connected by contact: 22977.dat×2, 42122 - ropelq-1.ldr×1, 42122 - 70695.dat×5
+  ! step floating-at-step: 42122 - main.ldr step 35: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 36: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 37: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 38: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 39: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 40: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 41: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 42: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 43: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 44: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 45: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 46: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 47: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 48: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 49: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 50: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 51: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 52: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 53: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 54: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 55: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 56: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 57: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 58: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 59: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 60: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 61: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 62: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 63: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 64: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 65: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 66: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 67: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 68: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 69: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 70: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 71: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 72: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 73: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 74: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 75: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - main.ldr step 76: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42122 - roofbars.ldr step 3: 5 parts in 1 separate group until a later step
+  · L3 embedded-official: embedded 42122 - 32523p02.dat checked with the connection data and description of official 32523p02.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 32526p01.dat checked with the connection data and description of official 32526p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 42135.dat checked with the connection data and description of official 42135.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 44874.dat checked with the connection data and description of official 44874.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 65487.dat checked with the connection data and description of official 65487.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 65489.dat checked with the connection data and description of official 65489.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 70695.dat checked with the connection data and description of official 70695.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 71682.dat checked with the connection data and description of official 71682.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42122 - 71709.dat checked with the connection data and description of official 71709.dat (bounding boxes agree within 0 LDU)
+wrote tests/calibration/holdout/42122-1.json
+exit 1

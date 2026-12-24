@@ -1,0 +1,254 @@
+brick 0.1.0 (50e0949f6b87)
+brick check .cache/alphabrick/omr/10185---green-grocer.mpd
+  L1 file          FAIL     43 issues
+  L2 collisions    FAIL     43 issues
+  L3 connectivity  FAIL     57 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     95 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 119 blocking, 119 warnings; 2405 parts, 155 submodels, 389 steps, 1.7 s (inset 0.5 LDU)
+
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 4735.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 30377.dat matrix is not a rotation (scaled or skewed; error 0.0904)
+  ✗ L1 rotation: 59363.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 3626bp01.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 973.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 3815b.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 3819.dat matrix is not a rotation (scaled or skewed; error 0.1102)
+  ✗ L1 rotation: 3820.dat matrix is not a rotation (scaled or skewed; error 0.1102)
+  ✗ L1 rotation: 3816b.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 3817b.dat matrix is not a rotation (scaled or skewed; error 0.0813)
+  ✗ L1 rotation: 3818.dat matrix is not a rotation (scaled or skewed; error 0.1102)
+  ✗ L1 rotation: 3820.dat matrix is not a rotation (scaled or skewed; error 0.1304)
+  ✗ L2 collision: 30374.dat "Bar 4L Lightsaber Blade" (line 2513 of 10185 - first floor - fire escape 1 - handrail.ldr, instance at root line 15) intersects 3010.dat "Brick 1 x 4" (line 2144 of 10185 - first floor.ldr, instance at root line 15)
+  ✗ L2 collision: 4095.dat "Bar 6.6L with Stop" (line 3042 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 3622.dat "Brick 1 x 3" (line 2310 of 10185 - first floor.ldr, instance at root line 15)
+  ✗ L2 collision: 4095.dat "Bar 6.6L with Stop" (line 3042 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 3622.dat "Brick 1 x 3" (line 2351 of 10185 - first floor.ldr, instance at root line 15)
+  ✗ L2 collision: 4282.dat "Plate 2 x 16" (line 2452 of 10185 - first floor - fire escape 1.ldr, instance at root line 15) intersects 3010.dat "Brick 1 x 4" (line 2031 of 10185 - first floor.ldr, instance at root line 15)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 1997 of 10185 - first floor.ldr, instance at root line 15) intersects 4282.dat "Plate 2 x 16" (line 2452 of 10185 - first floor - fire escape 1.ldr, instance at root line 15)
+  ✗ L2 collision: 4282.dat "Plate 2 x 16" (line 1991 of 10185 - first floor.ldr, instance at root line 15) intersects 3795.dat "Plate 2 x 6" (line 2453 of 10185 - first floor - fire escape 1.ldr, instance at root line 15)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3587 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat "Brick 1 x 8" (line 3592 of 10185 - second floor.ldr, instance at root line 16)
+  ✗ L2 collision: 62113.dat "Bar 1 x 4 x 3 with End Protrusions" (line 3033 of 10185 - first floor - fire escape 2.ldr, instance at root line 15) intersects 6020.dat "Bar 7 x 3 with Double Clips" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15)
+  ✗ L2 collision: 6020.dat "Bar 7 x 3 with Double Clips" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 3023.dat "Moved to 3023b" (line 3807 of 10185 - second floor - fire escape.ldr, instance at root line 16)
+  ✗ L2 collision: 6020.dat "Bar 7 x 3 with Double Clips" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 2445.dat "Plate 2 x 12" (line 3809 of 10185 - second floor - fire escape.ldr, instance at root line 16)
+  ✗ L2 collision: 6020.dat "Bar 7 x 3 with Double Clips" (line 3066 of 10185 - first floor - fire escape 2 - ladder.ldr, instance at root line 15) intersects 4865a.dat "Panel 1 x 2 x 1 with Square Corners" (line 3811 of 10185 - second floor - fire escape.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4125 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4128 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4131 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 4050 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 4865a.dat "Panel 1 x 2 x 1 with Square Corners" (line 2455 of 10185 - first floor - fire escape 1.ldr, instance at root line 15) intersects 3010.dat "Brick 1 x 4" (line 2031 of 10185 - first floor.ldr, instance at root line 15)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 2555.dat "Tile 1 x 1 with Clip" (line 4133 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4124 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4127 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4130 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3435 of 10185 - second floor.ldr, instance at root line 16) intersects 3957a.dat "Antenna 4H with Rounded Top" (line 4122 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3532 of 10185 - second floor.ldr, instance at root line 16) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3005.dat "Brick 1 x 1" (line 3563 of 10185 - second floor.ldr, instance at root line 16) intersects 3957a.dat "Antenna 4H with Rounded Top" (line 4121 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4120 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4125 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4126 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4128 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 6632.dat "Technic Beam 3 x 0.5 Liftarm" (line 4129 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 32123a.dat "Technic Bush 1/2 Smooth with Axle Hole Reduced" (line 4131 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3710.dat "Plate 1 x 4" (line 4048 of 10185 - second floor - wall element 3.ldr, instance at root line 16) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 4132 of 10185 - second floor - heater.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3592 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat "Brick 1 x 8" (line 3671 of 10185 - second floor.ldr, instance at root line 16)
+  ✗ L2 collision: 60596.dat "Door 1 x 4 x 6 Frame" (line 667 of 10185 - ground floor.ldr, instance at root line 14) intersects 60616a.dat "Door 1 x 4 x 6 Smooth with Square Handle Plinth" (line 668 of 10185 - ground floor.ldr, instance at root line 14)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3586 of 10185 - second floor.ldr, instance at root line 16) intersects 3008.dat "Brick 1 x 8" (line 3592 of 10185 - second floor.ldr, instance at root line 16)
+  ✗ L2 collision: 3008.dat "Brick 1 x 8" (line 3592 of 10185 - second floor.ldr, instance at root line 16) intersects 3010.dat "Brick 1 x 4" (line 3661 of 10185 - second floor.ldr, instance at root line 16)
+  ✗ L3 floating: 25 parts not connected to the main body in 10185 - main model.ldr: 4282.dat (line 2452), 3795.dat (line 2453), 4865a.dat (line 2455), 2555.dat (line 2456), 2555.dat (line 2457), 2555.dat (line 2458), …
+  ✗ L3 floating: 13 parts not connected to the main body in 10185 - main model.ldr: 6632.dat (line 4120), 3957a.dat (line 4121), 3957a.dat (line 4122), 32123a.dat (line 4124), 32123a.dat (line 4125), 6632.dat (line 4126), …
+  ✗ L3 floating: 11 parts not connected to the main body in 10185 - main model.ldr: 6141.dat (line 4639), 4733.dat (line 4640), 59900.dat (line 4642), 2555.dat (line 4643), 2555.dat (line 4644), 2555.dat (line 4645), …
+  ✗ L3 floating: 10 parts not connected to the main body in 10185 - main model.ldr: 3626bp01.dat (line 119), 59362.dat (line 120), 973p8z.dat (line 121), 3815b.dat (line 122), 3818.dat (line 123), 3820.dat (line 124), …; 10185 - minifig 4.ldr stand apart but rest on nothing: lowest point 12 LDU above the floor, it touches 3068b.dat (line 183), which does not hold it up
+  ✗ L3 floating: 8 parts not connected to the main body in 10185 - main model.ldr: 59363.dat (line 65), 3626bp01.dat (line 66), 973.dat (line 67), 3815b.dat (line 68), 3819.dat (line 69), 3816b.dat (line 71), …
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 638), 33183.dat (line 639)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 640), 33183.dat (line 641)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 33172.dat (line 642), 33183.dat (line 643)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 30154.dat (line 1826), 3062b.dat (line 1827)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 30154.dat (line 1826), 3062b.dat (line 1827)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 6141.dat (line 3189), 6251p07.dat (line 3190)
+  ✗ L3 floating: 2 parts not connected to the main body in 10185 - main model.ldr: 3957a.dat (line 5235), 3960.dat (line 5236)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 54200.dat (line 428)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 54200.dat (line 429)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 2431.dat (line 435)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1272)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1273)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1272)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3069bp0c.dat (line 1273)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33125.dat (line 644)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33125.dat (line 645)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 646)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 647)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33085.dat (line 648)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 651)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 652)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 653)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 654)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 655)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 656)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 657)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 22667.dat (line 658)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 659)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 660)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 33051.dat (line 661)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60616a.dat (line 668)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3835.dat (line 738)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 4522.dat (line 739)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3837.dat (line 740)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3836.dat (line 741)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 2890)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 2891)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 86210.dat (line 2989)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3008.dat (line 3592)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4235)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 60608.dat (line 4236)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 86210.dat (line 4314)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 30046.dat (line 4457)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - main model.ldr: 3820.dat (line 70)
+  ✗ L3 floating: 1 part not connected to the main body in 10185 - ground floor - lamp front.ldr: 6141.dat (line 1825)
+  ! L1 rotation-rounded: 2431.dat rotation is imprecise (error 0.0537); checked as the nearest rotation
+  ! L1 rotation-rounded: 33085.dat rotation is imprecise (error 0.0027); checked as the nearest rotation
+  ! L1 rotation-rounded: 22667.dat rotation is imprecise (error 0.0585); checked as the nearest rotation
+  ! L1 rotation-rounded: 22667.dat rotation is imprecise (error 0.0076); checked as the nearest rotation
+  ! L1 rotation-rounded: 22667.dat rotation is imprecise (error 0.0404); checked as the nearest rotation
+  ! L1 rotation-rounded: 3836.dat rotation is imprecise (error 0.0460); checked as the nearest rotation
+  ! L1 rotation-rounded: 30374.dat rotation is imprecise (error 0.0302); checked as the nearest rotation
+  ! L1 rotation-rounded: 4735.dat rotation is imprecise (error 0.0302); checked as the nearest rotation
+  ! L1 rotation-rounded: 4735.dat rotation is imprecise (error 0.0302); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation
+  ! L1 rotation-rounded: 3878.dat rotation is imprecise (error 0.0109); checked as the nearest rotation
+  ! L1 rotation-rounded: 3626bp01.dat rotation is imprecise (error 0.0109); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3819.dat rotation is imprecise (error 0.0289); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0582); checked as the nearest rotation
+  ! L3 no-connection-data: 13 parts have no (or only generic) connection data and count as connected by contact: 60601.dat×11, 6251p07.dat×1, 30133.dat×1
+  ! step floating-at-step: 10185 - ground floor.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 10: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 11: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 12: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 13: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 14: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 15: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 16: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 17: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 18: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 19: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 20: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 21: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 22: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 23: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 24: 7 parts in 7 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 25: 29 parts in 26 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 26: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 27: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 28: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 29: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 30: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 31: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 32: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 33: 30 parts in 27 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 34: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 35: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 36: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 37: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 38: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 39: 34 parts in 31 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 40: 38 parts in 33 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 41: 38 parts in 33 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 42: 38 parts in 33 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 43: 38 parts in 33 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor.ldr step 44: 38 parts in 33 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 6: 22 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 7: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 8: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 9: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 10: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 11: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 12: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 13: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 14: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 15: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 16: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 17: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 18: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 19: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 20: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 21: 27 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 22: 27 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 23: 27 parts in 3 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 24: 28 parts in 4 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 25: 28 parts in 4 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 26: 28 parts in 4 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 27: 28 parts in 4 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 28: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 29: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 30: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 31: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 32: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 33: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 34: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - first floor.ldr step 35: 30 parts in 5 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 16: 13 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 17: 14 parts in 2 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 18: 14 parts in 2 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 19: 20 parts in 8 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 20: 20 parts in 8 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 21: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 22: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 23: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 24: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 25: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 26: 21 parts in 9 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 27: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 28: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 29: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 30: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 31: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 32: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - second floor.ldr step 33: 24 parts in 12 separate groups until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 3: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 4: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 6: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof.ldr step 21: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - ground floor - post boxes.ldr step 3: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 10185 - ground floor - entrance - top structure.ldr step 1: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 10185 - second floor - jutty - roof element 5.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof - floor 2.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 10185 - roof - grill.ldr step 1: 1 part in 1 separate group until a later step
+  · L3 separate-model: 10185 - roof.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own
+  · L3 separate-model: 10185 - ground floor - minifig 2 with baby buggy.ldr stand apart from the main body (separate model in this file); 9 of its parts are reported on their own
+  · L3 separate-model: 10185 - minifig 3.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 10185 - minifig 1.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/10185-1.json
+exit 1
