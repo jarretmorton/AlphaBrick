@@ -15,9 +15,25 @@ The AlphaBrick command line (Plan Section 7).
 | `brick parts <model> [--csv\|--bricklink]` | parts list, CSV or BrickLink wanted-list XML |
 | `brick diff <rev1> <rev2> <model>` | added, removed and moved parts between git revisions (`.` = working tree) |
 | `brick part build <name>` | runs `parts/custom/<name>/part.py --dat part.dat --stl part.stl [--printer printer.yaml]` |
+| `brick draft pull\|push\|status <slug>` | work on the draft shared with the app (below) |
 | `brick --version` | checker version and AlphaBrick commit |
 
 `<model>` is a file, a folder holding `model.mpd`, or a slug under `models/`.
+
+## The shared draft
+
+A model's shared draft is the branch `drafts/<slug>` of the builds repo, which
+the app edits and watches. From a builds-repo checkout:
+
+- `brick draft pull <slug>` writes the newest draft to
+  `.drafts/<slug>/model.mpd`, combining it with edits you have not pushed.
+  `--start` starts a draft when there is none.
+- Edit that file, then `brick draft push <slug> --message "..."`. It fetches
+  again and combines first, so nothing the app saved is overwritten; where
+  both changed the same part, the app's version stays and is listed.
+- `brick draft status <slug>` says what is not pushed and what is new.
+
+It never changes your checkout's branch or files outside `.drafts/`.
 
 ## Matching a photo
 

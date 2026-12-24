@@ -1,12 +1,15 @@
 /** A parsed packed model: document, resolver, colors, and cached flattenings. */
 import {
   flattenModel,
+  isPartFile,
+  mapLines,
   modelFiles,
   normalizeName,
   parseLDraw,
   Resolver,
   type FileSource,
   type LDrawDocument,
+  type Origin,
   type PartInstance,
   type RefLine,
 } from '@alphabrick/core';
@@ -47,6 +50,17 @@ export interface LoadedModel {
    * with the model file each is in. Call invalidate() after changing it.
    */
   hidden: Map<RefLine, string>;
+  /** Load the part geometry a newer text of this model needs, without showing it. */
+  prepare(text: string): Promise<void>;
+  /**
+   * Show a newer text of the same model, keeping loaded geometry and, for
+   * lines still there, the same RefLine objects (so an open tool keeps its
+   * part). `lines` maps old line numbers to new ones when the caller knows
+   * them; otherwise they are worked out. Hidden lines are shown again.
+   * Returns false when a part drawn inside the file itself changed: load the
+   * model afresh then.
+   */
+  setText(text: string, lines?: Map<number, number>): boolean;
 }
 
 const MOVED_RE = /^~?Moved to\s+(\S+)/i;
@@ -56,9 +70,10 @@ const MOVED_RE = /^~?Moved to\s+(\S+)/i;
  * commit), so a model.mpd can borrow part geometry it does not carry.
  */
 export class DocumentSource implements FileSource {
-  readonly origin = 'inline' as const;
+  readonly origin: Origin;
   private files = new Map<string, string>();
-  constructor(docs: LDrawDocument[]) {
+  constructor(docs: LDrawDocument[], origin: Origin = 'inline') {
+    this.origin = origin;
     for (const d of docs) for (const [n, f] of d.files) if (!this.files.has(n)) this.files.set(n, f.source);
   }
   candidates(name: string) {
@@ -84,12 +99,10 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
   const { missing } = await resolver.loadTree(doc.main);
   const cache = new Map<string, PartInstance[]>();
   const hidden = new Map<RefLine, string>();
-  const files = modelFiles(doc).map((f) => ({
-    name: f.name,
-    title: f.description || f.rawName,
-    stepCount: f.stepCount,
-    isMain: f.name === doc.main,
-  }));
+  const fileInfo = (): ModelFileInfo[] =>
+    modelFiles(doc).map((f) => ({ name: f.name, title: f.description || f.rawName, stepCount: f.stepCount, isMain: f.name === doc.main }));
+  const files = fileInfo();
+  let shown = text;
   const canonical = (part: string): string => {
     let p = normalizeName(part);
     for (let i = 0; i < 4; i++) {
@@ -141,6 +154,36 @@ export async function loadModel(text: string, name = 'model.mpd', opts: { fallba
       cache.clear();
     },
     hidden,
+    async prepare(next: string) {
+      if (opts.library) opts.library.enabled = true;
+      const d = parseLDraw(next, name);
+      const names = new Set([...d.files.values()].flatMap((f) => f.refs.map((r) => r.file)).filter((n) => !d.files.has(n)));
+      await Promise.all([...names].map((n) => resolver.loadTree(n)));
+    },
+    setText(next: string, lines?: Map<number, number>) {
+      const d = parseLDraw(next, name);
+      const own = (x: LDrawDocument) => [...x.files.values()].filter(isPartFile).map((f) => f.source).join('');
+      if (own(d) !== own(doc) || d.main !== doc.main) return false;
+      const map = lines ?? mapLines(shown, next);
+      const old = new Map([...doc.files.values()].flatMap((f) => f.refs).map((r) => [r.line, r]));
+      const keep = new Map<number, RefLine>();
+      for (const [a, b] of map) if (old.has(a)) keep.set(b, old.get(a)!);
+      for (const f of d.files.values()) {
+        f.refs = f.refs.map((r) => (keep.has(r.line) ? Object.assign(keep.get(r.line)!, r) : r));
+        const refs = f.refs.values();
+        f.lines = f.lines.map((l) => (l.kind === 1 ? refs.next().value! : l));
+      }
+      resolver.replaceDocument(doc, d);
+      for (const [k, c] of doc.colors) if (!d.colors.has(k)) d.colors.set(k, c);
+      Object.assign(doc, d);
+      files.splice(0, files.length, ...fileInfo());
+      missing.clear();
+      for (const f of modelFiles(doc)) for (const r of f.refs) if (!resolver.get(r.file)) missing.set(r.file, [f.name]);
+      hidden.clear();
+      cache.clear();
+      shown = next;
+      return true;
+    },
   };
 }
 

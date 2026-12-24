@@ -12,6 +12,8 @@ export default defineConfig({
     sourcemap: true,
     chunkSizeWarningLimit: 900,
   },
+  // the draft's live check loads its data in pieces, which only module workers can
+  worker: { format: 'es' },
   server: { fs: { allow: ['..'] } },
   test: {
     include: ['test/**/*.test.ts'],

@@ -256,6 +256,13 @@ export class View3D {
     this.requestRender();
   }
 
+  /** Bring a point (LDraw coordinates) into view by showing the whole model, only if it is out of view now. */
+  reveal([x, y, z]: readonly [number, number, number]) {
+    this.camera.updateMatrixWorld();
+    const p = new THREE.Vector3(x, -y, -z).project(this.camera);
+    if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || Math.abs(p.z) > 1) this.fit(undefined, true);
+  }
+
   /** Unit direction from the orbit target toward the camera, in model (LDraw) coordinates. */
   viewDirection(): [number, number, number] {
     const d = this.camera.position.clone().sub(this.controls.target).normalize();

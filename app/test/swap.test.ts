@@ -188,6 +188,26 @@ describe('model.setPart', () => {
     expect(m.partName('3002.dat')).toBe('Brick  2 x  3');
     expect(await m.setPart([ref], 'nothere.dat')).toBe(false);
   });
+
+  it('takes files the mirror lacks from the app itself, and does without when it ships none', async () => {
+    const seen: string[] = [];
+    const make = (index: Response) => {
+      seen.length = 0;
+      const lib = new LibrarySource('https://lib.test/ldraw', async (u) => {
+        seen.push(u);
+        return u.endsWith('index.json') ? index : new Response('0 part\n');
+      });
+      lib.enabled = true;
+      lib.site = 'https://app.test/ldraw/';
+      return lib;
+    };
+    const lib = make(new Response('["parts/3023b.dat"]'));
+    await lib.read('parts/3023b.dat');
+    await lib.read('parts/3001.dat');
+    expect(seen).toEqual(['https://app.test/ldraw/index.json', 'https://app.test/ldraw/parts/3023b.dat', 'https://lib.test/ldraw/parts/3001.dat']);
+    expect(await make(new Response('', { status: 404 })).read('parts/3023b.dat')).toBe('0 part\n');
+    expect(seen).toEqual(['https://app.test/ldraw/index.json', 'https://lib.test/ldraw/parts/3023b.dat']);
+  });
 });
 
 describe('saveSwaps', () => {

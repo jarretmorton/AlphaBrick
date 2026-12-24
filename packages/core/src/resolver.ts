@@ -68,6 +68,14 @@ export class Resolver {
     for (const [name, f] of doc.files) this.inline.set(name, f);
   }
 
+  /** Swap the document for a newer version of it, keeping every library file already loaded. */
+  replaceDocument(prev: LDrawDocument, next: LDrawDocument) {
+    for (const name of prev.files.keys()) this.inline.delete(name);
+    // a name that was missing may exist now, and the other way round
+    for (const [n, r] of this.cache) if (!r || r.origin === 'inline') this.cache.delete(n);
+    this.addDocument(next);
+  }
+
   /** Synchronous lookup of something already loaded (or inline). */
   get(name: string): Resolved | null {
     const n = canonicalName(name);

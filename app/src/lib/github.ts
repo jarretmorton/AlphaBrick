@@ -310,6 +310,69 @@ export class GitHubClient {
     return j.object.sha;
   }
 
+  private static refPath(branch: string): string {
+    return branch.split('/').map(encodeURIComponent).join('/');
+  }
+
+  /** Entity tags of the branch heads polled so far: GitHub answers 304 for an unchanged one, which costs no rate limit. */
+  private headTags = new Map<string, { etag: string; sha: string }>();
+
+  /** Head commit of a branch, or null when there is no such branch. Cheap to call often. */
+  async pollHead(branch: string): Promise<string | null> {
+    const hit = this.headTags.get(branch);
+    const res = await this.request(this.repoUrl(`/git/ref/heads/${GitHubClient.refPath(branch)}`), 'application/vnd.github+json', hit ? { 'If-None-Match': hit.etag } : {});
+    if (res.status === 304 && hit) return hit.sha;
+    if (res.status === 404) return null;
+    if (!res.ok) throw await this.toError(res, `the branch ${branch}`);
+    const sha = ((await res.json()) as { object: { sha: string } }).object.sha;
+    const etag = res.headers.get('etag');
+    if (etag) this.headTags.set(branch, { etag, sha });
+    return sha;
+  }
+
+  /** Make a branch at a commit. False when it already exists. */
+  async createBranch(branch: string, commit: string): Promise<boolean> {
+    const res = await this.request(this.repoUrl('/git/refs'), 'application/vnd.github+json', {}, { method: 'POST', body: { ref: `refs/heads/${branch}`, sha: commit } });
+    if (res.status === 422) return false;
+    if (!res.ok) throw await this.toWriteError(res, `the branch ${branch}`);
+    return true;
+  }
+
+  /** Newest commit both have in common. */
+  async mergeBase(a: string, b: string): Promise<string> {
+    // page 2 leaves out the file list, which can be large
+    const j = await this.json<{ merge_base_commit: { sha: string } }>(`/compare/${encodeURIComponent(a)}...${encodeURIComponent(b)}?per_page=1&page=2`, 'the draft history');
+    return j.merge_base_commit.sha;
+  }
+
+  /** A commit's message. */
+  async commitMessage(sha: string): Promise<string> {
+    return (await this.json<{ message: string }>(`/git/commits/${sha}`, `commit ${sha.slice(0, 7)}`)).message;
+  }
+
+  /**
+   * Create or replace one file as its own commit, in a single request. `sha`
+   * is the blob being replaced (null: a new file); kind 'conflict' when the
+   * file is no longer that one, and nothing is changed.
+   */
+  async putFile(branch: string, path: string, bytes: Uint8Array, message: string, sha: string | null): Promise<{ commit: string; blob: string }> {
+    const j = await this.json<{ commit: { sha: string }; content: { sha: string } }>(
+      `/contents/${path.split('/').map(encodeURIComponent).join('/')}`,
+      path,
+      { method: 'PUT', body: { message, content: toBase64(bytes), branch, ...(sha ? { sha } : {}) } },
+      true,
+    );
+    return { commit: j.commit.sha, blob: j.content.sha };
+  }
+
+  /**
+   * Bring `branch` (at `head`) up to `main`: a merge commit holding main's
+   * files, with `files` on top. Fails with kind 'conflict' if the branch moved.
+   */
+  async mergeCommit(branch: string, head: string, main: string, files: { path: string; bytes: Uint8Array }[], message: string): Promise<string> {
+    return this.commitFiles(branch, main, files, message, [head, main]);
+  }
+
   /** A file's bytes and blob sha at a commit, or null if it does not exist. Works past the contents API's 1 MB limit. */
   async file(path: string, ref: string): Promise<{ sha: string; bytes: Uint8Array } | null> {
     const res = await this.request(this.contentsUrl(path, ref), 'application/vnd.github+json');
@@ -343,21 +406,22 @@ export class GitHubClient {
   /**
    * One commit on `branch` with the given files created or replaced, or
    * removed (`bytes: null`), on top of `parent`. Fails with kind 'conflict'
-   * if the branch is no longer at `parent`; nothing is changed then.
+   * if the branch is no longer at `parent`; nothing is changed then. `parents`
+   * replaces the new commit's parents (a merge); its files still start from `parent`.
    */
-  async commitFiles(branch: string, parent: string, files: { path: string; bytes: Uint8Array | null }[], message: string): Promise<string> {
+  async commitFiles(branch: string, parent: string, files: { path: string; bytes: Uint8Array | null }[], message: string, parents = [parent]): Promise<string> {
     const what = files.length > 3 ? `${files.length} files (${files.slice(0, 2).map((f) => f.path).join(', ')}, …)` : files.map((f) => f.path).join(', ');
     const base = await this.json<{ tree: { sha: string } }>(`/git/commits/${parent}`, 'the head commit');
     const blobs = await Promise.all(
       files.map((f) => (f.bytes ? this.json<{ sha: string }>('/git/blobs', what, { method: 'POST', body: { content: toBase64(f.bytes), encoding: 'base64' } }, true) : null)),
     );
-    const tree = await this.json<{ sha: string }>(
+    const tree = !files.length ? base.tree : await this.json<{ sha: string }>(
       '/git/trees',
       what,
       { method: 'POST', body: { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i]?.sha ?? null })) } },
       true,
     );
-    const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message, tree: tree.sha, parents: [parent] } }, true);
+    const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message, tree: tree.sha, parents } }, true);
     await this.json(`/git/refs/heads/${branch.split('/').map(encodeURIComponent).join('/')}`, what, { method: 'PATCH', body: { sha: commit.sha, force: false } }, true);
     return commit.sha;
   }
