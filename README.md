@@ -86,7 +86,7 @@ npm test -w app                   # viewer tests
 npm run build -w app              # type-check, then build to app/dist
 ```
 
-More detail: [the viewer](app/README.md), [the CLI](packages/cli/README.md) and [the `check.json` format](packages/check/CHECK-JSON.md). Decisions made along the way are in [DECISIONS.md](DECISIONS.md).
+More detail: [the viewer](app/README.md), [the CLI](packages/cli/README.md) and [the `check.json` format](packages/check/CHECK-JSON.md).
 
 ### Deploy to GitHub Pages
 
