@@ -1,6 +1,7 @@
 # Catch test: proposed breaks (J10h, for Jarret to choose)
 
-A proposal only: nothing below has been built or run. J10h approves the
+Run on 2026-12-24 with 13 breaks: results in [catch/README.md](catch/README.md).
+Below is the proposal as Jarret chose from it. J10h approves the
 catch test before held-out 5: passing models broken on purpose, each
 expected to be flagged, with the catch rate reported beside the false-alarm
 rate. Jarret picks the breaks; then they are made and run once.

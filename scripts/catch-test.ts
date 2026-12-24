@@ -4,8 +4,9 @@
  * that passes, runs `brick check` on the copy, and records which breaks a
  * blocking issue names. The models in AlphaBrick-Builds are only read.
  *
- * Usage: node scripts/catch-test.ts --builds ../AlphaBrick-Builds [--dry-run]
+ * Usage: node scripts/catch-test.ts --builds ../AlphaBrick-Builds [--dry-run | --rescore]
  *   --dry-run  verify every edit and check the unbroken sets; no broken copy is checked
+ *   --rescore  score the issues recorded in results.json again, without running the checker
  * Runs once: it stops if tests/calibration/catch/results.json exists.
  * Needs: scripts/fetch-ldraw.ts and scripts/fetch-shadow.ts.
  */
@@ -37,7 +38,8 @@ export interface Break {
   note?: string;
 }
 
-const names = (i: Issue) => (i.parts ?? []).map((p) => `${p.file}:${p.line}`);
+/** File names compare in lower case: LDraw ignores case, and the checker reports them lowered. */
+const names = (i: Issue) => (i.parts ?? []).map((p) => `${p.file}:${p.line}`.toLowerCase());
 /** A floating group is the same finding whether the main model or a submodel reports it. */
 const codeOf = (i: Issue) => (i.code === 'submodel-floating' ? 'floating' : i.code);
 const issuesOf = (r: CheckReport) => Object.values(r.levels).flatMap((l) => l.issues);
@@ -68,8 +70,9 @@ export function partLines(text: string): Set<string> {
 
 /** Judge one broken copy's report against the frozen expectation. `clean` is the unbroken set's report. */
 export function judge(b: Break, report: CheckReport, clean: CheckReport) {
+  const broken = b.broken.map((n) => n.toLowerCase());
   const blocking = issuesOf(report).filter((i) => i.severity === 'block');
-  const naming = blocking.filter((i) => names(i).some((n) => b.broken.includes(n)));
+  const naming = blocking.filter((i) => names(i).some((n) => broken.includes(n)));
   const caught = naming.length > 0;
 
   const differences: string[] = [];
@@ -78,7 +81,7 @@ export function judge(b: Break, report: CheckReport, clean: CheckReport) {
   } else {
     for (const e of b.expect) {
       const same = blocking.filter((i) => codeOf(i) === e.code);
-      const hit = same.find((i) => e.parts.every((p) => names(i).includes(p)));
+      const hit = same.find((i) => e.parts.every((p) => names(i).includes(p.toLowerCase())));
       if (!hit) differences.push(`no blocking ${e.code} issue names ${e.parts.join(', ')}`);
       else if (e.only && (same.length !== 1 || names(hit).length !== e.parts.length))
         differences.push(`expected one ${e.code} issue with exactly ${e.parts.length} parts; got ${same.length}, this one with ${names(hit).length}`);
@@ -101,12 +104,43 @@ export function judge(b: Break, report: CheckReport, clean: CheckReport) {
 
 const slim = (i: Issue) => ({ level: i.level, severity: i.severity, code: i.code, message: i.message, parts: names(i) });
 
+type Recorded = Omit<Issue, 'parts'> & { parts: string[] };
+
+/**
+ * Score the recorded run again. results.json keeps every blocking issue of each
+ * broken copy (the unbroken sets have none) and every new warning.
+ */
+function rescore(dir: string): number {
+  const out = join(dir, 'results.json');
+  const { breaks } = parseYaml(readFileSync(join(dir, 'breaks.yaml'), 'utf8')) as { breaks: Break[] };
+  const recorded = JSON.parse(readFileSync(out, 'utf8'));
+  const asIssue = (r: Recorded): Issue => ({
+    ...r,
+    parts: r.parts.map((n) => ({ id: 0, part: '', color: 0, file: n.slice(0, n.lastIndexOf(':')), line: Number(n.slice(n.lastIndexOf(':') + 1)) })),
+  });
+  const report = (issues: Issue[]) => ({ levels: { all: { issues } } }) as unknown as CheckReport;
+  const results = breaks.map((b) => {
+    const was = recorded.results.find((r: { id: string }) => r.id === b.id);
+    return { id: b.id, set: b.set, what: b.what, ...judge(b, report([...was.naming, ...was.collateral].map(asIssue)), report([])) };
+  });
+  writeResults(out, { ...recorded, results });
+  return 0;
+}
+
+function writeResults(out: string, r: { results: ({ id: string; what: string } & ReturnType<typeof judge>)[] } & Record<string, unknown>): void {
+  for (const x of r.results) console.log(`${x.id.padEnd(3)} ${x.caught ? 'caught' : 'MISSED'}  ${x.asExpected ? 'as expected' : 'DIFFERS: ' + x.differences.join('; ')}  (${x.what})`);
+  const caught = r.results.filter((x) => x.caught).length;
+  console.log(`\ncaught ${caught} of ${r.results.length}; ${r.results.filter((x) => !x.asExpected).length} differ from what was expected`);
+  writeFileSync(out, JSON.stringify({ ...r, caught }, null, 2) + '\n');
+}
+
 function main(): number {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const dir = join(root, 'tests/calibration/catch');
   const out = join(dir, 'results.json');
   const builds = resolve(arg('builds') ?? join(root, '../AlphaBrick-Builds'));
   const dry = flag('dry-run');
+  if (flag('rescore')) return rescore(dir);
   if (!dry && existsSync(out)) throw new Error(`${out} exists: the catch test runs once`);
 
   // the checker must be the one the builds repo is pinned to
@@ -156,12 +190,17 @@ function main(): number {
 
     const results = breaks.map((b, n) => {
       const r = judge(b, check(b.id, b.set, broken[n]), clean.get(b.set)!);
-      console.log(`${b.id.padEnd(3)} ${r.caught ? 'caught' : 'MISSED'}  ${r.asExpected ? 'as expected' : 'DIFFERS: ' + r.differences.join('; ')}  (${b.what})`);
       return { id: b.id, set: b.set, what: b.what, ...r };
     });
-    const caught = results.filter((r) => r.caught).length;
-    console.log(`\ncaught ${caught} of ${results.length}; ${results.filter((r) => !r.asExpected).length} differ from what was expected`);
-    writeFileSync(out, JSON.stringify({ run: new Date().toISOString(), checker: pin, breaksCommit: git('log', '-1', '--format=%H', '--', 'tests/calibration/catch/breaks.yaml'), builds: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: builds, encoding: 'utf8' }).trim(), caught, of: results.length, results }, null, 2) + '\n');
+    writeResults(out, {
+      run: new Date().toISOString(),
+      checker: pin,
+      breaksCommit: git('log', '-1', '--format=%H', '--', 'tests/calibration/catch/breaks.yaml'),
+      builds: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: builds, encoding: 'utf8' }).trim(),
+      caught: 0,
+      of: results.length,
+      results,
+    });
     return 0;
   } finally {
     rmSync(tmp, { recursive: true, force: true });

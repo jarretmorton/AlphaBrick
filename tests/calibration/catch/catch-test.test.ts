@@ -34,3 +34,10 @@ test('issues the unbroken set already has are not collateral, also after a dupli
   expect(judge(brk({}), report(old), report(old)).collateral).toEqual([]);
   expect(judge(brk({ to: 'duplicate' }), report(issue('no-connection-data', [6], 'warn')), report(old)).collateral).toEqual([]);
 });
+
+test('file names match whatever their case: the checker reports them in lower case', () => {
+  const b = brk({ broken: ['A - Truck.ldr:3'], expect: [{ code: 'floating', parts: ['A - Truck.ldr:3'] }] });
+  const i = issue('floating', [3]);
+  i.parts![0].file = 'a - truck.ldr';
+  expect(judge(b, report(i), report())).toMatchObject({ caught: true, asExpected: true });
+});

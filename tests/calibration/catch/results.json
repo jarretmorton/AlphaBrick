@@ -3,20 +3,17 @@
   "checker": "4e00fb7e6e3572816dbbc4b07f34c984def24f0f",
   "breaksCommit": "eae915c74be6c866352ecf77553da97918842740",
   "builds": "05a33d5efbda9931b9374756d374ee0f5e176930",
-  "caught": 3,
+  "caught": 10,
   "of": 13,
   "results": [
     {
       "id": "1",
       "set": "omr-889-1-radar-truck",
       "what": "3021 plate sunk half a plate into the plate above it",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking collision issue names 889 - Truck.ldr:35"
-      ],
-      "naming": [],
-      "collateral": [
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
         {
           "level": "L2",
           "severity": "block",
@@ -36,18 +33,27 @@
             "889 - truck.ldr:35"
           ]
         }
-      ]
+      ],
+      "collateral": []
     },
     {
       "id": "2",
       "set": "omr-889-1-radar-truck",
       "what": "3956 bracket shifted 1 LDU sideways",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking floating issue names 889 - Truck.ldr:49"
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "message": "1 part not connected to the main body in 889 - rader truck.ldr: 3956.dat (line 49)",
+          "parts": [
+            "889 - truck.ldr:49"
+          ]
+        }
       ],
-      "naming": [],
       "collateral": [
         {
           "level": "L3",
@@ -62,15 +68,6 @@
             "889 - truck - radar dish.ldr:68",
             "889 - truck - radar dish.ldr:69"
           ]
-        },
-        {
-          "level": "L3",
-          "severity": "block",
-          "code": "floating",
-          "message": "1 part not connected to the main body in 889 - rader truck.ldr: 3956.dat (line 49)",
-          "parts": [
-            "889 - truck.ldr:49"
-          ]
         }
       ]
     },
@@ -78,13 +75,10 @@
       "id": "3",
       "set": "omr-889-1-radar-truck",
       "what": "3022 plate in the radar dish duplicated in place",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking duplicate issue names 889 - Truck - Radar dish.ldr:66, 889 - Truck - Radar dish.ldr:67"
-      ],
-      "naming": [],
-      "collateral": [
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
         {
           "level": "L1",
           "severity": "block",
@@ -105,7 +99,8 @@
             "889 - truck - radar dish.ldr:67"
           ]
         }
-      ]
+      ],
+      "collateral": []
     },
     {
       "id": "4",
@@ -123,13 +118,10 @@
       "id": "5",
       "set": "omr-1621-1-lunar-mpv-vehicle",
       "what": "3022 plate stretched 5% (matrix x row times 1.05)",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking rotation issue names 1621 - Vehicle - Front.ldr:24"
-      ],
-      "naming": [],
-      "collateral": [
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
         {
           "level": "L1",
           "severity": "block",
@@ -139,7 +131,8 @@
             "1621 - vehicle - front.ldr:24"
           ]
         }
-      ]
+      ],
+      "collateral": []
     },
     {
       "id": "6a",
@@ -176,13 +169,10 @@
       "id": "7",
       "set": "omr-1621-1-lunar-mpv-vehicle",
       "what": "6141 round plate given colour 9999, which does not exist",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking color issue names 1621 - Vehicle - Front.ldr:30"
-      ],
-      "naming": [],
-      "collateral": [
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
         {
           "level": "L1",
           "severity": "block",
@@ -192,7 +182,8 @@
             "1621 - vehicle - front.ldr:30"
           ]
         }
-      ]
+      ],
+      "collateral": []
     },
     {
       "id": "8",
@@ -586,13 +577,10 @@
       "id": "11",
       "set": "omr-8260-1-tractor",
       "what": "32524 beam moved half its width into the beam beside it",
-      "caught": false,
-      "asExpected": false,
-      "differences": [
-        "no blocking collision issue names 8260 - Tractor.ldr:26"
-      ],
-      "naming": [],
-      "collateral": [
+      "caught": true,
+      "asExpected": true,
+      "differences": [],
+      "naming": [
         {
           "level": "L2",
           "severity": "block",
@@ -642,7 +630,9 @@
             "8260 - submodel-1.ldr:131",
             "8260 - tractor.ldr:26"
           ]
-        },
+        }
+      ],
+      "collateral": [
         {
           "level": "step",
           "severity": "warn",
@@ -712,13 +702,12 @@
       "id": "12",
       "set": "omr-8260-1-tractor",
       "what": "the subModel-3 sub-assembly lifted 8 LDU",
-      "caught": false,
+      "caught": true,
       "asExpected": false,
       "differences": [
         "no blocking floating issue names 8260 - subModel-3.ldr:165, 8260 - subModel-3.ldr:166, 8260 - subModel-3.ldr:168, 8260 - subModel-3.ldr:169, 8260 - subModel-3.ldr:170, 8260 - subModel-3.ldr:172, 8260 - subModel-3.ldr:173"
       ],
-      "naming": [],
-      "collateral": [
+      "naming": [
         {
           "level": "L2",
           "severity": "block",
@@ -778,7 +767,9 @@
             "8260 - submodel-3.ldr:170",
             "8260 - tractor.ldr:45"
           ]
-        },
+        }
+      ],
+      "collateral": [
         {
           "level": "L3",
           "severity": "block",
