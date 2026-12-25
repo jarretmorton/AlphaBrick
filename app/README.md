@@ -144,7 +144,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `alphy: delete 26604 (black); move and rotate 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.
-- **What opens** (J27): a model marked `draft` opens ready to build on, in its
+- **Releases**: a page left open across a release keeps working, because the
+  deploy keeps the hashed files of the last 15 releases on the site
+  (`scripts/keep-releases.ts`). If a piece is missing all the same, the page
+  saves the draft and reloads into the new version, unless something unsaved
+  would be lost (`src/lib/update.ts`).
+- **What opens** (J28): a model marked `draft` opens ready to build on, in its
   shared draft. Locked and `ready` models and imported sets open as they were
   saved. `?saved=1` (linked on a draft's 3D and Check tabs) shows a draft
   model's saved version, with its full check and Approve for loose groups. The
@@ -164,7 +169,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   makes one commit on the main branch, where the full check runs; **Discard
   draft** goes back to the saved version. Locked and imported models need a
   copy first. A model with no `model.mpd` yet offers **Start building**.
-- **Add part** (in a shared draft): search every official part by number or
+- **Add part** (in a shared draft; it sits with **Undo** and **Save finished**
+  under the model on the 3D tab): search every official part by number or
   name, pick a color, tap. The part goes on the tapped part, or on the last
   one added, at the first spot its connections fit without a collision;
   it then has the same buttons as a part card. A spot that would clash is never

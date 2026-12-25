@@ -43,7 +43,7 @@ import { modelState } from '../lib/state.ts';
 import { buildWithClaude } from './new-model.ts';
 import { stateCard } from './state-card.ts';
 import { readTime, StageLog } from './stage-log.ts';
-import { draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
+import { draftActions, draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
 import { partPalette, type Palette } from './palette.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
@@ -725,7 +725,7 @@ export class ModelPage {
     const parts = m.flatten(this.fileName());
     const missing = [...m.missing.keys()];
     append(p, [
-      this.draft ? draftHelp({ saved: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }), repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
+      this.draft ? draftHelp({ build: this.draftActionsEl, saved: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }), repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
       h(
         'dl',
         { class: 'stats' },
@@ -781,6 +781,13 @@ export class ModelPage {
     await moveModel(client, slug, move);
     const said = { ready: 'Marked ready. The full check runs on it now.', draft: 'Back to draft, open for building.', lock: 'Locked. Nothing can change it until you unlock it.', unlock: 'Unlocked.' }[move];
     dispatchEvent(new CustomEvent<string>(REOPEN, { detail: said }));
+  }
+
+  /** Save what can be saved before a reload; false when something here would be lost. */
+  async settle(): Promise<boolean> {
+    if (this.edits.size || this.pendingLoose.size) return false;
+    await this.draft?.save().catch(() => {});
+    return !this.draft?.dirty;
   }
 
   /** A message behind the build, from outside the page. */
@@ -1508,6 +1515,8 @@ export class ModelPage {
   /** The shared draft being edited (route.draft): edits save by themselves, and Claude's appear here. */
   private draft: DraftSession | null = null;
   private draftBarEl: HTMLElement | null = null;
+  /** Kept across redraws of the 3D tab; drawDraftBar fills it. */
+  private draftActionsEl = h('div', { class: 'actions draft-actions' });
   /** The draft text the view shows. */
   private draftText = '';
   /** What the text says for every model line, to tell which ones a tool changed. */
@@ -1734,20 +1743,26 @@ export class ModelPage {
   private drawDraftBar() {
     const d = this.draft;
     if (!d || !this.draftBarEl) return;
+    const status = d.status as DraftStatus;
     replace(
       this.draftBarEl,
       ...draftBar({
-        status: d.status as DraftStatus,
+        status,
         live: this.liveResult?.text === this.draftText ? this.liveResult : null,
         liveError: this.liveError,
-        showing: !!this.issueIds,
+        problems: (l) => this.showProblems(l),
+        openCheck: () => this.go({ tab: 'check', step: undefined }),
+      }),
+    );
+    replace(
+      this.draftActionsEl,
+      ...draftActions({
+        status,
         canUndo: this.undoStack.length > 0,
         busy: this.finishing,
         confirming: !!this.confirmTimer,
         add: () => void this.openPalette(),
         undo: () => this.undo(),
-        problems: (l) => this.showProblems(l),
-        openCheck: () => this.go({ tab: 'check', step: undefined }),
         finish: () => void this.finishDraft(),
       }),
     );

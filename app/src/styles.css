@@ -201,6 +201,7 @@ button.link { border: 0; background: none; padding: 0; min-height: 0; color: inh
 .form .row { display: flex; gap: 6px; }
 .status .ok, .status .error { margin-top: 10px; }
 .ok { color: var(--ok); }
+p.error, .error p, .pal-status, .card-note { overflow-wrap: anywhere; }
 .error { background: var(--err-soft); border: 1px solid var(--err-line); color: var(--err); border-radius: 8px; padding: 10px 12px; }
 .error .actions { margin-bottom: 0; }
 .expiry { margin: 2px 0; font-size: 0.9rem; }
@@ -459,7 +460,6 @@ body.lb-open { overflow: hidden; }
 
 /* shared draft: its bar under the header, the way in, and the parts palette */
 .draft-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: 1 1 100%; font-size: 0.85rem; }
-.draft-bar .actions { margin: 0 0 0 auto; }
 .draft-state { font-weight: 600; }
 .draft-state.state-offline, .draft-state.state-stopped { color: var(--err); }
 .draft-chip { color: var(--err); border-color: var(--err-line); }
@@ -468,6 +468,7 @@ body.lb-open { overflow: hidden; }
 .draft-card h3 { margin: 0 0 4px; font-size: 1rem; }
 .draft-card .hint { margin: 0 0 8px; }
 .draft-card .actions { margin: 0; }
+.draft-card .draft-actions { margin: 0 0 10px; }
 .pal-status p { margin: 4px 0; }
 .pal-status .actions { margin: 4px 0 8px; }
 .pal-error { color: var(--err); }
@@ -476,7 +477,6 @@ body.lb-open { overflow: hidden; }
 .pal-pick { display: flex; align-items: center; gap: 4px; flex: 1 1 45%; min-width: 0; }
 .pal-color { flex: 1; min-width: 0; min-height: 40px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--fg); }
 @media (max-width: 599px) {
-  .draft-bar .actions { margin: 0; flex: 1 1 100%; }
-  .draft-bar .actions button { min-height: 40px; flex: 1; }
+  .draft-actions button { min-height: 44px; flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
   .palette button.small { min-height: 40px; }
 }
