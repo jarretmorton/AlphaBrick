@@ -109,14 +109,14 @@ export function snapsConnect(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boo
   return connectsAlong(x, y, tol) || connectsAlong(y, x, tol);
 }
 
-/** How near a loose item may come to a joint it could make before it counts as misplaced (LDU, J26). */
+/** How near a loose item may come to a joint it could make before it counts as misplaced (LDU, J27). */
 const NEAR_JOINT = 5;
 /** Min |cos| between the axes of a joint a misplaced part nearly makes. */
 const NEAR_PARALLEL = 0.95;
 
 /**
  * Is a group within NEAR_JOINT LDU of a joint it could make with another part?
- * Then it is more likely a misplaced part than an item left loose (J26). The
+ * Then it is more likely a misplaced part than an item left loose (J27). The
  * distance is the offset between the axes plus any gap along them.
  */
 export function nearJoint(group: Set<number>, parts: PartInstance[], cm: ConnectionModel, bounds: Bounds[], tol: L3Tolerances = DEFAULT_L3): boolean {

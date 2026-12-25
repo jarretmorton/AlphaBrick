@@ -515,7 +515,7 @@ function floatingAdvisor(own: PartInstance[], store: MeshStore, description: (pa
 }
 
 /**
- * Is a floating group a few small items left loose (J26)? Food, tools, weapons,
+ * Is a floating group a few small items left loose (J27)? Food, tools, weapons,
  * animals or gems, by name. One that touches a minifig hand or nearly makes a
  * joint is misplaced instead, and keeps blocking.
  */

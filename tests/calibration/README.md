@@ -31,7 +31,7 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 | Parts with no snap data, or only GEN snaps, connect by contact (≤ 0.5 LDU) with a warning | e.g. tyres on wheel shortcuts | 889-1 |
 | Main model may hold separate whole-submodel instances (info) | sets ship a vehicle and a minifig side by side | 7140-1 |
 | Such an instance must stay put under gravity (J20): on the ground, or on level faces below it with its weight over them; a touch or a clash does not count | a lifted minifig brushing the steering stand passed | catch test, breaks 4 and 12 |
-| One to three loose items (food, tools, weapons, animals, gems, by name) warn instead of blocking, unless they touch a minifig hand or lie within 5 LDU of a joint they could make (J26) | tools and fruit a set leaves loose | held-out 5; shaped on the held-out sets, so it needs a fresh set to measure |
+| One to three loose items (food, tools, weapons, animals, gems, by name) warn instead of blocking, unless they touch a minifig hand or lie within 5 LDU of a joint they could make (J27) | tools and fruit a set leaves loose | held-out 5; shaped on the held-out sets, so it needs a fresh set to measure |
 | Library-first resolution | packed OMR files embed old part versions | all |
 | `data/shadow-extra/` supplements (CC BY-SA 4.0) | 3023 bottom, 4871 hole missing in the Shadow library | 1621-1 |
 
