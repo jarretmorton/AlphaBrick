@@ -39,6 +39,7 @@ import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
 import { addPhotosPanel } from './add-photos.ts';
 import { buildWithClaude } from './new-model.ts';
+import { readTime, StageLog } from './stage-log.ts';
 import { draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
 import { partPalette, type Palette } from './palette.ts';
 import { photoGrid, photoLoader } from './photos.ts';
@@ -200,7 +201,7 @@ export class ModelPage {
     this.saveBar = h('div', { class: 'save-bar', hidden: true, role: 'status' });
     this.fsBtn = h('button', { type: 'button', class: 'fs-toggle', 'aria-label': 'Full screen', title: 'Full screen', 'aria-pressed': 'false', hidden: true, onclick: () => this.setFullscreen(!this.fullscreen) }, icon('fullscreen'));
     this.fsBar = h('div', { class: 'fs-steps', hidden: true });
-    this.stage = h('div', { class: 'stage' }, this.overlay, this.infoCard, this.saveBar, this.renderBtn, this.fsBtn, this.fsBar);
+    this.stage = h('div', { class: 'stage' }, this.log.el, this.overlay, this.infoCard, this.saveBar, this.renderBtn, this.fsBtn, this.fsBar);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
     this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
@@ -1482,7 +1483,10 @@ export class ModelPage {
   private collided = new Set<RefLine>();
   private flash = new Set<RefLine>();
   private flashTimer: ReturnType<typeof setTimeout> | undefined;
-  private noteTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Messages behind the build. */
+  private log = new StageLog();
+  private unask = () => {};
+  private confirmTimer: ReturnType<typeof setTimeout> | undefined;
   private finishing = false;
   private visibility = () => this.draft?.setVisible(document.visibilityState !== 'hidden');
 
@@ -1630,15 +1634,13 @@ export class ModelPage {
     }, 4000);
     const said = changeSummary(changes, (n) => this.colorName(n), 4, (part) => this.model!.partName(part));
     const text = remoteText(c, said, (part) => this.model!.partName(part));
-    if (text) this.note(text, c.conflicts.length ? 0 : 10_000);
+    if (text) this.log.say(text, c.conflicts.length ? 2 : 1);
   }
 
-  /** A message over the view; `ms` 0 keeps it until it is closed. */
-  private note(content: string | Node, ms: number) {
-    clearTimeout(this.noteTimer);
+  /** Something went wrong: in front of the view until it is closed, so it can't be missed. */
+  private failed(what: string, e: Error) {
     const close = () => (this.saveBar.hidden = true);
-    this.drawSaveBar(h('span', { class: 'draft-note' }, content, ' ', h('button', { type: 'button', class: 'small', onclick: close }, 'OK')));
-    if (ms) this.noteTimer = setTimeout(close, ms);
+    this.drawSaveBar(h('span', { class: 'error', role: 'alert' }, h('strong', null, `${what} `), e.message, ' ', h('button', { type: 'button', class: 'small', onclick: close }, 'OK')));
   }
 
   private onLive(r: LiveResult) {
@@ -1684,6 +1686,7 @@ export class ModelPage {
         showing: !!this.issueIds,
         canUndo: this.undoStack.length > 0,
         busy: this.finishing,
+        confirming: !!this.confirmTimer,
         add: () => void this.openPalette(),
         undo: () => this.undo(),
         problems: (l) => this.showProblems(l),
@@ -1698,19 +1701,30 @@ export class ModelPage {
     const slug = this.route.slug;
     const live = this.liveResult?.text === this.draftText ? this.liveResult : null;
     const bad = live ? live.collisions + live.loose + live.other : 0;
-    if (!confirm(`Save the finished version to models/${slug} as one commit under your name? The full check runs on it.${bad ? `\n\nThe draft has ${bad} blocking problem${bad === 1 ? '' : 's'} right now.` : ''}`)) return;
+    if (!this.confirmTimer) {
+      // asked on the button itself, for as long as the message behind the build is there to read
+      const text = `Save this as the finished model? Tap again.${bad ? ` It has ${bad} blocking problem${bad === 1 ? '' : 's'}.` : ''}`;
+      this.unask = this.log.say(text);
+      this.confirmTimer = setTimeout(() => {
+        this.confirmTimer = undefined;
+        if (!this.disposed) this.drawDraftBar();
+      }, readTime(text.length));
+      return this.drawDraftBar();
+    }
+    clearTimeout(this.confirmTimer);
+    this.confirmTimer = undefined;
+    this.unask();
     this.finishing = true;
     this.drawDraftBar();
     try {
       const r = await d.finish((a, b) => `${slug}: ${this.changesText(a, b) || 'edit the model'}\n\nBuilt in the shared draft (${d.branch}). Saved from the AlphaBrick app.`);
-      this.note(
+      this.log.say(
         !r.changed
           ? 'Nothing to save: the finished version already has all of this.'
-          : `Saved as commit ${r.commit.slice(0, 7)}. The full check takes a few minutes; you can keep building here.${r.conflicts.length ? ` ${r.conflicts.length} line${r.conflicts.length === 1 ? '' : 's'} had also changed in the saved version: the draft’s stayed.` : ''}`,
-        0,
+          : `Saved as commit ${r.commit.slice(0, 7)}. The full check takes a few minutes.${r.conflicts.length ? ` ${r.conflicts.length} line${r.conflicts.length === 1 ? '' : 's'} had also changed in the saved version: the draft’s stayed.` : ''}`,
       );
     } catch (e) {
-      this.note(h('span', { class: 'error', role: 'alert' }, h('strong', null, 'Not saved. '), (e as Error).message), 0);
+      this.failed('Not saved.', e as Error);
     } finally {
       this.finishing = false;
       this.drawDraftBar();
@@ -1723,9 +1737,9 @@ export class ModelPage {
       this.closeTool();
       await this.draft!.discard();
       this.undoStack = [];
-      this.note('The draft is back to the saved version.', 10_000);
+      this.log.say('The draft is back to the saved version.');
     } catch (e) {
-      this.note(h('span', { class: 'error', role: 'alert' }, h('strong', null, 'Not discarded. '), (e as Error).message), 0);
+      this.failed('Not discarded.', e as Error);
     }
   }
 
@@ -2565,21 +2579,21 @@ export class ModelPage {
         );
       for (const [g, d] of this.looseDraws) if (!loose.some(([k]) => k === g)) d();
       const what = [edits.length ? `changed models/${r.slug}/model.mpd` : '', r.loose ? `added ${r.loose} group${r.loose === 1 ? '' : 's'} to build.yaml loose_ok:` : ''].filter(Boolean).join(' and ');
+      const later = r.removed.length ? ' Reload before editing again (lines were removed).' : '';
       this.drawSaveBar(
-        h(
-          'span',
-          null,
-          h('strong', null, 'Saved. '),
-          !r.changed
-            ? 'Nothing to commit: already in build.yaml loose_ok:. '
-            : inPlace
-              ? `Commit ${short} ${what}. The check runs now; reload in a minute or two for its result. `
-              : `Commit ${short} made the new draft models/${r.slug}. `,
-          r.removed.length ? 'Reload before editing again (lines were removed). ' : null,
-          r.mode === 'new-version' ? h('a', { class: 'button small', href: routeHash({ kind: 'repo', slug: r.slug, tab: 'view' }) }, `Open ${r.slug}`) : null,
-          h('button', { type: 'button', class: 'small', onclick: () => (this.saveBar.hidden = true) }, 'OK'),
-        ),
+        r.mode === 'new-version'
+          ? h(
+              'span',
+              null,
+              h('strong', null, 'Saved. '),
+              `Commit ${short} made the new draft models/${r.slug}.${later} `,
+              h('a', { class: 'button small', href: routeHash({ kind: 'repo', slug: r.slug, tab: 'view' }) }, `Open ${r.slug}`),
+              h('button', { type: 'button', class: 'small', onclick: () => (this.saveBar.hidden = true) }, 'OK'),
+            )
+          : undefined,
       );
+      if (r.mode !== 'new-version')
+        this.log.say(`Saved. ${!r.changed ? 'Nothing to commit: already in build.yaml loose_ok:.' : `Commit ${short} ${what}. The check runs now; reload in a minute or two for its result.`}${later}`, r.removed.length ? 2 : 1);
     } catch (e) {
       this.saving = false;
       for (const d of this.looseDraws.values()) d();
@@ -2596,7 +2610,8 @@ export class ModelPage {
     }
     this.live?.stop();
     clearTimeout(this.flashTimer);
-    clearTimeout(this.noteTimer);
+    clearTimeout(this.confirmTimer);
+    this.log.dispose();
     document.removeEventListener('visibilitychange', this.visibility);
     window.removeEventListener('beforeunload', this.unloadGuard);
     document.removeEventListener('keydown', this.keyHandler);

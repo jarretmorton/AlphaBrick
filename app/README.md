@@ -164,6 +164,11 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   one added, at the first spot its connections fit without a collision;
   it then has the same buttons as a part card. A spot that would clash is never
   offered, and when every spot is taken nothing is added. A part that has nothing to fit there stands beside the model.
+- **Messages** (`src/ui/stage-log.ts`): what Claude changed, and what saving did,
+  types itself out from the top of the view, behind the build (the canvas is
+  see-through and the page paints the background), and fades after about 5 to
+  10 s. **Save finished** asks there too, and a second tap on the button saves. A
+  failed save stays in front until it is closed.
 - **Pulses**: a clashing part glows white and magenta and a part Claude just
   added or changed glows green and cyan, so neither depends on the color of the
   brick. A pulse runs for 30 s, then stays as a steady glow; with reduced

@@ -88,6 +88,8 @@ describe('the shared draft in the page', () => {
     expect(refs(p.draftText)).toEqual(['3020.dat', '3022.dat']);
     await until('the undo saves', () => !refs(gh.read(DRAFT, FILE)).includes('3001.dat'));
     button('Save finished').click();
+    expect(document.querySelector('.stage-log')!.textContent).toMatch(/Save this as the finished model\?/);
+    button('Tap again to save').click();
     await until('main has the draft', () => refs(gh.read('main', FILE)).length === 2);
     expect(gh.read('main', FILE)).toBe(gh.read(DRAFT, FILE));
   }, 30_000);
