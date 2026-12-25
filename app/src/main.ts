@@ -4,7 +4,7 @@ import { initTheme } from './lib/theme.ts';
 import { aboutPage } from './ui/about.ts';
 import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
-import { ModelPage, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
+import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
 import { versionEl } from './ui/version.ts';
 
@@ -78,4 +78,13 @@ function render() {
 }
 
 addEventListener('hashchange', render);
+addEventListener(REOPEN, (e) => {
+  const at = modelPage?.route;
+  if (!at) return;
+  modelPage!.dispose();
+  modelPage = null;
+  history.replaceState(null, '', `#/${at.kind}/${encodeURIComponent(at.slug)}`);
+  render();
+  (modelPage as ModelPage | null)?.tell((e as CustomEvent<string>).detail);
+});
 render();

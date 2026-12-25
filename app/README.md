@@ -202,14 +202,20 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   size (scroll around), Escape, × or a tap outside to close. Each image is
   fetched once per page. A folder with photos but no model yet shows them under
   its notes.
-- **New model from photos** (DECISIONS J12), on the home page: a name, notes
-  for Claude and tagged photos. One commit makes `models/<slug>/` with a draft
-  `build.yaml` (folder My builds) and the photos in `refs/`, then its Photos
-  tab opens. **Build with Claude** there (any unlocked model with photos;
-  "Match to photos with Claude" once there is a model) opens a new Claude Code
-  session on the builds repo with the task filled in, not sent; **Copy the
-  task** is the fallback. The task points to `photo-build.md` in the builds
-  repo, which holds the steps. The app has no Claude key and starts nothing.
+- **New model** (DECISIONS J12, J29), on the home page: a name, a description
+  for Claude and tagged photos; only the name is needed. One commit makes
+  `models/<slug>/` with a draft `build.yaml` (folder My builds, the description
+  in `notes:`) and any photos in `refs/`, then the model opens. **Start
+  building** opens an empty shared draft; **Build with Claude** opens a new
+  Claude Code session on the builds repo with the task filled in, not sent;
+  **Copy the task** is the fallback. With photos (any unlocked model; "Match to
+  photos with Claude" once there is a model) the task points to
+  `photo-build.md` in the builds repo, without them to `shared-draft.md`, which
+  hold the steps. The app has no Claude key and starts nothing.
+- **Ready, Lock and Unlock** (J29), on the 3D tab: draft to ready (saves the
+  draft first; refused while it has blocking problems), ready to locked or back
+  to draft, locked to ready. Each asks for a second tap and is one commit that
+  changes one line of `build.yaml` (`src/lib/set-state.ts`).
 - **Add photos** (DECISIONS J11a), on the Photos tab of an unlocked model: pick
   one or more JPEG, PNG or WebP photos and tag each front, side, top or other
   (guessed from the file name). It asks for three views, the original file

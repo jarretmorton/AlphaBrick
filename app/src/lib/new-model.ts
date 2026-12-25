@@ -1,7 +1,8 @@
 /**
- * A new model from photos (DECISIONS J12): one commit with a draft build.yaml
- * and the photos in refs/. The model itself is then built by a Claude session
- * the app links to, following photo-build.md in the builds repo; the app holds
+ * A new model (DECISIONS J12, J29): one commit with a draft build.yaml, which
+ * holds the description, and any photos in refs/. The model itself is then built by a Claude session
+ * the app links to, following photo-build.md or
+ * shared-draft.md in the builds repo; the app holds
  * no Claude key and starts nothing by itself.
  */
 import type { TaggedPhoto } from './add-photos.ts';
@@ -23,8 +24,8 @@ export function modelSlug(title: string, taken: Iterable<string>): string {
 export function newBuildYaml(title: string, about: string, photos: string[], date: string): string {
   // no quotes or backslashes, so every reader of build.yaml sees the same title
   const plain = title.replace(/["\\\s]+/g, ' ').trim();
-  const missing = missingNote(photos);
-  const notes = [`Photos added from the app on ${date}; not built yet.`, missing && `Views ${missing}.`, ...about.split(/\r?\n/).map((l) => l.trim())].filter(Boolean);
+  const missing = photos.length ? missingNote(photos) : '';
+  const notes = [`${photos.length ? 'Photos added from' : 'Started in'} the app on ${date}; not built yet.`, missing && `Views ${missing}.`, ...about.split(/\r?\n/).map((l) => l.trim())].filter(Boolean);
   return [
     `title: "${plain}"`,
     'status: draft          # draft | ready',
@@ -38,9 +39,8 @@ export function newBuildYaml(title: string, about: string, photos: string[], dat
   ].join('\n');
 }
 
-export async function createFromPhotos(client: GitHubClient, o: { title: string; about: string; photos: TaggedPhoto[]; date?: string }): Promise<string> {
+export async function createModel(client: GitHubClient, o: { title: string; about: string; photos: TaggedPhoto[]; date?: string }): Promise<string> {
   if (!o.title.trim()) throw new Error('Give the model a name first.');
-  if (!o.photos.length) throw new Error('Choose at least one photo.');
   const names: string[] = [];
   for (const p of o.photos) names.push(photoFileName(p.tag, p.file, names));
   const bytes = await Promise.all(o.photos.map(async (p) => new Uint8Array(await p.file.arrayBuffer())));
@@ -54,7 +54,7 @@ export async function createFromPhotos(client: GitHubClient, o: { title: string;
         branch,
         head,
         [{ path: `models/${slug}/build.yaml`, bytes: new TextEncoder().encode(yaml) }, ...names.map((n, i) => ({ path: `models/${slug}/refs/${n}`, bytes: bytes[i] }))],
-        `${slug}: new draft with ${names.length} photo${names.length === 1 ? '' : 's'}, to build from\n\nAdded from the AlphaBrick app.`,
+        `${slug}: new draft${names.length ? ` with ${names.length} photo${names.length === 1 ? '' : 's'}, to build from` : ''}\n\nAdded from the AlphaBrick app.`,
       );
       return slug;
     } catch (e) {
@@ -65,7 +65,8 @@ export async function createFromPhotos(client: GitHubClient, o: { title: string;
 }
 
 /** The task for Claude. The steps themselves live in the builds repo, so they can change without an app release. */
-export function buildTask(slug: string, hasModel: boolean): string {
+export function buildTask(slug: string, hasModel: boolean, photos = true): string {
+  if (!photos) return `Build models/${slug} from the description in its build.yaml notes. Work in its shared draft so I can watch and build along. Follow shared-draft.md, "Starting from a description".`;
   return hasModel
     ? `Match models/${slug} to the photos in its refs/ folder. Follow photo-build.md. Show me the parts list and wait for my OK before you change the model.`
     : `Build models/${slug} from the photos in its refs/ folder. Follow photo-build.md. Show me the parts list and wait for my OK before you build.`;

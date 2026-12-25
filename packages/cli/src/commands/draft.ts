@@ -110,7 +110,7 @@ export function pull(cwd: string, slug: string, start = false): DraftResult & { 
   let head = fetchBranch(r, draftBranch(slug));
   let started = false;
   if (!head) {
-    if (!start) throw new Error(`models/${slug} has no shared draft yet. Jarret starts one in the app ("Build together" on the 3D tab), or add --start.`);
+    if (!start) throw new Error(`models/${slug} has no shared draft yet. The first edit in the app starts one, or add --start.`);
     const main = fetchBranch(r, 'main')!;
     const title = assertOpen(r, slug, main);
     head = fileAt(r, main, p.model) == null ? commitFile(r, main, p.model, `0 FILE ${slug}.ldr\n0 ${title}\n0 Name: ${slug}.ldr\n0 Author: AlphaBrick\n`, `draft(${slug}): start an empty model`) : main;

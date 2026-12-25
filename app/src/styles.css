@@ -419,6 +419,7 @@ button.danger { color: var(--err); border-color: var(--err-line); }
 .new-model { margin: 4px 0 14px; }
 .new-model:has(h3) { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .new-model h3 { font-size: 0.95rem; margin: 0 0 8px; }
+.new-model h4 { margin: 0 0 4px; font-size: 0.9rem; }
 .new-model label { display: block; margin: 0 0 10px; font-size: 0.9rem; }
 .new-model label input, .new-model label textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--fg); font: inherit; font-size: 1rem; }
 .new-model .add-photos { border: 0; padding: 0; margin: 0; }

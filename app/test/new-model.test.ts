@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-/** New model from photos, and the link that hands it to Claude (DECISIONS J12). */
+/** New model, and the link that hands it to Claude (DECISIONS J12). */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { claudeLink, buildTask, createFromPhotos, modelSlug, newBuildYaml } from '../src/lib/new-model.ts';
+import { claudeLink, buildTask, createModel, modelSlug, newBuildYaml } from '../src/lib/new-model.ts';
 import { GitHubClient } from '../src/lib/github.ts';
 import { saveSettings } from '../src/lib/settings.ts';
 import { readBuildYaml } from '../src/source.ts';
@@ -55,10 +55,10 @@ describe('names and build.yaml', () => {
   });
 });
 
-describe('createFromPhotos', () => {
+describe('createModel', () => {
   it('makes one commit with build.yaml and every photo', async () => {
     const r = repo(['alphy']);
-    const slug = await createFromPhotos(r.client, { title: 'Santa sled', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }, { file: jpg('b.jpg'), tag: 'front' }] });
+    const slug = await createModel(r.client, { title: 'Santa sled', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }, { file: jpg('b.jpg'), tag: 'front' }] });
     expect(slug).toBe('santa-sled');
     expect(r.trees.map((t) => t.map((f) => f.path))).toEqual([['models/santa-sled/build.yaml', 'models/santa-sled/refs/front.jpg', 'models/santa-sled/refs/front-2.jpg']]);
     expect(r.blobs.slice(1).sort()).toEqual(['a.jpg', 'b.jpg']);
@@ -66,12 +66,19 @@ describe('createFromPhotos', () => {
   });
   it('takes the next name when another model took it meanwhile', async () => {
     const r = repo([], 1);
-    expect(await createFromPhotos(r.client, { title: 'Santa sled', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }] })).toBe('santa-sled-2');
+    expect(await createModel(r.client, { title: 'Santa sled', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }] })).toBe('santa-sled-2');
   });
-  it('wants a name and a photo', async () => {
+  it('needs only a name; the description goes in the notes', async () => {
     const r = repo([]);
-    await expect(createFromPhotos(r.client, { title: ' ', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }] })).rejects.toThrow(/name/);
-    await expect(createFromPhotos(r.client, { title: 'x', about: '', photos: [] })).rejects.toThrow(/photo/);
+    expect(await createModel(r.client, { title: 'Moon base', about: 'A small dome with an airlock, 60 parts at most.', photos: [] })).toBe('moon-base');
+    expect(r.trees.map((t) => t.map((f) => f.path))).toEqual([['models/moon-base/build.yaml']]);
+    expect(readBuildYaml(r.blobs[0]).notes).toMatch(/^Started in the app on .*; not built yet\.\nA small dome/);
+    expect(r.messages[0]).toMatch(/^moon-base: new draft\n/);
+    expect(buildTask('moon-base', false, false)).toMatch(/^Build models\/moon-base from the description .*shared-draft\.md/);
+  });
+  it('wants a name', async () => {
+    const r = repo([]);
+    await expect(createModel(r.client, { title: ' ', about: '', photos: [{ file: jpg('a.jpg'), tag: 'front' }] })).rejects.toThrow(/name/);
     expect(r.trees).toEqual([]);
   });
 });
@@ -88,8 +95,9 @@ describe('the form', () => {
     const el = newModelPanel(create, go);
     document.body.replaceChildren(el);
     el.querySelector<HTMLButtonElement>('.new-model-open')!.click();
-    pick(el, [jpg('front.jpg')]);
     const save = () => el.querySelector<HTMLButtonElement>('.add-photos-save')!;
+    expect(save().textContent).toBe('Create');
+    pick(el, [jpg('front.jpg')]);
     expect(save().textContent).toBe('Create with 1 photo');
     save().click();
     await until(() => !!el.querySelector('.error'));

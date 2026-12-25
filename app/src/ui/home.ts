@@ -1,7 +1,7 @@
 import { deleteBlock, folderNames, folderOf, groupByFolder, moveBlock, UNFILED, type Folder, type FolderGroup } from '../lib/folders.ts';
 import { GitHubError } from '../lib/github.ts';
 import { deleteModel, moveModel } from '../lib/manage.ts';
-import { createFromPhotos } from '../lib/new-model.ts';
+import { createModel } from '../lib/new-model.ts';
 import { demosShown, loadSettings, loadShowDemos, type KV } from '../lib/settings.ts';
 import { DEMO_NOTE, DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
 import { readCheck } from '../lib/check.ts';
@@ -298,7 +298,7 @@ export function homePage(): HTMLElement {
     Promise.all([repo.list(), repo.folders().catch(() => [] as Folder[])])
       .then(([models, folders]) => {
         repoBox.lastElementChild!.remove();
-        repoBox.append(newModelPanel((o) => createFromPhotos(repo.client, o), (slug) => (location.hash = `#/repo/${encodeURIComponent(slug)}/photos`)));
+        repoBox.append(newModelPanel((o) => createModel(repo.client, o), (slug) => (location.hash = `#/repo/${encodeURIComponent(slug)}`)));
         if (!models.length) repoBox.append(h('p', { class: 'muted' }, 'No folders under models/ yet.'));
         else repoBox.append(repoList(repo, models, folders));
       })

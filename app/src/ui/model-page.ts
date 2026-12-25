@@ -38,7 +38,10 @@ import { View3D } from '../viewer/view3d.ts';
 import { checkBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { partPicker, type SwapScope } from './part-picker.ts';
 import { addPhotosPanel } from './add-photos.ts';
+import { moveModel, type Move } from '../lib/set-state.ts';
+import { modelState } from '../lib/state.ts';
 import { buildWithClaude } from './new-model.ts';
+import { stateCard } from './state-card.ts';
 import { readTime, StageLog } from './stage-log.ts';
 import { draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
 import { partPalette, type Palette } from './palette.ts';
@@ -48,6 +51,9 @@ import { icon, type ToolIcon } from './icons.ts';
 import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
+/** Sent when a model's state changed: the page opens it again and says the event's text. */
+export const REOPEN = 'alphabrick:reopen';
+
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'view', label: '3D' },
   { id: 'steps', label: 'Steps' },
@@ -747,11 +753,39 @@ export class ModelPage {
       h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
       h('p', { class: 'hint' }, 'Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan · tap a part for its name.'),
     ]);
+    if (this.source instanceof RepoSource) {
+      const slot = h('div');
+      p.append(slot);
+      void this.buildYaml().then((y) => y && slot.replaceWith(stateCard(modelState(readBuildYaml(y)), (m) => this.moveState(m))));
+    }
     if (this.source instanceof RepoSource && !this.draft) {
       const slot = h('div');
       p.prepend(slot);
       void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'view', draft: opensAsDraft(y) ? undefined : true }), blocked: draftBlocked(y), leaving: () => !(this.edits.size || this.pendingLoose.size) || confirm('Your unsaved changes here are not carried into the shared draft. Leave them?') })));
     }
+  }
+
+  /** Move the model between draft, ready and locked, then open it again as it now is. */
+  private async moveState(move: Move) {
+    const { client } = this.source as RepoSource;
+    const slug = this.route.slug;
+    if (move === 'ready') {
+      const live = this.draft ? this.liveResult : null;
+      if (this.draft && live?.text !== this.draftText) throw new Error('It is still being checked. Try again in a moment.');
+      const bad = live ? live.collisions + live.loose + live.other : ((await this.checkSummary())?.blocking ?? null);
+      if (bad == null) throw new Error('It has no check result yet.');
+      if (bad) throw new Error(`Fix its ${bad} blocking problem${bad === 1 ? '' : 's'} first (Check tab).`);
+      // what is marked ready is what is on screen: save the draft first
+      if (this.draft) await this.draft.finish((a, b) => `${slug}: ${this.changesText(a, b) || 'edit the model'}\n\nBuilt in the shared draft (${this.draft!.branch}). Saved from the AlphaBrick app.`);
+    } else if (this.edits.size || this.pendingLoose.size) throw new Error('Save or undo your changes first.');
+    await moveModel(client, slug, move);
+    const said = { ready: 'Marked ready. The full check runs on it now.', draft: 'Back to draft, open for building.', lock: 'Locked. Nothing can change it until you unlock it.', unlock: 'Unlocked.' }[move];
+    dispatchEvent(new CustomEvent<string>(REOPEN, { detail: said }));
+  }
+
+  /** A message behind the build, from outside the page. */
+  tell(text: string) {
+    this.log.say(text);
   }
 
   // ---- Steps tab ----------------------------------------------------------
@@ -952,6 +986,7 @@ export class ModelPage {
     if (!photos.length) {
       loading.replaceWith(
         ...[
+          standalone && locked === false && this.source instanceof RepoSource ? buildWithClaude(this.source.client.settings.repo, this.route.slug, false, false) : null,
           h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
           missingEl,
           add,
