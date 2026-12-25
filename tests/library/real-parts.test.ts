@@ -647,3 +647,30 @@ describe.skipIf(!haveLibrary || !haveShadow)('small items left loose warn instea
     expect(await l3([`14 0 0 0 ${I} 3820.dat`, `14 0 0 0 ${Z} 33085.dat`])).toEqual(['block:floating']);
   });
 });
+
+// Shadow files under an old part number, a hip drawn as a hole, and the open stud's hole (Dec 25)
+describe.skipIf(!haveLibrary || !haveShadow)('data checked before held-out 6: parts that join now', () => {
+  const cases: [string, string, (off: number) => string][] = [
+    ['2532 wooden leg on the 3815b hip', `7 0 0 0 ${I} 3815b.dat`, (o) => `0 0 ${12 + o} 0 ${I} 2532.dat`],
+    ['2447b visor on the 2446 helmet', `4 0 0 0 ${I} 2446.dat`, (o) => `33 0 ${6.5 + o} 0 ${I} 2447b.dat`],
+    ['30170b goggles on the 30171b cap', `4 0 0 0 ${I} 30171b.dat`, (o) => `33 0 8 ${-1 + o} ${I} 30170b.dat`],
+    ['4485b cap on a head', `14 0 0 0 ${I} 3626b.dat`, (o) => `4 ${o} 0 0 ${I} 4485b.dat`],
+    ['4207b ladder on a stud', `4 -110 0 10 ${I} 3005.dat`, (o) => `1 ${o} 0 0 ${I} 4207b.dat`],
+    ['2374b plate on a stud', `4 10 80 10 ${I} 3005.dat`, (o) => `1 ${o} 0 0 ${I} 2374b.dat`],
+    ['28974a stud hole on a stud', `4 0 0 0 ${I} 3005.dat`, (o) => `1 ${o} 0 0 ${I} 28974a.dat`],
+    ['a bar in the open stud of 4460a (stud2a)', `4 0 0 0 ${I} 4460a.dat`, (o) => `0 ${o} -80 0 ${I} 30374.dat`],
+  ];
+  it.each(cases)('%s, and not 1.5 LDU off', async (_name, base, part) => {
+    expect(blocking(await check([base, part(0)]))).not.toContain('L3:floating');
+    expect(blocking(await check([base, part(1.5)]))).toContain('L3:floating');
+  });
+  it('the 25893a bar is where it is drawn, y 8', async () => {
+    const res = new Resolver(defaultLibrarySources(), parseLDraw('0 x', 'x.ldr'), { libraryFirst: true });
+    await res.loadTree('25893a.dat');
+    const cm = new ConnectionModel(res, defaultShadowLibrary());
+    await cm.preload('25893a.dat');
+    const bar = cm.snaps('25893a.dat').find((s) => s.gender === 'M' && s.secs[0].radius === 4)!;
+    expect(bar.origin[1]).toBe(8);
+    expect(Math.abs(bar.axis[0])).toBe(1);
+  });
+});

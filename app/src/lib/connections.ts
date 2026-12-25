@@ -13,7 +13,7 @@ import { LibrarySource } from './library.ts';
 export const SHADOW_BASE = 'https://raw.githubusercontent.com/RolandMelkert/LDCadShadowLibrary/master/';
 
 type Raw = Record<string, () => Promise<string>>;
-const extra = import.meta.glob('../../../data/shadow-extra/parts/**/*.dat', { query: '?raw', import: 'default' }) as Raw;
+const extra = import.meta.glob('../../../data/shadow-extra/**/*.dat', { query: '?raw', import: 'default' }) as Raw;
 const overrides = import.meta.glob('../../../connections/*/parts/*.dat', { query: '?raw', import: 'default' }) as Raw;
 
 const base = (path: string) => path.slice(path.lastIndexOf('/') + 1).toLowerCase();

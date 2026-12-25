@@ -34,6 +34,10 @@ and is meant to be offered upstream.
 | parts/4220.dat | Arm Piece with Grab Jaw Holder (obsolete drawing, no Shadow file): the two r 3 jaw bars, as 4220a's | OMR 6195-1 (4221 jaws), Dec 24 |
 | parts/2607b.dat | Magnet Holder 2 x 3 (2025 drawing, no Shadow file): the pin hole and underside socket, as 2607's | OMR 6195-1 (2607bc01 on an arm), Dec 24 |
 | parts/4210a.dat | Minifig Hose Nozzle: the barrel between the handle and the tip | OMR 6195-1 (nozzle through a 4590 stud), Dec 24 |
+| parts/2374b, 4207b, 4485b (.dat) | the Shadow entry filed under the bare number (2374, 4207, 4485), unchanged: same shape | check of all lettered parts, Dec 25 |
+| parts/2447b, 6119b, 30170b, 30171b, 4247a, 4522b, 6124b, 25893a, 28974a, 30159b (.dat) | the Shadow entry filed under the bare number, moved or resized to the redrawn part (each file says how) | the same check; 25893a from a photo build |
+| parts/2532.dat | Minifig Leg Wooden: the hip as a hole (Shadow has a male pin, like the hip pin it goes on) | OMR 6285-1 (peg leg), Dec 25 |
+| p/stud2a.dat | Stud Open without Base Edges: the r 4 hole, which Shadow gives stud2 but not stud2a; 191 parts had no hole from it | found while checking 25893a, Dec 25 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030, 4032a, 309p04 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a), 6399-1 (3741a flower stems on the 309p04 road baseplate) |

@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Minifig Magic Wand with Long Handle"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 6124, only. Checked 2026-12-25: the
+0 // redrawn wand is shorter, with an r 2.5 shaft and an r 4 grip from y -16 to 0.
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 2.5 34.5   R 4 16] [slide=true] [pos=0 -50.5 0] [ori=1 0 0 0 -1 0 0 0 -1]

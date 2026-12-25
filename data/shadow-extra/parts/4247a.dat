@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Duplo Door  1 x  4 x  3 with Arched Top with Large Window"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 4247, only. Checked 2026-12-25: the
+0 // redrawn door has its origin 72 LDU lower; the two hinge pins follow the drawing.
+0 !LDCAD SNAP_CYL [gender=M] [caps=two] [secs=R 2.5 12] [pos=0 -25 0] [grid=1 2 1 0 62 0]

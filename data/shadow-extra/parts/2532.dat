@@ -1,0 +1,9 @@
+0 AlphaBrick shadow supplement for "Minifig Leg Wooden"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The Shadow file has the hip as a male pin, like the 3815b hip pin it goes on, so
+0 // the two never join. The drawing is a hole, r 3 from x -2 inward (checked 2026-12-25).
+0 // The foot socket is restated unchanged.
+0 !LDCAD SNAP_CLEAR
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 3 8] [pos=-2 0 0] [ori=0 1 0 -1 0 0 0 0 1]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 5] [pos=-10 28 -1]

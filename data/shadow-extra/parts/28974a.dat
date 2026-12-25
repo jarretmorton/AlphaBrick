@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Bracket  1 x  1 -  1 x  1 Thick with Stud Hole"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 28974, only. Checked 2026-12-25: the
+0 // stud hole is the same but 3 LDU deep (28974: 4).
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 6 3]

@@ -1,0 +1,7 @@
+0 AlphaBrick shadow supplement for "Magnet Holder Plate  2 x  2 Bottom"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 30159, only. Checked 2026-12-25: the
+0 // magnet pivots are drawn at y 12.75, where its header places the magnet too
+0 // (30159 had y 14.5).
+0 !LDCAD SNAP_FGR [group=magnet] [genderOfs=F] [seq=4 32 4] [radius=2] [pos=0 12.75 0] [ori=0 1 0 -1 0 0 0 0 1]

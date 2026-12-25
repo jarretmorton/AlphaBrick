@@ -1,0 +1,8 @@
+0 AlphaBrick shadow supplement for "Stud Open without Base Edges"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The hole of the open stud. Shadow gives stud2 a stud and an r 4 hole, but
+0 // stud2a only the stud, though both draw the same r 4 hole, 4 deep. 191
+0 // current parts got no hole from it (checked 2026-12-25). Parts whose hole
+0 // runs on have a longer one of their own as well.
+0 !LDCAD SNAP_CYL [ID=studO] [gender=F] [caps=one] [secs=R 4 4] [pos=0 -4 0] [ori=1 0 0 0 -1 0 0 0 -1]

@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Boat Cargo Loading Plate 10 x 12 x  3.333"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 2374, only. Checked 2026-12-25 against the
+0 // drawing: the underside is the same, and the entry is unchanged.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 80 0] [grid=C 6 C 6 20 20]

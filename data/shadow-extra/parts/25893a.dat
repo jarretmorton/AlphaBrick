@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Plate  1 x  1 Round with Bar Handle on Short Stem"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 25893, only. Checked 2026-12-25: the
+0 // bar is drawn at y 8 (25893 had it at y 10).
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 4 20] [center=true] [pos=0 8 0] [ori=0 -1 0 1 0 0 0 0 1]

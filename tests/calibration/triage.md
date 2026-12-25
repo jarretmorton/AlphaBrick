@@ -774,3 +774,22 @@ same part 1.5 LDU off still floats.
 
 6195-1's two robotic arm groups are still reported (a model error at the first
 joint) and now include the jaw or magnet holder that joined them.
+
+## Data checks before held-out 6 (Dec 25)
+
+No set was run for this; the parts came from a list of Shadow files under an old
+part number (18 current lettered parts) and the two data candidates left from Dec 16.
+
+- **13 lettered parts got their entry** after a check of each snap against both
+  drawings (ray profile around its axis): 3 unchanged (2374b, 4207b, 4485b), 10
+  moved or resized with the redrawn part. Copying the old entry would have been
+  wrong for those 10: 25893a's bar is at y 8, not 10.
+- **5 needed nothing:** 801a, 825a, 3308a and 46212a take the same snaps from their
+  subfiles; 30152a has its own.
+- **2532 (peg leg): fixed.** The hip is drawn as a hole.
+- **32187 (driving ring extension): no change.** The 6539 ring's neck goes round
+  its r 8 collar, in an r 15 groove, with clearance: a sliding clutch, not a male A 10
+  profile Shadow left out. 8258-1's flag stays open.
+- **stud2a (new): the open stud's hole.** Shadow gives it to stud2 only, though
+  both draw it. 191 current parts had no hole for a bar.
+- On the 32 models in AlphaBrick-Builds one flag changed: 6285-1's peg leg joins.

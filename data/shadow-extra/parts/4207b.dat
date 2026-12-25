@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Ladder  2.6 x 14 with Half-Stops"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // Shadow has this part under its old number, 4207, only. Checked 2026-12-25 against the
+0 // drawing: the stud positions between the rungs are the same.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=S 6 4] [grid=C 12 C 2 20 20]
