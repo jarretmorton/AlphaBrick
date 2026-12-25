@@ -1,0 +1,10 @@
+# livewire set 1077 model 1278: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28279
+## downloadModel: HTTP 200, 53931 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 7641 - City Corner.mpd (28337 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"7641 - City Corner.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"9zzcnEUD5XvDzgdgadzL","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1278/7641-1.png?v=1795739323
+## viewModel: HTTP 200, 16200 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1278,"mainModelName":"7641-1.mpd"}},{"name":"sync-action-modals","params":{"id":"9zzcnEUD5XvDzgdgadzL","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1278/7641-1.png?v=1795739323

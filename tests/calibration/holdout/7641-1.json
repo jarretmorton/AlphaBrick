@@ -1,0 +1,964 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/7641---city-corner.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 12,
+    "warnings": 69,
+    "parts": 506,
+    "submodels": 9,
+    "steps": 141,
+    "ms": 1072
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 506,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3062b.dat \"Brick 1 x 1 Round with Hollow Stud\" (line 50 of 7641 - bus stop.ldr, instance at root line 8) intersects 3741ac01.dat \"Plant Flower Stem Green with Three Flowers with 6 Petals Centre Upwards\" (line 51 of 7641 - bus stop.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 15,
+              "part": "3062b.dat",
+              "color": 2,
+              "file": "7641 - bus stop.ldr",
+              "line": 50
+            },
+            {
+              "id": 16,
+              "part": "3741ac01.dat",
+              "color": 15,
+              "file": "7641 - bus stop.ldr",
+              "line": 51
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 760,
+        "testedPairs": 606,
+        "fitPairs": 11,
+        "meshingPairs": 0,
+        "collisions": 1,
+        "ms": 299,
+        "inset": 0.5,
+        "exempt": "4079.dat 6015.dat 2343.dat 6093a.dat 3626bp09.dat 973p8t.dat 3815b.dat 3818.dat 3819.dat 3820.dat 3816b.dat 3817b.dat 2542.dat 42511.dat 4485.dat 46303.dat 4522.dat 4360.dat 3626bp01.dat 973p1j.dat 4006.dat 3901.dat 3626bp0b.dat 973pdd.dat 3815.dat 3816.dat 3817.dat 4449-f1.dat 3624.dat 3626bp85.dat 973.dat 4719c01.dat 973p8x.dat 41879a.dat 42511c01.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "7641 - main.ldr",
+          "message": "6 parts have no (or only generic) connection data and count as connected by contact: 6015.dat×4, 60602.dat×2",
+          "parts": [
+            {
+              "id": 205,
+              "part": "6015.dat",
+              "color": 256,
+              "file": "7641 - bus.ldr",
+              "line": 639
+            },
+            {
+              "id": 207,
+              "part": "6015.dat",
+              "color": 256,
+              "file": "7641 - bus.ldr",
+              "line": 641
+            },
+            {
+              "id": 209,
+              "part": "6015.dat",
+              "color": 256,
+              "file": "7641 - bus.ldr",
+              "line": 643
+            },
+            {
+              "id": 211,
+              "part": "6015.dat",
+              "color": 256,
+              "file": "7641 - bus.ldr",
+              "line": 645
+            },
+            {
+              "id": 372,
+              "part": "60602.dat",
+              "color": 47,
+              "file": "7641 - pizza.ldr",
+              "line": 284
+            },
+            {
+              "id": 373,
+              "part": "60602.dat",
+              "color": 47,
+              "file": "7641 - pizza.ldr",
+              "line": 285
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - bus.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - shop.ldr stand apart from the main body (separate model in this file); 3 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - bus stop.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - man.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - driver.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "7641 - main.ldr",
+          "message": "7641 - skater.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 3062b.dat (line 50)",
+          "parts": [
+            {
+              "id": 15,
+              "part": "3062b.dat",
+              "color": 2,
+              "file": "7641 - bus stop.ldr",
+              "line": 50
+            }
+          ],
+          "group": "7641 - bus stop.ldr: 1 part #fe35cd29",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 1 x 1 Round with Hollow Stud)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 3741ac01.dat (line 51)",
+          "parts": [
+            {
+              "id": 16,
+              "part": "3741ac01.dat",
+              "color": 15,
+              "file": "7641 - bus stop.ldr",
+              "line": 51
+            }
+          ],
+          "group": "7641 - bus stop.ldr: 1 part #99617230",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant Flower Stem Green with Three Flowers with 6 Petals Centre Upwards) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 595)",
+          "parts": [
+            {
+              "id": 169,
+              "part": "6141.dat",
+              "color": 14,
+              "file": "7641 - bus.ldr",
+              "line": 595
+            }
+          ],
+          "group": "7641 - bus.ldr: 1 part #35e28743",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 598)",
+          "parts": [
+            {
+              "id": 172,
+              "part": "6141.dat",
+              "color": 14,
+              "file": "7641 - bus.ldr",
+              "line": 598
+            }
+          ],
+          "group": "7641 - bus.ldr: 1 part #35e28743",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 106)",
+          "parts": [
+            {
+              "id": 233,
+              "part": "6141.dat",
+              "color": 4,
+              "file": "7641 - pizza.ldr",
+              "line": 106
+            }
+          ],
+          "group": "7641 - pizza.ldr: 1 part #72cedd66",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 4150p02.dat (line 155)",
+          "parts": [
+            {
+              "id": 273,
+              "part": "4150p02.dat",
+              "color": 14,
+              "file": "7641 - pizza.ldr",
+              "line": 155
+            }
+          ],
+          "group": "7641 - pizza.ldr: 1 part #02555dcd",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Tile 2 x 2 Round with Pizza Pattern) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 2496.dat (line 346)",
+          "parts": [
+            {
+              "id": 421,
+              "part": "2496.dat",
+              "color": 0,
+              "file": "7641 - shop.ldr",
+              "line": 346
+            }
+          ],
+          "group": "7641 - shop.ldr: 1 part #0d5da77f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Wheel Trolley)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 2496.dat (line 347)",
+          "parts": [
+            {
+              "id": 422,
+              "part": "2496.dat",
+              "color": 0,
+              "file": "7641 - shop.ldr",
+              "line": 347
+            }
+          ],
+          "group": "7641 - shop.ldr: 1 part #0d5da77f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Wheel Trolley)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 42511.dat (line 348)",
+          "parts": [
+            {
+              "id": 423,
+              "part": "42511.dat",
+              "color": 1,
+              "file": "7641 - shop.ldr",
+              "line": 348
+            }
+          ],
+          "group": "7641 - shop.ldr: 1 part #592dfcb2",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Skateboard with Four Wheel Clips)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 4449-f1.dat (line 693)",
+          "parts": [
+            {
+              "id": 485,
+              "part": "4449-f1.dat",
+              "color": 70,
+              "file": "7641 - man.ldr",
+              "line": 693
+            }
+          ],
+          "group": "7641 - man.ldr: 1 part #cbbbddd4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Suitcase (Closed))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "7641 - main.ldr",
+          "message": "1 part not connected to the main body in 7641 - main.ldr: 4719c01.dat (line 14)",
+          "parts": [
+            {
+              "id": 496,
+              "part": "4719c01.dat",
+              "color": 4,
+              "file": "7641 - main.ldr",
+              "line": 14
+            }
+          ],
+          "group": "7641 - main.ldr: 1 part #1614fae4",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "no structural parts and 26.7 LDU from the nearest part: likely loose by design"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 6131,
+        "snapEdges": 629,
+        "contactEdges": 18,
+        "components": 18,
+        "floating": 11,
+        "flexibleRuns": 0,
+        "ms": 295,
+        "submodelFloating": 10,
+        "repeatsDropped": 10
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus stop.ldr",
+          "step": 8,
+          "message": "7641 - bus stop.ldr step 8: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus stop.ldr",
+          "step": 9,
+          "message": "7641 - bus stop.ldr step 9: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus stop.ldr",
+          "step": 10,
+          "message": "7641 - bus stop.ldr step 10: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 7,
+          "message": "7641 - pizza.ldr step 7: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 8,
+          "message": "7641 - pizza.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 9,
+          "message": "7641 - pizza.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 10,
+          "message": "7641 - pizza.ldr step 10: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 11,
+          "message": "7641 - pizza.ldr step 11: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 12,
+          "message": "7641 - pizza.ldr step 12: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 13,
+          "message": "7641 - pizza.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 14,
+          "message": "7641 - pizza.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 15,
+          "message": "7641 - pizza.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 16,
+          "message": "7641 - pizza.ldr step 16: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 17,
+          "message": "7641 - pizza.ldr step 17: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 18,
+          "message": "7641 - pizza.ldr step 18: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 19,
+          "message": "7641 - pizza.ldr step 19: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 20,
+          "message": "7641 - pizza.ldr step 20: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 21,
+          "message": "7641 - pizza.ldr step 21: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 22,
+          "message": "7641 - pizza.ldr step 22: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 23,
+          "message": "7641 - pizza.ldr step 23: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 24,
+          "message": "7641 - pizza.ldr step 24: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 25,
+          "message": "7641 - pizza.ldr step 25: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 26,
+          "message": "7641 - pizza.ldr step 26: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 27,
+          "message": "7641 - pizza.ldr step 27: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 28,
+          "message": "7641 - pizza.ldr step 28: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 29,
+          "message": "7641 - pizza.ldr step 29: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 30,
+          "message": "7641 - pizza.ldr step 30: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 31,
+          "message": "7641 - pizza.ldr step 31: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 32,
+          "message": "7641 - pizza.ldr step 32: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 33,
+          "message": "7641 - pizza.ldr step 33: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 34,
+          "message": "7641 - pizza.ldr step 34: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 35,
+          "message": "7641 - pizza.ldr step 35: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 36,
+          "message": "7641 - pizza.ldr step 36: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 37,
+          "message": "7641 - pizza.ldr step 37: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 38,
+          "message": "7641 - pizza.ldr step 38: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 39,
+          "message": "7641 - pizza.ldr step 39: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 40,
+          "message": "7641 - pizza.ldr step 40: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 41,
+          "message": "7641 - pizza.ldr step 41: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 42,
+          "message": "7641 - pizza.ldr step 42: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 43,
+          "message": "7641 - pizza.ldr step 43: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 44,
+          "message": "7641 - pizza.ldr step 44: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 45,
+          "message": "7641 - pizza.ldr step 45: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 46,
+          "message": "7641 - pizza.ldr step 46: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 47,
+          "message": "7641 - pizza.ldr step 47: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - pizza.ldr",
+          "step": 48,
+          "message": "7641 - pizza.ldr step 48: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 10,
+          "message": "7641 - shop.ldr step 10: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 11,
+          "message": "7641 - shop.ldr step 11: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 12,
+          "message": "7641 - shop.ldr step 12: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 13,
+          "message": "7641 - shop.ldr step 13: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 14,
+          "message": "7641 - shop.ldr step 14: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 15,
+          "message": "7641 - shop.ldr step 15: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 16,
+          "message": "7641 - shop.ldr step 16: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 17,
+          "message": "7641 - shop.ldr step 17: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 18,
+          "message": "7641 - shop.ldr step 18: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 19,
+          "message": "7641 - shop.ldr step 19: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 20,
+          "message": "7641 - shop.ldr step 20: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 21,
+          "message": "7641 - shop.ldr step 21: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - shop.ldr",
+          "step": 22,
+          "message": "7641 - shop.ldr step 22: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 9,
+          "message": "7641 - bus.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 10,
+          "message": "7641 - bus.ldr step 10: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 41,
+          "message": "7641 - bus.ldr step 41: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 42,
+          "message": "7641 - bus.ldr step 42: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 43,
+          "message": "7641 - bus.ldr step 43: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 44,
+          "message": "7641 - bus.ldr step 44: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 45,
+          "message": "7641 - bus.ldr step 45: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 46,
+          "message": "7641 - bus.ldr step 46: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 47,
+          "message": "7641 - bus.ldr step 47: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "7641 - bus.ldr",
+          "step": 48,
+          "message": "7641 - bus.ldr step 48: 2 parts in 2 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

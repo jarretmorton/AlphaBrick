@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/42022---hot-rod.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 5,
+    "warnings": 1,
+    "parts": 414,
+    "submodels": 23,
+    "steps": 24,
+    "ms": 771
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 414,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32557.dat \"Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)\" (line 90) intersects 64683.dat \"Technic Panel Fairing Smooth #3 (Medium)\" (line 659 of 42022 - sub 21a.ldr, instance at root line 166)",
+          "parts": [
+            {
+              "id": 78,
+              "part": "32557.dat",
+              "color": 0,
+              "file": "42022 - hot rod.ldr",
+              "line": 90
+            },
+            {
+              "id": 401,
+              "part": "64683.dat",
+              "color": 73,
+              "file": "42022 - sub 21a.ldr",
+              "line": 659
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15573.dat \"Plate 1 x 2 with Groove with 1 Centre Stud, without Understud\" (line 112) intersects 6141.dat \"Plate 1 x 1 Round\" (line 113)",
+          "parts": [
+            {
+              "id": 100,
+              "part": "15573.dat",
+              "color": 71,
+              "file": "42022 - hot rod.ldr",
+              "line": 112
+            },
+            {
+              "id": 101,
+              "part": "6141.dat",
+              "color": 80,
+              "file": "42022 - hot rod.ldr",
+              "line": 113
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32015.dat \"Technic Angle Connector #5 (112.5 degree)\" (line 53) intersects 32015.dat \"Technic Angle Connector #5 (112.5 degree)\" (line 433 of 42022 - sub 12b.ldr, instance at root line 156)",
+          "parts": [
+            {
+              "id": 41,
+              "part": "32015.dat",
+              "color": 71,
+              "file": "42022 - hot rod.ldr",
+              "line": 53
+            },
+            {
+              "id": 255,
+              "part": "32015.dat",
+              "color": 71,
+              "file": "42022 - sub 12b.ldr",
+              "line": 433
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32557.dat \"Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)\" (line 89) intersects 64391.dat \"Technic Panel Fairing Smooth #4 (Medium)\" (line 660 of 42022 - sub 21a.ldr, instance at root line 166)",
+          "parts": [
+            {
+              "id": 77,
+              "part": "32557.dat",
+              "color": 0,
+              "file": "42022 - hot rod.ldr",
+              "line": 89
+            },
+            {
+              "id": 402,
+              "part": "64391.dat",
+              "color": 73,
+              "file": "42022 - sub 21a.ldr",
+              "line": 660
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 904,
+        "testedPairs": 888,
+        "fitPairs": 558,
+        "meshingPairs": 9,
+        "collisions": 4,
+        "ms": 148,
+        "inset": 0.5,
+        "exempt": "15413.dat 44309.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "42022 - hot rod.ldr",
+          "message": "4 parts have no (or only generic) connection data and count as connected by contact: 15413.dat×1, 44309.dat×3",
+          "parts": [
+            {
+              "id": 137,
+              "part": "15413.dat",
+              "color": 256,
+              "file": "42022 - sub 01.ldr",
+              "line": 183
+            },
+            {
+              "id": 190,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "42022 - sub 06.ldr",
+              "line": 291
+            },
+            {
+              "id": 217,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "42022 - sub 07.ldr",
+              "line": 329
+            },
+            {
+              "id": 218,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "42022 - sub 07.ldr",
+              "line": 330
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42022 - hot rod.ldr",
+          "message": "1 part not connected to the main body in 42022 - hot rod.ldr: 6141.dat (line 113)",
+          "parts": [
+            {
+              "id": 101,
+              "part": "6141.dat",
+              "color": 80,
+              "file": "42022 - hot rod.ldr",
+              "line": 113
+            }
+          ],
+          "group": "42022 - hot rod.ldr: 1 part #542f4c90",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 1361,
+        "snapEdges": 580,
+        "contactEdges": 4,
+        "components": 2,
+        "floating": 1,
+        "flexibleRuns": 0,
+        "ms": 272,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "pass",
+      "issues": [],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

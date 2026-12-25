@@ -1,0 +1,10 @@
+# livewire set 82 model 88: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28039
+## downloadModel: HTTP 200, 62718 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 21020 - Trevi Fountain.mpd (35119 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"21020 - Trevi Fountain.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"FJBvgxB2UE5uzlrwTa95","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/88/21020-1.png?v=1758938462
+## viewModel: HTTP 200, 15937 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":88,"mainModelName":"21020-1.mpd"}},{"name":"sync-action-modals","params":{"id":"FJBvgxB2UE5uzlrwTa95","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/88/21020-1.png?v=1758938462

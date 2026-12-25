@@ -1,0 +1,11 @@
+brick 0.1.0 (c55c9392f6e6)
+brick check .cache/alphabrick/omr/21020---trevi-fountain.mpd
+  L1 file          pass     
+  L2 collisions    pass     
+  L3 connectivity  pass     
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             pass     L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed.
+  pool             skipped  no pool in build.yaml
+  PASS: 0 blocking, 0 warnings; 730 parts, 20 submodels, 21 steps, 0.6 s (inset 0.5 LDU)
+wrote tests/calibration/holdout/21020-1.json
+exit 0

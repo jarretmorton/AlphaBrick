@@ -1,0 +1,99 @@
+brick 0.1.0 (c55c9392f6e6)
+brick check .cache/alphabrick/omr/7641---city-corner.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     1 issue
+  L3 connectivity  FAIL     12 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     68 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 12 blocking, 69 warnings; 506 parts, 9 submodels, 141 steps, 1.1 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 3062b.dat "Brick 1 x 1 Round with Hollow Stud" (line 50 of 7641 - bus stop.ldr, instance at root line 8) intersects 3741ac01.dat "Plant Flower Stem Green with Three Flowers with 6 Petals Centre Upwards" (line 51 of 7641 - bus stop.ldr, instance at root line 8)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 3062b.dat (line 50)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 3741ac01.dat (line 51)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 595)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 598)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 6141.dat (line 106)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 4150p02.dat (line 155)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 2496.dat (line 346)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 2496.dat (line 347)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 42511.dat (line 348)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 4449-f1.dat (line 693)
+  ✗ L3 floating: 1 part not connected to the main body in 7641 - main.ldr: 4719c01.dat (line 14)
+  ! L3 no-connection-data: 6 parts have no (or only generic) connection data and count as connected by contact: 6015.dat×4, 60602.dat×2
+  ! step floating-at-step: 7641 - bus stop.ldr step 8: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus stop.ldr step 9: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus stop.ldr step 10: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 7: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 8: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 10: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 11: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 12: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 15: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 16: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 17: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 18: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 19: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 20: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 21: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 22: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 23: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 24: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 25: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 26: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 27: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 28: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 29: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 30: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 31: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 32: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 33: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 34: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 35: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 36: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 37: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 38: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 39: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 40: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 41: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 42: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 43: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 44: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 45: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 46: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 47: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - pizza.ldr step 48: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 10: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 11: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 12: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 13: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 14: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 15: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 16: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 17: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 18: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 19: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 20: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 21: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - shop.ldr step 22: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 10: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 41: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 42: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 43: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 44: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 45: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 46: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 47: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 7641 - bus.ldr step 48: 2 parts in 2 separate groups until a later step
+  · L3 separate-model: 7641 - bus.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own
+  · L3 separate-model: 7641 - shop.ldr stand apart from the main body (separate model in this file); 3 of its parts are reported on their own
+  · L3 separate-model: 7641 - bus stop.ldr stand apart from the main body (separate model in this file); 2 of its parts are reported on their own
+  · L3 separate-model: 7641 - man.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 7641 - driver.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 7641 - skater.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/7641-1.json
+exit 1

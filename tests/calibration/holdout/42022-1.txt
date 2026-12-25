@@ -1,0 +1,18 @@
+brick 0.1.0 (c55c9392f6e6)
+brick check .cache/alphabrick/omr/42022---hot-rod.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     2 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             pass     L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed.
+  pool             skipped  no pool in build.yaml
+  FAIL: 5 blocking, 1 warnings; 414 parts, 23 submodels, 24 steps, 0.8 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 32557.dat "Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)" (line 90) intersects 64683.dat "Technic Panel Fairing Smooth #3 (Medium)" (line 659 of 42022 - sub 21a.ldr, instance at root line 166)
+  ✗ L2 collision: 15573.dat "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud" (line 112) intersects 6141.dat "Plate 1 x 1 Round" (line 113)
+  ✗ L2 collision: 32015.dat "Technic Angle Connector #5 (112.5 degree)" (line 53) intersects 32015.dat "Technic Angle Connector #5 (112.5 degree)" (line 433 of 42022 - sub 12b.ldr, instance at root line 156)
+  ✗ L2 collision: 32557.dat "Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)" (line 89) intersects 64391.dat "Technic Panel Fairing Smooth #4 (Medium)" (line 660 of 42022 - sub 21a.ldr, instance at root line 166)
+  ✗ L3 floating: 1 part not connected to the main body in 42022 - hot rod.ldr: 6141.dat (line 113)
+  ! L3 no-connection-data: 4 parts have no (or only generic) connection data and count as connected by contact: 15413.dat×1, 44309.dat×3
+wrote tests/calibration/holdout/42022-1.json
+exit 1

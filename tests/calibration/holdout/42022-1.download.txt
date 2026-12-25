@@ -1,0 +1,12 @@
+# livewire set 331 model 357: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28829
+## downloadModel: HTTP 200, 57453 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 42022 - Hot Rod.mpd (26777 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"42022 - Hot Rod.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"6tyPZ5BEVTCEwV3Rr05W","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/357/42022-1.png?v=1795735651
+   url https://library.ldraw.org/media/omr_models/358/42022-1_Rally-Racer.png?v=1795735657
+## viewModel: HTTP 200, 21805 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":357,"mainModelName":"42022-1.mpd"}},{"name":"sync-action-modals","params":{"id":"6tyPZ5BEVTCEwV3Rr05W","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/357/42022-1.png?v=1795735651
+   url https://library.ldraw.org/media/omr_models/358/42022-1_Rally-Racer.png?v=1795735657

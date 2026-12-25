@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/21020---trevi-fountain.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": true,
+    "blocking": 0,
+    "warnings": 0,
+    "parts": 730,
+    "submodels": 20,
+    "steps": 21,
+    "ms": 576
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 730,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "candidatePairs": 1078,
+        "testedPairs": 1072,
+        "fitPairs": 0,
+        "meshingPairs": 0,
+        "collisions": 0,
+        "ms": 340,
+        "inset": 0.5,
+        "exempt": "3846.dat"
+      }
+    },
+    "L3": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "snaps": 4934,
+        "snapEdges": 972,
+        "contactEdges": 0,
+        "components": 1,
+        "floating": 0,
+        "flexibleRuns": 0,
+        "ms": 90,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "pass",
+      "issues": [],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}
