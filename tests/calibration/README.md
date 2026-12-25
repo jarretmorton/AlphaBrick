@@ -309,7 +309,9 @@ Recorded unchanged (holdout Action on main c55c939, checker b5ee6b2; raw output 
   brick between the four studs of a 6143.
 - 7 of the 12 model errors are medium-confidence calls on parts 0.7 to 1 LDU off a joint
   (6) or out of a hand (1). The session that ran the set also judged it.
-- Nothing has been tuned on these sets yet. Triage: `triage.md`, "Triage of held-out 6".
+- Since Dec 25 (a9fabf4) set 6 is tuning data: the gap between four studs is on every
+  unprinted brick, so the 3062b joins and 7641-1 has 11 blocking flags, not 12. The
+  result above stays as recorded; the next fair measurement needs new sets. Triage: `triage.md`, "Triage of held-out 6".
 
 ## False alarms per 1000 parts (J32, Dec 25)
 
