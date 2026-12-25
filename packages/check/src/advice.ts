@@ -146,12 +146,25 @@ const LOOSE_ITEM =
   /^~?(Minifig (Accessory )?(Food|Tool|Weapon|Utensil|Cup|Goblet|Bottle|Key|Sword|Gun|Shield|Bag|Camera|Lantern|Torch|Bow|Arrow|Quiver|Wand|Staff|Spear|Axe|Lance|Pistol|Rifle|Book|Map|Paper|Envelope|Telescope|Oar|Paddle|Whip|(Push)?broom|Shovel|Pick|Pickaxe|Hammer|Wrench|Saw|Treasure|Jewel|Coin)|Food|Animal|Rock +1 x +1|Barrel|Crate|Coin)\b/i;
 /** Pieces of a figure or an animal, and its tack, that belong on a body. */
 const BODY_PIECE = /\b(Torso|Legs?|Hips|Head|Body|Arms?|Wings?|Tail|Neck|Jaw|Claw|Tentacle|Horn|Fin|Ears?|Trunk|Flipper|Antlers|Cattlehorns|Saddle|Barding|Bridle|Blanket|Hitching|Emblem)\b/i;
+/** Small tiles printed as something people leave lying: food, paper, a phone, dynamite (J35). Larger tiles are signs. */
+const PRINTED_ITEM =
+  /^Tile (1 x 1|1 x 2|2 x 2)\b.*\bwith\b.*\b(Pizza(?! Takeaway)|Cookie|Biscuit|Donut|Doughnut|Waffle|Pancake|Sushi|Egg|Bread|Fruit|Fruitcake|Pretzels?|Chocolate Bar|Coin|Money|Envelope|Letter and (Detailed )?(Seal|Stamp)|Newspaper|Map|Dynamite|Ticket|Playing Cards?|(Cell |Smart)phone)\b.*Pattern/i;
+/** Whole things that stand on their own wheels; a bare frame or board is a part missing its wheels (J35). */
+const WHOLE_RIDE = /^(Minifig (Bicycle|Scooter|Skateboard|Hand Truck|Shopping Cart)\b.*(\(Complete\)|Wheels)|Minifig Scooter|Wheelbarrow\b.*\(Complete\))$/i;
 /** The largest group that can pass as loose items (J26). */
 const LOOSE_ITEMS = 3;
 
+/** Is a part, by name, an item people leave loose (J26, J35)? */
+function isLooseItem(description: string): boolean {
+  const d = description.trim().replace(/\s+/g, ' ');
+  if (PRINTED_ITEM.test(d) || WHOLE_RIDE.test(d)) return true;
+  const base = d.replace(/ with .*/i, '');
+  return LOOSE_ITEM.test(base) && !BODY_PIECE.test(base);
+}
+
 /** One to three parts, each an item people leave loose (J26). */
 export function areLooseItems(descriptions: string[]): boolean {
-  return descriptions.length > 0 && descriptions.length <= LOOSE_ITEMS && descriptions.every((d) => LOOSE_ITEM.test(d.replace(/ with .*/i, '')) && !BODY_PIECE.test(d.replace(/ with .*/i, '')));
+  return descriptions.length > 0 && descriptions.length <= LOOSE_ITEMS && descriptions.every(isLooseItem);
 }
 
 /**

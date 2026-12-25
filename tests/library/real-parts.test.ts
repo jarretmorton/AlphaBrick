@@ -645,6 +645,10 @@ describe.skipIf(!haveLibrary || !haveShadow)('small items left loose warn instea
   it('a brick beside a brick still blocks', async () => {
     expect(await l3([brick, `14 0 0 60 ${I} 3005.dat`])).toEqual(['block:floating']);
   });
+  it('a pizza tile lying on a smooth tile warns, and 3 LDU off the studs of a plate it blocks (J35)', async () => {
+    expect(await l3([`4 0 0 0 ${I} 87079.dat`, `14 0 -8 0 ${I} 4150p02.dat`])).toEqual(['warn:loose-item']);
+    expect(await l3([`4 0 0 0 ${I} 3020.dat`, `14 3 -8 0 ${I} 4150p02.dat`])).toEqual(['block:floating']);
+  });
   it('a goblet 2 LDU off the stud it could stand on still blocks, on the stud it joins, and well away it warns', async () => {
     expect(await l3([stud, `14 2 -40 0 ${I} 2343.dat`])).toEqual(['block:floating']);
     expect(await l3([stud, `14 0 -40 0 ${I} 2343.dat`])).toEqual([]);

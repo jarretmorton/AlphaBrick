@@ -71,9 +71,14 @@ describe('small items left loose (J26)', () => {
     expect(areLooseItems(['Minifig Food Banana', 'Plate  1 x  1'])).toBe(false);
     expect(areLooseItems([])).toBe(false);
   });
+  it('takes small tiles printed as food, paper or a phone, and whole bikes and carts (J35)', () => {
+    for (const d of ['Tile  2 x  2 Round with Pizza Pattern', 'Tile  1 x  2 with Letter and Seal Pattern', 'Tile  1 x  2 with Smartphone Screen and App Icons Pattern', 'Minifig Bicycle (Complete)', 'Minifig Skateboard with Black Wheels (Complete)', 'Wheelbarrow with 1 Wheel (Complete)']) expect(areLooseItems([d]), d).toBe(true);
+  });
+  it('leaves out signs, plain tiles, letters of the alphabet and bikes without wheels (J35)', () => {
+    for (const d of ['Tile  2 x  3 with $1 Pizza and $1 Fries Advertising Pattern', 'Tile  2 x  6 with World Map and "The Earth" Pattern', 'Tile  1 x  1 with Letter A Pattern', 'Tile  2 x  2 with Groove', 'Tile  2 x  2 with Red and Green Pizza Takeaway Box Pattern', 'Minifig Bicycle Frame', 'Minifig Skateboard with Four Wheel Clips']) expect(areLooseItems([d]), d).toBe(false);
+  });
   it('leaves out structural parts, also ones with a loose word in the name', () => {
     expect(areLooseItems(['Bracket  2 x  2 -  2 x  2 Up'])).toBe(false);
-    expect(areLooseItems(['Tile  1 x  1 with Pizza Pattern'])).toBe(false);
     for (const d of ['Minifig Torso with Camera Pattern', 'Animal Horse Head', 'Technic Axle Joiner with Ball', 'Plant Flower  2 x  2']) expect(areLooseItems([d])).toBe(false);
   });
 });
