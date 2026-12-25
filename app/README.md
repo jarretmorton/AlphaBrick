@@ -268,8 +268,17 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recolored (purple).
-- **About**: credits for LDraw (CC BY 4.0), the LDCad Shadow Library (CC BY-SA
-  4.0) and Rebrickable, and the LEGO Group trademark disclaimer.
+- **About**, at the bottom of Settings (`#/about` still lands there): credits
+  for LDraw (CC BY 4.0), the LDCad Shadow Library (CC BY-SA 4.0) and
+  Rebrickable, and the LEGO Group trademark disclaimer.
+
+## Header
+
+The shared "Utility" banner of the apps on `jarretmorton.github.io`: the icon,
+name and version are one button that reloads the app, so a new version arrives
+without closing it. Then **Models** (a 1×1 brick, the start page) and
+**Settings** (the gear, always last), as icons, with their names from 720px.
+The current page is a soft pill with a bold label and `aria-current`.
 
 Demo models (`test-fixtures/*.mpd`, hand-written with box stand-ins for parts)
 work without a token; with a builds repo connected they show only when
@@ -277,8 +286,9 @@ Settings → **Show demo models** is on.
 
 ## Version
 
-Every page shows `v<version> · <commit> · <build date>` in the header, under
-the app name, and About and Settings repeat it; the commit links to GitHub. `build-info.ts`
+Every page shows `v<version>` in the header, beside the app name. About, at
+the bottom of Settings, shows `v<version> · <commit> · <build date>`, and the
+commit links to GitHub. `build-info.ts`
 reads `version` from `app/package.json`, the commit from `GITHUB_SHA` (deploy
 Action) or `git rev-parse HEAD` (local), and the date in UTC; `vite.config.ts`
 injects them with `define`.

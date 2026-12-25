@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 import { buildInfo } from '../build-info.ts';
 import { APP_BUILD, commitUrl, versionText } from '../src/lib/version.ts';
-import { aboutPage } from '../src/ui/about.ts';
 import { settingsPage } from '../src/ui/settings.ts';
 import { versionEl } from '../src/ui/version.ts';
 
@@ -47,13 +46,14 @@ describe('version string', () => {
     expect(el.textContent).toBe('v0.2.0 · 2026-12-13');
     expect(el.querySelector('a')).toBeNull();
   });
-  it('renders on the About and Settings pages', () => {
-    for (const page of [aboutPage(), settingsPage(() => {})]) {
-      const v = page.querySelector('.app-version')!;
-      expect(v.textContent).toBe(versionText());
-      expect(v.textContent).toMatch(SHOWN);
-      expect(v.querySelector('a')?.getAttribute('href')).toBe(commitUrl());
-    }
+  it('renders in About, at the bottom of Settings', () => {
+    const page = settingsPage(() => {});
+    const about = page.querySelector('#about')!;
+    expect(page.lastElementChild).toBe(about);
+    const v = about.querySelector('.app-version')!;
+    expect(v.textContent).toBe(versionText());
+    expect(v.textContent).toMatch(SHOWN);
+    expect(v.querySelector('a')?.getAttribute('href')).toBe(commitUrl());
   });
   it('renders in the header of every page', async () => {
     document.body.append(Object.assign(document.createElement('div'), { id: 'app' }));
@@ -61,10 +61,13 @@ describe('version string', () => {
       location.hash = hash;
       await import('../src/main.ts'); // first time renders; later hashchange re-renders
       window.dispatchEvent(new HashChangeEvent('hashchange'));
+      // the header shows the version alone, inside the reload button; the commit and date are in About
       const inHeader = document.querySelectorAll('header.top .app-version');
       expect(inHeader).toHaveLength(1);
-      expect(inHeader[0].textContent).toBe(versionText());
-      expect(inHeader[0].querySelector('a')?.getAttribute('href')).toBe(commitUrl());
+      expect(inHeader[0].textContent).toBe(versionText().split(' · ')[0]);
+      expect(inHeader[0].closest('button.brand')).not.toBeNull();
+      expect(document.querySelectorAll('header.top nav [aria-current="page"]')).toHaveLength(1);
+      if (hash === '#/about') expect(document.querySelector('main #about')).not.toBeNull();
       expect(document.querySelector('footer')).toBeNull();
       expect(document.querySelector('main')!.childElementCount).toBe(1);
     }

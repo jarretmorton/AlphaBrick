@@ -86,18 +86,31 @@ header.top {
   padding: 0 12px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--top-bg); color: #fff;
 }
-header.top .logo { display: flex; flex: none; }
-header.top .logo img { display: block; border-radius: 7px; }
-header.top .brand { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
-header.top .brand small { color: #9ca3af; font-weight: 400; }
-/* app version under the name, small and muted */
-header.top .brand-block { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; margin-right: auto; }
-header.top .app-version { color: #9ca3af; font-size: 0.68rem; white-space: nowrap; }
-header.top .app-version a { color: inherit; }
-header.top nav { display: flex; gap: 2px; }
-header.top nav a { color: #d1d5db; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 0.95rem; }
-header.top nav a.active { background: var(--top-active); color: #fff; }
-@media (max-width: 480px) { header.top .brand small { display: none; } }
+/* the icon, name and version: one button that reloads the app */
+header.top .brand {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; margin-right: auto;
+  padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+header.top .brand .logo { display: block; flex: none; border-radius: 7px; }
+header.top .brand-name { font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+header.top .app-version { color: #a8b0bd; font-size: 0.7rem; white-space: nowrap; align-self: flex-end; padding-bottom: 12px; }
+/* Models (the start page), then Settings last: icons, with names from 720px */
+header.top nav { display: flex; gap: 2px; flex: none; }
+header.top nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0;
+  border-radius: 8px; color: #d1d5db; text-decoration: none; font-size: 0.95rem;
+}
+header.top .nav-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+header.top .nav-label { display: none; }
+/* the current page: a soft pill with a bold label, so it never relies on colour alone */
+header.top nav a.active { background: var(--top-active); color: #fff; font-weight: 700; }
+@media (min-width: 720px) {
+  header.top nav a { padding: 0 12px; }
+  header.top .nav-label { display: inline; }
+}
+.about { margin-top: 32px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--top-h) + 8px); }
+.about h2 { margin: 12px 0 4px; }
+.about .tagline { margin-top: 0; color: var(--muted); }
 
 .banner { padding: 8px 12px; font-size: 0.9rem; }
 .banner.expiry-soon { background: var(--warn-bg); }
