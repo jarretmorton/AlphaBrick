@@ -311,6 +311,28 @@ Recorded unchanged (holdout Action on main c55c939, checker b5ee6b2; raw output 
   (6) or out of a hand (1). The session that ran the set also judged it.
 - Nothing has been tuned on these sets yet. Triage: `triage.md`, "Triage of held-out 6".
 
+## False alarms per 1000 parts (J32, Dec 25)
+
+The share of flags depends on how many real mistakes a model has: a clean model has
+few flags, so one false alarm weighs more. From held-out 6 on, both numbers
+are quoted: the share, which keeps its 10% target, and false alarms per 1000 parts,
+which has no target.
+
+| Held-out | Parts | Flags | False alarms | Share | False alarms per 1000 parts | Model errors per 1000 parts |
+|---|---|---|---|---|---|---|
+| 1 | 2927 | 699 | 613 | 87.7% | 209.4 | 25.3 |
+| 2 | 5486 | 182 | 66 | 36.3% | 12.0 | 18.8 |
+| 3 | 1634 | 123 | 37 | 30.1% | 22.6 | 52.6 |
+| 4 | 2406 | 123 | 17 | 13.8% | 7.1 | 44.1 |
+| 5 | 3574 | 165 | 57 | 34.5% | 15.9 | 29.4 |
+| 6 | 1650 | 17 | 5 | 29.4% | 3.0 | 7.3 |
+
+Parts and flags are those of each official run; verdicts are as of Dec 25 (J21
+applied). Unsettled flags are not counted as false alarms: 12, 13, 0, 13 (low
+confidence, counted as model errors here), 3 and 0. Sets 1-5 are the checker as it was
+then, before their fixes. Set 6's models also have far fewer mistakes, so its low
+number is partly the models, not only the checker.
+
 ## False alarms per held-out set (J10f, Dec 16)
 
 **Since this table (J21, Dec 24):** items a set leaves loose on purpose count as
