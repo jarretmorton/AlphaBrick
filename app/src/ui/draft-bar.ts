@@ -32,7 +32,7 @@ export function draftHelp(o: { repo: string; slug: string; discard: () => void }
     'section',
     { class: 'draft-card' },
     h('h3', null, 'Building with Claude'),
-    h('p', { class: 'hint' }, 'Tell Claude what you want in the Claude app. Its changes show up here by themselves and flash green.'),
+    h('p', { class: 'hint' }, 'Tell Claude what you want in the Claude app. Its changes show up here by themselves and glow green.'),
     h(
       'div',
       { class: 'actions' },
@@ -54,6 +54,8 @@ export interface DraftBarOptions {
   showing: boolean;
   canUndo: boolean;
   busy: boolean;
+  /** Save finished was tapped once and waits for the second tap. */
+  confirming: boolean;
   add(): void;
   undo(): void;
   problems(level: string): void;
@@ -76,7 +78,7 @@ export function draftBar(o: DraftBarOptions): (HTMLElement | null)[] {
       { class: 'actions' },
       h('button', { type: 'button', class: 'small primary draft-add', onclick: o.add }, '+ Add part'),
       h('button', { type: 'button', class: 'small', disabled: !o.canUndo, onclick: o.undo }, 'Undo'),
-      h('button', { type: 'button', class: 'small', disabled: o.busy || status.state === 'stopped', onclick: o.finish }, o.busy ? 'Saving…' : 'Save finished'),
+      h('button', { type: 'button', class: 'small', disabled: o.busy || status.state === 'stopped', onclick: o.finish }, o.busy ? 'Saving…' : o.confirming ? 'Tap again to save' : 'Save finished'),
     ),
     status.error && status.state !== 'saved' && status.state !== 'saving'
       ? h('p', { class: 'draft-error', role: 'alert' }, `${status.error.message} Your edits are kept on this device.`, status.state === 'stopped' ? h('a', { href: '#/settings' }, ' Open settings') : null)

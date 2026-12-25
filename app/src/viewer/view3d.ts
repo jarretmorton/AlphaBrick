@@ -24,13 +24,13 @@ export class View3D {
   private aspect = 1;
   private size = { w: 1, h: 1 };
   /** Pixels covered on the right (the settings panel on desktop): the model is centred in the rest. */
+  private container: HTMLElement;
   private insetRight = 0;
   private settings: RenderSettings = { ...DEFAULT_RENDER };
   private coarse = false;
   private hemi = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, LIGHTING.studio.hemi);
   private key = new THREE.DirectionalLight(0xffffff, LIGHTING.studio.key);
   private fill = new THREE.DirectionalLight(0xffffff, LIGHTING.studio.fill);
-  private gradient: THREE.CanvasTexture | null = null;
   private shadow: ContactShadow | null = null;
   /** ModelScene.version the shadow was drawn for (-1: redraw). */
   private shadowVersion = -1;
@@ -56,11 +56,12 @@ export class View3D {
   private stillness = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
   constructor(container: HTMLElement) {
+    this.container = container;
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'view3d';
     container.append(this.canvas);
     this.coarse = matchMedia('(pointer: coarse)').matches;
-    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(pixelRatioFor('auto', devicePixelRatio, this.coarse));
     this.applyBackground(currentTheme());
     addEventListener(THEME_EVENT, this.themeListener);
@@ -159,26 +160,12 @@ export class View3D {
 
   private applyBackground(theme: Theme) {
     const bg = backgroundFor(this.settings.background, theme);
-    this.gradient?.dispose();
-    this.gradient = null;
-    if (bg.gradient) {
-      const c = document.createElement('canvas');
-      c.width = 2;
-      c.height = 256;
-      const g = c.getContext('2d');
-      if (g) {
-        const grad = g.createLinearGradient(0, 0, 0, 256);
-        const css = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
-        grad.addColorStop(0, css(bg.gradient[0]));
-        grad.addColorStop(1, css(bg.gradient[1]));
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 2, 256);
-        this.gradient = new THREE.CanvasTexture(c);
-        this.gradient.colorSpace = THREE.SRGBColorSpace;
-      }
-    }
-    this.scene.background = this.gradient;
-    this.renderer.setClearColor(bg.clear);
+    // the page paints it, behind a see-through canvas, so messages can lie between the two
+    const css = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
+    const top = bg.gradient?.[0] ?? bg.clear;
+    this.container.style.background = bg.gradient ? `linear-gradient(${css(bg.gradient[0])}, ${css(bg.gradient[1])})` : css(bg.clear);
+    this.container.dataset.wall = ((top >> 8) & 255) > 128 ? 'light' : 'dark';
+    this.renderer.setClearColor(bg.clear, 0);
   }
 
   /** Switch camera type, keeping the view: same direction, target and apparent size. */
@@ -314,7 +301,6 @@ export class View3D {
     clearTimeout(this.pulseTimer);
     removeEventListener(THEME_EVENT, this.themeListener);
     this.shadow?.dispose();
-    this.gradient?.dispose();
     this.ro.disconnect();
     this.controls.dispose();
     this.model?.dispose();

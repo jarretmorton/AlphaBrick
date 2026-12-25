@@ -268,7 +268,8 @@ describe('Check tab: Approve / Leave', () => {
     expect(s.calls.find((c) => c.path === '/git/commits')!.body.message.split('\n')[0]).toBe('cart: loose_ok for 2 parts in cab.ldr (3024): cargo: two loose tiles in the bed, like crates');
     expect(rows[0].querySelector('.rec-state')!.textContent).toBe(`Approved as loose (${today}).`);
     expect(rows[0].querySelector('.rec-saved')!.textContent).toMatch(/^Commit c0ffee1 added it to build\.yaml/);
-    expect(bar(page).textContent).toMatch(/^Saved\. Commit c0ffee1 added 1 group to build\.yaml loose_ok:/);
+    expect(bar(page).hidden).toBe(true);
+    expect(page.el.querySelector('.stage-log')!.textContent).toMatch(/^Saved\. Commit c0ffee1 added 1 group to build\.yaml loose_ok:/);
     page.dispose();
   });
 
