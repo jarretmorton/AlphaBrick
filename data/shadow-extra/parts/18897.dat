@@ -1,0 +1,18 @@
+0 AlphaBrick shadow supplement for "Brick  6 x  6 Round with Holes"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // generated gaps (scripts/shadow-extra.ts): An R8 ring (the bottom of a round 1 x 1 part) fits between each 2 x 2 group of studs, positions from the stud snaps.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=-20 0 -20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=0 0 -20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=-20 0 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=0 0 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=-20 0 20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=0 0 20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=0 0 40]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=20 0 20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=20 0 -20]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=20 0 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=40 0 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=-40 0 0]
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 4] [pos=0 0 -40]
+0 // end gaps

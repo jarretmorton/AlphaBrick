@@ -95,6 +95,13 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
     const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 0 -24 0 ${I} 3062b.dat`]);
     expect(blocking(r)).toEqual([]);
   });
+  it('as in OMR 7641-1: a round 1 x 1 brick between the four studs of a 2 x 2 round brick connects (gaps)', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 6143.dat`, `14 0 -24 0 ${I} 3062b.dat`]))).toEqual([]);
+    expect(blocking(await check([`4 0 0 0 ${I} 3001.dat`, `14 20 -24 0 ${I} 3062b.dat`]))).toEqual([]);
+  });
+  it('a round 1 x 1 brick 5 LDU off the gap of a brick still blocks', async () => {
+    expect((await check([`4 0 0 0 ${I} 3001.dat`, `14 5 -24 0 ${I} 3062b.dat`])).summary.pass).toBe(false);
+  });
   it('a round 1 x 1 plate 5 LDU off the gap still floats', async () => {
     const r = await check([`4 0 0 0 ${I} 3032.dat`, `1 5 -8 0 ${I} 6141.dat`]);
     expect(r.summary.pass).toBe(false);

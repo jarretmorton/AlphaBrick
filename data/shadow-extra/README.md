@@ -42,6 +42,7 @@ and is meant to be offered upstream.
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
 | parts/44728, 3032, 3030, 4032a, 309p04 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a), 6399-1 (3741a flower stems on the 309p04 road baseplate) |
 | parts/3022, 3020, 3021, 3795, 3034, 3832, 2445, 91988, 4282, 11212, 3031, 3035, 3029, 3958, 3036, 3033, 3028, 3456, 3027, 3026, 41539, 728, 92438 (.dat) | the same gaps on every other plain plate from 2 x 2 up (`gaps` mode) | OMR 10185-1 (6141 and 3957a on 3022 and 3020), Dec 24 |
+| every unprinted brick with a 2 x 2 group of studs and "Brick <n> x <m>" in its name, 111 files (6143, 3003, 3001, 3941, ...) | the same gaps (`gaps` mode) | OMR 7641-1 (3062b on 6143), Dec 25 |
 
 Generated blocks come from `node scripts/shadow-extra.ts <mode> <part>...`,
 which reads the part's own geometry and Shadow data and writes only what is
