@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseLDraw, Resolver, ShadowLibrary } from '@alphabrick/core';
-import { checkModel, groupId, legacyGroupId, recommendLoose, suggestReplacements, type PartRef } from '../src/index.ts';
+import { areLooseItems, checkModel, groupId, legacyGroupId, recommendLoose, suggestReplacements, type PartRef } from '../src/index.ts';
 
 describe('replacement suggestions (J2)', () => {
   const lib: Record<string, string> = {
@@ -60,6 +60,21 @@ describe('floating groups (J3)', () => {
     expect(brick.verdict).toBe('mistake');
     expect(brick.reason).toContain('touches the model');
     expect(recommendLoose(['Brick 1 x 2'], 30).verdict).toBe('mistake');
+  });
+});
+
+describe('small items left loose (J26)', () => {
+  it('takes one to three parts, all of a loose kind', () => {
+    expect(areLooseItems(['Minifig Food Banana'])).toBe(true);
+    expect(areLooseItems(['Minifig Tool Pushbroom', 'Minifig Coin with 10 Mark', 'Animal Fish'])).toBe(true);
+    expect(areLooseItems(Array(4).fill('Minifig Food Banana'))).toBe(false);
+    expect(areLooseItems(['Minifig Food Banana', 'Plate  1 x  1'])).toBe(false);
+    expect(areLooseItems([])).toBe(false);
+  });
+  it('leaves out structural parts, also ones with a loose word in the name', () => {
+    expect(areLooseItems(['Bracket  2 x  2 -  2 x  2 Up'])).toBe(false);
+    expect(areLooseItems(['Tile  1 x  1 with Pizza Pattern'])).toBe(false);
+    for (const d of ['Minifig Torso with Camera Pattern', 'Animal Horse Head', 'Technic Axle Joiner with Ball', 'Plant Flower  2 x  2']) expect(areLooseItems([d])).toBe(false);
   });
 });
 

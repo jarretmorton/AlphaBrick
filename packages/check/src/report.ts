@@ -28,7 +28,7 @@ export interface Issue {
    */
   replacements?: { part: string; name: string; reason: string }[];
   /**
-   * L3 floating, submodel-floating and loose-ok (DECISIONS J3): stable id of
+   * L3 floating, submodel-floating, loose-item and loose-ok (DECISIONS J3): stable id of
    * the group, "<file>: <n> parts #<hash>". It survives moved lines and edits
    * to other parts; build.yaml `loose_ok:` names groups by it.
    */

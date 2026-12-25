@@ -37,7 +37,7 @@ L5 only).
 | `step` | number, 1-based | step issues |
 | `subject` | string | L1 `unresolved`, `studio-part`: the part name |
 | `replacements` | Replacement[] | L1 `unresolved`, `studio-part` (J2) |
-| `group` | string | L3 `floating`, `submodel-floating`, `loose-ok` (J3) |
+| `group` | string | L3 `floating`, `submodel-floating`, `loose-item`, `loose-ok` (J3) |
 | `recommendation` | `{ verdict, reason }` | the same L3 issues (J3) |
 
 PartRef: `{ id, part, color, file, line }`. `id` is the part's index in the
@@ -121,6 +121,7 @@ approved groups. An entry that matches no floating group warns
 | L2 | `collision` | block | parts intersect at the inset |
 | L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`). A separate model that stands on nothing floats too, and its message says how far it is above the floor and from the nearest other part |
 | L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
+| L3 | `loose-item` | warn | a floating group of 1 to 3 parts, all of a kind people leave loose by name (food, tools, weapons and other things a minifig holds, animals, gems, coins, barrels), not touching a minifig hand and not within 5 LDU of a joint it could make (J26); has `group`, `recommendation` |
 | L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
 | L3 | `separate-model` | info | a separate model in the set's main file (whole submodel instances, e.g. a minifig beside a vehicle) that stands on something: within 5 LDU of the model's floor, or touching another part within 1 LDU |
 | L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |
@@ -180,7 +181,7 @@ When the photo or `camera.txt` cannot be read, `status` is `skipped` and
 - `L2.stats`: `fitPairs` (axle, pin and bar fits, J4 #3, and balls in their sockets, J8b, at 2 LDU),
   `meshingPairs` (drive parts at 2 LDU, J4 #2), `collisions`, `exempt`.
 - `L3.stats`: `floating`, `submodelFloating`, `repeatsDropped`,
-  `flexibleRuns`, `studioSubmodelWarnings`, `looseApproved`.
+  `flexibleRuns`, `studioSubmodelWarnings`, `looseItems`, `looseApproved`.
 
 ## Known limits
 

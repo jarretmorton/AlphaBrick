@@ -627,3 +627,23 @@ describe.skipIf(!haveLibrary || !haveShadow)('held-out 5 data fixes: parts that 
     expect(blocking(await check([base, part(1.5)]))).toContain('L3:floating');
   });
 });
+
+describe.skipIf(!haveLibrary || !haveShadow)('small items left loose warn instead of blocking (J26)', () => {
+  const l3 = async (lines: string[]) => (await check(lines)).levels.L3.issues.map((i) => `${i.severity}:${i.code}`);
+  const brick = `4 0 0 0 ${I} 3001.dat`;
+  const stud = `4 0 0 0 ${I} 3024.dat`;
+  it('a banana beside a brick warns', async () => {
+    expect(await l3([brick, `14 0 0 60 ${I} 33085.dat`])).toEqual(['warn:loose-item']);
+  });
+  it('a brick beside a brick still blocks', async () => {
+    expect(await l3([brick, `14 0 0 60 ${I} 3005.dat`])).toEqual(['block:floating']);
+  });
+  it('a goblet 2 LDU off the stud it could stand on still blocks, on the stud it joins, and well away it warns', async () => {
+    expect(await l3([stud, `14 2 -40 0 ${I} 2343.dat`])).toEqual(['block:floating']);
+    expect(await l3([stud, `14 0 -40 0 ${I} 2343.dat`])).toEqual([]);
+    expect(await l3([stud, `14 60 -40 0 ${I} 2343.dat`])).toEqual(['warn:loose-item']);
+  });
+  it('a banana through a minifig hand, across its grip, still blocks', async () => {
+    expect(await l3([`14 0 0 0 ${I} 3820.dat`, `14 0 0 0 ${Z} 33085.dat`])).toEqual(['block:floating']);
+  });
+});

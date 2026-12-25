@@ -14,8 +14,8 @@ import {
 } from '@alphabrick/core';
 import { checkL1, ref } from './l1.ts';
 import { checkL2, clearanceInset, partBounds } from './l2.ts';
-import { groupId, legacyGroupId, partSetKey, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
-import { checkL3, DEFAULT_L3, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
+import { areLooseItems, groupId, legacyGroupId, partSetKey, recommendLoose, suggestReplacements, type CatalogPart, type LooseOk } from './advice.ts';
+import { checkL3, DEFAULT_L3, nearJoint, touchesPart, UnionFind, type Edge, type L3Result, type L3Tolerances } from './l3.ts';
 import { MeshStore } from './meshes.ts';
 import { checkL4, checkPool, type FixedColors, type PoolData, type RealWorldData } from './realworld.ts';
 import { CHECKER_VERSION, levelStatus, type CheckReport, type Issue } from './report.ts';
@@ -246,6 +246,7 @@ export async function checkModel(
     }
   }
   let looseApproved = 0;
+  let looseItems = 0;
   const usedLooseOk = new Set<string>();
   // the main model's parts are `usable`, in the same order: its edges index `usable`
   let mainEdges: Edge[] | undefined;
@@ -254,6 +255,7 @@ export async function checkModel(
     if (!own.length) continue;
     const r = checkL3(own, cm, store, f.name, tol, { separateModels: f.name === doc.main, segment, hosePath, sticker });
     const advise = floatingAdvisor(own, store, description);
+    const looseItem = looseItemTest(own, cm, store, description, tol);
     for (const i of r.issues) {
       // the main model covers every part: report missing connection data and flexible runs once, from it
       if (f.name !== doc.main && (i.code === 'no-connection-data' || i.code === 'flexible-run')) continue;
@@ -281,6 +283,11 @@ export async function checkModel(
           i.code = 'loose-ok';
           i.message += ` (approved as loose in build.yaml loose_ok${ok.reason ? `: ${ok.reason}` : ''})`;
           looseApproved++;
+        } else if (i.severity === 'block' && looseItem(i)) {
+          i.severity = 'warn';
+          i.code = 'loose-item';
+          i.message += ' (a small item often left loose, so it does not block)';
+          looseItems++;
         }
       }
       l3Issues.push(i);
@@ -294,6 +301,7 @@ export async function checkModel(
   }
   l3Stats.repeatsDropped = repeats;
   if (studioFile) l3Stats.studioSubmodelWarnings = studioWarned;
+  if (looseItems) l3Stats.looseItems = looseItems;
   if (looseOk.size) l3Stats.looseApproved = looseApproved;
   // an approval whose group no longer floats, or changed, is reported so it can be reviewed again
   for (const g of new Set(looseOk.values())) {
@@ -503,6 +511,25 @@ function floatingAdvisor(own: PartInstance[], store: MeshStore, description: (pa
       }
     }
     i.recommendation = recommendLoose(refs.map((r) => description(r.part)), gap);
+  };
+}
+
+/**
+ * Is a floating group a few small items left loose (J26)? Food, tools, weapons,
+ * animals or gems, by name. One that touches a minifig hand or nearly makes a
+ * joint is misplaced instead, and keeps blocking.
+ */
+function looseItemTest(own: PartInstance[], cm: ConnectionModel, store: MeshStore, description: (part: string) => string, tol: L3Tolerances): (i: Issue) => boolean {
+  let bounds: ReturnType<typeof partBounds> | undefined;
+  const index = new Map(own.map((p, k) => [p.id, k]));
+  const hand = (part: string) => /^~?Minifig Hand\b/i.test(description(part));
+  return (i) => {
+    const refs = i.parts ?? [];
+    if (!areLooseItems(refs.map((r) => description(r.part)))) return false;
+    const group = new Set(refs.map((r) => index.get(r.id)).filter((k): k is number => k !== undefined));
+    if (group.size !== refs.length) return false;
+    bounds ??= partBounds(store, own);
+    return !touchesPart(group, own, store, bounds, hand, tol.contact) && !nearJoint(group, own, cm, bounds, tol);
   };
 }
 

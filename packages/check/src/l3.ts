@@ -109,6 +109,50 @@ export function snapsConnect(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boo
   return connectsAlong(x, y, tol) || connectsAlong(y, x, tol);
 }
 
+/** How near a loose item may come to a joint it could make before it counts as misplaced (LDU, J26). */
+const NEAR_JOINT = 5;
+/** Min |cos| between the axes of a joint a misplaced part nearly makes. */
+const NEAR_PARALLEL = 0.95;
+
+/**
+ * Is a group within NEAR_JOINT LDU of a joint it could make with another part?
+ * Then it is more likely a misplaced part than an item left loose (J26). The
+ * distance is the offset between the axes plus any gap along them.
+ */
+export function nearJoint(group: Set<number>, parts: PartInstance[], cm: ConnectionModel, bounds: Bounds[], tol: L3Tolerances = DEFAULT_L3): boolean {
+  const near = parts.map((_, j) => j).filter((j) => !group.has(j) && [...group].some((i) => boxGap(bounds[i], bounds[j]) <= NEAR_JOINT));
+  const members = [...group];
+  const ws = worldSnaps([...members, ...near].map((k) => parts[k]), cm);
+  const mine = ws.slice(0, members.length).flat();
+  return ws.slice(members.length).flat().some((y) => mine.some((x) => nearlyAlong(x, y, tol) || nearlyAlong(y, x, tol)));
+}
+
+/** Largest distance between two boxes along any axis (LDU); 0 or less when they overlap. */
+function boxGap(a: Bounds, b: Bounds): number {
+  return Math.max(...[0, 1, 2].map((k) => Math.max(a.min[k] - b.max[k], b.min[k] - a.max[k])));
+}
+
+function nearlyAlong(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boolean {
+  const a = x.snap;
+  const b = y.snap;
+  const d = [y.start[0] - x.start[0], y.start[1] - x.start[1], y.start[2] - x.start[2]];
+  if (a.kind === 'gen' || b.kind === 'gen') {
+    return a.kind === b.kind && a.gender !== b.gender && (a.group ?? '') === (b.group ?? '') && Math.hypot(d[0], d[1], d[2]) <= NEAR_JOINT;
+  }
+  const fingers = a.kind === 'fgr' && b.kind === 'fgr';
+  if (!fingers && (a.kind === 'fgr' || b.kind === 'fgr' || a.gender === b.gender)) return false;
+  const c = dot(a.axis, b.axis);
+  if (Math.abs(c) < NEAR_PARALLEL) return false;
+  const along = dot(d, a.axis);
+  const lat = Math.hypot(d[0] - along * a.axis[0], d[1] - along * a.axis[1], d[2] - along * a.axis[2]);
+  const end = along + Math.sign(c) * y.total;
+  const apart = Math.max(0, Math.min(along, end) - x.total, -Math.max(along, end));
+  if (lat + apart > NEAR_JOINT) return false;
+  if (fingers) return true;
+  const [male, female] = a.gender === 'M' ? [a, b] : [b, a];
+  return male.secs.some((m) => female.secs.some((f) => compatible(m, f, tol.radius)));
+}
+
 /** snapsConnect with offsets and overlap measured along x's axis. */
 function connectsAlong(x: WorldSnap, y: WorldSnap, tol: L3Tolerances): boolean {
   const a = x.snap;
@@ -166,6 +210,22 @@ function worldSnaps(parts: PartInstance[], cm: ConnectionModel): WorldSnap[][] {
       };
     }),
   );
+}
+
+/** Does any part of a group touch (within `gap` LDU) one of the other parts that `test` picks? */
+export function touchesPart(group: Set<number>, parts: PartInstance[], store: MeshStore, bounds: Bounds[], test: (part: string) => boolean, gap: number): boolean {
+  for (let j = 0; j < parts.length; j++) {
+    if (group.has(j) || !test(parts[j].part)) continue;
+    for (const i of group) {
+      if (boxGap(bounds[i], bounds[j]) > gap) continue;
+      const a = store.contact(parts[i].part);
+      const b = store.contact(parts[j].part);
+      if (!a || !b) continue;
+      const m = relativeMatrix(parts[i].matrix, parts[j].matrix);
+      if (a.bvh.intersectsGeometry(b.geometry, m) || a.bvh.closestPointToGeometry(b.geometry, m, hit(), hit(), 0, gap)) return true;
+    }
+  }
+  return false;
 }
 
 const hit = () => ({ point: new Vector3(), distance: 0, faceIndex: 0 });
