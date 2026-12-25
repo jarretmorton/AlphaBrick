@@ -252,6 +252,30 @@ held-out 5".
 - The 3 unsettled are low-confidence calls (J17a). With all 3 against the
   checker, the rate would be 60 of 165 (36.4%).
 
+## Held-out 6: the choice (Dec 25, before any download)
+
+Drawn, not picked, so the choice can't favour the checker. From the OMR set list
+(1501 sets, read Dec 24), without any set used before (calibration, held-out 1-5,
+catch test), ordered by the SHA-256 of `held-out-6 <set number>`, the first of each group that
+has at least 300 pieces and whose OMR page reports no missing parts:
+
+| Group | Set | OMR set:model | Passed over |
+|---|---|---|---|
+| Technic, 2012 or later | 42022-1 Hot Rod (2014) | 331:357 | none |
+| A theme not used before, 2010 or later | 21020-1 Trevi Fountain (Architecture, 2014) | 82:88 | none |
+| A theme not used before, before 2010 | 7641-1 City Corner (City, 2009) | 1077:1278 | 612-1, 8150-1, 261-1: about 23, 55 and 164 pieces |
+
+Themes counted as used: Technic, Star Wars, Town, Space, Pirates, Train, Castle,
+Western, Modular Buildings, Aquazone, Airport; Duplo, Fabuland and figure themes
+(Bionicle, Hero Factory, Belville) were left out. Three authors; two of them also made
+earlier test sets (1621-1; 8081-1 and 8270-1).
+
+The checker is b5ee6b2: J26 and the Dec 25 data checks. Method as for held-out 1-5:
+the `holdout` Action on main, once, result recorded unchanged. A flag is a false alarm
+when its cause is the checker, the data or a known limit (J10f), loose items
+included (J21); a low-confidence call is unsettled (J17a). J26 warnings do not
+block, so they are not flags, but they are counted beside the rate.
+
 ## False alarms per held-out set (J10f, Dec 16)
 
 **Since this table (J21, Dec 24):** items a set leaves loose on purpose count as
