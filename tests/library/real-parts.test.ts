@@ -628,7 +628,7 @@ describe.skipIf(!haveLibrary || !haveShadow)('held-out 5 data fixes: parts that 
   });
 });
 
-describe.skipIf(!haveLibrary || !haveShadow)('small items left loose warn instead of blocking (J27)', () => {
+describe.skipIf(!haveLibrary || !haveShadow)('small items left loose warn instead of blocking (J26)', () => {
   const l3 = async (lines: string[]) => (await check(lines)).levels.L3.issues.map((i) => `${i.severity}:${i.code}`);
   const brick = `4 0 0 0 ${I} 3001.dat`;
   const stud = `4 0 0 0 ${I} 3024.dat`;

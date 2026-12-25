@@ -136,7 +136,7 @@ export const FIGURE_DESCRIPTION = /^~?Minifig\b.*\b(Torso|Legs?|Hips|Head|Hair|H
 export const STRUCTURAL_DESCRIPTION = /^~?(Brick|Plate|Tile|Slope|Wedge|Panel|Bracket|Hinge|Technic (Beam|Brick|Plate|Axle|Pin|Connector|Liftarm|Bush|Panel)|Baseplate|Window|Door|Wall|Support|Arch|Bar|Cylinder|Cone|Dish)\b/i;
 
 /**
- * Items that may lie loose without blocking (J27): food, tools, weapons, utensils
+ * Items that may lie loose without blocking (J26): food, tools, weapons, utensils
  * and other things a minifig holds, whole animals, gems, coins, barrels and crates.
  * Matched from the start of the name and narrower than LOOSE_DESCRIPTION, which
  * only gives advice: plants, balls and parts with a loose word in a print's name
@@ -146,10 +146,10 @@ const LOOSE_ITEM =
   /^~?(Minifig (Accessory )?(Food|Tool|Weapon|Utensil|Cup|Goblet|Bottle|Key|Sword|Gun|Shield|Bag|Camera|Lantern|Torch|Bow|Arrow|Quiver|Wand|Staff|Spear|Axe|Lance|Pistol|Rifle|Book|Map|Paper|Envelope|Telescope|Oar|Paddle|Whip|(Push)?broom|Shovel|Pick|Pickaxe|Hammer|Wrench|Saw|Treasure|Jewel|Coin)|Food|Animal|Rock +1 x +1|Barrel|Crate|Coin)\b/i;
 /** Pieces of a figure or an animal, and its tack, that belong on a body. */
 const BODY_PIECE = /\b(Torso|Legs?|Hips|Head|Body|Arms?|Wings?|Tail|Neck|Jaw|Claw|Tentacle|Horn|Fin|Ears?|Trunk|Flipper|Antlers|Cattlehorns|Saddle|Barding|Bridle|Blanket|Hitching|Emblem)\b/i;
-/** The largest group that can pass as loose items (J27). */
+/** The largest group that can pass as loose items (J26). */
 const LOOSE_ITEMS = 3;
 
-/** One to three parts, each an item people leave loose (J27). */
+/** One to three parts, each an item people leave loose (J26). */
 export function areLooseItems(descriptions: string[]): boolean {
   return descriptions.length > 0 && descriptions.length <= LOOSE_ITEMS && descriptions.every((d) => LOOSE_ITEM.test(d.replace(/ with .*/i, '')) && !BODY_PIECE.test(d.replace(/ with .*/i, '')));
 }

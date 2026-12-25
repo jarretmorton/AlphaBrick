@@ -121,7 +121,7 @@ approved groups. An entry that matches no floating group warns
 | L2 | `collision` | block | parts intersect at the inset |
 | L3 | `floating` | block | a group not connected to the main body (has `group`, `recommendation`). A separate model that stands on nothing floats too, and its message says how far it is above the floor and from the nearest other part |
 | L3 | `submodel-floating` | warn | Studio files: floats only inside its submodel (J4 #7) |
-| L3 | `loose-item` | warn | a floating group of 1 to 3 parts, all of a kind people leave loose by name (food, tools, weapons and other things a minifig holds, animals, gems, coins, barrels), not touching a minifig hand and not within 5 LDU of a joint it could make (J27); has `group`, `recommendation` |
+| L3 | `loose-item` | warn | a floating group of 1 to 3 parts, all of a kind people leave loose by name (food, tools, weapons and other things a minifig holds, animals, gems, coins, barrels), not touching a minifig hand and not within 5 LDU of a joint it could make (J26); has `group`, `recommendation` |
 | L3 | `loose-ok` | info | a floating group approved in `loose_ok:` (J3) |
 | L3 | `separate-model` | info | a separate model in the set's main file (whole submodel instances, e.g. a minifig beside a vehicle) that stands on something: within 5 LDU of the model's floor, or touching another part within 1 LDU |
 | L3 | `loose-ok-unmatched` | warn | a `loose_ok:` entry that matches no floating group (now connected, or its parts changed); has `group` |

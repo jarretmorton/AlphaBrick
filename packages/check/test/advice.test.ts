@@ -63,7 +63,7 @@ describe('floating groups (J3)', () => {
   });
 });
 
-describe('small items left loose (J27)', () => {
+describe('small items left loose (J26)', () => {
   it('takes one to three parts, all of a loose kind', () => {
     expect(areLooseItems(['Minifig Food Banana'])).toBe(true);
     expect(areLooseItems(['Minifig Tool Pushbroom', 'Minifig Coin with 10 Mark', 'Animal Fish'])).toBe(true);
