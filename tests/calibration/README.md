@@ -276,6 +276,41 @@ when its cause is the checker, the data or a known limit (J10f), loose items
 included (J21); a low-confidence call is unsettled (J17a). J26 warnings do not
 block, so they are not flags, but they are counted beside the rate.
 
+## Held-out result 6
+
+Recorded unchanged (holdout Action on main c55c939, checker b5ee6b2; raw output in
+`tests/calibration/holdout/`):
+
+| Set | Technic | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|---|
+| 42022-1 Hot Rod | yes | 414 | FAIL: 5 blocking | L2 collision 4, L3 floating 1 | 0.8 s |
+| 21020-1 Trevi Fountain | | 730 | **PASS** | none | 0.6 s |
+| 7641-1 City Corner | | 506 | FAIL: 12 blocking | L2 collision 1, L3 floating 11 | 1.1 s |
+
+21020-1 is the first held-out set to pass L1-L3. No J26 warning came up in any of the three.
+
+**False alarms: 5 of 17 (29.4%), none unsettled. Over the 10% target.**
+
+| Set | Flags | False alarms | Model errors |
+|---|---|---|---|
+| 42022-1 | 5 | 2 | 3 |
+| 21020-1 | 0 | 0 | 0 |
+| 7641-1 | 12 | 3 | 9 |
+| **all** | **17** | **5 (29.4%)** | **12** |
+
+- 17 flags is a small sample (held-out 5 had 165): one flag moves the rate by 6
+  points, and a 95% interval runs from about 13% to 53%. It can't show that the checker got
+  better or worse than 34.5%, but the target is outside it.
+- In flags per 1000 parts, false alarms went from 16 (57 in 3574 parts) to 3 (5 in
+  1650). The sets differ, so this too is only an indication.
+- Two are loose items J26 does not know by name: a pizza (a printed tile) and a
+  bicycle standing beside the shop. Two are the same roof corner, left and right, where
+  exactly joined parts overlap by a hair. One is missing data: a round 1 x 1
+  brick between the four studs of a 6143.
+- 7 of the 12 model errors are medium-confidence calls on parts 0.7 to 1 LDU off a joint
+  (6) or out of a hand (1). The session that ran the set also judged it.
+- Nothing has been tuned on these sets yet. Triage: `triage.md`, "Triage of held-out 6".
+
 ## False alarms per held-out set (J10f, Dec 16)
 
 **Since this table (J21, Dec 24):** items a set leaves loose on purpose count as

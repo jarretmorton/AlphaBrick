@@ -793,3 +793,18 @@ part number (18 current lettered parts) and the two data candidates left from De
 - **stud2a (new): the open stud's hole.** Shadow gives it to stud2 only, though
   both draw it. 191 current parts had no hole for a bar.
 - On the 32 models in AlphaBrick-Builds one flag changed: 6285-1's peg leg joins.
+
+## Triage of held-out 6 (Dec 25, checker b5ee6b2)
+
+17 flags, 5 false alarms. Each flag's note is in the set's `verdicts.yaml`.
+
+- checker x2 M (42022-1): the roof's fairing panels against the 32557 cross blocks. Every
+  joint is exact; the overlap is a corner about 4 x 3 x 8 LDU and clears at inset 1.
+- data x1 H (7641-1): a 3062b on the 6143 round brick, between its four studs. The
+  `gaps` generator was run on plates only.
+- loose x2 (7641-1, J21): the 4150p02 pizza and the 4719c01 bicycle.
+- model x5 H: two 32015 on one centre, and a sunken 6141, two flags (42022-1); a flower
+  stem 12 LDU inside its 3062b, two flags (7641-1).
+- model x7 M (7641-1): three door handle plates 0.7 to 1.0 LDU off the 60616a stud, whose
+  place its header gives; a skateboard and its two axles, 0.7 off each other and 1.0 off the clip
+  that holds them; a suitcase 6.3 LDU and 30 degrees out of the man's grip.
