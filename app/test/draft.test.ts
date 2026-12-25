@@ -48,6 +48,33 @@ describe('shared draft', () => {
     expect(s.status.state).toBe('saved');
   });
 
+  it('looking leaves no branch behind; a draft someone else starts still shows, and idle polls answer 304', async () => {
+    vi.useFakeTimers();
+    const gh = start();
+    gh.push('drafts/cart-v2', FILE, model(A), 'another model’s draft');
+    const { s, seen } = await join(gh);
+    s.start();
+    await vi.advanceTimersByTimeAsync(POLL_MS * 2 + 10);
+    gh.log.length = 0;
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(new Set(gh.log)).toEqual(new Set([`GET /git/matching-refs/heads/${DRAFT} 304`]));
+    expect(gh.refs.has(DRAFT)).toBe(false);
+    gh.push(DRAFT, FILE, model(A, B, L('3005', 14, 200)), 'draft(cart): add 3005');
+    await vi.advanceTimersByTimeAsync(POLL_MS + 10);
+    expect(parts(s.text)).toHaveLength(3);
+    expect(seen).toHaveLength(1);
+  });
+
+  it('two devices that both start the draft keep both edits', async () => {
+    const gh = start();
+    const [a, b] = [await join(gh), await join(gh)];
+    a.s.edit(add(a.s.text, L('3024', 1, 100)));
+    b.s.edit(add(b.s.text, L('3005', 14, 200)));
+    await a.s.save();
+    await b.s.save();
+    expect(parts(gh.read(DRAFT, FILE))).toHaveLength(4);
+  });
+
   it('starts an empty model when there is none', async () => {
     const gh = new FakeGitHub({ 'models/cart/build.yaml': 'title: "My cart"\nstatus: draft\n' });
     const { s } = await join(gh);
@@ -121,6 +148,7 @@ describe('shared draft', () => {
     await vi.advanceTimersByTimeAsync(POLL_MS + 10);
     expect(parts(s.text)).toHaveLength(4);
     expect(seen).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(POLL_MS);
     gh.log.length = 0;
     await vi.advanceTimersByTimeAsync(60_000);
     expect(gh.log.length).toBeGreaterThan(15);

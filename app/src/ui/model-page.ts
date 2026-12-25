@@ -17,7 +17,7 @@ import type { ConnectCandidate } from '../lib/connect.ts';
 import { boxCentre, parseStep, rotateAbout, worldBox, type RotateAxis } from '../lib/edit.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
-import { DraftSession, draftBlocked, type DraftStatus, type RemoteChange } from '../lib/draft.ts';
+import { DraftSession, draftBlocked, NoModelError, opensAsDraft, type DraftStatus, type RemoteChange } from '../lib/draft.ts';
 import { addPartLine, changeSummary, partChanges } from '../lib/draft-edit.ts';
 import { LiveCheck, type LiveResult } from '../lib/live-check.ts';
 import { saveEdits } from '../lib/save.ts';
@@ -65,11 +65,14 @@ export interface ModelRoute {
   step?: number;
   /** The model's shared draft instead of the saved version. */
   draft?: boolean;
+  /** The saved version, for a model that would open ready to build on. */
+  saved?: boolean;
 }
 
 export function routeHash(r: ModelRoute): string {
   const q = new URLSearchParams();
   if (r.draft) q.set('draft', '1');
+  else if (r.saved) q.set('saved', '1');
   if (r.file) q.set('file', r.file);
   if (r.step != null) q.set('step', String(r.step + 1));
   const qs = q.toString();
@@ -228,10 +231,7 @@ export class ModelPage {
     window.addEventListener('beforeunload', this.unloadGuard);
     this.wide.addEventListener?.('change', this.wideHandler);
     this.library.site = new URL(SITE_PARTS, document.baseURI).href;
-    if (route.draft) {
-      this.draftBarEl = h('div', { class: 'draft-bar', role: 'status' }, 'Opening the shared draft…');
-      this.el.querySelector('.model-bar')!.append(this.draftBarEl);
-    }
+    if (route.draft) this.showDraftBar();
     void this.load();
     void this.loadBadges();
   }
@@ -264,7 +264,7 @@ export class ModelPage {
       return;
     }
     const r = checkResult(check.value);
-    if (this.route.draft) return replace(this.badgesEl, state, h('span', { class: 'badge draft-badge' }, 'shared draft'));
+    if (this.draftBarEl) return replace(this.badgesEl, state, h('span', { class: 'badge draft-badge' }, 'shared draft'));
     replace(this.badgesEl, state, checkBadge(r));
     const line = blockingLine(r);
     if (line && !this.el.classList.contains('empty')) {
@@ -276,9 +276,10 @@ export class ModelPage {
   private async load() {
     try {
       const t = this.timing;
-      if (this.route.draft) {
-        if (!(await this.loadDraft())) return;
+      if (this.route.draft ? await this.loadDraft() : await this.autoDraft()) {
+        if (this.disposed) return;
       } else {
+        if (this.disposed) return;
         const result = await this.source.packed(this.route.slug);
         t.fetch = performance.now() - t.start;
         if (this.disposed) return;
@@ -718,7 +719,7 @@ export class ModelPage {
     const parts = m.flatten(this.fileName());
     const missing = [...m.missing.keys()];
     append(p, [
-      this.draft ? draftHelp({ repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
+      this.draft ? draftHelp({ saved: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }), repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
       h(
         'dl',
         { class: 'stats' },
@@ -749,7 +750,7 @@ export class ModelPage {
     if (this.source instanceof RepoSource && !this.draft) {
       const slot = h('div');
       p.prepend(slot);
-      void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ ...this.route, tab: 'view', draft: true }), blocked: draftBlocked(y), leaving: () => !(this.edits.size || this.pendingLoose.size) || confirm('Your unsaved changes here are not carried into the shared draft. Leave them?') })));
+      void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'view', draft: opensAsDraft(y) ? undefined : true }), blocked: draftBlocked(y), leaving: () => !(this.edits.size || this.pendingLoose.size) || confirm('Your unsaved changes here are not carried into the shared draft. Leave them?') })));
     }
   }
 
@@ -1047,7 +1048,7 @@ export class ModelPage {
       h('p', { class: `check-summary ${c.ok === false ? 'fail' : c.ok ? 'pass' : ''}` }, c.ok == null ? 'Result unknown' : c.ok ? 'L1–L3 pass' : 'L1–L3 FAIL'),
       meta.length ? h('p', { class: 'muted' }, meta.join(' · ')) : null,
       h('p', { class: 'hint' }, 'Tap an issue to show its parts in 3D.'),
-      live ? h('p', { class: 'hint' }, 'Checked here as you build. Steps, real-world parts and the pool are checked when you save the finished version.') : null,
+      live ? h('p', { class: 'hint' }, 'Checked here as you build. Steps, real-world parts and the pool are checked when you save the finished version. ', h('a', { href: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }) }, 'See the saved version’s check'), ', where you can approve loose groups.') : null,
       !live && c.levels.some((l) => l.items.some((i) => i.recommendation && i.group))
         ? h('p', { class: 'hint' }, 'Floating groups the checker has a view on: Approve keeps one as loose by design (saved to build.yaml loose_ok:, then reported as info); Leave keeps it as it is.')
         : null,
@@ -1490,11 +1491,32 @@ export class ModelPage {
   private finishing = false;
   private visibility = () => this.draft?.setVisible(document.visibilityState !== 'hidden');
 
-  private async loadDraft(): Promise<boolean> {
+  /** A model marked draft opens ready to build on; false: show the saved version (locked, ready, imported, no model yet, or the draft can't be reached). */
+  private async autoDraft(): Promise<boolean> {
+    if (!(this.source instanceof RepoSource) || this.route.saved || !opensAsDraft(await this.buildYaml()) || this.disposed) return false;
+    this.showDraftBar();
+    void this.loadBadges();
+    try {
+      return await this.loadDraft(true);
+    } catch (e) {
+      this.draftBarEl?.remove();
+      this.draftBarEl = null;
+      void this.loadBadges();
+      if (!(e instanceof NoModelError)) this.log.say(`The shared draft could not be opened, so this is the saved version. ${(e as Error).message}`, 2);
+      return false;
+    }
+  }
+
+  private showDraftBar() {
+    this.draftBarEl = h('div', { class: 'draft-bar', role: 'status' }, 'Opening the shared draft…');
+    this.el.querySelector('.model-bar')!.append(this.draftBarEl);
+  }
+
+  private async loadDraft(existing = false): Promise<boolean> {
     const { client } = this.source as RepoSource;
     const slug = this.route.slug;
     const [draft, packed] = await Promise.all([
-      DraftSession.open({ client, slug, store: localStorage, summary: (a, b) => this.changesText(a, b) }),
+      DraftSession.open({ client, slug, existing, store: localStorage, summary: (a, b) => this.changesText(a, b) }),
       client.text(`models/${slug}/packed.mpd`),
     ]);
     this.timing.fetch = performance.now() - this.timing.start;

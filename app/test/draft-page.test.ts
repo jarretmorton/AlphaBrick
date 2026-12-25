@@ -94,6 +94,27 @@ describe('the shared draft in the page', () => {
     expect(gh.read('main', FILE)).toBe(gh.read(DRAFT, FILE));
   }, 30_000);
 
+  it('a model marked draft opens ready to build on, and looking makes no branch', async () => {
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view' });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part'));
+    expect(page.el.textContent).not.toContain('Open the shared draft');
+    expect(gh.refs.has(DRAFT)).toBe(false);
+  });
+
+  it.each([
+    ['locked', 'status: draft\nlocked: true\n', {}],
+    ['ready', 'status: ready\nlocked: false\n', {}],
+    ['imported', 'status: draft\nlocked: false\nsources: ["https://example.com/sets/1"]\n', {}],
+    ['asked for as saved', 'status: draft\nlocked: false\n', { saved: true }],
+  ])('a model that is %s opens as it was saved', async (_, yaml, route) => {
+    gh.push('main', 'models/cart/build.yaml', `title: Cart\n${yaml}`, 'x');
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', ...route });
+    document.body.append(page.el);
+    await until('the model shows', () => page!.el.querySelector('.draft-card'));
+    expect(button('Add part')).toBeUndefined();
+  });
+
   it('never places a part where it would clash, whichever spot or turn is asked for', async () => {
     page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
     document.body.append(page.el);

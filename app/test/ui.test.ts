@@ -110,7 +110,7 @@ describe('a model folder with build.yaml but no model.mpd', () => {
     document.body.append(page.el);
     await until(() => !!window.__alphabrick?.empty || !!window.__alphabrick?.error);
     expect(window.__alphabrick?.error).toBeUndefined();
-    expect(seen.filter((p) => p.endsWith('.mpd'))).toEqual(['models/spike-rover/packed.mpd', 'models/spike-rover/model.mpd']);
+    expect([...new Set(seen.filter((p) => p.endsWith('.mpd')))]).toEqual(['models/spike-rover/packed.mpd', 'models/spike-rover/model.mpd']);
     expect(seen.filter((p) => p.endsWith('build.yaml'))).toHaveLength(1); // shared by the header and the page
     const text = page.el.textContent ?? '';
     expect(page.el.querySelector('h1')?.textContent).toBe('SPIKE rover (as built)');

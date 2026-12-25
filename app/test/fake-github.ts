@@ -42,7 +42,7 @@ export class FakeGitHub {
   }
   /** Push one file to a branch, as Claude's side does. */
   push(branch: string, path: string, text: string, message: string): string {
-    const head = this.refs.get(branch)!;
+    const head = this.refs.get(branch) ?? this.refs.get('main')!; // a new branch starts from main
     const tree = new Map(this.commits.get(head)!.tree).set(path, this.blob(new TextEncoder().encode(text)));
     const c = this.commit(tree, [head], message);
     this.refs.set(branch, c);
@@ -82,6 +82,11 @@ export class FakeGitHub {
       if (!sha) return no(404, 'Not Found');
       if (headers.get('if-none-match') === `"${sha}"`) return json(null, 304);
       return json({ object: { sha } }, 200, `"${sha}"`);
+    }
+    if ((m = /^\/git\/matching-refs\/heads\/(.+)$/.exec(path))) {
+      const list = [...this.refs].filter(([b]) => b.startsWith(m![1])).map(([b, sha]) => ({ ref: `refs/heads/${b}`, object: { sha } }));
+      const etag = `"${JSON.stringify(list).length}-${list.map((r) => r.object.sha).join()}"`;
+      return headers.get('if-none-match') === etag ? json(null, 304) : json(list, 200, etag);
     }
     if (method === 'POST' && path === '/git/refs') {
       const b = String(body.ref).replace('refs/heads/', '');

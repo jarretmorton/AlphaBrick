@@ -25,7 +25,7 @@ export function draftTask(slug: string): string {
 }
 
 /** On the 3D tab of an open draft: how to bring Claude in, and how to drop the draft. */
-export function draftHelp(o: { repo: string; slug: string; discard: () => void }): HTMLElement {
+export function draftHelp(o: { repo: string; slug: string; saved: string; discard: () => void }): HTMLElement {
   const note = h('span', { class: 'hint', role: 'status' });
   const task = draftTask(o.slug);
   return h(
@@ -41,6 +41,7 @@ export function draftHelp(o: { repo: string; slug: string; discard: () => void }
       h('button', { type: 'button', class: 'danger', onclick: o.discard }, 'Discard draft'),
     ),
     note,
+    h('p', { class: 'hint' }, h('a', { href: o.saved }, 'See the saved version'), ', with its full check.'),
   );
 }
 

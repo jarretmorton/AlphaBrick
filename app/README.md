@@ -144,7 +144,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `alphy: delete 26604 (black); move and rotate 54200 (light bluish grey)`,
   and approvals go to that folder's `build.yaml`. Approvals alone on a locked
   model are refused.
-- **Shared draft** (`#/repo/<slug>/view?draft=1`, from the 3D tab): one working
+- **What opens** (J27): a model marked `draft` opens ready to build on, in its
+  shared draft. Locked and `ready` models and imported sets open as they were
+  saved. `?saved=1` (linked on a draft's 3D and Check tabs) shows a draft
+  model's saved version, with its full check and Approve for loose groups. The
+  draft's branch is made by the first edit, not by looking.
+- **Shared draft** (or `#/repo/<slug>/view?draft=1`): one working
   copy of a model that you and Claude both edit. It lives on the branch
   `drafts/<slug>` of the builds repo and changes only that model's
   `model.mpd`. Your edits save about a second after you stop; the page asks

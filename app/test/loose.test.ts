@@ -204,7 +204,7 @@ describe('Check tab: Approve / Leave', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   async function open() {
-    const page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'check' });
+    const page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'check', saved: true });
     document.body.append(page.el);
     await until(() => page.el.querySelectorAll('.loose-review').length === 3);
     const rows = [...page.el.querySelectorAll<HTMLLIElement>('.levels .items li')];

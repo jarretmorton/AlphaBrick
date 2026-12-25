@@ -315,19 +315,34 @@ export class GitHubClient {
   }
 
   /** Entity tags of the branch heads polled so far: GitHub answers 304 for an unchanged one, which costs no rate limit. */
-  private headTags = new Map<string, { etag: string; sha: string }>();
+  private headTags = new Map<string, { etag: string; sha: string | null }>();
 
   /** Head commit of a branch, or null when there is no such branch. Cheap to call often. */
   async pollHead(branch: string): Promise<string | null> {
     const hit = this.headTags.get(branch);
+    if (hit?.sha === null) return this.pollMissing(branch, hit.etag);
     const res = await this.request(this.repoUrl(`/git/ref/heads/${GitHubClient.refPath(branch)}`), 'application/vnd.github+json', hit ? { 'If-None-Match': hit.etag } : {});
     if (res.status === 304 && hit) return hit.sha;
-    if (res.status === 404) return null;
+    if (res.status === 404) {
+      this.headTags.set(branch, { etag: '', sha: null });
+      return null;
+    }
     if (!res.ok) throw await this.toError(res, `the branch ${branch}`);
     const sha = ((await res.json()) as { object: { sha: string } }).object.sha;
     const etag = res.headers.get('etag');
     if (etag) this.headTags.set(branch, { etag, sha });
     return sha;
+  }
+
+  /** Watch for a branch that is not there yet: a 404 costs a request each time, an unchanged list of matching branches does not. */
+  private async pollMissing(branch: string, etag: string): Promise<string | null> {
+    const res = await this.request(this.repoUrl(`/git/matching-refs/heads/${GitHubClient.refPath(branch)}`), 'application/vnd.github+json', etag ? { 'If-None-Match': etag } : {});
+    if (res.status === 304) return null;
+    if (!res.ok) throw await this.toError(res, `the branch ${branch}`);
+    const ref = ((await res.json()) as { ref: string; object: { sha: string } }[]).find((r) => r.ref === `refs/heads/${branch}`);
+    if (ref) this.headTags.delete(branch);
+    else this.headTags.set(branch, { etag: res.headers.get('etag') ?? '', sha: null });
+    return ref?.object.sha ?? null;
   }
 
   /** Make a branch at a commit. False when it already exists. */

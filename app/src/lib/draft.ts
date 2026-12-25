@@ -17,6 +17,7 @@ import { readBuildYaml } from '../source.ts';
 import { emptyModel } from './draft-edit.ts';
 import { decodeText, encodeText, GitHubError, type GitHubClient } from './github.ts';
 import type { KV } from './settings.ts';
+import { modelState } from './state.ts';
 import { isImported, readSources } from './swap.ts';
 
 export const POLL_MS = 3000;
@@ -34,6 +35,11 @@ export function draftBlocked(yaml: string | null): string | null {
   if (readBuildYaml(yaml).locked) return 'This model is locked.';
   if (isImported({ sources: readSources(yaml) })) return 'This model was imported, and imported files are never overwritten.';
   return null;
+}
+
+/** Whether a model opens ready to build on: marked draft, and allowed a shared draft (J27). */
+export function opensAsDraft(yaml: string | null): boolean {
+  return !!yaml && modelState(readBuildYaml(yaml)) === 'draft' && !draftBlocked(yaml);
 }
 
 type State = 'saved' | 'unsaved' | 'saving' | 'offline' | 'stopped';
@@ -72,9 +78,14 @@ export interface DraftOptions {
   store: KV;
   /** What a save changed, for its commit message. */
   summary?: (before: string, after: string) => string;
+  /** Fail with NoModelError instead of starting an empty model. */
+  existing?: boolean;
   /** Branch holding the draft (tests against another branch). */
   branch?: string;
 }
+
+/** The model has no model.mpd, saved or in a draft. */
+export class NoModelError extends Error {}
 
 export class DraftSession {
   readonly client: GitHubClient;
@@ -93,6 +104,9 @@ export class DraftSession {
   private saveTimer: ReturnType<typeof setTimeout> | undefined;
   private chain: Promise<unknown> = Promise.resolve();
   private failures = 0;
+  /** No branch yet: it is made by the first save, so looking at a model leaves nothing behind. */
+  private unborn = false;
+  private existing: boolean;
   private running = false;
   private visible = true;
 
@@ -101,6 +115,7 @@ export class DraftSession {
     this.slug = o.slug;
     this.store = o.store;
     this.summary = o.summary ?? (() => '');
+    this.existing = !!o.existing;
     this.branch = o.branch ?? draftBranch(o.slug);
     this.path = `models/${o.slug}/model.mpd`;
   }
@@ -130,13 +145,10 @@ export class DraftSession {
     const yaml = yamlFile ? decodeText(yamlFile.bytes).text : null;
     const blocked = draftBlocked(yaml);
     if (blocked) throw new Error(`${blocked} It cannot have a shared draft; make a changed copy first.`);
-    let head = await c.pollHead(this.branch);
-    if (!head) {
-      await c.createBranch(this.branch, main);
-      head = (await c.pollHead(this.branch)) ?? main;
-    }
-    let file = await this.read(head);
-    if (file) {
+    const head = await c.pollHead(this.branch);
+    this.unborn = !head;
+    let file = await this.read(head ?? main);
+    if (file && head) {
       // main may have moved on since the draft began: take that in, the draft's own version winning
       const base = await c.mergeBase(main, head);
       if (base !== main) {
@@ -147,7 +159,9 @@ export class DraftSession {
           file = (await this.read(commit))!;
         }
       }
-    } else {
+    } else if (!file) {
+      if (this.existing) throw new NoModelError(`models/${this.slug} has no model.mpd yet.`);
+      await this.bear(main);
       const text = emptyModel(this.slug, (yaml && readBuildYaml(yaml).title) || this.slug);
       const r = await c.putFile(this.branch, this.path, encodeText(text, 'utf-8'), `draft(${this.slug}): start an empty model\n\n${APP_MARK}`, null);
       file = { commit: r.commit, blob: r.blob, text };
@@ -155,6 +169,13 @@ export class DraftSession {
     this.synced = file;
     this.text = file.text;
     this.restore();
+  }
+
+  /** Make the branch, unless someone else just did (then the next write or poll finds what they have). */
+  private async bear(commit: string) {
+    if (!this.unborn) return;
+    await this.client.createBranch(this.branch, commit);
+    this.unborn = false;
   }
 
   private async read(commit: string): Promise<Synced | null> {
@@ -234,6 +255,7 @@ export class DraftSession {
           const text = this.text;
           const what = this.summary(this.synced.text, text) || 'edit the model';
           try {
+            await this.bear(this.synced.commit);
             const r = await this.client.putFile(this.branch, this.path, encodeText(text, this.encoding), `draft(${this.slug}): ${what}\n\n${APP_MARK}`, this.synced.blob);
             this.synced = { commit: r.commit, blob: r.blob, text };
           } catch (e) {
@@ -273,7 +295,9 @@ export class DraftSession {
   /** Read the branch and take in what is new. */
   private async pull(): Promise<void> {
     const head = await this.client.pollHead(this.branch);
+    if (!head && this.unborn) return;
     if (!head) throw new GitHubError('not-found', 404, `The draft branch ${this.branch} is gone. Your edits are kept on this device; reload to start the draft again.`);
+    this.unborn = false;
     if (head === this.synced.commit) return;
     const next = await this.read(head);
     if (!next) throw new GitHubError('not-found', 404, `${this.path} is gone from ${this.branch}. Your edits are kept on this device; reload to start again.`);
@@ -401,6 +425,7 @@ export class DraftSession {
       const c = this.client;
       const main = await c.head(await c.branch());
       await this.pull();
+      if (this.unborn) await this.bear(main);
       const now = await this.read(main);
       const files = now ? [] : [{ path: this.path, bytes: encodeText(emptyModel(this.slug, this.slug), 'utf-8') }];
       const commit = await c.mergeCommit(this.branch, this.synced.commit, main, files, `draft(${this.slug}): discard the draft, back to main\n\n${APP_MARK}`);
