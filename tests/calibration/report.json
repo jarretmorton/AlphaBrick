@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T00:29:14.720Z",
+  "generated": "2026-12-25T00:41:42.473Z",
   "results": [
     {
       "set": "7140-1",
@@ -9,7 +9,7 @@
       "pass": false,
       "blocking": 7,
       "parts": 340,
-      "ms": 1773,
+      "ms": 1747,
       "levels": {
         "L1": "pass",
         "L2": "fail",
@@ -31,18 +31,18 @@
         "fitPairs": 2,
         "meshingPairs": 0,
         "collisions": 6,
-        "ms": 192,
+        "ms": 183,
         "inset": 0.5,
         "exempt": "3816.dat 3817.dat 3815.dat 973ps1.dat 3818.dat 3819.dat 3820.dat 3626bps3.dat 30370ps2.dat 3626bp03.dat 30370ps4.dat 973psa.dat 3626bp35.dat 4485.dat 30362.dat 750.dat 755.dat 756.dat 55300.dat 55295.dat 55297.dat 55299.dat 55298.dat 55296.dat 6120.dat"
       },
       "l3": {
-        "snaps": 3311,
+        "snaps": 3460,
         "snapEdges": 394,
         "contactEdges": 217,
         "components": 6,
         "floating": 2,
         "flexibleRuns": 1,
-        "ms": 589,
+        "ms": 596,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
@@ -70,7 +70,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 35,
-      "ms": 133,
+      "ms": 142,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -100,7 +100,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 23,
+        "ms": 31,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -119,7 +119,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 104,
-      "ms": 244,
+      "ms": 248,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -143,7 +143,7 @@
         "exempt": "2346.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3962a.dat 3900.dat"
       },
       "l3": {
-        "snaps": 711,
+        "snaps": 729,
         "snapEdges": 113,
         "contactEdges": 24,
         "components": 2,
@@ -167,7 +167,7 @@
       "pass": false,
       "blocking": 33,
       "parts": 1216,
-      "ms": 2819,
+      "ms": 2827,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -192,18 +192,18 @@
         "fitPairs": 443,
         "meshingPairs": 0,
         "collisions": 26,
-        "ms": 648,
+        "ms": 660,
         "inset": 0.5,
         "exempt": "750.dat 755.dat 754.dat 756.dat 30162.dat 4349.dat"
       },
       "l3": {
-        "snaps": 13126,
+        "snaps": 13290,
         "snapEdges": 1574,
         "contactEdges": 395,
         "components": 7,
         "floating": 70,
         "flexibleRuns": 3,
-        "ms": 904,
+        "ms": 909,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
@@ -277,7 +277,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 165,
-      "ms": 176,
+      "ms": 169,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -307,7 +307,7 @@
         "components": 3,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 30,
+        "ms": 29,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -346,18 +346,18 @@
         "fitPairs": 131,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 34,
+        "ms": 38,
         "inset": 0.5,
         "exempt": "56898.dat 56897.dat"
       },
       "l3": {
-        "snaps": 264,
+        "snaps": 265,
         "snapEdges": 134,
         "contactEdges": 5,
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 46,
+        "ms": 47,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -375,7 +375,7 @@
       "pass": false,
       "blocking": 1,
       "parts": 228,
-      "ms": 978,
+      "ms": 976,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -396,7 +396,7 @@
         "fitPairs": 56,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 35,
+        "ms": 41,
         "inset": 0.5,
         "exempt": "3959.dat 71533k03.dat 3483.dat"
       },
@@ -407,7 +407,7 @@
         "components": 1,
         "floating": 0,
         "flexibleRuns": 2,
-        "ms": 353,
+        "ms": 349,
         "submodelFloating": 2,
         "repeatsDropped": 0
       },
@@ -433,7 +433,7 @@
       "pass": true,
       "blocking": 0,
       "parts": 139,
-      "ms": 244,
+      "ms": 236,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -451,18 +451,18 @@
         "fitPairs": 166,
         "meshingPairs": 1,
         "collisions": 0,
-        "ms": 45,
+        "ms": 49,
         "inset": 0.5,
         "exempt": "58090.dat"
       },
       "l3": {
-        "snaps": 413,
+        "snaps": 414,
         "snapEdges": 169,
         "contactEdges": 4,
         "components": 1,
         "floating": 0,
         "flexibleRuns": 0,
-        "ms": 61,
+        "ms": 49,
         "submodelFloating": 0,
         "repeatsDropped": 0
       },
@@ -480,7 +480,7 @@
       "pass": false,
       "blocking": 47,
       "parts": 2196,
-      "ms": 20321,
+      "ms": 20098,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -504,18 +504,18 @@
         "fitPairs": 2208,
         "meshingPairs": 56,
         "collisions": 32,
-        "ms": 242,
+        "ms": 225,
         "inset": 0.5,
         "exempt": "8258 - ls70.dat 8258 - ls40.dat 8258 - ls41.dat"
       },
       "l3": {
-        "snaps": 7012,
+        "snaps": 7014,
         "snapEdges": 2296,
         "contactEdges": 2327,
         "components": 12,
         "floating": 57,
         "flexibleRuns": 4,
-        "ms": 2037,
+        "ms": 2084,
         "submodelFloating": 104,
         "repeatsDropped": 19
       },
@@ -604,7 +604,7 @@
       "pass": false,
       "blocking": 8,
       "parts": 363,
-      "ms": 598,
+      "ms": 568,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -625,18 +625,18 @@
         "fitPairs": 6,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 190,
+        "ms": 196,
         "inset": 0.5,
         "exempt": "3641.dat 004659a.dat 3834.dat 3626bp01.dat 973d02.dat 3815.dat 3818.dat 3819.dat 3820.dat 3837.dat 3816.dat 3817.dat 3838.dat 3835.dat 3841.dat"
       },
       "l3": {
-        "snaps": 5349,
+        "snaps": 5369,
         "snapEdges": 441,
         "contactEdges": 54,
         "components": 15,
         "floating": 8,
         "flexibleRuns": 0,
-        "ms": 180,
+        "ms": 151,
         "submodelFloating": 8,
         "repeatsDropped": 8
       },
@@ -677,7 +677,7 @@
       "pass": false,
       "blocking": 3,
       "parts": 368,
-      "ms": 616,
+      "ms": 607,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -705,13 +705,13 @@
         "exempt": "3842a.dat 3626bp01.dat 3838.dat 973p90.dat 3815.dat 3818.dat 3819.dat 3820.dat 3816.dat 3817.dat 3641.dat 3959.dat 3962a.dat 4006.dat"
       },
       "l3": {
-        "snaps": 7045,
+        "snaps": 7101,
         "snapEdges": 558,
         "contactEdges": 8,
         "components": 5,
         "floating": 1,
         "flexibleRuns": 0,
-        "ms": 107,
+        "ms": 105,
         "submodelFloating": 1,
         "repeatsDropped": 1
       },
@@ -742,7 +742,7 @@
       "pass": false,
       "blocking": 31,
       "parts": 4040,
-      "ms": 18765,
+      "ms": 18526,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -768,7 +768,7 @@
         "fitPairs": 2656,
         "meshingPairs": 47,
         "collisions": 21,
-        "ms": 332,
+        "ms": 329,
         "inset": 0.5,
         "exempt": "u9190.dat 166.dat 4622303t.dat 4622303r.dat 4622303s.dat 4622303j.dat 4622303e.dat 4622303f.dat 4622303h.dat 92912.dat 4622303k.dat 4622303n.dat 4622303q.dat 4622303m.dat 4622303ac01.dat 4622303bc01.dat 4622303l.dat 4622303g.dat 4622303o.dat 4622303i.dat 4631649b.dat 4622303d.dat 4622303c.dat 4622303a.dat 8110 - 4631649a.dat"
       },
@@ -779,7 +779,7 @@
         "components": 4,
         "floating": 5,
         "flexibleRuns": 4,
-        "ms": 5484,
+        "ms": 5408,
         "submodelFloating": 11,
         "repeatsDropped": 3
       },
@@ -852,9 +852,9 @@
       "technic": false,
       "inset": 0.5,
       "pass": false,
-      "blocking": 66,
+      "blocking": 65,
       "parts": 1002,
-      "ms": 3605,
+      "ms": 3563,
       "levels": {
         "L1": "warn",
         "L2": "fail",
@@ -871,7 +871,7 @@
         "L3:no-connection-data:warn": 1,
         "L3:flexible-run:warn": 1,
         "L3:separate-model:info": 7,
-        "L3:floating:block": 39,
+        "L3:floating:block": 38,
         "L3:loose-item:warn": 1,
         "step:floating-at-step:warn": 11
       },
@@ -881,19 +881,19 @@
         "fitPairs": 26,
         "meshingPairs": 0,
         "collisions": 27,
-        "ms": 499,
+        "ms": 488,
         "inset": 0.5,
         "exempt": "70501c.dat 70501b.dat 70501d.dat 70501a.dat 2343.dat 3848.dat 2530.dat 2561.dat 973.dat 3818.dat 3819.dat 3820.dat 3626bp40.dat 2543.dat 3959.dat 2562.dat 3849.dat 3815b.dat 3816b.dat 3817b.dat 973p32.dat 3626bp35.dat 2542.dat 752.dat 755.dat 754.dat 756.dat 2527.dat 2533c01.dat 973p38.dat 973p31.dat 6285 - 2532.dat 973p36.dat 2531.dat 3626bp47.dat 2526.dat 6285 - 2528p31.dat 973p34.dat 3626bp49.dat 2544.dat"
       },
       "l3": {
-        "snaps": 11403,
+        "snaps": 11651,
         "snapEdges": 1205,
         "contactEdges": 226,
         "components": 46,
         "floating": 60,
         "flexibleRuns": 1,
-        "ms": 2330,
-        "submodelFloating": 11,
+        "ms": 2281,
+        "submodelFloating": 10,
         "repeatsDropped": 8,
         "looseItems": 1
       },
@@ -1034,18 +1034,18 @@
         "fitPairs": 10,
         "meshingPairs": 0,
         "collisions": 13,
-        "ms": 203,
+        "ms": 199,
         "inset": 0.5,
         "exempt": "4174735a.dat 4006.dat 4328.dat 4079.dat 4188571b.dat 3624.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3626bp04.dat 973p82.dat 3626bp03.dat 3833.dat"
       },
       "l3": {
-        "snaps": 3951,
+        "snaps": 3969,
         "snapEdges": 615,
         "contactEdges": 11,
         "components": 12,
         "floating": 104,
         "flexibleRuns": 0,
-        "ms": 479,
+        "ms": 477,
         "submodelFloating": 104,
         "repeatsDropped": 9
       },
@@ -1094,7 +1094,7 @@
       "pass": false,
       "blocking": 83,
       "parts": 788,
-      "ms": 1008,
+      "ms": 1005,
       "levels": {
         "L1": "fail",
         "L2": "fail",
@@ -1118,18 +1118,18 @@
         "fitPairs": 24,
         "meshingPairs": 0,
         "collisions": 40,
-        "ms": 422,
+        "ms": 416,
         "inset": 0.5,
         "exempt": "4079.dat 3898.dat 3626bp01.dat 973p22.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3624.dat 973p18.dat 973p04.dat 4530.dat 973p71.dat 3901.dat 973p1e.dat 973p12.dat 4485.dat 973p1t.dat 973p16.dat 973p01.dat"
       },
       "l3": {
-        "snaps": 11629,
+        "snaps": 11785,
         "snapEdges": 980,
         "contactEdges": 2,
         "components": 54,
         "floating": 192,
         "flexibleRuns": 0,
-        "ms": 308,
+        "ms": 305,
         "submodelFloating": 33,
         "repeatsDropped": 23
       },
@@ -1227,7 +1227,7 @@
       "pass": false,
       "blocking": 2,
       "parts": 105,
-      "ms": 351,
+      "ms": 352,
       "levels": {
         "L1": "pass",
         "L2": "pass",
@@ -1248,7 +1248,7 @@
         "fitPairs": 113,
         "meshingPairs": 2,
         "collisions": 0,
-        "ms": 33,
+        "ms": 35,
         "inset": 0.5,
         "exempt": "30391.dat 8270 - string h.ldr 8270 - string v.ldr"
       },
@@ -1259,7 +1259,7 @@
         "components": 3,
         "floating": 42,
         "flexibleRuns": 0,
-        "ms": 105,
+        "ms": 104,
         "submodelFloating": 42,
         "repeatsDropped": 2
       },
@@ -1288,7 +1288,7 @@
       "pass": false,
       "blocking": 2,
       "parts": 741,
-      "ms": 1052,
+      "ms": 1036,
       "levels": {
         "L1": "warn",
         "L2": "pass",
@@ -1311,18 +1311,18 @@
         "fitPairs": 18,
         "meshingPairs": 0,
         "collisions": 0,
-        "ms": 286,
+        "ms": 295,
         "inset": 0.5,
         "exempt": "3815.dat 3817.dat 3816.dat 973p42.dat 3819.dat 3818.dat 3820.dat 3626ap01.dat 3844.dat 4497.dat 973p4f.dat 3896.dat 4498.dat 4499.dat 3847.dat 3848.dat 3849.dat 3846p4h.dat 3846p4g.dat 973p40.dat 4503.dat 87692.dat 4524.dat"
       },
       "l3": {
-        "snaps": 7056,
+        "snaps": 7285,
         "snapEdges": 1060,
         "contactEdges": 12,
         "components": 19,
         "floating": 4,
         "flexibleRuns": 0,
-        "ms": 335,
+        "ms": 307,
         "submodelFloating": 4,
         "repeatsDropped": 2
       },
