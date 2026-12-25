@@ -1,7 +1,7 @@
 import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/github.ts';
 import { forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
-import { versionEl } from './version.ts';
+import { aboutSection } from './about.ts';
 import { h } from './dom.ts';
 
 /** GitHub's API cannot tell a page what a fine-grained token may do, so say so instead of guessing. */
@@ -138,6 +138,6 @@ export function settingsPage(onSaved: () => void): HTMLElement {
       ),
       h('p', { class: 'muted' }, 'The token is stored only in this browser on this device and sent only to api.github.com.'),
     ),
-    h('p', { class: 'muted version-line' }, 'App version: ', versionEl()),
+    aboutSection(),
   );
 }

@@ -2,21 +2,21 @@ import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
 import { initTheme } from './lib/theme.ts';
 import { onMissingPiece, updatedNote } from './lib/update.ts';
-import { aboutPage } from './ui/about.ts';
 import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
 import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
-import { versionEl } from './ui/version.ts';
+import { APP_BUILD } from './lib/version.ts';
 
-type Route = { page: 'home' } | { page: 'settings' } | { page: 'about' } | ({ page: 'model' } & ModelRoute);
+type Route = { page: 'home' } | { page: 'settings'; about?: true } | ({ page: 'model' } & ModelRoute);
 
 export function parseRoute(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
   const seg = path.split('/').filter(Boolean).map(decodeURIComponent);
   const q = new URLSearchParams(query);
   if (seg[0] === 'settings') return { page: 'settings' };
-  if (seg[0] === 'about') return { page: 'about' };
+  // About is the bottom of Settings now; an old #/about link lands there
+  if (seg[0] === 'about') return { page: 'settings', about: true };
   if ((seg[0] === 'repo' || seg[0] === 'demo') && seg[1]) {
     const tab = (TABS.some((t) => t.id === seg[2]) ? seg[2] : 'view') as Tab;
     const step = q.get('step');
@@ -29,18 +29,31 @@ initTheme();
 const root = document.getElementById('app')!;
 const banner = h('div', { class: 'banner', hidden: true, role: 'status' });
 const main = h('main');
+/** A header page: an icon, with its name beside it from 720px. */
+function navLink(href: string, name: string, paths: string): HTMLElement {
+  const a = h('a', { href, 'aria-label': name, title: name });
+  a.innerHTML = `<svg class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">${paths}</svg>`;
+  a.append(h('span', { class: 'nav-label' }, name));
+  return a;
+}
+// Models is the start page; Settings (with About at its bottom) is always last
 const navLinks = {
-  home: h('a', { href: '#/' }, 'Models'),
-  settings: h('a', { href: '#/settings' }, 'Settings'),
-  about: h('a', { href: '#/about' }, 'About'),
+  home: navLink('#/', 'Models', '<path d="M12 4.5 19.5 8.5 12 12.5 4.5 8.5z"/><path d="M4.5 8.5v8L12 20.5l7.5-4v-8"/><path d="M12 12.5v8"/><path d="M8.6 6.5a3.4 1.8 0 1 0 6.8 0a3.4 1.8 0 1 0-6.8 0"/><path d="M8.6 6.5v2a3.4 1.8 0 0 0 6.8 0v-2"/>'),
+  settings: navLink('#/settings', 'Settings', '<path d="M19.05 10.12 L21.28 10.50 L21.28 13.50 L19.05 13.88 L18.32 15.66 L19.62 17.50 L17.50 19.62 L15.66 18.32 L13.88 19.05 L13.50 21.28 L10.50 21.28 L10.12 19.05 L8.34 18.32 L6.50 19.62 L4.38 17.50 L5.68 15.66 L4.95 13.88 L2.72 13.50 L2.72 10.50 L4.95 10.12 L5.68 8.34 L4.38 6.50 L6.50 4.38 L8.34 5.68 L10.12 4.95 L10.50 2.72 L13.50 2.72 L13.88 4.95 L15.66 5.68 L17.50 4.38 L19.62 6.50 L18.32 8.34 Z"/><circle cx="12" cy="12" r="3.2"/>'),
 };
 root.append(
   h(
     'header',
     { class: 'top' },
-    h('a', { class: 'logo', href: '#/', 'aria-hidden': 'true', tabindex: '-1' }, h('img', { src: `${import.meta.env.BASE_URL}favicon.svg`, width: 30, height: 30, alt: '' })),
-    h('div', { class: 'brand-block' }, h('a', { class: 'brand', href: '#/' }, 'AlphaBrick', h('small', null, ' brick-compatible viewer')), versionEl()),
-    h('nav', null, navLinks.home, navLinks.settings, navLinks.about),
+    // the icon, name and version are one button that reloads the app, so a new version arrives
+    h(
+      'button',
+      { type: 'button', class: 'brand', title: 'Reload', 'aria-label': `AlphaBrick v${APP_BUILD.version}. Reload`, onclick: () => location.reload() },
+      h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 30, height: 30, alt: '' }),
+      h('span', { class: 'brand-name' }, 'AlphaBrick'),
+      h('span', { class: 'app-version' }, `v${APP_BUILD.version}`),
+    ),
+    h('nav', { 'aria-label': 'Pages' }, navLinks.home, navLinks.settings),
   ),
   banner,
   main,
@@ -60,7 +73,12 @@ let modelPage: ModelPage | null = null;
 function render() {
   const r = parseRoute(location.hash);
   updateBanner();
-  for (const [k, a] of Object.entries(navLinks)) a.classList.toggle('active', k === r.page || (k === 'home' && r.page === 'model'));
+  for (const [k, a] of Object.entries(navLinks)) {
+    const on = k === r.page || (k === 'home' && r.page === 'model');
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
   document.body.classList.toggle('on-model', r.page === 'model');
   if (r.page === 'model' && modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft && !modelPage.route.saved === !r.saved) {
     modelPage.update(r);
@@ -73,8 +91,10 @@ function render() {
   if (r.page === 'model') {
     modelPage = new ModelPage(r);
     main.replaceChildren(modelPage.el);
-  } else if (r.page === 'settings') main.replaceChildren(settingsPage(updateBanner));
-  else if (r.page === 'about') main.replaceChildren(aboutPage());
+  } else if (r.page === 'settings') {
+    main.replaceChildren(settingsPage(updateBanner));
+    if (r.about) main.querySelector('#about')?.scrollIntoView();
+  }
   else main.replaceChildren(homePage());
 }
 
