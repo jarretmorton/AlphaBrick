@@ -1,4 +1,4 @@
-/** The shared draft's bar, the way into it, and its notes. The page does the work. */
+/** The shared draft's bar, its building buttons, the way into it, and its notes. The page does the work. */
 import { parseLDraw } from '@alphabrick/core';
 import type { DraftStatus, RemoteChange } from '../lib/draft.ts';
 import type { LiveResult } from '../lib/live-check.ts';
@@ -24,14 +24,14 @@ export function draftTask(slug: string): string {
   return `Work with me on the shared draft of models/${slug}. Follow shared-draft.md. What I want: `;
 }
 
-/** On the 3D tab of an open draft: how to bring Claude in, and how to drop the draft. */
-export function draftHelp(o: { repo: string; slug: string; saved: string; discard: () => void }): HTMLElement {
+/** On the 3D tab of an open draft: the building buttons, how to bring Claude in, and how to drop the draft. */
+export function draftHelp(o: { build: HTMLElement; repo: string; slug: string; saved: string; discard: () => void }): HTMLElement {
   const note = h('span', { class: 'hint', role: 'status' });
   const task = draftTask(o.slug);
   return h(
     'section',
-    { class: 'draft-card' },
-    h('h3', null, 'Building with Claude'),
+    { class: 'draft-card', 'aria-label': 'Building' },
+    o.build,
     h('p', { class: 'hint' }, 'Tell Claude what you want in the Claude app. Its changes show up here by themselves and glow green.'),
     h(
       'div',
@@ -52,16 +52,28 @@ export interface DraftBarOptions {
   /** The check of the text shown now; null while it runs. */
   live: LiveResult | null;
   liveError: string | null;
-  showing: boolean;
+  problems(level: string): void;
+  openCheck(): void;
+}
+
+export interface DraftActionsOptions {
+  status: DraftStatus;
   canUndo: boolean;
   busy: boolean;
   /** Save finished was tapped once and waits for the second tap. */
   confirming: boolean;
   add(): void;
   undo(): void;
-  problems(level: string): void;
-  openCheck(): void;
   finish(): void;
+}
+
+/** The buttons for building, under the model on the 3D tab. */
+export function draftActions(o: DraftActionsOptions): HTMLElement[] {
+  return [
+    h('button', { type: 'button', class: 'primary draft-add', onclick: o.add }, '+ Add part'),
+    h('button', { type: 'button', disabled: !o.canUndo, onclick: o.undo }, 'Undo'),
+    h('button', { type: 'button', disabled: o.busy || o.status.state === 'stopped', onclick: o.finish }, o.busy ? 'Saving…' : o.confirming ? 'Tap again to save' : 'Save finished'),
+  ];
 }
 
 export function draftBar(o: DraftBarOptions): (HTMLElement | null)[] {
@@ -74,13 +86,6 @@ export function draftBar(o: DraftBarOptions): (HTMLElement | null)[] {
     live ? chip(live.collisions, 'collision', 'collisions', () => o.problems('L2')) : null,
     live ? chip(live.loose, 'loose group', 'loose groups', () => o.problems('L3')) : null,
     live ? chip(live.other, 'other problem', 'other problems', o.openCheck) : null,
-    h(
-      'span',
-      { class: 'actions' },
-      h('button', { type: 'button', class: 'small primary draft-add', onclick: o.add }, '+ Add part'),
-      h('button', { type: 'button', class: 'small', disabled: !o.canUndo, onclick: o.undo }, 'Undo'),
-      h('button', { type: 'button', class: 'small', disabled: o.busy || status.state === 'stopped', onclick: o.finish }, o.busy ? 'Saving…' : o.confirming ? 'Tap again to save' : 'Save finished'),
-    ),
     status.error && status.state !== 'saved' && status.state !== 'saving'
       ? h('p', { class: 'draft-error', role: 'alert' }, `${status.error.message} Your edits are kept on this device.`, status.state === 'stopped' ? h('a', { href: '#/settings' }, ' Open settings') : null)
       : null,

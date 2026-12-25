@@ -1,6 +1,7 @@
 import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
 import { initTheme } from './lib/theme.ts';
+import { onMissingPiece, updatedNote } from './lib/update.ts';
 import { aboutPage } from './ui/about.ts';
 import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
@@ -88,3 +89,17 @@ addEventListener(REOPEN, (e) => {
   (modelPage as ModelPage | null)?.tell((e as CustomEvent<string>).detail);
 });
 render();
+
+// a piece of the app that is loaded when first needed did not come
+addEventListener('vite:preloadError', (e) => {
+  (e as Event & { payload: Error }).payload.message = 'a piece of the app did not load. Check your connection and try again, or reload the page.';
+  void onMissingPiece({
+    // a half-filled form (New model, Add photos) would be lost
+    settle: async () => !document.querySelector('.new-model-title, .add-photos-list') && (!modelPage || (await modelPage.settle())),
+    say: (text) => modelPage?.tell(text),
+    reload: () => location.reload(),
+    store: sessionStorage,
+  });
+});
+const updated = updatedNote(sessionStorage);
+if (updated) (modelPage as ModelPage | null)?.tell(updated);
