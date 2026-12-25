@@ -93,7 +93,8 @@ header.top .brand {
 }
 header.top .brand .logo { display: block; flex: none; border-radius: 7px; }
 header.top .brand-name { font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
-header.top .app-version { color: #a8b0bd; font-size: 0.7rem; white-space: nowrap; align-self: flex-end; padding-bottom: 12px; }
+header.top .brand-text { min-width: 0; white-space: nowrap; }
+header.top .app-version { color: #a8b0bd; font-size: 0.7rem; margin-left: 2px; }
 /* Models (the start page), then Settings last: icons, with names from 720px */
 header.top nav { display: flex; gap: 2px; flex: none; }
 header.top nav a {

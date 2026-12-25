@@ -50,8 +50,8 @@ root.append(
       'button',
       { type: 'button', class: 'brand', title: 'Reload', 'aria-label': `AlphaBrick v${APP_BUILD.version}. Reload`, onclick: () => location.reload() },
       h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 30, height: 30, alt: '' }),
-      h('span', { class: 'brand-name' }, 'AlphaBrick'),
-      h('span', { class: 'app-version' }, `v${APP_BUILD.version}`),
+      // one line of text, so the name and version share a baseline (as in RockID)
+      h('span', { class: 'brand-text' }, h('span', { class: 'brand-name' }, 'AlphaBrick'), ' ', h('span', { class: 'app-version' }, `v${APP_BUILD.version}`)),
     ),
     h('nav', { 'aria-label': 'Pages' }, navLinks.home, navLinks.settings),
   ),
