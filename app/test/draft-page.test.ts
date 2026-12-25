@@ -90,4 +90,34 @@ describe('the shared draft in the page', () => {
     await until('main has the draft', () => refs(gh.read('main', FILE)).length === 2);
     expect(gh.read('main', FILE)).toBe(gh.read(DRAFT, FILE));
   }, 30_000);
+
+  it('never places a part where it would clash, whichever spot or turn is asked for', async () => {
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+    button('Add part').click();
+    await until('the palette opens', () => document.querySelector('.palette'));
+    const p = page as any;
+    await p.model.resolver.loadTree('3001.dat');
+    const { nextRotation } = await import('../src/lib/connect.ts');
+    const at = (x: number, key: string, quarter: number) => ({ local: [], world: [x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], key, quarter, links: 1, collides: false, score: 0 });
+    const xs = () => (p.draftText as string).split('\n').filter((l) => l.endsWith('3001.dat')).map((l) => Number(l.split(' ')[2]));
+    const blocked = new Set([200, 400, 500]);
+    p.connectLib = { nextRotation };
+    p.collider = (a: { matrix: number[] }) => blocked.has(a.matrix[0]);
+    // 400 is the first spot's quarter turn, 500 its half turn, 600 its three-quarter turn
+    p.adding = { id: '3001', color: 4, at: -1, list: [at(100, 'a', 0), at(200, 'b', 0), at(300, 'c', 0), at(400, 'a', 1), at(500, 'a', 2), at(600, 'a', 3)] };
+    p.placeAt(0);
+    expect(xs()).toEqual([100]);
+    button('Rotate 90°').click();
+    expect(xs()).toEqual([600]);
+    button('Other spot').click();
+    expect(xs()).toEqual([100]);
+    button('Other spot').click();
+    expect(xs()).toEqual([300]);
+    for (const x of [100, 300, 600]) blocked.add(x);
+    button('Other spot').click();
+    expect(xs()).toEqual([]);
+    expect(document.querySelector('.pal-status')!.textContent).toContain('No free spot');
+  }, 30_000);
 });

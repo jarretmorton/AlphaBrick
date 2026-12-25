@@ -1741,13 +1741,20 @@ export class ModelPage {
       const box = worldBox(target.matrix, g);
       const top: Vec3 = [(box.min[0] + box.max[0]) / 2, box.min[1], (box.min[2] + box.max[2]) / 2];
       const others = this.current!.parts;
-      list = lib.connectCandidates({
-        world: identity(),
-        local: identity(),
-        snaps: cm.snaps(part),
-        target: { world: target.matrix, snaps: cm.snaps(target.part), tap: this.addPoint ?? top },
-        collides: (w: Mat) => this.collider!({ part, matrix: w }, others),
-      });
+      const fits = (more: { nearA?: number; nearB?: number }) =>
+        lib.connectCandidates({
+          world: identity(),
+          local: identity(),
+          snaps: cm.snaps(part),
+          target: { world: target.matrix, snaps: cm.snaps(target.part), tap: this.addPoint ?? top },
+          collides: (w: Mat) => this.collider!({ part, matrix: w }, others),
+        }, more);
+      const free = (l: ConnectCandidate[]) => l.filter((c) => !c.collides);
+      const near = fits({});
+      list = this.firstFree(part, free(near));
+      // the spots by the tap are taken: look over the whole part before giving up
+      if (near.length && !list.length) list = this.firstFree(part, free(fits({ nearB: 60 })));
+      if (near.length && !list.length) throw new Error(`no free spot found on ${m.partName(target.part)}, every one would clash. Tap another part to build on.`);
     }
     if (this.disposed || this.palette !== palette) return;
     this.adding = { id, color, list, at: -1 };
@@ -1769,19 +1776,36 @@ export class ModelPage {
     } }, 'Undo');
   }
 
-  /** Put the part being added at its i-th fit. */
+  /** The fits from the first that is clear of the model's other parts on: only the best were tested when they were listed. */
+  private firstFree(part: string, list: ConnectCandidate[]): ConnectCandidate[] {
+    const i = list.findIndex((c) => !this.collider!({ part, matrix: c.world }, this.current!.parts));
+    return i < 0 ? [] : list.slice(i);
+  }
+
+  /** Put the part being added at its i-th fit, or the next one after it that is clear. */
   private placeAt(i: number) {
     const a = this.adding!;
-    const again = a.at >= 0;
-    if (again) this.undo();
-    a.at = i;
+    if (a.at >= 0) this.undo();
+    const others = this.current!.parts;
+    const clash = (c: ConnectCandidate) => this.collider!({ part: `${a.id}.dat`, matrix: c.world }, others);
+    while (a.list.length && clash(a.list[(i %= a.list.length)])) a.list.splice(i, 1);
     const c = a.list[i];
+    if (!c) {
+      this.adding = null;
+      this.palette!.setStatus('No free spot is left there. Tap another part to build on.');
+      return;
+    }
     this.putPart(a.id, a.color, c.world);
+    let turn = this.connectLib!.nextRotation(a.list, c);
+    while (turn && clash(turn)) {
+      a.list.splice(a.list.indexOf(turn), 1);
+      turn = this.connectLib!.nextRotation(a.list, c);
+    }
+    a.at = a.list.indexOf(c);
     const n = a.list.length;
-    const turn = this.connectLib!.nextRotation(a.list, c);
     this.palette!.setStatus(
-      h('span', null, h('strong', null, `Spot ${i + 1} of ${n}: `), `${c.links} connection${c.links === 1 ? '' : 's'}${c.collides ? ', but it collides with another part' : ''}.`),
-      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => this.placeAt((i + 1) % n) }, 'Other spot'),
+      h('span', null, h('strong', null, `Spot ${a.at + 1} of ${n}: `), `${c.links} connection${c.links === 1 ? '' : 's'}.`),
+      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => this.placeAt((a.at + 1) % n) }, 'Other spot'),
       h('button', { type: 'button', class: 'small', disabled: !turn, onclick: () => this.placeAt(a.list.indexOf(turn!)) }, 'Rotate 90°'),
       this.undoAdd(),
     );

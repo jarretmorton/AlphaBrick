@@ -155,8 +155,9 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Add part** (in a shared draft): search every official part by number or
   name, pick a color, tap. The part goes on the tapped part, or on the last
   one added, at the first spot its connections fit without a collision;
-  **Other spot** and **Rotate 90°** step through the rest. With nothing to
-  fit, it stands beside the model.
+  **Other spot** and **Rotate 90°** step through the other free spots; one
+  that would clash is never offered, and when every spot is taken nothing is
+  added. A part that has nothing to fit there stands beside the model.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), color by (color / top-level submodel / step,
