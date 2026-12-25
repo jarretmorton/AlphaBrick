@@ -271,4 +271,13 @@ describe('full screen', () => {
     p.dispose();
     expect(document.documentElement.classList.contains('fs-lock')).toBe(false);
   });
+
+  it('a clash glows in a color that shows on any part, over the part\'s own color', async () => {
+    const { glowColor } = await import('../src/viewer/scene.ts');
+    const { Color } = await import('three');
+    const dist = (a: number, b: number) => Math.hypot(...[16, 8, 0].map((k) => (((a >> k) & 255) - ((b >> k) & 255)) / 255));
+    // red, bright green, white, black, yellow, magenta, light grey, dark grey
+    for (const c of [0xc91a09, 0x4b9f4a, 0xffffff, 0x05131d, 0xf2cd37, 0x923978, 0xa0a5a9, 0x6c6e68])
+      for (const kind of ['clash', 'new'] as const) expect(dist(glowColor(kind, new Color(c)), c), `${kind} on ${c.toString(16)}`).toBeGreaterThan(0.5);
+  });
 });

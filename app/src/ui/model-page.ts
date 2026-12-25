@@ -3,7 +3,7 @@
  * The model is fetched and parsed once; tabs, submodel and step changes only
  * rewrite instance buffers.
  */
-import { apply, canonicalName, identity, invert, isSubmodel, mergeModels, parseLDraw, type Mat, type Vec3, type PartInstance, type RefLine } from '@alphabrick/core';
+import { apply, canonicalName, identity, invert, isSubmodel, mergeModels, mul, parseLDraw, type Mat, type Vec3, type PartInstance, type RefLine } from '@alphabrick/core';
 import { readCheck, type CheckItem, type CheckLevel, type CheckPartRef, type CheckSummary } from '../lib/check.ts';
 import { diffParts, type DiffKind } from '../lib/diff.ts';
 import { GitHubError, type CommitInfo } from '../lib/github.ts';
@@ -31,6 +31,7 @@ import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { isVerdict, runLabel, runsTitle, scoreHistory, VERDICT_DESC, VERDICT_LABEL, VerdictIndex, type VerdictEntry, type VerdictRecord } from '../lib/verdicts.ts';
 import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
+import { looksSame } from '../viewer/partgeom.ts';
 import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
 import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
 import { View3D } from '../viewer/view3d.ts';
@@ -482,13 +483,13 @@ export class ModelPage {
   private stateFn(): (p: PartInstance) => InstanceState {
     const base = this.baseState();
     if (!this.draft || this.route.tab === 'steps' || this.issueIds) return base;
-    // a part someone else just changed shows green for a moment; colliding parts stay red
+    // a part someone else just changed glows for a moment; colliding parts for as long as they collide
     const [red, green] = [this.lineKeys(this.collided), this.lineKeys(this.flash)];
     if (!red.size && !green.size) return base;
     return (p) => {
       const k = `${p.file}|${p.line}`;
-      const tint = green.has(k) ? 0x16a34a : red.has(k) ? 0xef4444 : null;
-      return tint == null ? base(p) : { ...base(p), fade: 0, tint };
+      const pulse = green.has(k) ? 'new' : red.has(k) ? 'clash' : null;
+      return pulse ? { ...base(p), fade: 0, pulse } : base(p);
     };
   }
 
@@ -500,7 +501,7 @@ export class ModelPage {
     }
     if (this.issueIds) {
       const sel = this.issueIds;
-      return (p) => (sel.has(p.id) ? { visible: true, tint: 0xef4444 } : { visible: true, fade: 0.85 });
+      return (p) => (sel.has(p.id) ? { visible: true, pulse: 'clash' } : { visible: true, fade: 0.85 });
     }
     if (this.highlight) {
       const hl = this.highlight;
@@ -538,37 +539,79 @@ export class ModelPage {
     }
     this.picked = p;
     this.highlight = null;
-    if (!p) {
-      this.infoCard.hidden = true;
-    } else {
-      const c = this.model.colors.get(p.color);
-      replace(
-        this.infoCard,
-        h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
-        h('div', { class: 'name' }, this.model.partName(p.part)),
-        h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
-        h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
-        this.refOf(p)
-          ? h(
-              'div',
-              { class: 'actions' },
-              tool('alternates', 'Alternates', 'Swap', () => void this.openPicker(p)),
-              tool('color', 'Color', 'Color', () => void this.openColor(p), c.value),
-              tool('rotate', 'Rotate', 'Rotate', () => this.openRotate(p)),
-              tool('connect', 'Connect', 'Connect', () => this.openConnect(p)),
-              tool('delete', 'Delete', 'Delete', () => this.deletePart(p), undefined, 'danger'),
-            )
-          : null,
-      );
-      this.infoCard.hidden = false;
-    }
+    this.cardNote = '';
     if (this.palette) {
       this.infoCard.hidden = true;
-      this.adding = null;
       this.addPoint = p ? (this.current?.lastPoint ?? null) : null;
+      this.palette.setStatus('');
       this.drawPaletteTarget();
-    }
+      this.drawTools();
+    } else this.drawCard();
     if (this.route.tab !== 'steps') this.render();
+  }
+
+  /** What the last Other spot or Undo on the card did. */
+  private cardNote = '';
+
+  /** The picked part's card, or none. */
+  private drawCard() {
+    const p = this.picked;
+    this.infoCard.hidden = !p;
+    if (!p) return;
+    const m = this.model!;
+    const c = m.colors.get(p.color);
+    replace(
+      this.infoCard,
+      h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
+      h('div', { class: 'name' }, m.partName(p.part)),
+      h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
+      h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
+      this.cardNote ? h('div', { class: 'card-note', 'aria-live': 'polite' }, this.cardNote) : null,
+      this.refOf(p) ? this.partTools(p) : null,
+    );
+  }
+
+  /** The buttons for a part, the same on its card, in Add part and in Connect. */
+  private partTools(p: PartInstance): HTMLElement {
+    return h(
+      'div',
+      { class: 'part-tools' },
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.undoButton()),
+      h(
+        'div',
+        { class: 'actions' },
+        tool('rotate', 'Rotate', 'Rotate', () => this.openRotate(p)),
+        this.connecting ? null : tool('connect', 'Connect', 'Connect', () => this.openConnect(p)),
+        tool('color', 'Color', 'Color', () => void this.openColor(p), this.model!.colors.get(p.color).value),
+        tool('alternates', 'Alternates', 'Swap', () => void this.openPicker(p)),
+        tool('delete', 'Delete', 'Delete', () => this.deletePart(p), undefined, 'danger'),
+      ),
+    );
+  }
+
+  private undoButton() {
+    return h('button', { type: 'button', class: 'small', disabled: !this.undoStack.length, onclick: () => {
+      this.undo();
+      this.say(this.picked ? 'Undone.' : 'Taken back.');
+    } }, 'Undo');
+  }
+
+  /** Redraw the picked part's buttons where they are shown now. */
+  private drawTools() {
+    const p = this.picked;
+    if (this.palette) replace(this.palette.tools, p && this.refOf(p) ? this.partTools(p) : this.undoStack.length ? h('div', { class: 'actions' }, this.undoButton()) : null);
+    else if (this.connecting) replace(this.connectButtons!, p ? this.partTools(p) : null);
+    else if (!this.infoCard.hidden) this.drawCard();
+  }
+
+  /** Say what a part button did, next to the buttons. */
+  private say(text: string) {
+    if (this.palette) this.palette.setStatus(text);
+    else if (this.connecting) replace(this.connectStatus!, text);
+    else {
+      this.cardNote = text;
+      if (!this.infoCard.hidden) this.drawCard();
+    }
   }
 
   private onKey(e: KeyboardEvent) {
@@ -577,7 +620,7 @@ export class ModelPage {
       return;
     }
     if (e.key === 'Escape' && this.toolEl) {
-      this.closeTool();
+      this.doneTool();
       return;
     }
     if (e.key === 'Escape' && this.renderPanelEl) {
@@ -1339,6 +1382,7 @@ export class ModelPage {
    */
   private async act(refs: RefLine[], change: () => void | Promise<unknown>) {
     const m = this.model!;
+    this.spots = null;
     if (this.draft) {
       const r = await change();
       this.commitLines(refs);
@@ -1357,6 +1401,7 @@ export class ModelPage {
   private undo() {
     const step = this.undoStack.pop();
     if (!step || !this.model) return;
+    this.spots = null;
     if ('before' in step) {
       // take back only this step: what Claude changed since stays
       this.showText(mergeModels(step.after, step.before, this.draft!.text, 'mine').text);
@@ -1406,6 +1451,7 @@ export class ModelPage {
     this.drawSaveBar();
     if (this.route.tab === 'parts') this.renderPanel();
     this.toolRefresh?.();
+    this.drawTools();
   }
 
   /** Unsaved changes as line edits against model.mpd. */
@@ -1511,11 +1557,11 @@ export class ModelPage {
     this.drawFileSelect();
     this.issueIds = null; // numbered for the old text
     for (const s of [this.collided, this.flash]) for (const r of s) if (!this.textRefs.has(r)) s.delete(r);
-    if (this.connecting && !this.textRefs.has(this.connecting.ref)) this.closeTool();
+    if (this.connecting && !this.textRefs.has(this.connecting.ref)) this.connecting = null;
     const want = pick != null ? [...this.textRefs.keys()].find((r) => r.line === pick) : picked;
     this.afterEdit(want && this.textRefs.has(want) ? want : null);
     // the part an open tool was working on is gone
-    if (picked && !this.picked && !this.palette) this.closeTool();
+    if (picked && !this.picked && this.toolEl && !this.palette) this.doneTool();
     if (this.palette) this.drawPaletteTarget();
     if (this.route.tab === 'steps' || this.route.tab === 'view') this.renderPanel();
     this.live?.run(text);
@@ -1571,6 +1617,7 @@ export class ModelPage {
 
   /** Someone else's edits, already merged into the draft. */
   private onRemote(c: RemoteChange) {
+    this.spots = null; // the parts around may have moved
     const changes = partChanges(c.before, c.after);
     const lines = new Set([...changes.added, ...changes.changed.map((x) => x.after)].map((r) => r.line));
     this.showText(c.after);
@@ -1687,11 +1734,9 @@ export class ModelPage {
   private palette: Palette | null = null;
   /** Where the part to build on was tapped (model coordinates). */
   private addPoint: Vec3 | null = null;
-  /** The part just added, and the other places it could go. */
-  private adding: { id: string; color: number; list: ConnectCandidate[]; at: number } | null = null;
 
   private async openPalette() {
-    if (this.palette) return this.closeTool();
+    if (this.palette) return this.doneTool();
     const map = await loadPartMap();
     if (!this.model || this.disposed) return;
     const m = this.model;
@@ -1707,12 +1752,13 @@ export class ModelPage {
       },
       store: localStorage,
       add: (id, color) => this.addPart(id, color),
-      close: () => this.closeTool(),
+      close: () => this.doneTool(),
     });
     this.addPoint = null;
     this.showTool(palette.el);
     this.palette = palette;
     this.drawPaletteTarget();
+    this.drawTools();
     this.render();
   }
 
@@ -1732,87 +1778,157 @@ export class ModelPage {
     const target = this.picked;
     let list: ConnectCandidate[] = [];
     if (target) {
-      const [lib, { connectionModel }, { makeCollider }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts'), import('../lib/collide.ts')]);
-      this.connectLib = lib;
-      const cm = await connectionModel(m.resolver);
-      await Promise.all([cm.preload(part), cm.preload(target.part)]);
-      this.collider ??= makeCollider(m.resolver);
-      const g = partGeometry(m, target.part);
-      const box = worldBox(target.matrix, g);
+      const box = worldBox(target.matrix, partGeometry(m, target.part));
       const top: Vec3 = [(box.min[0] + box.max[0]) / 2, box.min[1], (box.min[2] + box.max[2]) / 2];
-      const others = this.current!.parts;
-      const fits = (more: { nearA?: number; nearB?: number }) =>
-        lib.connectCandidates({
-          world: identity(),
-          local: identity(),
-          snaps: cm.snaps(part),
-          target: { world: target.matrix, snaps: cm.snaps(target.part), tap: this.addPoint ?? top },
-          collides: (w: Mat) => this.collider!({ part, matrix: w }, others),
-        }, more);
-      const free = (l: ConnectCandidate[]) => l.filter((c) => !c.collides);
-      const near = fits({});
-      list = this.firstFree(part, free(near));
-      // the spots by the tap are taken: look over the whole part before giving up
-      if (near.length && !list.length) list = this.firstFree(part, free(fits({ nearB: 60 })));
-      if (near.length && !list.length) throw new Error(`no free spot found on ${m.partName(target.part)}, every one would clash. Tap another part to build on.`);
+      const found = await this.findSpots({ part, world: identity(), local: identity() }, target, this.addPoint ?? top, this.current!.parts);
+      if (found.taken) throw new Error(`no free spot found on ${m.partName(target.part)}, every one would clash. Tap another part to build on.`);
+      list = found.list;
     }
     if (this.disposed || this.palette !== palette) return;
-    this.adding = { id, color, list, at: -1 };
-    if (list.length) this.placeAt(0);
-    else {
-      this.putPart(id, color, this.besideModel(part));
-      palette.setStatus(
-        h('span', null, target ? `${m.partName(part)} has no point that fits there, so it is beside the model. Use Connect to join it.` : `${m.partName(part)} added beside the model.`),
-        this.undoAdd(),
+    this.putPart(id, color, list[0]?.world ?? this.besideModel(part));
+    if (list.length) {
+      const ref = this.refOf(this.picked!)!;
+      this.spots = { ref, on: m.partName(target!.part), list, at: 0, matrix: ref.matrix, step: null };
+      this.saySpot();
+    } else
+      palette.setStatus(target ? `${m.partName(part)} has no point that fits there, so it is beside the model. Use Connect to join it.` : `${m.partName(part)} added beside the model.`);
+  }
+
+  // ---- Other spot ------------------------------------------------------------
+
+  /** Free places for a part on the one it is attached to, and which it is at; null once anything else changes. */
+  private spots: { ref: RefLine; on: string; list: ConnectCandidate[]; at: number; matrix: Mat; step: unknown } | null = null;
+  private seeking = false;
+
+  private async loadConnect() {
+    const [lib, { connectionModel }, { makeCollider }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts'), import('../lib/collide.ts')]);
+    this.collider ??= makeCollider(this.model!.resolver);
+    return { lib, cm: await connectionModel(this.model!.resolver) };
+  }
+
+  /**
+   * Places where a part fits another without clashing, best first; the first
+   * is tested against every other part, the rest as they come up. `taken`:
+   * it fits, but every place would clash.
+   */
+  private async findSpots(moving: { part: string; world: Mat; local: Mat; tap?: Vec3 | null }, target: PartInstance, tap: Vec3, others: PartInstance[]): Promise<{ list: ConnectCandidate[]; taken: boolean }> {
+    const { lib, cm } = await this.loadConnect();
+    await Promise.all([cm.preload(moving.part), cm.preload(target.part)]);
+    const clash = (w: Mat) => this.collider!({ part: moving.part, matrix: w }, others);
+    const fits = (nearB?: number) => {
+      const all = lib.connectCandidates(
+        { world: moving.world, local: moving.local, snaps: cm.snaps(moving.part), tap: moving.tap, target: { world: target.matrix, snaps: cm.snaps(target.part), tap }, collides: clash },
+        { nearB },
       );
-    }
+      const free = this.distinct(moving.part, all.filter((c) => !c.collides), moving.world);
+      const first = free.findIndex((c) => !clash(c.world));
+      return { list: first < 0 ? [] : free.slice(first), taken: all.length > 0 && first < 0 };
+    };
+    const near = fits();
+    // the places by the tap are taken: look over the whole part before giving up
+    return near.taken ? fits(60) : near;
   }
 
-  private undoAdd() {
-    return h('button', { type: 'button', class: 'small', onclick: () => {
-      this.undo();
-      this.adding = null;
-      this.palette?.setStatus('Taken back.');
-    } }, 'Undo');
+  /** Drop places that look the same as an earlier one, such as a 2 x 2 brick turned on the spot; the part's place now counts as itself. */
+  private distinct(part: string, list: ConnectCandidate[], now: Mat): ConnectCandidate[] {
+    const g = partGeometry(this.model!, part);
+    const centre = boxCentre({ min: g.min, max: g.max });
+    const kept: { c: ConnectCandidate; at: Vec3 }[] = [];
+    const known = new Map<string, boolean>();
+    const same = (a: Mat, b: Mat) => {
+      const rel = mul(invert(a), b);
+      const key = Array.from(rel, (v) => v.toFixed(1)).join();
+      let v = known.get(key);
+      if (v == null) known.set(key, (v = looksSame(g, rel)));
+      return v;
+    };
+    const near = (a: Vec3, b: Vec3) => a.every((v, k) => Math.abs(v - b[k]) < 0.6);
+    const here = apply(now, ...centre);
+    // the exact place it is at stands for its look-alikes
+    const exact = list.find((c) => c.world.every((v, k) => Math.abs(v - now[k]) < 0.01));
+    for (const c of list) {
+      const at = apply(c.world, ...centre);
+      if (exact && c !== exact && near(at, here) && same(now, c.world)) continue;
+      if (kept.some((k) => near(k.at, at) && same(k.c.world, c.world))) continue;
+      kept.push({ c, at });
+    }
+    return kept.map((k) => k.c);
   }
 
-  /** The fits from the first that is clear of the model's other parts on: only the best were tested when they were listed. */
-  private firstFree(part: string, list: ConnectCandidate[]): ConnectCandidate[] {
-    const i = list.findIndex((c) => !this.collider!({ part, matrix: c.world }, this.current!.parts));
-    return i < 0 ? [] : list.slice(i);
+  /** The part that holds this one (the most joints; the lower one on a tie), and where. */
+  private async heldBy(p: PartInstance): Promise<{ part: PartInstance; point: Vec3 } | null> {
+    const { lib, cm } = await this.loadConnect();
+    const near = this.touching(p);
+    await Promise.all([...new Set([p.part, ...near.map((q) => q.part)])].map((part) => cm.preload(part)));
+    let best: { part: PartInstance; point: Vec3; joints: number } | null = null;
+    for (const q of near) {
+      const v = lib.connectionPivot({ world: p.matrix, snaps: cm.snaps(p.part) }, [{ world: q.matrix, snaps: cm.snaps(q.part) }]);
+      if (v?.kind !== 'joint') continue;
+      if (!best || v.joints > best.joints || (v.joints === best.joints && v.point[1] > best.point[1])) best = { part: q, point: v.point, joints: v.joints };
+    }
+    return best;
   }
 
-  /** Put the part being added at its i-th fit, or the next one after it that is clear. */
-  private placeAt(i: number) {
-    const a = this.adding!;
-    if (a.at >= 0) this.undo();
-    const others = this.current!.parts;
-    const clash = (c: ConnectCandidate) => this.collider!({ part: `${a.id}.dat`, matrix: c.world }, others);
-    while (a.list.length && clash(a.list[(i %= a.list.length)])) a.list.splice(i, 1);
-    const c = a.list[i];
-    if (!c) {
-      this.adding = null;
-      this.palette!.setStatus('No free spot is left there. Tap another part to build on.');
-      return;
+  /** Move the picked part to the next free place on the part it is attached to. */
+  private async otherSpot() {
+    const p = this.picked;
+    const ref = p && this.refOf(p);
+    if (!p || !ref || this.seeking) return;
+    const m = this.model!;
+    const at = ref.matrix;
+    const same = (a: Mat, b: Mat) => a.every((v, i) => Math.abs(v - b[i]) < 0.01);
+    if (this.spots?.ref !== ref || !same(this.spots.matrix, at)) {
+      this.seeking = true;
+      this.say('Finding free spots…');
+      try {
+        const on = await this.heldBy(p);
+        const found = on && (await this.findSpots({ part: p.part, world: p.matrix, local: at }, on.part, on.point, this.current!.parts.filter((q) => q.file !== p.file || q.line !== p.line)));
+        if (this.disposed || !this.picked || this.refOf(this.picked) !== ref || !same(ref.matrix, at)) return this.say('');
+        if (!on || !found) return this.say(`${m.partName(p.part)} is not attached to anything. Use Connect to choose where it goes.`);
+        this.spots = { ref, on: m.partName(on.part.part), list: found.list, at: found.list.findIndex((c) => same(c.world, p.matrix)), matrix: at, step: null };
+      } catch (e) {
+        return this.say(`Could not load connection data: ${(e as Error).message}`);
+      } finally {
+        this.seeking = false;
+      }
     }
-    this.putPart(a.id, a.color, c.world);
-    let turn = this.connectLib!.nextRotation(a.list, c);
-    while (turn && clash(turn)) {
-      a.list.splice(a.list.indexOf(turn), 1);
-      turn = this.connectLib!.nextRotation(a.list, c);
+    await this.placeSpot(this.spots!.at + 1);
+  }
+
+  /** Move the part to its i-th place, or the next one after it that is clear. Stepping on replaces the last step, so one Undo goes back to the start. */
+  private async placeSpot(i: number) {
+    const s = this.spots!;
+    const p = this.picked!;
+    const others = this.current!.parts.filter((q) => q.file !== p.file || q.line !== p.line);
+    let c: ConnectCandidate | null = null;
+    while (!c && s.list.length && (i %= s.list.length) !== s.at) {
+      if (!this.collider!({ part: p.part, matrix: s.list[i].world }, others)) c = s.list[i];
+      else {
+        s.list.splice(i, 1);
+        if (i < s.at) s.at--;
+      }
     }
-    a.at = a.list.indexOf(c);
-    const n = a.list.length;
-    this.palette!.setStatus(
-      h('span', null, h('strong', null, `Spot ${a.at + 1} of ${n}: `), `${c.links} connection${c.links === 1 ? '' : 's'}.`),
-      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => this.placeAt((a.at + 1) % n) }, 'Other spot'),
-      h('button', { type: 'button', class: 'small', disabled: !turn, onclick: () => this.placeAt(a.list.indexOf(turn!)) }, 'Rotate 90°'),
-      this.undoAdd(),
-    );
+    if (!c) return this.say(`No other free spot near there on ${s.on}. Use Connect to move it somewhere else.`);
+    if (s.step && this.undoStack.at(-1) === s.step) this.undo();
+    const local = c.local;
+    await this.act([s.ref], () => {
+      s.ref.matrix = local;
+    });
+    s.step = this.undoStack.at(-1);
+    s.at = i;
+    s.matrix = s.ref.matrix;
+    this.spots = s;
+    this.view?.reveal(boxCentre(worldBox(c.world, partGeometry(this.model!, p.part))));
+    this.saySpot();
+  }
+
+  private saySpot() {
+    const s = this.spots!;
+    const { links } = s.list[s.at];
+    this.say(`Spot ${s.at + 1} of ${s.list.length} on ${s.on}: ${links} connection${links === 1 ? '' : 's'}.`);
   }
 
   private putPart(id: string, color: number, matrix: Mat) {
-    const keep = this.adding;
     const before = this.draftText;
     const { text, line } = addPartLine(before, this.fileName(), `${id}.dat`, color, matrix);
     const lines = new Map<number, number>();
@@ -1822,7 +1938,6 @@ export class ModelPage {
     this.takeEdit(text, lines, line);
     this.view?.reveal(boxCentre(worldBox(matrix, partGeometry(this.model!, `${id}.dat`))));
     if (empty) this.view?.fit();
-    this.adding = keep;
   }
 
   /** Standing on the model's ground, just past its right side, on the stud grid. */
@@ -1842,8 +1957,26 @@ export class ModelPage {
 
   // ---- tool panel (Alternates, Color, Rotate, Connect, Add part): one at a time ----
 
-  private showTool(el: HTMLElement) {
+  /** The palette a tool was opened from, to go back to. */
+  private backTo: Palette | null = null;
+
+  /** Close the open tool, back to the palette or the part card it was opened from. */
+  private doneTool() {
+    const back = this.backTo;
     this.closeTool();
+    if (!back) return this.drawCard();
+    this.showTool(back.el);
+    this.palette = back;
+    back.setStatus('');
+    this.drawPaletteTarget();
+    this.drawTools();
+    this.render();
+  }
+
+  private showTool(el: HTMLElement) {
+    const back = this.palette ?? this.backTo;
+    this.closeTool();
+    if (back?.el !== el) this.backTo = back;
     this.toggleRenderPanel(false);
     this.toolEl = el;
     if (this.wide.matches) {
@@ -1861,6 +1994,7 @@ export class ModelPage {
   }
 
   private closeTool() {
+    this.backTo = null;
     this.rotateToken = null;
     this.rotatePivot = null;
     if (this.rotateGuide) {
@@ -1877,7 +2011,6 @@ export class ModelPage {
     this.toolEl = null;
     if (this.palette) {
       this.palette = null;
-      this.adding = null;
       this.render();
     }
     this.el.classList.remove('rp-open');
@@ -1888,7 +2021,7 @@ export class ModelPage {
     return h(
       'div',
       { class: 'render-panel picker', role: 'dialog', 'aria-label': label },
-      h('div', { class: 'rp-head' }, h('strong', null, title), h('button', { type: 'button', class: 'small', onclick: () => this.closeTool() }, 'Done')),
+      h('div', { class: 'rp-head' }, h('strong', null, title), h('button', { type: 'button', class: 'small', onclick: () => this.doneTool() }, 'Done')),
       ...body,
     );
   }
@@ -1914,7 +2047,7 @@ export class ModelPage {
       index: loadPartIndex(),
       preview: (part: string, scope: SwapScope) => this.act(scope === 'all' ? same : [ref0], () => m.setPart(scope === 'all' ? same : [ref0], part)) as Promise<boolean>,
       revert: () => this.undo(),
-      close: () => this.closeTool(),
+      close: () => this.doneTool(),
     });
     this.showTool(el);
   }
@@ -1922,10 +2055,9 @@ export class ModelPage {
   private deletePart(p: PartInstance) {
     const ref = this.refOf(p);
     if (!ref || !this.model) return;
-    this.closeTool();
     this.picked = null;
-    this.infoCard.hidden = true;
-    void this.act([ref], () => void this.model!.hidden.set(ref, this.fileOfRef(ref)));
+    if (!this.palette) this.doneTool();
+    void this.act([ref], () => void this.model!.hidden.set(ref, this.fileOfRef(ref))).then(() => this.say(this.palette ? 'Deleted.' : ''));
   }
 
   /** The Rotate panel's axis arrows in the 3D view, while it is open. */
@@ -1967,6 +2099,21 @@ export class ModelPage {
     this.view?.requestRender();
   }
 
+  /** The shown parts whose boxes touch this one's. */
+  private touching(inst: PartInstance): PartInstance[] {
+    const m = this.model!;
+    const box = (q: PartInstance) => {
+      const g = partGeometry(m, q.part);
+      return worldBox(q.matrix, { min: g.min, max: g.max });
+    };
+    const a = box(inst);
+    return this.current!.parts.filter((q) => {
+      if (q === inst) return false;
+      const b = box(q);
+      return [0, 1, 2].every((k) => b.min[k] <= a.max[k] + 2 && b.max[k] >= a.min[k] - 2);
+    });
+  }
+
   /**
    * Find where the part is held (connect.ts connectionPivot, with the parts
    * whose boxes touch it) and keep it in the part's own coordinates, so it
@@ -1975,19 +2122,11 @@ export class ModelPage {
    */
   private async findRotatePivot(inst: PartInstance, token: object): Promise<string | null> {
     const m = this.model!;
-    const scene = this.current!;
     const name = (part: string) => `${m.partName(part)} (${canonicalName(part).replace(/\.dat$/, '')})`;
     try {
       const [lib, { connectionModel }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts')]);
       const cm = await connectionModel(m.resolver);
-      const g = partGeometry(m, inst.part);
-      const box = worldBox(inst.matrix, { min: g.min, max: g.max });
-      const touches = (q: PartInstance) => {
-        const qg = partGeometry(m, q.part);
-        const b = worldBox(q.matrix, { min: qg.min, max: qg.max });
-        return [0, 1, 2].every((k) => b.min[k] <= box.max[k] + 2 && b.max[k] >= box.min[k] - 2);
-      };
-      const near = scene.parts.filter((q) => q !== inst && !m.hidden.has(this.refOf(q)!) && touches(q));
+      const near = this.touching(inst);
       await Promise.all([...new Set([inst.part, ...near.map((q) => q.part)])].map((part) => cm.preload(part)));
       const piv = lib.connectionPivot({ world: inst.matrix, snaps: cm.snaps(inst.part) }, near.map((q) => ({ world: q.matrix, snaps: cm.snaps(q.part) })));
       if (this.rotateToken !== token) return null;
@@ -2012,7 +2151,7 @@ export class ModelPage {
     const status = h(
       'p',
       { class: 'muted hint' },
-      'Type the step in degrees. The arrows in the view show which way + turns the part about each axis, by that step; point at a button to see its way. Rotating can leave the part unconnected: use Connect after.',
+      'Type the step in degrees. The arrows in the view show which way + turns the part about each axis, by that step; point at a button to see its way. Rotating can leave the part unconnected: use Other spot or Connect after. It is also the one tool that can turn a part into another: parts that clash pulse.',
     );
     const doRotate = (axis: RotateAxis, sign: 1 | -1) => {
       const inst = this.picked;
@@ -2292,12 +2431,10 @@ export class ModelPage {
   }
 
   /** Connect mode: the next tap names the part (and the spot) to connect the picked part to. */
-  private connecting: { ref: RefLine; part: string; tap: [number, number, number] | null; list: ConnectCandidate[]; at: number; applied: boolean } | null = null;
+  private connecting: { ref: RefLine; tap: Vec3 | null } | null = null;
   private connectStatus: HTMLElement | null = null;
   private connectButtons: HTMLElement | null = null;
   private collider: Collider | null = null;
-  /** Connect code (with the checker's), loaded on first use. */
-  private connectLib: typeof import('../lib/connect.ts') | null = null;
 
   private openConnect(p: PartInstance) {
     const m = this.model;
@@ -2305,7 +2442,7 @@ export class ModelPage {
     if (!m || !ref) return;
     const tap = this.current?.lastPoint ?? null;
     this.connectStatus = h('p', { 'aria-live': 'polite' }, `Tap the part to connect ${m.partName(ref.file)} to, at the spot where it should go.`);
-    this.connectButtons = h('div', { class: 'actions' });
+    this.connectButtons = h('div');
     this.showTool(
       this.toolPanel(
         'Connect',
@@ -2313,102 +2450,48 @@ export class ModelPage {
         h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
         this.connectStatus,
         this.connectButtons,
-        h('p', { class: 'muted hint' }, 'Fits use the same connection data and collision test as brick check. The part moves on its own: parts attached to it stay where they are.'),
+        h('p', { class: 'muted hint' }, 'Tap again, anywhere, to try there instead. Only places that fit and do not clash are offered, by the same rules as brick check. The part moves on its own: parts attached to it stay where they are.'),
       ),
     );
-    this.connecting = { ref, part: ref.file, tap, list: [], at: -1, applied: false };
+    this.connecting = { ref, tap };
     this.stage.classList.add('connecting');
+    this.drawTools();
   }
 
-  /** Second tap of Connect: find fits between the moving part and the tapped one, and show the best. */
+  /** Second tap of Connect: move the part to the best free place on the tapped one. */
   private async connectTo(target: PartInstance) {
     const c = this.connecting;
     const m = this.model;
     const point = this.current?.lastPoint;
-    if (!c || !m || !point) return;
-    const moving = this.current!.parts.find((q) => this.refOf(q) === c.ref);
-    if (!moving || target === moving || this.refOf(target) === c.ref) {
-      replace(this.connectStatus!, 'Tap a different part: the one to connect to.');
-      return;
-    }
-    replace(this.connectStatus!, 'Finding fits…');
+    if (!c || !m || !point || this.seeking) return;
+    if (this.refOf(target) === c.ref) return this.say('Tap a different part: the one to connect to.');
+    this.say('Finding free spots…');
+    this.seeking = true;
     try {
-      const [lib, { connectionModel }, { makeCollider }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts'), import('../lib/collide.ts')]);
-      this.connectLib = lib;
-      const cm = await connectionModel(m.resolver);
-      await Promise.all([cm.preload(moving.part), cm.preload(target.part)]);
-      this.collider ??= makeCollider(m.resolver);
-      const col = this.collider;
-      const others = this.current!.parts.filter((q) => q !== moving);
-      const list = lib.connectCandidates({
-        world: moving.matrix,
-        local: c.ref.matrix,
-        snaps: cm.snaps(moving.part),
-        tap: c.tap,
-        target: { world: target.matrix, snaps: cm.snaps(target.part), tap: point },
-        collides: (w: Mat) => col({ part: moving.part, matrix: w }, others),
-      });
-      if (!list.length) {
-        const none = !cm.snaps(moving.part).length || !cm.snaps(target.part).length;
-        replace(
-          this.connectStatus!,
-          none
-            ? `No connection data for ${!cm.snaps(moving.part).length ? m.partName(moving.part) : m.partName(target.part)}, so it cannot be snapped. Tap another part, or Done.`
-            : `${m.partName(moving.part)} has no point that fits ${m.partName(target.part)} near there. Tap another spot or part, or Done.`,
+      // a second try starts from where the part was
+      if (this.spots?.ref === c.ref && this.spots.step && this.undoStack.at(-1) === this.spots.step) this.undo();
+      const moving = this.current!.parts.find((q) => this.refOf(q) === c.ref);
+      if (!moving) return;
+      const found = await this.findSpots({ part: moving.part, world: moving.matrix, local: c.ref.matrix, tap: c.tap }, target, point, this.current!.parts.filter((q) => q !== moving));
+      if (this.connecting !== c || !this.picked) return;
+      if (!found.list.length) {
+        const { cm } = await this.loadConnect();
+        const bare = [moving.part, target.part].find((part) => !cm.snaps(part).length);
+        return this.say(
+          found.taken
+            ? `Every spot found there would clash. Tap another spot or part, or Done.`
+            : bare
+              ? `No connection data for ${m.partName(bare)}, so it cannot be snapped. Tap another part, or Done.`
+              : `${m.partName(moving.part)} has no point that fits ${m.partName(target.part)} near there. Tap another spot or part, or Done.`,
         );
-        return;
       }
-      if (c.applied) this.undo();
-      c.list = list;
-      c.at = -1;
-      c.applied = false;
-      await this.applyFit(0);
+      this.spots = { ref: c.ref, on: m.partName(target.part), list: found.list, at: -1, matrix: c.ref.matrix, step: null };
+      await this.placeSpot(0);
     } catch (e) {
-      replace(this.connectStatus!, `Could not load connection data: ${(e as Error).message}`);
+      this.say(`Could not load connection data: ${(e as Error).message}`);
+    } finally {
+      this.seeking = false;
     }
-  }
-
-  private async applyFit(i: number) {
-    const c = this.connecting;
-    if (!c || !c.list[i]) return;
-    if (c.applied) this.undo();
-    const cand = c.list[i];
-    await this.act([c.ref], () => {
-      c.ref.matrix = cand.local;
-    });
-    c.at = i;
-    c.applied = true;
-    const n = c.list.length;
-    replace(
-      this.connectStatus!,
-      h('strong', null, `Fit ${i + 1} of ${n}: `),
-      `${cand.links} connection${cand.links === 1 ? '' : 's'}`,
-      cand.collides ? ', but it collides with another part' : '',
-      '. Tap another spot to try there.',
-    );
-    replace(
-      this.connectButtons!,
-      h('button', { type: 'button', class: 'small', disabled: n < 2, onclick: () => void this.applyFit((c.at + 1) % n) }, 'Other fit'),
-      h('button', {
-        type: 'button',
-        class: 'small',
-        disabled: !this.connectLib?.nextRotation(c.list, cand),
-        onclick: () => {
-          const t = this.connectLib?.nextRotation(c.list, c.list[c.at]);
-          if (t) void this.applyFit(c.list.indexOf(t));
-        },
-      }, 'Rotate 90°'),
-      h('button', {
-        type: 'button',
-        class: 'small',
-        onclick: () => {
-          this.undo();
-          c.applied = false;
-          replace(this.connectStatus!, 'Back where it was. Tap a part to connect to, or Done.');
-          replace(this.connectButtons!);
-        },
-      }, 'Undo'),
-    );
   }
 
   private drawSaveBar(note?: Node) {

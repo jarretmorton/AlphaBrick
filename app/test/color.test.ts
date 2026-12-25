@@ -210,13 +210,13 @@ describe('Color tool in the page', () => {
   it('the card has Color… beside the other tools; the panel shows the current color and the "All 4" scope', async () => {
     const { page, p, at } = await open();
     p.onPick(at('cart.ldr', 3));
-    const tools = [...p.infoCard.querySelectorAll('.actions button')] as HTMLButtonElement[];
+    const tools = [...p.infoCard.querySelectorAll('.actions button.tool-btn')] as HTMLButtonElement[];
     // each tool: an icon, its name as the label, and a word (hidden on phones)
-    expect(tools.map((b) => b.getAttribute('aria-label'))).toEqual(['Alternates', 'Color', 'Rotate', 'Connect', 'Delete']);
-    expect(tools.map((b) => b.textContent)).toEqual(['Swap', 'Color', 'Rotate', 'Connect', 'Delete']);
+    expect(tools.map((b) => b.getAttribute('aria-label'))).toEqual(['Rotate', 'Connect', 'Color', 'Alternates', 'Delete']);
+    expect(tools.map((b) => b.textContent)).toEqual(['Rotate', 'Connect', 'Color', 'Swap', 'Delete']);
     expect(tools.every((b) => b.querySelector('svg.icon'))).toBe(true);
     // the Color drop is filled with the part's color (white)
-    expect(tools[1].querySelector('.icon-fill')!.getAttribute('fill')!.toLowerCase()).toBe(p.model.colors.get(15).value.toLowerCase());
+    expect(tools[2].querySelector('.icon-fill')!.getAttribute('fill')!.toLowerCase()).toBe(p.model.colors.get(15).value.toLowerCase());
     btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     expect(panel().querySelector('.cl-current')!.textContent).toBe('Current White · LDraw 15');

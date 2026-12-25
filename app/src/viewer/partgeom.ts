@@ -107,3 +107,44 @@ function emitEdges(resolver: Resolver, f: LDrawFile, m: Mat | null, out: number[
   }
 }
 
+
+/** Points of a part on a coarse grid, to look up what is near a point. */
+const grids = new WeakMap<THREE.BufferGeometry, Map<string, number[]>>();
+const CELL = 2;
+const NEAR = 0.6;
+
+function onSurface(g: THREE.BufferGeometry, x: number, y: number, z: number): boolean {
+  const pos = g.getAttribute('position');
+  let grid = grids.get(g);
+  if (!grid) {
+    grids.set(g, (grid = new Map()));
+    for (let i = 0; i < pos.count; i++) {
+      const k = `${Math.floor(pos.getX(i) / CELL)},${Math.floor(pos.getY(i) / CELL)},${Math.floor(pos.getZ(i) / CELL)}`;
+      const l = grid.get(k);
+      if (l) l.push(i);
+      else grid.set(k, [i]);
+    }
+  }
+  const [a, b, c] = [x, y, z].map((v) => Math.floor(v / CELL));
+  for (let i = a - 1; i <= a + 1; i++)
+    for (let j = b - 1; j <= b + 1; j++)
+      for (let k = c - 1; k <= c + 1; k++)
+        for (const v of grid.get(`${i},${j},${k}`) ?? []) if (Math.hypot(pos.getX(v) - x, pos.getY(v) - y, pos.getZ(v) - z) < NEAR) return true;
+  return false;
+}
+
+/**
+ * Whether a part moved by `rel` (in its own coordinates) looks as it did:
+ * a 2 x 2 brick after a quarter turn, but not a slope. Checks that up to 400
+ * of its corners land on corners of the same color.
+ */
+export function looksSame(g: PartGeometry, rel: Mat): boolean {
+  if (g.placeholder) return false;
+  return [g.main, ...g.fixed.map((f) => f.geometry)].every((geo) => {
+    if (!geo) return true;
+    const pos = geo.getAttribute('position');
+    const step = Math.max(1, Math.floor(pos.count / 400));
+    for (let i = 0; i < pos.count; i += step) if (!onSurface(geo, ...apply(rel, pos.getX(i), pos.getY(i), pos.getZ(i)))) return false;
+    return true;
+  });
+}

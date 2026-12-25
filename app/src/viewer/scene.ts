@@ -18,8 +18,28 @@ export interface InstanceState {
   tint?: number | null;
   /** 0..1: blend the color toward white (dims earlier steps). */
   fade?: number;
+  /** Glow on and off over the part's own color: two parts that clash, or a part just changed by someone else. */
+  pulse?: Pulse | null;
   /** Draw see-through (removed parts in a diff, context parts). */
   ghost?: boolean;
+}
+
+export type Pulse = 'clash' | 'new';
+/** Glow colors: the first, or the second on parts too close to it to show. */
+const GLOW: Record<Pulse, [number, number]> = { clash: [0xffffff, 0xe000b8], new: [0x22c55e, 0x00c8ff] };
+/** Seconds per pulse, and how long it runs before the glow stays on (drawing all the time drains a phone). */
+const PULSE_S = 1.4;
+const PULSE_FOR_S = 30;
+
+/** The glow color of `kind` that stands out on a part of this color. */
+export function glowColor(kind: Pulse, part: THREE.Color): number {
+  const a = part.getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+  const far = (hex: number) => {
+    const b = new THREE.Color(hex).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+    return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+  };
+  const [first, second] = GLOW[kind];
+  return far(first) >= 0.75 ? first : second;
 }
 
 /** How apply() draws: set by the page from the render settings. */
@@ -100,10 +120,17 @@ export class ModelScene {
   /** Top-level submodel name -> palette color, in first-seen order (for "color by submodel"). */
   private submodelColors = new Map<string, number>();
 
+  /** Glowing copies of the pulsing parts, drawn over them. */
+  private glow = new THREE.Group();
+  private glowMats = new Map<number, THREE.MeshBasicMaterial>();
+  private glowKey = '';
+  private glowSince = 0;
+
   constructor(model: LoadedModel, parts: PartInstance[]) {
     this.model = model;
     this.parts = parts;
     this.root.rotation.x = Math.PI;
+    this.root.add(this.glow);
     for (const p of parts) {
       const sub = p.path[1];
       if (sub != null && !this.submodelColors.has(sub)) this.submodelColors.set(sub, PALETTE[this.submodelColors.size % PALETTE.length]);
@@ -180,6 +207,8 @@ export class ModelScene {
     const faceSrgb = new THREE.Color();
     const fade = (f: number | undefined) => Math.min(0.95, (f ?? 0) * o.fadeStrength);
     this.version++;
+    this.glow.clear();
+    const glowing: string[] = [];
     for (const set of this.sets) {
       const counts: Record<Category, number> = { opaque: 0, trans: 0, ghost: 0 };
       let edgeN = 0;
@@ -190,6 +219,10 @@ export class ModelScene {
         const cat: Category = s.ghost ? 'ghost' : natural.trans ? 'trans' : 'opaque';
         const el = toMatrix4Elements(p.matrix);
         const i = counts[cat]++;
+        if (s.pulse) {
+          glowing.push(`${p.file}|${p.line}|${s.pulse}`);
+          this.addGlow(set.geom, el, glowColor(s.pulse, natural.rgb));
+        }
         for (const sub of this.meshesFor(set, cat)) {
           sub.mesh.instanceMatrix.array.set(el, i * 16);
           const by = s.tint == null ? this.byColor(p) : null;
@@ -234,6 +267,33 @@ export class ModelScene {
         set.edgeColor!.needsUpdate = true;
       }
     }
+    const key = glowing.join();
+    if (key !== this.glowKey) this.glowSince = performance.now();
+    this.glowKey = key;
+  }
+
+  private addGlow(geom: PartGeometry, matrix: ArrayLike<number>, color: number) {
+    let mat = this.glowMats.get(color);
+    if (!mat) this.glowMats.set(color, (mat = new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })));
+    for (const g of [geom.main, ...geom.fixed.map((f) => f.geometry)]) {
+      if (!g) continue;
+      const mesh = new THREE.Mesh(g, mat);
+      mesh.matrixAutoUpdate = false;
+      mesh.matrix.fromArray(matrix as number[]);
+      mesh.frustumCulled = false;
+      mesh.renderOrder = 3;
+      this.glow.add(mesh);
+    }
+  }
+
+  /** Set the glow for this moment (ms); true while it is still pulsing and needs another frame. */
+  pulseAt(now: number, still = false): boolean {
+    if (!this.glow.children.length) return false;
+    const t = (now - this.glowSince) / 1000;
+    const moving = !still && t < PULSE_FOR_S;
+    const v = moving ? 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / PULSE_S) : 0.8;
+    for (const m of this.glowMats.values()) m.opacity = 0.05 + 0.75 * v;
+    return moving;
   }
 
   /** Color for "color by submodel / step", or null for the part's own color. */
@@ -309,7 +369,7 @@ export class ModelScene {
       for (const cat of CATS) for (const s of set.meshes[cat] ?? []) s.mesh.dispose();
       set.edges?.geometry.dispose();
     }
-    for (const m of Object.values(this.mats)) m.dispose();
+    for (const m of [...Object.values(this.mats), ...this.glowMats.values()]) m.dispose();
     this.root.clear();
   }
 }

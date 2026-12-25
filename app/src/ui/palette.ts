@@ -9,10 +9,12 @@ import { h, replace, swatch } from './dom.ts';
 
 export interface Palette {
   el: HTMLElement;
+  /** Room for the picked part's buttons. */
+  tools: HTMLElement;
   /** Where the next part goes. */
   setTarget(text: string): void;
-  /** What happened to the last one, with its buttons. */
-  setStatus(text: string | Node, ...buttons: HTMLElement[]): void;
+  /** What happened to the last one; '' clears it. */
+  setStatus(text: string | Node): void;
 }
 
 export interface PaletteOptions {
@@ -61,7 +63,8 @@ export function partPalette(o: PaletteOptions): Palette {
     },
   });
 
-  const setStatus = (text: string | Node, ...buttons: HTMLElement[]) => replace(status, h('p', null, text), buttons.length ? h('div', { class: 'actions' }, ...buttons) : null);
+  const tools = h('div');
+  const setStatus = (text: string | Node) => replace(status, text ? h('p', null, text) : null);
 
   const add = async (id: string) => {
     if (busy) return;
@@ -124,6 +127,7 @@ export function partPalette(o: PaletteOptions): Palette {
     h('div', { class: 'rp-head' }, h('strong', null, 'Add a part'), h('button', { type: 'button', class: 'small', onclick: () => o.close() }, 'Done')),
     target,
     status,
+    tools,
     h('div', { class: 'pal-row' }, search, h('label', { class: 'pal-pick' }, dot, select)),
     results,
   );
@@ -139,5 +143,5 @@ export function partPalette(o: PaletteOptions): Palette {
     if (i) draw();
     else replace(results, h('p', { class: 'warn' }, 'The parts list could not be loaded. Reload to try again.'));
   });
-  return { el, setTarget: (t) => (target.textContent = t), setStatus };
+  return { el, tools, setTarget: (t) => (target.textContent = t), setStatus };
 }

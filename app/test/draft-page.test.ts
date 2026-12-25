@@ -5,6 +5,7 @@
  * our own, and finishing puts the draft on main.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Mat } from '@alphabrick/core';
 import { saveSettings } from '../src/lib/settings.ts';
 import { FakeGitHub } from './fake-github.ts';
 
@@ -99,25 +100,59 @@ describe('the shared draft in the page', () => {
     await until('the palette opens', () => document.querySelector('.palette'));
     const p = page as any;
     await p.model.resolver.loadTree('3001.dat');
-    const { nextRotation } = await import('../src/lib/connect.ts');
-    const at = (x: number, key: string, quarter: number) => ({ local: [], world: [x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], key, quarter, links: 1, collides: false, score: 0 });
+    const at = (x: number) => ({ local: Float64Array.of(x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), world: Float64Array.of(x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), key: String(x), quarter: 0, links: 1, collides: false, score: 0 });
     const xs = () => (p.draftText as string).split('\n').filter((l) => l.endsWith('3001.dat')).map((l) => Number(l.split(' ')[2]));
-    const blocked = new Set([200, 400, 500]);
-    p.connectLib = { nextRotation };
-    p.collider = (a: { matrix: number[] }) => blocked.has(a.matrix[0]);
-    // 400 is the first spot's quarter turn, 500 its half turn, 600 its three-quarter turn
-    p.adding = { id: '3001', color: 4, at: -1, list: [at(100, 'a', 0), at(200, 'b', 0), at(300, 'c', 0), at(400, 'a', 1), at(500, 'a', 2), at(600, 'a', 3)] };
-    p.placeAt(0);
+    const blocked = new Set([200, 400]);
+    p.collider = (a: { matrix: Mat }) => blocked.has(a.matrix[0]);
+    p.putPart('3001', 4, at(100).world);
+    const ref = p.refOf(p.picked);
+    p.spots = { ref, on: 'x', list: [at(100), at(200), at(300), at(400), at(500)], at: 0, matrix: ref.matrix, step: null };
+    const other = async () => {
+      button('Other spot').click();
+      await new Promise((r) => setTimeout(r, 0));
+    };
     expect(xs()).toEqual([100]);
-    button('Rotate 90°').click();
-    expect(xs()).toEqual([600]);
-    button('Other spot').click();
-    expect(xs()).toEqual([100]);
-    button('Other spot').click();
+    await other();
     expect(xs()).toEqual([300]);
-    for (const x of [100, 300, 600]) blocked.add(x);
-    button('Other spot').click();
+    await other();
+    expect(xs()).toEqual([500]);
+    // however many places were tried, one Undo goes back to the first, the next takes the part back
+    const undo = () => ([...document.querySelectorAll('.palette button')].find((b) => b.textContent === 'Undo') as HTMLElement).click();
+    undo();
+    expect(xs()).toEqual([100]);
+    undo();
     expect(xs()).toEqual([]);
-    expect(document.querySelector('.pal-status')!.textContent).toContain('No free spot');
+    // nothing else free: the part stays put, and it says so
+    p.putPart('3001', 4, at(100).world);
+    p.spots = { ref: p.refOf(p.picked), on: 'x', list: [at(100), at(200), at(400)], at: 0, matrix: p.refOf(p.picked).matrix, step: null };
+    await other();
+    expect(xs()).toEqual([100]);
+    expect(document.querySelector('.pal-status')!.textContent).toContain('No other free spot');
+  }, 30_000);
+
+  it('gives a part the same buttons on its card and in Add part, and a tool goes back to where it was opened', async () => {
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+    const p = page as any;
+    const names = (el: Element) => [...el.querySelectorAll('.part-tools button')].map((b) => b.textContent);
+    const all = ['Other spot', 'Undo', 'Rotate', 'Connect', 'Color', 'Swap', 'Delete'];
+    p.onPick(p.current.parts[0]);
+    expect(names(p.infoCard)).toEqual(all);
+    button('Rotate').click();
+    button('Done').click();
+    expect(p.infoCard.hidden).toBe(false);
+    button('Add part').click();
+    await until('the palette opens', () => document.querySelector('.palette'));
+    expect(p.infoCard.hidden).toBe(true);
+    expect(names(document.querySelector('.palette')!)).toEqual(all);
+    (document.querySelector('.palette [data-tool=rotate]') as HTMLElement).click();
+    expect(document.querySelector('.palette')).toBeNull();
+    (document.querySelector('.rot-btn') as HTMLElement).click();
+    button('Done').click();
+    expect(names(document.querySelector('.palette')!)).toEqual(all);
+    (document.querySelector('.palette [data-tool=delete]') as HTMLElement).click();
+    await until('the part goes', () => !refs(p.draftText).length);
+    expect(document.querySelector('.palette')).not.toBeNull();
   }, 30_000);
 });

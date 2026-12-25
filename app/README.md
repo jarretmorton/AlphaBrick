@@ -60,9 +60,11 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, color,
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
-- **Part card tools**: a tapped part's card has five tool buttons, each an
-  icon (`src/ui/icons.ts`) with a word: **Swap** (Alternates), **Color**,
-  **Rotate**, **Connect** and **Delete**. On screens under 600 px wide the
+- **Part card tools**: a tapped part's card and the Add part palette (for the
+  part just added) have the same buttons. First row: **Other spot** and
+  **Undo**. Second row, each an icon (`src/ui/icons.ts`) with a word:
+  **Rotate**, **Connect**, **Color**, **Swap** (Alternates) and **Delete**. A
+  tool opened from the palette goes back to it when it closes. On screens under 600 px wide the
   buttons show the icon only; the tool's name stays the button's label (read
   out by screen readers, shown on hover). The Color drop is filled with the
   part's color.
@@ -78,7 +80,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `ldraw/` on the site, built by `scripts/build-app-parts.ts` on deploy. Pictures are Rebrickable's part renders.
   Swaps stay unsaved (a bar over the view, with Undo all) until **Save** (see
   below).
-- **Delete, Rotate and Connect**: the card also has **Rotate** (turns
+- **Other spot**: moves the part to the next place where it fits the part that
+  holds it (the most joints; the lower one on a tie) without clashing. Places
+  that look the same, such as a 2 x 2 brick turned on the spot, count as one
+  (`looksSame` in `src/viewer/partgeom.ts`). However many taps, one Undo goes
+  back to where it was.
+- **Delete, Rotate and Connect**: **Rotate** (turns
   about where the part is held: spin about the up axis, tip about the side
   axis, roll about the front axis; each row is a stepper, **−** [step] **+**,
   with the step typed in degrees, 90 to start, kept while the page is open), **Connect** and
@@ -99,9 +106,9 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   Shadow library's connection data (fetched from its GitHub copy, plus the
   repo's `data/shadow-extra/` and `connections/` files) and the checker's own
   connection test (`snapsConnect`). Fits are ranked by connections made, then
-  by nearness to the tap, and each is tested for collisions against every
-  other part with the checker's L2 test; a fit that collides says so. **Other
-  fit** and **Rotate 90°** step through the rest. Only the tapped part moves:
+  by nearness to the tap, and only those that pass the checker's L2 collision
+  test against every other part are offered; **Other spot** steps through them.
+  So only Rotate can leave a part clashing, and it says so. Only the tapped part moves:
   parts attached to it stay put. The connect code, connection data and
   collision test are a separate chunk, loaded the first time Connect is used.
   Every edit is one Undo step.
@@ -142,7 +149,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   `drafts/<slug>` of the builds repo and changes only that model's
   `model.mpd`. Your edits save about a second after you stop; the page asks
   GitHub for the branch every 3 s (unchanged answers don't count against the
-  rate limit), so a change pushed there shows by itself, flashing green.
+  rate limit), so a change pushed there shows by itself, glowing green and cyan.
   Edits to different parts are combined part by part
   (`packages/core/src/merge.ts`); when both changed the same part, yours stays
   and a message names it. Edits not saved yet are kept on the device through a
@@ -155,9 +162,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Add part** (in a shared draft): search every official part by number or
   name, pick a color, tap. The part goes on the tapped part, or on the last
   one added, at the first spot its connections fit without a collision;
-  **Other spot** and **Rotate 90°** step through the other free spots; one
-  that would clash is never offered, and when every spot is taken nothing is
-  added. A part that has nothing to fit there stands beside the model.
+  it then has the same buttons as a part card. A spot that would clash is never
+  offered, and when every spot is taken nothing is added. A part that has nothing to fit there stands beside the model.
+- **Pulses**: a clashing part glows white and magenta and a part Claude just
+  added or changed glows green and cyan, so neither depends on the color of the
+  brick. A pulse runs for 30 s, then stays as a steady glow; with reduced
+  motion set on the device it is steady from the start.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / grey / gradient), color by (color / top-level submodel / step,
@@ -201,7 +211,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   (“missing: side, top”), read from the words in the file names (left and
   right count as side). The check Action shrinks big ones afterwards.
 - **Check**: `check.json` next to the model, per level (L1–L4, step, pool).
-  Tap an issue to highlight its parts in red and zoom to them (with some of
+  Tap an issue to make its parts pulse and zoom to them (with some of
   their neighbours, so a single small part can be found). Issues carry part
   refs; an L1 “unresolved file” issue names only the file, so it shows the
   parts placed under that name, else the parts that use the missing file. A

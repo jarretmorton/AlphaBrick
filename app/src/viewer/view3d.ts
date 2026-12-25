@@ -51,6 +51,10 @@ export class View3D {
     this.requestRender();
   };
 
+  private pulseTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The device asks for less motion: the glow stays on instead of pulsing. */
+  private stillness = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+
   constructor(container: HTMLElement) {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'view3d';
@@ -298,12 +302,16 @@ export class View3D {
       this.shadow.update(this.renderer, this.scene);
       this.shadowVersion = this.model.version;
     }
+    clearTimeout(this.pulseTimer);
+    // clashing parts pulse: about 20 frames a second is enough, and saves the battery
+    if (this.model?.pulseAt(performance.now(), this.stillness?.matches)) this.pulseTimer = setTimeout(() => this.requestRender(), 50);
     this.renderer.render(this.scene, this.camera);
     this.onFrame?.();
   }
 
   dispose() {
     cancelAnimationFrame(this.frame);
+    clearTimeout(this.pulseTimer);
     removeEventListener(THEME_EVENT, this.themeListener);
     this.shadow?.dispose();
     this.gradient?.dispose();
