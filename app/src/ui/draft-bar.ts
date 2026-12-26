@@ -1,6 +1,7 @@
 /** The shared draft's bar, its building buttons, the way into it, and its notes. The page does the work. */
 import { parseLDraw } from '@alphabrick/core';
 import type { DraftStatus, RemoteChange } from '../lib/draft.ts';
+import { deviceOf } from '../lib/github.ts';
 import type { LiveResult } from '../lib/live-check.ts';
 import { claudeLink } from '../lib/new-model.ts';
 import { copyText, h } from './dom.ts';
@@ -94,7 +95,8 @@ export function draftBar(o: DraftBarOptions): (HTMLElement | null)[] {
 
 /** What to say about someone else's edits, '' when no part changed. */
 export function remoteText(c: RemoteChange, summary: string, partName: (part: string) => string): string {
-  const who = c.by === 'claude' ? 'Claude' : 'Your other device';
+  const device = deviceOf(c.message);
+  const who = c.by === 'claude' ? 'Claude' : device ? `Your other device (${device})` : 'Your other device';
   const out: string[] = [];
   if (summary) out.push(`${who}: ${summary.replace(/ -> /g, ' → ')}.`);
   if (c.conflicts.length) {

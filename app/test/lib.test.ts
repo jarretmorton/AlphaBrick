@@ -170,8 +170,8 @@ describe('settings and token expiry', () => {
   it('round-trips and trims', () => {
     const s = mem();
     expect(loadSettings(s).repo).toBe('jarretmorton/AlphaBrick-Builds');
-    saveSettings(s, { repo: ' a/b ', token: ' t ', branch: '', tokenExpires: '2027-01-01' });
-    expect(loadSettings(s)).toEqual({ repo: 'a/b', token: 't', branch: '', tokenExpires: '2027-01-01' });
+    saveSettings(s, { repo: ' a/b ', token: ' t ', branch: '', device: ' phone ', tokenExpires: '2027-01-01' });
+    expect(loadSettings(s)).toEqual({ repo: 'a/b', token: 't', branch: '', device: 'phone', tokenExpires: '2027-01-01' });
   });
   it('classifies expiry', () => {
     const now = new Date('2026-12-12T15:00:00Z');

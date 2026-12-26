@@ -70,7 +70,7 @@ Open the viewer and try the demo models. To use your own builds:
 
 1. **Create a private repository** for your models, laid out as `models/<slug>/model.mpd` plus `build.yaml`.
 2. **Create a fine-grained personal access token** (GitHub → Settings → Developer settings). Give it access to that one repository only, with **Contents: Read and write**, and an expiry date. A read-only token works too, but it can only view.
-3. **Open Settings** in the viewer, enter the repository and the token, and press **Test connection**. Each device gets its own token.
+3. **Open Settings** in the viewer, and under **GitHub sync** enter the repository, the token and a name for the device, then press **Save** and **Test connection**. Each device gets its own token, and its name goes on the commits it makes.
 
 GitHub doesn't let a web page read a token's expiry, so you type the expiry date into Settings, and the app warns you 7 days before it runs out.
 

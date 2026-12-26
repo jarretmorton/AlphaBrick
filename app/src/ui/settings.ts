@@ -1,5 +1,5 @@
 import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/github.ts';
-import { forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
+import { defaultDevice, forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
 import { aboutSection } from './about.ts';
 import { h } from './dom.ts';
@@ -8,7 +8,7 @@ import { h } from './dom.ts';
 export const TOKEN_SCOPE_NOTE = "GitHub doesn't report a fine-grained token's scopes; make sure it has Contents read and write on the builds repo only, and nothing else.";
 /** What the token needs and why (plan D16, amended). */
 export const TOKEN_SCOPE_HINT =
-  'A fine-grained token with Contents read and write on the builds repo only. The app saves part edits, loose-part approvals and new model versions as commits under your name. An older read-only token still shows models; saving then says it is read-only.';
+  'A fine-grained token with Contents read and write on the builds repo only. Kept only in this browser, and sent only to GitHub. A read-only token shows models but can’t save.';
 
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 
@@ -30,101 +30,136 @@ export function demoSwitch(): HTMLElement {
   );
 }
 
-export function settingsPage(onSaved: () => void): HTMLElement {
+/** The GitHub sync section. HarkenJot's has the same fields, buttons and words, in the same order; keep the two alike (app style guide). */
+function githubSection(onSaved: () => void): HTMLElement {
   const s = loadSettings(localStorage);
-  const repo = h('input', { id: 'repo', value: s.repo, placeholder: 'owner/name', autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
-  const branch = h('input', { id: 'branch', value: s.branch ?? '', placeholder: 'default branch', autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
+  const text = (id: string, value: string, placeholder: string) => h('input', { id, value, placeholder, autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
+  const repo = text('repo', s.repo, 'owner/name');
+  const branch = text('branch', s.branch || 'main', 'main');
+  const device = text('device', s.device ?? '', defaultDevice());
   const token = h('input', { id: 'token', type: 'password', value: s.token, placeholder: 'github_pat_…', autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
   const expires = h('input', { id: 'expires', type: 'date', value: s.tokenExpires });
   const status = h('div', { class: 'status', 'aria-live': 'polite' });
-  const show = h('button', { type: 'button', class: 'small', onclick: () => {
-    token.type = token.type === 'password' ? 'text' : 'password';
-    show.textContent = token.type === 'password' ? 'Show' : 'Hide';
-  } }, 'Show');
+  const show = h('button', { type: 'button', 'aria-label': 'Show token', onclick: () => reveal(token.type === 'password') }, 'Show');
+  const reveal = (on: boolean) => {
+    token.type = on ? 'text' : 'password';
+    show.textContent = on ? 'Hide' : 'Show';
+    show.setAttribute('aria-label', on ? 'Hide token' : 'Show token');
+  };
 
-  const read = (): AppSettings => ({ repo: repo.value.trim(), branch: branch.value.trim(), token: token.value.trim(), tokenExpires: expires.value });
+  const read = (): AppSettings => ({ repo: repo.value.trim(), branch: branch.value.trim(), token: token.value.trim(), device: device.value.trim() || defaultDevice(), tokenExpires: expires.value });
+  const fail = (...message: (Node | string)[]) => status.replaceChildren(h('div', { class: 'error', role: 'alert' }, message));
 
+  const expiryLine = h('p', { class: 'expiry' });
   const renderExpiry = () => {
     const e = tokenExpiry(expires.value);
     expiryLine.className = `expiry expiry-${e.state}`;
     expiryLine.textContent = e.text;
+    expiryLine.hidden = !token.value.trim() && !expires.value;
   };
-  const expiryLine = h('p', { class: 'expiry' });
   expires.addEventListener('input', renderExpiry);
+  token.addEventListener('input', renderExpiry);
   renderExpiry();
+
+  /** The fields as typed, or null after saying what's wrong with them. */
+  const valid = (): AppSettings | null => {
+    const v = read();
+    if (REPO_RE.test(v.repo)) return v;
+    fail('Repository must look like owner/name.');
+    return null;
+  };
 
   const save = (e: Event) => {
     e.preventDefault();
-    const v = read();
-    if (!REPO_RE.test(v.repo)) {
-      status.replaceChildren(h('div', { class: 'error' }, 'Repo must look like owner/name.'));
-      return;
-    }
+    const v = valid();
+    if (!v) return;
     saveSettings(localStorage, v);
+    device.value = v.device ?? '';
+    forget.disabled = !v.token;
     status.replaceChildren(h('div', { class: 'ok' }, 'Saved on this device.'));
     onSaved();
   };
 
   const test = async () => {
-    const v = read();
+    const v = valid();
+    if (!v) return;
     status.replaceChildren(h('div', null, 'Testing…'));
     const client = new GitHubClient(v, { cache: null });
     try {
       const info = await client.repoInfo();
       const models = await client.list('models', v.branch || undefined);
       const rl = client.rateLimit;
+      const on = v.branch || info.defaultBranch;
+      if (!models && on !== info.defaultBranch) {
+        fail(h('strong', null, 'Token works, but nothing to open. '), `Branch ${on} has no models folder, or doesn’t exist. This repo’s main branch is called ${info.defaultBranch}.`);
+        return;
+      }
       status.replaceChildren(
         h(
           'div',
           { class: 'ok' },
           h('strong', null, 'Token works. '),
-          `${info.fullName} (${info.private ? 'private' : 'public'}), branch ${v.branch || info.defaultBranch}: ${models ? models.filter((m) => m.type === 'dir').length : 0} model folder(s).`,
+          `${info.fullName} (${info.private ? 'private' : 'public'}), branch ${on}: ${models ? models.filter((m) => m.type === 'dir').length : 0} model folder(s).`,
           h('p', { class: 'muted scope-note' }, TOKEN_SCOPE_NOTE),
           rl ? h('p', { class: 'muted' }, `API calls left this hour: ${rl.remaining} of ${rl.limit}.`) : null,
-          h('p', { class: 'muted' }, tokenExpiry(v.tokenExpires).text),
         ),
       );
     } catch (err) {
       const kind = err instanceof GitHubError ? err.kind : 'other';
-      status.replaceChildren(h('div', { class: 'error', role: 'alert' }, h('strong', null, `Failed (${kind}). `), (err as Error).message));
+      fail(h('strong', null, `Failed (${kind}). `), (err as Error).message);
     }
   };
 
-  const forget = async () => {
+  const forgetNow = async () => {
     forgetToken(localStorage);
     await new BrowserTextCache().clear();
     token.value = '';
     expires.value = '';
+    reveal(false);
     renderExpiry();
-    status.replaceChildren(h('div', { class: 'ok' }, 'Token and cached files removed from this device.'));
+    forget.disabled = true;
+    status.replaceChildren(h('div', { class: 'ok' }, 'Token and cached files removed from this device. The repository, branch and device name stay.'));
     onSaved();
   };
+  const askForget = () =>
+    status.replaceChildren(
+      h(
+        'div',
+        { class: 'confirm', role: 'group', 'aria-label': 'Forget token' },
+        h('p', null, 'Forget the token on this device? Models in the repo won’t open here until you paste one again. The token itself stays valid on GitHub.'),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'danger', onclick: () => void forgetNow() }, 'Forget it'), h('button', { type: 'button', onclick: () => status.replaceChildren() }, 'Cancel')),
+      ),
+    );
+  const forget = h('button', { type: 'button', class: 'danger', disabled: !s.token, onclick: askForget }, 'Forget token');
 
   return h(
     'section',
-    { class: 'page' },
-    h('h1', null, 'Settings'),
-    themePicker(),
-    demoSwitch(),
+    { class: 'github-sync', 'aria-labelledby': 'github-sync-title' },
+    h('h2', { id: 'github-sync-title' }, 'GitHub sync'),
+    h('p', { class: 'hint' }, 'Opens models from your private builds repo and saves changes back to it as commits.'),
     h(
       'form',
       { class: 'form', onsubmit: save },
-      h('label', { for: 'repo' }, 'Builds repo'),
+      h('label', { for: 'repo' }, 'Repository'),
       repo,
-      h('label', { for: 'branch' }, 'Branch (optional)'),
+      h('label', { for: 'branch' }, 'Branch'),
       branch,
-      h('label', { for: 'token' }, 'Token (Contents read and write, builds repo only)'),
+      h('p', { class: 'hint' }, 'Almost always main.'),
+      h('label', { for: 'token' }, 'Access token'),
       h('div', { class: 'row' }, token, show),
-      h('p', { class: 'muted hint token-hint' }, TOKEN_SCOPE_HINT),
+      h('p', { class: 'hint token-hint' }, TOKEN_SCOPE_HINT),
       h('label', { for: 'expires' }, 'Token expires on'),
       expires,
       expiryLine,
-      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'Save'), h('button', { type: 'button', onclick: test }, 'Test connection'), h('button', { type: 'button', class: 'danger', onclick: forget }, 'Forget token')),
+      h('label', { for: 'device' }, 'This device’s name'),
+      device,
+      h('p', { class: 'hint' }, 'Added to each commit, so the repo shows which device made it.'),
+      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'Save'), h('button', { type: 'button', onclick: () => void test() }, 'Test connection'), forget),
       status,
     ),
     h(
       'details',
-      { class: 'help', open: !s.token },
+      { class: 'help' },
       h('summary', null, 'How to make a token'),
       h(
         'ol',
@@ -133,11 +168,13 @@ export function settingsPage(onSaved: () => void): HTMLElement {
         h('li', null, 'Name it for this device, e.g. ', h('code', null, 'alphabrick-builds-phone'), ', and set an expiry date.'),
         h('li', null, 'Repository access: ', h('em', null, 'Only select repositories'), ' → the builds repo (', h('code', null, 'AlphaBrick-Builds'), ') and no other.'),
         h('li', null, 'Permissions → Repository → ', h('em', null, 'Contents: Read and write'), '. Nothing else (GitHub adds ', h('em', null, 'Metadata: Read-only'), ' by itself).'),
-        h('li', null, 'Generate the token. Saves from the app are commits under your name, so the token can change only files in the builds repo.'),
-        h('li', null, 'Paste the token above, and copy its expiry date into “Token expires on”. GitHub does not let a web page read a token’s expiry, so the app warns from this date.'),
+        h('li', null, 'Generate the token and paste it above.'),
+        h('li', null, 'Copy its expiry date into “Token expires on”. GitHub doesn’t let a web page read it, so the app warns you from this date, starting 7 days before.'),
       ),
-      h('p', { class: 'muted' }, 'The token is stored only in this browser on this device and sent only to api.github.com.'),
     ),
-    aboutSection(),
   );
+}
+
+export function settingsPage(onSaved: () => void): HTMLElement {
+  return h('section', { class: 'page' }, h('h1', null, 'Settings'), themePicker(), demoSwitch(), githubSection(onSaved), aboutSection());
 }
