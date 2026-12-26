@@ -232,6 +232,15 @@ describe('GitHub client', () => {
     expect(e.kind).toBe('not-found');
     expect(e.message).toMatch(/repository access/);
   });
+  it('gives up when GitHub never answers, or stops partway', async () => {
+    const hang = (init?: RequestInit) => new Promise<never>((_, no) => init!.signal!.addEventListener('abort', () => no(init!.signal!.reason)));
+    const late = (fetch: (u: string, i?: RequestInit) => Promise<Response>) => new GitHubClient({ repo: 'me/builds', token: 'tok', branch: 'main' }, { fetch, timeoutMs: 20 });
+    const stalled = late(async (_u, i) => new Response(new ReadableStream({ start: (c) => void hang(i).catch((e) => c.error(e)) })));
+    for (const client of [late((_u, i) => hang(i)), stalled])
+      await expect(client.text('a.txt')).rejects.toMatchObject({ kind: 'network', message: expect.stringContaining('didn’t answer in time. Check') });
+    await expect(late((_u, i) => hang(i)).createFile('main', 'a', new Uint8Array(1), 'm')).rejects.toThrow('may still have gone through');
+  });
+
   it('refuses without a token and flags network failures', async () => {
     const none = await new GitHubClient({ repo: 'a/b', token: '' }).text('x').catch((e) => e);
     expect(none.kind).toBe('no-token');
