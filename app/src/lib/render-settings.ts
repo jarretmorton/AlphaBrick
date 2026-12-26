@@ -48,7 +48,7 @@ export const RENDER_KEY = 'alphabrick.render.v1';
 export const RENDER_CHOICES = {
   edges: [['on', 'On'], ['soft', 'Soft'], ['off', 'Off']],
   lighting: [['studio', 'Studio'], ['soft', 'Soft'], ['bright', 'Bright']],
-  background: [['theme', 'Theme'], ['white', 'White'], ['grey', 'Grey'], ['gradient', 'Gradient']],
+  background: [['theme', 'Theme'], ['white', 'White'], ['grey', 'Gray'], ['gradient', 'Gradient']],
   colorBy: [['color', 'Color'], ['submodel', 'Submodel'], ['step', 'Step']],
   camera: [['perspective', 'Perspective'], ['ortho', 'Orthographic']],
   quality: [['auto', 'Auto'], ['high', 'High'], ['saver', 'Saver']],

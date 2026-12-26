@@ -233,6 +233,12 @@ details.help { margin-top: 20px; }
 .github-sync .actions button { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; }
 .github-sync details.help { margin-top: 8px; }
 .github-sync details.help summary { padding: 10px 0; }
+/* a question on the page (ui/ask.ts), under the button that asked */
+.ask { margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--soft); }
+.ask p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ask .actions { margin: 0; }
+.ask.loses { background: var(--err-soft); box-shadow: inset 0 0 0 1px var(--err-line); }
+.ask.loses button.danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
 .status .confirm { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
 .status .confirm p { margin: 0; }
 .status .confirm .actions { margin-bottom: 0; }
@@ -419,6 +425,8 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .save-bar { position: absolute; top: 8px; left: 8px; right: 56px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--float); border: 1px solid var(--accent); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
 .save-bar .actions { margin: 0; }
 .save-bar .error { margin: 0; flex: 1 1 100%; }
+.save-bar .save-ask { flex: 1 1 100%; }
+.save-bar .save-ask .ask { margin: 0; }
 .stage.connecting,
 .stage.matching { outline: 3px solid var(--accent); outline-offset: -3px; cursor: crosshair; }
 /* Color tool */

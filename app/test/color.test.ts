@@ -262,8 +262,7 @@ describe('Color tool in the page', () => {
 
   it('scope All, a submodel placed twice, color 16 and read-only colors', async () => {
     const { page, p, at } = await open();
-    const ask = vi.fn((_msg: string) => true);
-    vi.stubGlobal('confirm', ask);
+    const question = () => panel()?.querySelector('.ask');
     p.onPick(at('cart.ldr', 3));
     btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
@@ -271,26 +270,33 @@ describe('Color tool in the page', () => {
     (panel().querySelector('.cl-row[data-code="72"]') as HTMLButtonElement).click();
     await until(() => !(document.querySelector('.save-bar') as HTMLElement).hidden);
     expect(document.querySelector('.save-bar')!.textContent).toMatch(/^4 unsaved changes: color 3023 white → dark bluish grey ×4/);
-    expect(ask).not.toHaveBeenCalled();
+    expect(question()).toBeNull();
 
     // a line in wheel.ldr, which the cart places twice: asked first, both wheels change
     p.onPick(at('wheel.ldr', 14));
     btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     (panel().querySelector('.cl-row[data-code="0"]') as HTMLButtonElement).click();
-    await until(() => ask.mock.calls.length === 1);
-    expect(ask.mock.calls[0][0]).toMatch(/^This changes all 2 uses of wheel\.ldr\./);
+    await until(() => !!question());
+    expect(question()!.textContent).toMatch(/^This changes all 2 uses of wheel\.ldr\./);
+    expect(question()!.closest('li')!.querySelector('.cl-row')!.getAttribute('data-code')).toBe('0');
+    expect(at('wheel.ldr', 14).color).not.toBe(0);
+    btn(question()!, 'Change color').click();
     await until(() => p.current.parts.filter((q: PartInstance) => q.file === 'wheel.ldr' && q.line === 14 && q.color === 0).length === 2);
 
     // color 16: warned; cancelling changes nothing
-    ask.mockReturnValue(false);
     p.onPick(at('wheel.ldr', 13));
     btn(p.infoCard, 'Color').click();
     await until(() => !!panel()?.querySelector('.cl-row'));
     expect(panel().querySelector('.cl-current')!.textContent).toBe('Current Main color · LDraw 16 (shows as Black)');
     (panel().querySelector('.cl-row[data-code="4"]') as HTMLButtonElement).click();
-    await until(() => ask.mock.calls.length === 2);
-    expect(ask.mock.calls[1][0]).toMatch(/color 16/);
+    await until(() => !!question());
+    expect(question()!.textContent).toMatch(/color 16/);
+    // Escape answers no, and leaves the color panel open
+    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(question()).toBeNull();
+    expect(panel()).not.toBeNull();
+    await new Promise((r) => setTimeout(r, 20));
     expect(at('wheel.ldr', 13).color).toBe(0);
 
     // edge color 24: read-only

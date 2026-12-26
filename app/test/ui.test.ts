@@ -6,7 +6,7 @@ import { DEMO_NOTE, demoNotice } from '../src/source.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import { settingsPage, TOKEN_SCOPE_HINT, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
-import { deviceOf, GitHubClient } from '../src/lib/github.ts';
+import { deviceOf, GitHubClient, parseRepoInput } from '../src/lib/github.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { failingReport, passingReport } from './check-reports.ts';
 import { SPIKE_NOTES, SPIKE_YAML } from './spike-rover-yaml.ts';
@@ -104,10 +104,44 @@ describe('Settings: GitHub sync (kept like HarkenJot’s)', () => {
   });
   it('a branch that isn’t there is named, with the repo’s own main branch', async () => {
     vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/repos/me/builds') ? json({ full_name: 'me/builds', private: true, default_branch: 'trunk' }) : json({ message: 'Not Found' }, 404)));
-    saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: '', tokenExpires: '' });
+    saveSettings(localStorage, { repo: 'me/builds', token: 'github_pat_t', branch: '', tokenExpires: '' });
     const page = settingsPage(() => {});
     button(page, 'Test connection').click();
     await until(() => /main branch is called trunk/.test(page.querySelector('.status')!.textContent ?? ''));
+  });
+  it('Save and Test refuse a classic token; one saved earlier is still used until replaced', async () => {
+    saveSettings(localStorage, { repo: 'me/builds', token: 'ghp_old', branch: 'main', tokenExpires: '' });
+    const auth: (string | null)[] = [];
+    vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => (auth.push(new Headers(init?.headers).get('authorization')), json({ full_name: 'me/builds', private: true, default_branch: 'main' })));
+    const page = settingsPage(() => {});
+    const status = () => page.querySelector('.status')!.textContent;
+    (page.querySelector('#device') as HTMLInputElement).value = 'phone';
+    page.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(status()).toMatch(/^Use a fine-grained token \(it starts with github_pat_\)/);
+    button(page, 'Test connection').click();
+    expect(status()).toMatch(/^Use a fine-grained token/);
+    expect(auth).toEqual([]);
+    expect(loadSettings(localStorage)).toMatchObject({ token: 'ghp_old' });
+    expect(loadSettings(localStorage).device).not.toBe('phone');
+    await new GitHubClient(loadSettings(localStorage)).repoInfo();
+    expect(auth[0]).toMatch(/ghp_old$/);
+  });
+  it('Test refuses a public repo', async () => {
+    vi.stubGlobal('fetch', async () => json({ full_name: 'me/builds', private: false, default_branch: 'main' }));
+    saveSettings(localStorage, { repo: 'me/builds', token: 'github_pat_t', branch: '', tokenExpires: '' });
+    const page = settingsPage(() => {});
+    button(page, 'Test connection').click();
+    await until(() => /me\/builds is public\. Your builds only ever go into a private repo\./.test(page.querySelector('.status')!.textContent ?? ''));
+    expect(page.querySelector('.status')!.textContent).not.toMatch(/Token works/);
+  });
+  it('a pasted github.com address is saved as owner/name', () => {
+    const page = settingsPage(() => {});
+    const repo = page.querySelector('#repo') as HTMLInputElement;
+    repo.value = ' https://github.com/me/builds.git ';
+    page.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect([repo.value, loadSettings(localStorage).repo]).toEqual(['me/builds', 'me/builds']);
+    expect(['me/builds', 'github.com/me/builds/', 'www.github.com/me/a.b'].map(parseRepoInput)).toEqual(['me/builds', 'me/builds', 'me/a.b']);
+    expect(['builds', 'https://gitlab.com/me/builds', 'https://github.com/me/builds/tree/main', ''].map(parseRepoInput)).toEqual([null, null, null, null]);
   });
   it('the device’s name is the last line of each commit message', async () => {
     const sent: string[] = [];

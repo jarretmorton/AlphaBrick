@@ -88,7 +88,7 @@ export function renderPanel(o: RenderPanelOptions): { el: HTMLElement; redraw: (
     if (s.colorBy === 'step') return h('p', { class: 'hint rp-legend' }, 'Colors repeat every 12 steps.');
     if (s.colorBy !== 'submodel') return null;
     const l = o.legend();
-    if (!l?.length) return h('p', { class: 'hint rp-legend' }, 'No submodels in this view: all parts are grey.');
+    if (!l?.length) return h('p', { class: 'hint rp-legend' }, 'No submodels in this view: all parts are gray.');
     return h(
       'ul',
       { class: 'rp-legend' },
