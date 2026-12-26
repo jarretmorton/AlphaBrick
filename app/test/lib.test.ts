@@ -232,6 +232,12 @@ describe('GitHub client', () => {
     expect(e.kind).toBe('not-found');
     expect(e.message).toMatch(/repository access/);
   });
+  it('reuses cached text on a 304 as browsers give it, with an empty body rather than none', async () => {
+    const cache = new MemoryTextCache();
+    await cache.put('https://api.github.com/repos/me/builds/contents/a.txt?ref=main#me/builds', 'saved', '"e1"');
+    const c = client(() => Object.defineProperty(new Response(''), 'status', { value: 304 }), cache);
+    expect(await c.text('a.txt')).toBe('saved');
+  });
   it('gives up when GitHub never answers, or stops partway', async () => {
     const hang = (init?: RequestInit) => new Promise<never>((_, no) => init!.signal!.addEventListener('abort', () => no(init!.signal!.reason)));
     const late = (fetch: (u: string, i?: RequestInit) => Promise<Response>) => new GitHubClient({ repo: 'me/builds', token: 'tok', branch: 'main' }, { fetch, timeoutMs: 20 });

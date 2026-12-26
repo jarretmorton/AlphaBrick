@@ -114,6 +114,8 @@ const ANSWER_MS = 30_000;
 const UPLOAD_MS = 120_000;
 /** Then how long the rest of the answer gets to arrive: photos and packed models can be large. */
 const DOWNLOAD_MS = 120_000;
+/** Statuses that never carry a body. */
+const NO_BODY = [204, 205, 304];
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -170,7 +172,9 @@ export class GitHubClient {
       clearTimeout(timer);
       timer = setTimeout(() => ctrl.abort(), this.timeoutMs ?? DOWNLOAD_MS);
       const { status, statusText, headers } = answer;
-      res = new Response(answer.body ? await answer.arrayBuffer() : null, { status, statusText, headers });
+      const bytes = await answer.arrayBuffer();
+      // A browser's 304 (file unchanged) has an empty body stream, but a Response made with any body can't have that status.
+      res = new Response(NO_BODY.includes(status) ? null : bytes, { status, statusText, headers });
     } catch (e) {
       if (ctrl.signal.aborted)
         throw new GitHubError(
