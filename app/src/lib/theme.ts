@@ -10,9 +10,9 @@ export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'alphabrick.theme';
 export const THEME_MODES: { id: ThemeMode; label: string }[] = [
-  { id: 'system', label: 'System' },
   { id: 'light', label: 'Light' },
   { id: 'dark', label: 'Dark' },
+  { id: 'system', label: 'System' },
 ];
 /** Fired on window when the resolved theme changes; detail is the Theme. */
 export const THEME_EVENT = 'alphabrick:theme';

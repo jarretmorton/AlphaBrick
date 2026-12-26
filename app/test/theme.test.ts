@@ -71,13 +71,13 @@ describe('theme mode', () => {
 });
 
 describe('Settings: theme picker', () => {
-  it('System · Light · Dark buttons switch the theme at once and remember it', () => {
+  it('Light · Dark · System buttons switch the theme at once and remember it', () => {
     systemDark(true);
     applyTheme();
     const page = settingsPage(() => {});
     document.body.append(page);
     const btn = (m: ThemeMode) => page.querySelector(`.theme-picker button[data-mode="${m}"]`) as HTMLButtonElement;
-    expect([...page.querySelectorAll('.theme-picker button')].map((b) => b.textContent)).toEqual(['System', 'Light', 'Dark']);
+    expect([...page.querySelectorAll('.theme-picker button')].map((b) => b.textContent)).toEqual(['Light', 'Dark', 'System']);
     expect(btn('system').getAttribute('aria-pressed')).toBe('true');
     expect(currentTheme()).toBe('dark');
     btn('light').click();

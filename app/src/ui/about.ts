@@ -1,12 +1,12 @@
 import { h } from './dom.ts';
 import { versionEl } from './version.ts';
 
-/** About, at the bottom of Settings (it was a page of its own until app 0.24.0; #/about still lands here). */
+/** About, folded at the bottom of Settings (it was a page of its own until app 0.24.0; #/about still lands here). */
 export function aboutSection(): HTMLElement {
   return h(
-    'section',
+    'details',
     { class: 'about prose', id: 'about' },
-    h('h2', null, 'About AlphaBrick'),
+    h('summary', null, 'About'),
     h('p', { class: 'tagline' }, 'A brick-compatible viewer.'),
     h('p', null, 'AlphaBrick is a personal, brick-compatible CAD toolkit. This viewer opens models from a private builds repo: 3D view, step-by-step instructions, parts lists with BrickLink wanted-list and CSV export, check results and part-level diffs between commits.'),
     h('p', null, 'The icon is Alphy, the mascot: a small robot built from real bricks, and modelled in the builds repo like any other model.'),

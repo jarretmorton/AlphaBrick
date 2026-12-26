@@ -54,7 +54,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   original's folder.
 - **Demo models** are hidden once a builds repo is connected (a token is
   set); **Show demo models** in Settings lists them again (J7d).
-- **Theme**: System (default; follows the device), Light or Dark, picked in
+- **Appearance**: Light, Dark or System (default; follows the device), picked in
   Settings and kept on this device. `index.html` applies it before first
   paint; the 3D background and faded parts follow it.
 - **3D**: orbit, pinch-zoom, two-finger pan, tap a part for its name, color,
@@ -268,7 +268,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
 - **Diff**: pick two commits of the model folder; parts are matched into
   unchanged, added (green), removed (red, see-through), moved (orange, solid at
   the new place and see-through at the old) and recolored (purple).
-- **About**, at the bottom of Settings (`#/about` still lands there): credits
+- **About**, folded at the bottom of Settings (`#/about` opens it): credits
   for LDraw (CC BY 4.0), the LDCad Shadow Library (CC BY-SA 4.0) and
   Rebrickable, and the LEGO Group trademark disclaimer.
 
