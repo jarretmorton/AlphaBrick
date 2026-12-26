@@ -176,5 +176,5 @@ function githubSection(onSaved: () => void): HTMLElement {
 }
 
 export function settingsPage(onSaved: () => void): HTMLElement {
-  return h('section', { class: 'page' }, h('h1', null, 'Settings'), themePicker(), demoSwitch(), githubSection(onSaved), aboutSection());
+  return h('section', { class: 'page' }, h('h1', null, 'Settings'), themePicker(), githubSection(onSaved), demoSwitch(), aboutSection());
 }
