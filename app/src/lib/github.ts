@@ -109,6 +109,12 @@ export class BrowserTextCache implements TextCache {
 
 export const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
+/** How long GitHub gets to start answering; longer when the request carries a file. */
+const ANSWER_MS = 30_000;
+const UPLOAD_MS = 120_000;
+/** Then how long the rest of the answer gets to arrive: photos and packed models can be large. */
+const DOWNLOAD_MS = 120_000;
+
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
 export class GitHubClient {
@@ -116,13 +122,15 @@ export class GitHubClient {
   readonly api: string;
   private fetchImpl: FetchLike;
   private cache: TextCache | null;
+  private timeoutMs?: number;
   /** Last rate-limit numbers seen. */
   rateLimit: { remaining: number; limit: number; reset: Date } | null = null;
 
-  constructor(settings: RepoSettings, opts: { fetch?: FetchLike; cache?: TextCache | null; api?: string } = {}) {
+  constructor(settings: RepoSettings, opts: { fetch?: FetchLike; cache?: TextCache | null; api?: string; /** For tests: replaces every time limit. */ timeoutMs?: number } = {}) {
     this.settings = settings;
     this.fetchImpl = opts.fetch ?? ((i, init) => fetch(i, init));
     this.cache = opts.cache ?? null;
+    this.timeoutMs = opts.timeoutMs;
     this.api = (opts.api ?? 'https://api.github.com').replace(/\/$/, '');
   }
 
@@ -147,16 +155,32 @@ export class GitHubClient {
     if (!this.settings.token) throw new GitHubError('no-token', 0, 'No token set. Open Settings and paste a fine-grained token with Contents read and write on the builds repo.');
     if (!REPO_RE.test(this.settings.repo))
       throw new GitHubError('not-found', 0, `“${this.settings.repo}” is not a repo name. Use owner/name, e.g. jarretmorton/AlphaBrick-Builds.`);
+    const ctrl = new AbortController();
+    let timer = setTimeout(() => ctrl.abort(), this.timeoutMs ?? (init.body != null ? UPLOAD_MS : ANSWER_MS));
     let res: Response;
     try {
-      res = await this.fetchImpl(url, {
+      const answer = await this.fetchImpl(url, {
         headers: { Accept: accept, Authorization: `Bearer ${this.settings.token}`, ...(init.body != null ? { 'Content-Type': 'application/json' } : {}), ...extra },
         cache: 'no-cache',
         ...(init.method ? { method: init.method } : {}),
         ...(init.body != null ? { body: JSON.stringify(init.body) } : {}),
+        signal: ctrl.signal,
       });
+      // Read the whole answer here, so one that stops partway runs out of time too.
+      clearTimeout(timer);
+      timer = setTimeout(() => ctrl.abort(), this.timeoutMs ?? DOWNLOAD_MS);
+      const { status, statusText, headers } = answer;
+      res = new Response(answer.body ? await answer.arrayBuffer() : null, { status, statusText, headers });
     } catch (e) {
+      if (ctrl.signal.aborted)
+        throw new GitHubError(
+          'network',
+          0,
+          `GitHub didn’t answer in time. ${init.method && init.method !== 'GET' ? 'The change may still have gone through, so check before trying again.' : 'Check the connection and try again.'}`,
+        );
       throw new GitHubError('network', 0, `Could not reach GitHub (${(e as Error).message}). Check the connection and try again.`);
+    } finally {
+      clearTimeout(timer);
     }
     this.noteRateLimit(res);
     return res;
