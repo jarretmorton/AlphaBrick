@@ -2,7 +2,7 @@ import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
 import { initTheme } from './lib/theme.ts';
 import { onMissingPiece, updatedNote } from './lib/update.ts';
-import { h } from './ui/dom.ts';
+import { h, scroller } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
 import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
@@ -28,7 +28,7 @@ export function parseRoute(hash: string): Route {
 initTheme();
 const root = document.getElementById('app')!;
 const banner = h('div', { class: 'banner', hidden: true, role: 'status' });
-const main = h('main');
+const main = h('main', { tabindex: '-1' });
 /** A header page: an icon, with its name beside it from 720px. */
 function navLink(href: string, name: string, paths: string): HTMLElement {
   const a = h('a', { href, 'aria-label': name, title: name });
@@ -101,7 +101,7 @@ function render() {
   }
   modelPage?.dispose();
   modelPage = null;
-  window.scrollTo(0, 0);
+  scroller().scrollTo(0, 0);
   document.title = 'AlphaBrick';
   if (r.page === 'model') {
     modelPage = new ModelPage(r);
@@ -115,6 +115,8 @@ function render() {
     }
   }
   else main.replaceChildren(homePage());
+  // so Page Down and the arrow keys scroll it straight away
+  if (scroller() !== window && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
 }
 
 addEventListener('hashchange', render);

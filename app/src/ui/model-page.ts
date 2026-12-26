@@ -49,7 +49,7 @@ import { partPalette, type Palette } from './palette.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
-import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
+import { append, copyText, download, errorBox, fmtMs, h, replace, scroller, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
 /** Sent when a model's state changed: the page opens it again and says the event's text. */
@@ -2076,7 +2076,7 @@ export class ModelPage {
       this.el.classList.add('rp-open');
       // opened from far down the Check tab: bring it up under the pinned view
       const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
-      if (Math.abs(gap) > 1) window.scrollBy?.(0, gap);
+      if (Math.abs(gap) > 1) scroller().scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;
   }

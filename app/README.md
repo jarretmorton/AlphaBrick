@@ -28,6 +28,11 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   expiry (the `Github-Authentication-Token-Expiration` header is not
   CORS-exposed), so the expiry is entered by hand and a banner warns 7 days
   ahead. 401/403/404/rate-limit responses each get their own message (plan R6).
+- **Sizes and scrolling**, as in the other apps: text and buttons use the
+  `--fs-*` and `--btn-*` variables at the top of `src/styles.css`, never a new
+  number (the step arrows keep theirs). With a mouse only the part under the
+  banner scrolls; phones scroll the page. Scroll through `scroller()` in
+  `src/ui/dom.ts`, never `window`.
 - **States** (plan D7): every repo model shows Draft, Ready or Locked from
   `build.yaml` (no `status` or no file counts as Draft, no `locked` as
   unlocked) and its `check.json` result: passing, failing (N blocking) or not

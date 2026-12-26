@@ -15,7 +15,7 @@ export function ask(slot: HTMLElement, o: { text: string; yes: string; danger?: 
       if (!yes && opener?.isConnected) opener.focus();
       resolve(yes);
     };
-    const cancel = h('button', { type: 'button', class: 'small', onclick: () => answer(false) }, 'Cancel');
+    const cancel = h('button', { type: 'button', onclick: () => answer(false) }, 'Cancel');
     const box = h(
       'div',
       {
@@ -31,7 +31,7 @@ export function ask(slot: HTMLElement, o: { text: string; yes: string; danger?: 
       },
       // blank lines in the text separate paragraphs
       o.text.split('\n\n').map((t) => h('p', null, t)),
-      h('div', { class: 'actions' }, h('button', { type: 'button', class: `small ${o.danger ? 'danger' : 'primary'}`, onclick: () => answer(true) }, o.yes), cancel),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: o.danger ? 'danger' : 'primary', onclick: () => answer(true) }, o.yes), cancel),
     );
     slot.replaceChildren(box);
     box.scrollIntoView?.({ block: 'nearest' });

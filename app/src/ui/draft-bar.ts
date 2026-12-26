@@ -24,7 +24,7 @@ export function draftCard(o: { href: string; blocked: string | null; empty?: boo
       ? h('p', { class: 'hint' }, `${o.blocked} To build on it, change one part here and save: that makes a copy, and the copy can have a shared draft.`)
       : [
           h('p', { class: 'hint' }, 'Add parts yourself and ask Claude for changes on the same working draft. Edits save as you go; the saved version changes only when you save the finished one.'),
-          h('a', { class: 'button primary', href: o.href, onclick: open }, o.empty ? 'Start building' : 'Open the shared draft'),
+          h('a', { class: 'button primary big', href: o.href, onclick: open }, o.empty ? 'Start building' : 'Open the shared draft'),
           slot,
         ],
   );
