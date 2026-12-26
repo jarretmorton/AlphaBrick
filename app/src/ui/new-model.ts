@@ -7,7 +7,7 @@ import { copyText, h, replace } from './dom.ts';
 /** `create` makes the model folder and returns its slug. */
 export function newModelPanel(create: (o: { title: string; about: string; photos: TaggedPhoto[] }) => Promise<string>, go: (slug: string) => void): HTMLElement {
   const el = h('div', { class: 'new-model' });
-  const closed = () => replace(el, h('button', { type: 'button', class: 'primary new-model-open', onclick: open }, 'New model'));
+  const closed = () => replace(el, h('button', { type: 'button', class: 'primary big new-model-open', onclick: open }, 'New model'));
   function open() {
     const title = h('input', { type: 'text', class: 'new-model-title', maxlength: 80, placeholder: 'Santa sled' });
     const about = h('textarea', { class: 'new-model-about', rows: 3, placeholder: 'What to build, how big, which colors. With photos: what they do not show, such as the set number or parts you know' });

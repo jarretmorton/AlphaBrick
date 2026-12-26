@@ -245,8 +245,6 @@ describe('Check tab: Approve / Leave', () => {
 
   it('Approve is an unsaved change with Undo; Save asks, then commits a loose_ok: entry (group, reason, approved date)', async () => {
     const { page, rows } = await open();
-    const ask = vi.fn(() => true);
-    vi.stubGlobal('confirm', ask);
     (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
     expect(rows[0].querySelector('.rec-state')!.textContent).toBe('Approved, not saved yet. ');
     expect(buttons(rows[0])).toEqual(['Undo']);
@@ -259,8 +257,12 @@ describe('Check tab: Approve / Leave', () => {
     expect(bar(page).hidden).toBe(true);
     (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
     barButton(page, 'Save').click();
+    await until(() => !!bar(page).querySelector('.ask'));
+    const question = bar(page).querySelector('.ask p')!.textContent;
+    expect(document.activeElement!.textContent).toBe('Cancel');
+    barButton(page, 'Save to repo').click();
     await until(() => !!rows[0].querySelector('.rec-saved'));
-    expect(ask.mock.calls[0]).toEqual([expect.stringMatching(/^Save 1 floating group approved as loose .*to models\/cart\/build\.yaml as a commit under your name\?$/)]);
+    expect(question).toEqual(expect.stringMatching(/^Save 1 floating group approved as loose .*to models\/cart\/build\.yaml as a commit under your name\?$/));
     const today = new Date().toISOString().slice(0, 10);
     expect(readLooseOk(committedYaml(s.calls)).at(-1)).toEqual({ group: ['cab.ldr:28', 'cab.ldr:29'], reason: 'cargo: two loose tiles in the bed, like crates', approved: today });
     expect(committedYaml(s.calls)).toContain('  - group: ["cab.ldr:28", "cab.ldr:29"]\n    reason: "cargo: two loose tiles in the bed, like crates"\n    approved: ' + today + '\nnotes: |');
@@ -275,20 +277,31 @@ describe('Check tab: Approve / Leave', () => {
 
   it('a cancelled Save changes nothing; a failed one says why and keeps the approval', async () => {
     const { page, rows } = await open();
-    vi.stubGlobal('confirm', () => false);
     (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
     barButton(page, 'Save').click();
-    await new Promise((r) => setTimeout(r, 50));
+    await until(() => !!barButton(page, 'Cancel'));
+    expect(barButton(page, 'Undo')).toBeUndefined();
+    barButton(page, 'Cancel').click();
+    await until(() => !!barButton(page, 'Save'));
+    expect(bar(page).querySelector('.ask')).toBeNull();
+    // a change made while it asks drops the question
+    barButton(page, 'Save').click();
+    await until(() => !!barButton(page, 'Save to repo'));
+    (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
+    expect(bar(page).querySelector('.ask')).toBeNull();
+    (rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
+    expect(bar(page).querySelector('.ask')).toBeNull();
     expect(s.calls.some((c) => c.method !== 'GET')).toBe(false);
     expect(buttons(rows[0])).toEqual(['Undo']);
     page.dispose();
 
     s = server({ yaml: YAML, readOnly: true });
     vi.stubGlobal('fetch', s.fetch);
-    vi.stubGlobal('confirm', () => true);
     const ro = await open();
     (ro.rows[0].querySelector('.loose-review button') as HTMLButtonElement).click();
     barButton(ro.page, 'Save').click();
+    await until(() => !!barButton(ro.page, 'Save to repo'));
+    barButton(ro.page, 'Save to repo').click();
     await until(() => !!bar(ro.page).querySelector('.error'));
     expect(bar(ro.page).querySelector('.error')!.textContent).toMatch(/^Not saved\. This token is read-only/);
     expect(buttons(ro.rows[0])).toEqual(['Undo']);

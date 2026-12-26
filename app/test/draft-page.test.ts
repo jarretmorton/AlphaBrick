@@ -52,7 +52,6 @@ describe('the shared draft in the page', () => {
     document.body.replaceChildren();
     saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: '', tokenExpires: '' });
     gh = new FakeGitHub({ [FILE]: MODEL, 'models/cart/packed.mpd': PACKED, 'models/cart/build.yaml': 'title: Cart\nstatus: draft\nlocked: false\n' });
-    vi.stubGlobal('confirm', () => true);
     vi.stubGlobal('Worker', class { postMessage() {} terminate() {} });
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
       if (String(url).startsWith('https://api.github.com/')) return gh.fetch(url, init);
@@ -93,6 +92,23 @@ describe('the shared draft in the page', () => {
     await until('main has the draft', () => refs(gh.read('main', FILE)).length === 2);
     expect(gh.read('main', FILE)).toBe(gh.read(DRAFT, FILE));
   }, 30_000);
+
+  it('Discard draft asks on the page first; Cancel keeps the draft', async () => {
+    gh.push(DRAFT, FILE, `${MODEL}1 4 200 0 0 1 0 0 0 1 0 0 0 1 3022.dat\n`, 'x');
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+    button('Discard draft').click();
+    expect(document.querySelector('.ask')!.textContent).toMatch(/^Drop everything in this shared draft/);
+    expect(document.activeElement!.textContent).toBe('Cancel');
+    button('Cancel').click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(document.querySelector('.ask')).toBeNull();
+    expect(gh.refs.has(DRAFT)).toBe(true);
+    button('Discard draft').click();
+    button('Discard it').click();
+    await until('the draft is gone', () => !gh.refs.has(DRAFT) || !refs(gh.read(DRAFT, FILE)).includes('3022.dat'));
+  });
 
   it('a model marked draft opens ready to build on, and looking makes no branch', async () => {
     page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view' });

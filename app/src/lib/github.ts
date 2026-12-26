@@ -109,6 +109,12 @@ export class BrowserTextCache implements TextCache {
 
 export const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
+/** "owner/name" from what was typed or pasted: that, or the repo's github.com address. Null when it's neither. */
+export function parseRepoInput(raw: string): string | null {
+  const m = /^(?:https?:\/\/)?(?:www\.)?(?:github\.com\/)?([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?\/?$/.exec(raw.trim());
+  return m ? `${m[1]}/${m[2]}` : null;
+}
+
 /** How long GitHub gets to start answering; longer when the request carries a file. */
 const ANSWER_MS = 30_000;
 const UPLOAD_MS = 120_000;

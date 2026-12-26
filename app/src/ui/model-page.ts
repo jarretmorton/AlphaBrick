@@ -43,12 +43,13 @@ import { modelState } from '../lib/state.ts';
 import { buildWithClaude } from './new-model.ts';
 import { stateCard } from './state-card.ts';
 import { readTime, StageLog } from './stage-log.ts';
+import { ask } from './ask.ts';
 import { draftActions, draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
 import { partPalette, type Palette } from './palette.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
-import { append, copyText, download, errorBox, fmtMs, h, replace, swatch } from './dom.ts';
+import { append, copyText, download, errorBox, fmtMs, h, replace, scroller, swatch } from './dom.ts';
 
 export type Tab = 'view' | 'steps' | 'parts' | 'photos' | 'check' | 'diff';
 /** Sent when a model's state changed: the page opens it again and says the event's text. */
@@ -221,7 +222,7 @@ export class ModelPage {
       h(
         'header',
         { class: 'model-bar' },
-        h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'),
+        h('a', { class: 'back', href: '#/' }, '← Models'),
         h('h1', null, route.slug),
         this.badgesEl,
         this.fileSelect,
@@ -442,7 +443,7 @@ export class ModelPage {
     const r = { ...this.route, ...patch };
     const hash = routeHash(r);
     if (replace) {
-      history.replaceState(null, '', hash);
+      history.replaceState(history.state, '', hash);
       this.update(r);
     } else location.hash = hash;
   }
@@ -725,7 +726,7 @@ export class ModelPage {
     const parts = m.flatten(this.fileName());
     const missing = [...m.missing.keys()];
     append(p, [
-      this.draft ? draftHelp({ build: this.draftActionsEl, saved: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }), repo: this.draft.client.settings.repo, slug: this.route.slug, discard: () => void this.discardDraft() }) : null,
+      this.draft ? draftHelp({ build: this.draftActionsEl, saved: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'check', saved: true }), repo: this.draft.client.settings.repo, slug: this.route.slug, discard: (slot) => void this.discardDraft(slot) }) : null,
       h(
         'dl',
         { class: 'stats' },
@@ -761,7 +762,7 @@ export class ModelPage {
     if (this.source instanceof RepoSource && !this.draft) {
       const slot = h('div');
       p.prepend(slot);
-      void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'view', draft: opensAsDraft(y) ? undefined : true }), blocked: draftBlocked(y), leaving: () => !(this.edits.size || this.pendingLoose.size) || confirm('Your unsaved changes here are not carried into the shared draft. Leave them?') })));
+      void this.buildYaml().then((y) => slot.replaceWith(draftCard({ href: routeHash({ kind: 'repo', slug: this.route.slug, tab: 'view', draft: opensAsDraft(y) ? undefined : true }), blocked: draftBlocked(y), leaving: () => (this.edits.size || this.pendingLoose.size ? 'Your unsaved changes here are not carried into the shared draft. Leave them?' : null) })));
     }
   }
 
@@ -1803,8 +1804,9 @@ export class ModelPage {
     }
   }
 
-  private async discardDraft() {
-    if (!confirm('Drop everything in this shared draft, yours and Claude’s, and go back to the saved version? The saved version is not changed.')) return;
+  private async discardDraft(slot: HTMLElement) {
+    const text = 'Drop everything in this shared draft, yours and Claude’s, and go back to the saved version? The saved version is not changed.';
+    if (!(await ask(slot, { text, yes: 'Discard it', danger: true })) || !this.draft) return;
     try {
       this.closeTool();
       await this.draft!.discard();
@@ -2074,7 +2076,7 @@ export class ModelPage {
       this.el.classList.add('rp-open');
       // opened from far down the Check tab: bring it up under the pinned view
       const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
-      if (Math.abs(gap) > 1) window.scrollBy?.(0, gap);
+      if (Math.abs(gap) > 1) scroller().scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;
   }
@@ -2352,6 +2354,9 @@ export class ModelPage {
     const current = h('div', { class: 'cl-current' });
     const status = h('p', { class: 'muted hint', 'aria-live': 'polite' });
     const matchBox = h('div', { class: 'cl-match' });
+    const matchAsk = h('div');
+    /** Where the last question was put, so only one is open at a time. */
+    let asked: HTMLElement = matchAsk;
     const lists = h('div', { class: 'cl-lists' }, h('p', { class: 'muted hint' }, 'Loading colors…'));
     const name = (c: number) => this.colorName(c);
 
@@ -2366,7 +2371,9 @@ export class ModelPage {
       );
     };
 
-    const apply = async (code: number) => {
+    /** `slot`: where a warning's question goes, by the button that was tapped. */
+    const apply = async (code: number, slot: HTMLElement): Promise<void> => {
+      replace(asked); // a question about another color is dropped
       const refs = scope === 'all' ? same : [ref];
       if (refs.every((r) => r.color === code)) {
         replace(status, `Already ${name(code)}.`);
@@ -2374,8 +2381,13 @@ export class ModelPage {
       }
       const uses = sharedSubmodels(m.flatten(m.doc.main), refs.map((r) => ({ file: this.fileOfRef(r), line: r.line })), m.doc.main);
       const warnings = colorWarnings({ from: ref.color, to: code, uses }).filter((w) => !accepted.has(w));
-      if (warnings.length && !confirm(`${warnings.join('\n\n')}\n\nChange the color to ${name(code)}?`)) return;
-      for (const w of warnings) accepted.add(w);
+      if (warnings.length) {
+        asked = slot;
+        if (!(await ask(slot, { text: `${warnings.join('\n\n')}\n\nChange the color to ${name(code)}?`, yes: 'Change color' }))) return;
+        for (const w of warnings) accepted.add(w);
+        // again from the top: the scope or the color may have changed while it asked
+        return apply(code, slot);
+      }
       const pick = list.find((c) => c.code === code);
       if (pick) m.colors.add(pick);
       await this.act(refs, () => {
@@ -2393,18 +2405,21 @@ export class ModelPage {
     const drawLists = () => {
       if (!list.length) return;
       const groups = groupColors(list, produced, query);
-      const row = (c: PickColor & { produced: boolean }) =>
-        h(
+      const row = (c: PickColor & { produced: boolean }) => {
+        const slot = h('div');
+        return h(
           'li',
           null,
           h(
             'button',
-            { type: 'button', class: `pk-row cl-row${c.code === ref.color ? ' on' : ''}`, 'data-code': String(c.code), onclick: () => void apply(c.code) },
+            { type: 'button', class: `pk-row cl-row${c.code === ref.color ? ' on' : ''}`, 'data-code': String(c.code), onclick: () => void apply(c.code, slot) },
             swatch(c.value),
             h('span', { class: 'pk-text' }, h('span', { class: 'pk-name' }, c.name), h('small', null, `LDraw ${c.code}${c.produced ? ' · produced in this part' : ''}`)),
             c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this color' }, '✓') : null,
           ),
+          slot,
         );
+      };
       replace(
         lists,
         produced.available
@@ -2449,7 +2464,7 @@ export class ModelPage {
                 class: 'small primary',
                 onclick: () => {
                   stopMatch();
-                  void apply(code);
+                  void apply(code, matchAsk);
                 },
               },
               'Apply',
@@ -2499,6 +2514,7 @@ export class ModelPage {
         current,
         scopeEl,
         readOnly ? null : matchBox,
+        matchAsk,
         status,
         search,
         lists,
@@ -2580,7 +2596,8 @@ export class ModelPage {
     }
   }
 
-  private drawSaveBar(note?: Node) {
+  /** `asking`: the note is a question about these changes, so their buttons wait. */
+  private drawSaveBar(note?: Node, asking = false) {
     if (this.draft) {
       this.drawDraftBar();
       if (!note) return;
@@ -2590,6 +2607,7 @@ export class ModelPage {
     const n = lines + loose.length;
     if (!n && !note) {
       this.saveBar.hidden = true;
+      replace(this.saveBar);
       return;
     }
     const canSave = this.source instanceof RepoSource;
@@ -2602,7 +2620,7 @@ export class ModelPage {
     replace(
       this.saveBar,
       n ? h('span', null, h('strong', null, `${n} unsaved ${n === 1 ? 'change' : 'changes'}: `), summary) : null,
-      n
+      n && !asking
         ? h(
             'span',
             { class: 'actions' },
@@ -2619,18 +2637,27 @@ export class ModelPage {
   /** Commit every unsaved change (line edits and loose approvals) as one commit. */
   private async save() {
     if (!(this.source instanceof RepoSource) || !this.model || this.saving) return;
+    const yaml = await this.buildYaml();
     const edits = this.pendingEdits();
     const loose = [...this.pendingLoose.entries()];
-    const yaml = await this.buildYaml();
+    if (!edits.length && !loose.length) return; // undone while build.yaml loaded
     const slug = this.route.slug;
     const mode = saveMode({ locked: yaml ? readBuildYaml(yaml).locked : false, sources: yaml ? readSources(yaml) : [] });
     const groups = loose.length ? `${loose.length} floating group${loose.length === 1 ? '' : 's'} approved as loose (build.yaml loose_ok:; the check then reports ${loose.length === 1 ? 'it' : 'them'} as info)` : '';
-    const ask = !edits.length
+    const text = !edits.length
       ? `Save ${groups} to models/${slug}/build.yaml as a commit under your name?`
       : mode.mode === 'in-place'
         ? `Save to models/${slug}/model.mpd${groups ? `, with ${groups},` : ''} as a commit under your name? The check runs on it after.`
         : `${mode.reason}. Save the changed model as a new draft model folder (${slug}-v2 or the next free number), with sources pointing at this one${groups ? ` and ${groups}` : ''}?`;
-    if (!confirm(ask)) return;
+    const yes = edits.length && mode.mode !== 'in-place' ? 'Save a copy' : 'Save to repo';
+    // any change made meanwhile redraws the bar, which drops the question
+    const slot = h('div', { class: 'save-ask' });
+    this.drawSaveBar(slot, true);
+    if (!(await ask(slot, { text, yes }))) {
+      this.drawSaveBar();
+      this.saveBar.querySelector('button')?.focus();
+      return;
+    }
     this.saving = true;
     this.drawSaveBar();
     for (const d of this.looseDraws.values()) d();

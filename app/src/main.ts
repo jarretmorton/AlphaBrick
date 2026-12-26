@@ -2,7 +2,7 @@ import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
 import { initTheme } from './lib/theme.ts';
 import { onMissingPiece, updatedNote } from './lib/update.ts';
-import { h } from './ui/dom.ts';
+import { h, scroller } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
 import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
@@ -28,7 +28,7 @@ export function parseRoute(hash: string): Route {
 initTheme();
 const root = document.getElementById('app')!;
 const banner = h('div', { class: 'banner', hidden: true, role: 'status' });
-const main = h('main');
+const main = h('main', { tabindex: '-1' });
 /** A header page: an icon, with its name beside it from 720px. */
 function navLink(href: string, name: string, paths: string): HTMLElement {
   const a = h('a', { href, 'aria-label': name, title: name });
@@ -69,9 +69,24 @@ function updateBanner() {
 }
 
 let modelPage: ModelPage | null = null;
+let shown: Route['page'] | null = null;
+
+/** Mark a new history entry with whether the model list is the entry before it. */
+function markEntry(fromList: boolean) {
+  if (history.state == null) history.replaceState({ fromList }, '');
+}
+// "← Models" is the same as Back when the list is the page before (as in RockID)
+main.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('a.back') || e.ctrlKey || e.metaKey || e.shiftKey || !history.state?.fromList) return;
+  e.preventDefault();
+  history.back();
+});
 
 function render() {
   const r = parseRoute(location.hash);
+  const sameModel = r.page === 'model' && !!modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft && !modelPage.route.saved === !r.saved;
+  markEntry(shown === 'home' && r.page === 'model');
+  shown = r.page;
   updateBanner();
   for (const [k, a] of Object.entries(navLinks)) {
     const on = k === r.page || (k === 'home' && r.page === 'model');
@@ -80,13 +95,13 @@ function render() {
     else a.removeAttribute('aria-current');
   }
   document.body.classList.toggle('on-model', r.page === 'model');
-  if (r.page === 'model' && modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft && !modelPage.route.saved === !r.saved) {
-    modelPage.update(r);
+  if (sameModel) {
+    modelPage!.update(r);
     return;
   }
   modelPage?.dispose();
   modelPage = null;
-  window.scrollTo(0, 0);
+  scroller().scrollTo(0, 0);
   document.title = 'AlphaBrick';
   if (r.page === 'model') {
     modelPage = new ModelPage(r);
@@ -100,6 +115,8 @@ function render() {
     }
   }
   else main.replaceChildren(homePage());
+  // so Page Down and the arrow keys scroll it straight away
+  if (scroller() !== window && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
 }
 
 addEventListener('hashchange', render);
@@ -108,7 +125,7 @@ addEventListener(REOPEN, (e) => {
   if (!at) return;
   modelPage!.dispose();
   modelPage = null;
-  history.replaceState(null, '', `#/${at.kind}/${encodeURIComponent(at.slug)}`);
+  history.replaceState(history.state, '', `#/${at.kind}/${encodeURIComponent(at.slug)}`);
   render();
   (modelPage as ModelPage | null)?.tell((e as CustomEvent<string>).detail);
 });

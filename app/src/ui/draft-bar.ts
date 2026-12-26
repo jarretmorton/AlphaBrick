@@ -4,10 +4,18 @@ import type { DraftStatus, RemoteChange } from '../lib/draft.ts';
 import { deviceOf } from '../lib/github.ts';
 import type { LiveResult } from '../lib/live-check.ts';
 import { claudeLink } from '../lib/new-model.ts';
+import { ask } from './ask.ts';
 import { copyText, h } from './dom.ts';
 
-/** "Build together" on a model's 3D tab, or on the page of a model with no parts yet. */
-export function draftCard(o: { href: string; blocked: string | null; empty?: boolean; leaving?: () => boolean }): HTMLElement {
+/** "Build together" on a model's 3D tab, or on the page of a model with no parts yet. `leaving` gives the question to ask first, if any. */
+export function draftCard(o: { href: string; blocked: string | null; empty?: boolean; leaving?: () => string | null }): HTMLElement {
+  const slot = h('div');
+  const open = async (e: Event) => {
+    const text = o.leaving?.();
+    if (!text) return;
+    e.preventDefault();
+    if (await ask(slot, { text, yes: 'Leave them', danger: true })) location.hash = o.href;
+  };
   return h(
     'section',
     { class: 'draft-card' },
@@ -16,7 +24,8 @@ export function draftCard(o: { href: string; blocked: string | null; empty?: boo
       ? h('p', { class: 'hint' }, `${o.blocked} To build on it, change one part here and save: that makes a copy, and the copy can have a shared draft.`)
       : [
           h('p', { class: 'hint' }, 'Add parts yourself and ask Claude for changes on the same working draft. Edits save as you go; the saved version changes only when you save the finished one.'),
-          h('a', { class: 'button primary', href: o.href, onclick: (e: Event) => { if (o.leaving && !o.leaving()) e.preventDefault(); } }, o.empty ? 'Start building' : 'Open the shared draft'),
+          h('a', { class: 'button primary big', href: o.href, onclick: open }, o.empty ? 'Start building' : 'Open the shared draft'),
+          slot,
         ],
   );
 }
@@ -26,8 +35,9 @@ export function draftTask(slug: string): string {
 }
 
 /** On the 3D tab of an open draft: the building buttons, how to bring Claude in, and how to drop the draft. */
-export function draftHelp(o: { build: HTMLElement; repo: string; slug: string; saved: string; discard: () => void }): HTMLElement {
+export function draftHelp(o: { build: HTMLElement; repo: string; slug: string; saved: string; /** Its question goes in `slot`, under the buttons. */ discard: (slot: HTMLElement) => void }): HTMLElement {
   const note = h('span', { class: 'hint', role: 'status' });
+  const slot = h('div');
   const task = draftTask(o.slug);
   return h(
     'section',
@@ -39,8 +49,9 @@ export function draftHelp(o: { build: HTMLElement; repo: string; slug: string; s
       { class: 'actions' },
       h('a', { class: 'button', href: claudeLink(o.repo, task), target: '_blank', rel: 'noopener' }, 'Ask Claude'),
       h('button', { type: 'button', onclick: async () => (note.textContent = (await copyText(task)) ? 'Copied: paste it into a Claude chat on this project and add what you want.' : task) }, 'Copy the task'),
-      h('button', { type: 'button', class: 'danger', onclick: o.discard }, 'Discard draft'),
+      h('button', { type: 'button', class: 'danger', onclick: () => o.discard(slot) }, 'Discard draft'),
     ),
+    slot,
     note,
     h('p', { class: 'hint' }, h('a', { href: o.saved }, 'See the saved version'), ', with its full check.'),
   );

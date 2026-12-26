@@ -1,7 +1,8 @@
-import { GitHubClient, GitHubError, REPO_RE, BrowserTextCache } from '../lib/github.ts';
+import { GitHubClient, GitHubError, BrowserTextCache, parseRepoInput } from '../lib/github.ts';
 import { defaultDevice, forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
 import { aboutSection } from './about.ts';
+import { ask } from './ask.ts';
 import { h } from './dom.ts';
 
 /** GitHub's API cannot tell a page what a fine-grained token may do, so say so instead of guessing. */
@@ -64,9 +65,19 @@ function githubSection(onSaved: () => void): HTMLElement {
   /** The fields as typed, or null after saying what's wrong with them. */
   const valid = (): AppSettings | null => {
     const v = read();
-    if (REPO_RE.test(v.repo)) return v;
-    fail('Repository must look like owner/name.');
-    return null;
+    const name = parseRepoInput(v.repo);
+    if (!name) {
+      fail('Repository must look like owner/name.');
+      return null;
+    }
+    // Only a fine-grained token can be limited to one repo; a classic one
+    // reaches every repo the account owns. One saved earlier keeps working
+    // until it's replaced: this looks only at what is saved or tested here.
+    if (v.token && !v.token.startsWith('github_pat_')) {
+      fail('Use a fine-grained token (it starts with github_pat_) limited to the builds repo.');
+      return null;
+    }
+    return { ...v, repo: name };
   };
 
   const save = (e: Event) => {
@@ -74,6 +85,7 @@ function githubSection(onSaved: () => void): HTMLElement {
     const v = valid();
     if (!v) return;
     saveSettings(localStorage, v);
+    repo.value = v.repo;
     device.value = v.device ?? '';
     forget.disabled = !v.token;
     status.replaceChildren(h('div', { class: 'ok' }, 'Saved on this device.'));
@@ -87,6 +99,10 @@ function githubSection(onSaved: () => void): HTMLElement {
     const client = new GitHubClient(v, { cache: null });
     try {
       const info = await client.repoInfo();
+      if (!info.private) {
+        fail(`${info.fullName} is public. Your builds only ever go into a private repo.`);
+        return;
+      }
       const models = await client.list('models', v.branch || undefined);
       const rl = client.rateLimit;
       const on = v.branch || info.defaultBranch;
@@ -99,7 +115,7 @@ function githubSection(onSaved: () => void): HTMLElement {
           'div',
           { class: 'ok' },
           h('strong', null, 'Token works. '),
-          `${info.fullName} (${info.private ? 'private' : 'public'}), branch ${on}: ${models ? models.filter((m) => m.type === 'dir').length : 0} model folder(s).`,
+          `${info.fullName} (private), branch ${on}: ${models ? models.filter((m) => m.type === 'dir').length : 0} model folder(s).`,
           h('p', { class: 'muted scope-note' }, TOKEN_SCOPE_NOTE),
           rl ? h('p', { class: 'muted' }, `API calls left this hour: ${rl.remaining} of ${rl.limit}.`) : null,
         ),
@@ -121,15 +137,10 @@ function githubSection(onSaved: () => void): HTMLElement {
     status.replaceChildren(h('div', { class: 'ok' }, 'Token and cached files removed from this device. The repository, branch and device name stay.'));
     onSaved();
   };
-  const askForget = () =>
-    status.replaceChildren(
-      h(
-        'div',
-        { class: 'confirm', role: 'group', 'aria-label': 'Forget token' },
-        h('p', null, 'Forget the token on this device? Models in the repo won’t open here until you paste one again. The token itself stays valid on GitHub.'),
-        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'danger', onclick: () => void forgetNow() }, 'Forget it'), h('button', { type: 'button', onclick: () => status.replaceChildren() }, 'Cancel')),
-      ),
-    );
+  const askForget = async () => {
+    const text = 'Forget the token on this device? Models in the repo won’t open here until you paste one again. The token itself stays valid on GitHub.';
+    if (await ask(status, { text, yes: 'Forget it', danger: true })) await forgetNow();
+  };
   const forget = h('button', { type: 'button', class: 'danger', disabled: !s.token, onclick: askForget }, 'Forget token');
 
   return h(

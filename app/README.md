@@ -19,12 +19,20 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   Show), token expiry date, this device's name, then Save, Test connection and
   Forget token (which asks first), and a folded “How to make a token”.
   HarkenJot's section has the same fields, buttons and words in the same order;
-  keep them alike. The branch is `main` unless changed; left blank, the app asks
+  keep them alike. A pasted github.com address becomes `owner/name`; Save and Test
+  refuse a classic token (one that doesn't start with `github_pat_`), and Test
+  refuses a public repo. A classic token saved before 0.27.0 still opens and
+  saves models until it's replaced. The branch is `main` unless changed; left blank, the app asks
   GitHub for the repo's default. The device's name goes on the last line of every
   commit the app makes (`Device: phone`). GitHub does not let browser code read a token's
   expiry (the `Github-Authentication-Token-Expiration` header is not
   CORS-exposed), so the expiry is entered by hand and a banner warns 7 days
   ahead. 401/403/404/rate-limit responses each get their own message (plan R6).
+- **Sizes and scrolling**, as in the other apps: text and buttons use the
+  `--fs-*` and `--btn-*` variables at the top of `src/styles.css`, never a new
+  number (the step arrows keep theirs). With a mouse only the part under the
+  banner scrolls; phones scroll the page. Scroll through `scroller()` in
+  `src/ui/dom.ts`, never `window`.
 - **States** (plan D7): every repo model shows Draft, Ready or Locked from
   `build.yaml` (no `status` or no file counts as Draft, no `locked` as
   unlocked) and its `check.json` result: passing, failing (N blocking) or not
@@ -191,7 +199,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   motion set on the device it is steady from the start.
 - **3D view settings** (gear on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
-  white / grey / gradient), color by (color / top-level submodel / step,
+  white / gray / gradient), color by (color / top-level submodel / step,
   with a legend), camera (perspective / orthographic), ground shadow (a soft
   contact shadow, redrawn only when the shown parts change), smooth shading,
   see-through opacity, fade strength, quality (auto / high / saver: saver
