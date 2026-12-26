@@ -50,6 +50,7 @@ describe('version string', () => {
     const page = settingsPage(() => {});
     const about = page.querySelector('#about')!;
     expect(page.lastElementChild).toBe(about);
+    expect((about as HTMLDetailsElement).open).toBe(false); // folded until tapped
     const v = about.querySelector('.app-version')!;
     expect(v.textContent).toBe(versionText());
     expect(v.textContent).toMatch(SHOWN);
@@ -67,7 +68,7 @@ describe('version string', () => {
       expect(inHeader[0].textContent).toBe(versionText().split(' · ')[0]);
       expect(inHeader[0].closest('button.brand')).not.toBeNull();
       expect(document.querySelectorAll('header.top nav [aria-current="page"]')).toHaveLength(1);
-      if (hash === '#/about') expect(document.querySelector('main #about')).not.toBeNull();
+      if (hash === '#/about') expect(document.querySelector<HTMLDetailsElement>('main #about')?.open).toBe(true);
       expect(document.querySelector('footer')).toBeNull();
       expect(document.querySelector('main')!.childElementCount).toBe(1);
     }

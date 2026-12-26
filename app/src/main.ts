@@ -93,7 +93,11 @@ function render() {
     main.replaceChildren(modelPage.el);
   } else if (r.page === 'settings') {
     main.replaceChildren(settingsPage(updateBanner));
-    if (r.about) main.querySelector('#about')?.scrollIntoView();
+    const about = r.about ? main.querySelector<HTMLDetailsElement>('#about') : null;
+    if (about) {
+      about.open = true;
+      about.scrollIntoView();
+    }
   }
   else main.replaceChildren(homePage());
 }

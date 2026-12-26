@@ -110,7 +110,7 @@ header.top nav a.active { background: var(--top-active); color: #fff; font-weigh
   header.top .nav-label { display: inline; }
 }
 .about { margin-top: 32px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--top-h) + 8px); }
-.about h2 { margin: 12px 0 4px; }
+.about > summary { cursor: pointer; padding: 10px 0; font-size: 1.25rem; font-weight: 700; }
 .about .tagline { margin-top: 0; color: var(--muted); }
 
 .banner { padding: 8px 12px; font-size: 0.9rem; }
