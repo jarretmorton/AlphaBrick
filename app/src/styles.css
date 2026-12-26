@@ -223,6 +223,18 @@ p.error, .error p, .pal-status, .card-note { overflow-wrap: anywhere; }
 .expiry-today, .expiry-expired { color: var(--err); font-weight: 600; }
 .expiry-ok { color: var(--ok); }
 details.help { margin-top: 20px; }
+.github-sync { margin: 18px 0 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.github-sync h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.github-sync .hint { margin: 0; }
+.github-sync .form { margin-top: 6px; }
+.github-sync .form input, .github-sync button { min-height: 44px; }
+.github-sync .form .row input { flex: 1; min-width: 0; }
+.github-sync .actions button { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; }
+.github-sync details.help { margin-top: 8px; }
+.github-sync details.help summary { padding: 10px 0; }
+.status .confirm { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.status .confirm p { margin: 0; }
+.status .confirm .actions { margin-bottom: 0; }
 details.help summary { cursor: pointer; font-weight: 600; }
 .prose { line-height: 1.5; }
 .disclaimer { background: var(--soft); padding: 10px 12px; border-radius: 8px; }

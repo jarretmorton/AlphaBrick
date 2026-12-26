@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 /** UI tests: fixes from the first look at the live app (settings note, demo label, no-model page); D7 state badges. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { saveSettings, saveShowDemos } from '../src/lib/settings.ts';
+import { loadSettings, saveSettings, saveShowDemos } from '../src/lib/settings.ts';
 import { DEMO_NOTE, demoNotice } from '../src/source.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import { settingsPage, TOKEN_SCOPE_HINT, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
-import { GitHubClient } from '../src/lib/github.ts';
+import { deviceOf, GitHubClient } from '../src/lib/github.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { failingReport, passingReport } from './check-reports.ts';
 import { SPIKE_NOTES, SPIKE_YAML } from './spike-rover-yaml.ts';
@@ -52,7 +52,7 @@ describe('token text (plan D16 amended: Contents read and write on the builds re
   it('Settings: label, scope note and steps ask for read and write on the builds repo only', () => {
     const page = settingsPage(() => {});
     const text = page.textContent ?? '';
-    expect(page.querySelector('label[for="token"]')!.textContent).toBe('Token (Contents read and write, builds repo only)');
+    expect(page.querySelector('label[for="token"]')!.textContent).toBe('Access token');
     expect(page.querySelector('.token-hint')!.textContent).toBe(TOKEN_SCOPE_HINT);
     const steps = [...page.querySelectorAll('.help li')].map((li) => li.textContent);
     expect(steps).toContain('Permissions → Repository → Contents: Read and write. Nothing else (GitHub adds Metadata: Read-only by itself).');
@@ -72,6 +72,50 @@ describe('token text (plan D16 amended: Contents read and write on the builds re
     const err = await ro.toWriteError(json({ message: 'Resource not accessible by personal access token' }, 403), 'the swap');
     expect(err.kind).toBe('read-only');
     expect(err.message).toMatch(/^This token is read-only/);
+  });
+});
+
+describe('Settings: GitHub sync (kept like HarkenJot’s)', () => {
+  const button = (page: Element, name: string) => [...page.querySelectorAll('button')].find((b) => b.textContent === name) as HTMLButtonElement;
+  it('fields and buttons, in order; the how-to is folded', () => {
+    const sync = settingsPage(() => {}).querySelector('.github-sync')!;
+    expect([...sync.querySelectorAll('.form label')].map((l) => l.textContent)).toEqual(['Repository', 'Branch', 'Access token', 'Token expires on', 'This device’s name']);
+    expect([...sync.querySelectorAll('.form > .actions button')].map((b) => b.textContent)).toEqual(['Save', 'Test connection', 'Forget token']);
+    expect((sync.querySelector('#branch') as HTMLInputElement).value).toBe('main');
+    expect((sync.querySelector('details.help') as HTMLDetailsElement).open).toBe(false);
+  });
+  it('saves the device name; Show reveals the token; Forget asks first and keeps the rest', async () => {
+    saveSettings(localStorage, { repo: 'me/builds', token: 'github_pat_x', branch: 'main', tokenExpires: '2027-03-01' });
+    const page = settingsPage(() => {});
+    document.body.append(page);
+    const token = page.querySelector('#token') as HTMLInputElement;
+    expect([token.type, token.value]).toEqual(['password', 'github_pat_x']);
+    button(page, 'Show').click();
+    expect(token.type).toBe('text');
+    (page.querySelector('#device') as HTMLInputElement).value = 'kitchen tablet';
+    page.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(loadSettings(localStorage).device).toBe('kitchen tablet');
+    button(page, 'Forget token').click();
+    expect(loadSettings(localStorage).token).toBe('github_pat_x'); // only asked so far
+    button(page, 'Forget it').click();
+    await until(() => /Token and cached files removed/.test(page.querySelector('.status')!.textContent ?? ''));
+    expect(loadSettings(localStorage)).toEqual({ repo: 'me/builds', token: '', branch: 'main', device: 'kitchen tablet', tokenExpires: '' });
+    expect(token.value).toBe('');
+  });
+  it('a branch that isn’t there is named, with the repo’s own main branch', async () => {
+    vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/repos/me/builds') ? json({ full_name: 'me/builds', private: true, default_branch: 'trunk' }) : json({ message: 'Not Found' }, 404)));
+    saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: '', tokenExpires: '' });
+    const page = settingsPage(() => {});
+    button(page, 'Test connection').click();
+    await until(() => /main branch is called trunk/.test(page.querySelector('.status')!.textContent ?? ''));
+  });
+  it('the device’s name is the last line of each commit message', async () => {
+    const sent: string[] = [];
+    const fetch = async (_: string, init?: RequestInit) => (sent.push(JSON.parse(String(init!.body)).message), json({ commit: { sha: 'c' }, content: { sha: 'b' } }));
+    await new GitHubClient({ repo: 'me/builds', token: 't', device: 'phone' }, { fetch }).putFile('main', 'a', new Uint8Array(), 'x: y\n\nSaved from the AlphaBrick app.', null);
+    await new GitHubClient({ repo: 'me/builds', token: 't' }, { fetch }).createFile('main', 'a', new Uint8Array(), 'x: y');
+    expect(sent).toEqual(['x: y\n\nSaved from the AlphaBrick app.\n\nDevice: phone', 'x: y']);
+    expect(sent.map(deviceOf)).toEqual(['phone', null]);
   });
 });
 

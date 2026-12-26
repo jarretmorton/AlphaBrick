@@ -1,6 +1,6 @@
 /**
- * Per-device settings in browser storage: builds repo, token, branch and the
- * token's expiry date. GitHub does not expose a token's expiry to browser code
+ * Per-device settings in browser storage: builds repo, token, branch, this
+ * device's name and the token's expiry date. GitHub does not expose a token's expiry to browser code
  * (the Github-Authentication-Token-Expiration header is not CORS-exposed), so
  * the date is entered by hand from the token page and checked here (plan R6).
  */
@@ -18,6 +18,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
   tokenExpires: '',
 };
 
+/** What to call this device until it's given a name: the same guess HarkenJot makes. */
+export function defaultDevice(ua: string = navigator.userAgent): string {
+  return /android|iphone|ipad|ipod|mobile/i.test(ua) ? 'phone' : 'desktop';
+}
+
 const KEY = 'alphabrick.settings.v1';
 
 export interface KV {
@@ -29,21 +34,22 @@ export interface KV {
 export function loadSettings(store: KV): AppSettings {
   try {
     const raw = store.getItem(KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
+    if (!raw) return { ...DEFAULT_SETTINGS, device: defaultDevice() };
     const j = JSON.parse(raw) as Partial<AppSettings>;
     return {
       repo: typeof j.repo === 'string' && j.repo ? j.repo : DEFAULT_SETTINGS.repo,
       token: typeof j.token === 'string' ? j.token : '',
       branch: typeof j.branch === 'string' ? j.branch : '',
+      device: typeof j.device === 'string' && j.device ? j.device : defaultDevice(),
       tokenExpires: typeof j.tokenExpires === 'string' ? j.tokenExpires : '',
     };
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, device: defaultDevice() };
   }
 }
 
 export function saveSettings(store: KV, s: AppSettings) {
-  store.setItem(KEY, JSON.stringify({ ...s, repo: s.repo.trim(), token: s.token.trim(), branch: (s.branch ?? '').trim() }));
+  store.setItem(KEY, JSON.stringify({ ...s, repo: s.repo.trim(), token: s.token.trim(), branch: (s.branch ?? '').trim(), device: (s.device ?? '').trim() }));
 }
 
 export function forgetToken(store: KV) {

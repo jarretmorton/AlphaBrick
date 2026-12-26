@@ -15,8 +15,13 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   says it is read-only). Falls back to `model.mpd` (library parts then show as
   boxes) until the Action has written `packed.mpd`. Repeat opens send the
   cached ETag and reuse the cached text on `304`.
-- **Settings**: repo, optional branch, token, token expiry date, “Test
-  connection”, “Forget token”. GitHub does not let browser code read a token's
+- **Settings → GitHub sync**: repository, branch, access token (dots, with
+  Show), token expiry date, this device's name, then Save, Test connection and
+  Forget token (which asks first), and a folded “How to make a token”.
+  HarkenJot's section has the same fields, buttons and words in the same order;
+  keep them alike. The branch is `main` unless changed; left blank, the app asks
+  GitHub for the repo's default. The device's name goes on the last line of every
+  commit the app makes (`Device: phone`). GitHub does not let browser code read a token's
   expiry (the `Github-Authentication-Token-Expiration` header is not
   CORS-exposed), so the expiry is entered by hand and a banner warns 7 days
   ahead. 401/403/404/rate-limit responses each get their own message (plan R6).

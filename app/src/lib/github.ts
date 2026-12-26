@@ -34,6 +34,16 @@ export interface RepoSettings {
   token: string;
   /** Branch to read; empty means the repo's default branch. */
   branch?: string;
+  /** This device's name, added to each commit message the app writes. */
+  device?: string;
+}
+
+/** The last line of a commit the app writes, saying which device made it. */
+const DEVICE_LINE = /^Device: (.+)$/m;
+
+/** The device named in a commit message, or null (older commits, and Claude's, name none). */
+export function deviceOf(message: string): string | null {
+  return DEVICE_LINE.exec(message)?.[1].trim() || null;
 }
 
 export interface ContentEntry {
@@ -119,6 +129,12 @@ export class GitHubClient {
   private repoUrl(suffix = ''): string {
     const [owner, name] = this.settings.repo.split('/');
     return `${this.api}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}${suffix}`;
+  }
+
+  /** A commit message with this device's name as its last line, when it has one. */
+  private signed(message: string): string {
+    const device = (this.settings.device ?? '').replace(/\s+/g, ' ').trim();
+    return device ? `${message}\n\nDevice: ${device}` : message;
   }
 
   contentsUrl(path: string, ref?: string): string {
@@ -293,7 +309,7 @@ export class GitHubClient {
     const j = await this.json<{ commit: { sha: string } }>(
       `/contents/${path.split('/').map(encodeURIComponent).join('/')}`,
       path,
-      { method: 'PUT', body: { message, content: toBase64(bytes), branch } },
+      { method: 'PUT', body: { message: this.signed(message), content: toBase64(bytes), branch } },
       true,
     );
     return j.commit.sha;
@@ -374,7 +390,7 @@ export class GitHubClient {
     const j = await this.json<{ commit: { sha: string }; content: { sha: string } }>(
       `/contents/${path.split('/').map(encodeURIComponent).join('/')}`,
       path,
-      { method: 'PUT', body: { message, content: toBase64(bytes), branch, ...(sha ? { sha } : {}) } },
+      { method: 'PUT', body: { message: this.signed(message), content: toBase64(bytes), branch, ...(sha ? { sha } : {}) } },
       true,
     );
     return { commit: j.commit.sha, blob: j.content.sha };
@@ -436,7 +452,7 @@ export class GitHubClient {
       { method: 'POST', body: { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i]?.sha ?? null })) } },
       true,
     );
-    const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message, tree: tree.sha, parents } }, true);
+    const commit = await this.json<{ sha: string }>('/git/commits', what, { method: 'POST', body: { message: this.signed(message), tree: tree.sha, parents } }, true);
     await this.json(`/git/refs/heads/${branch.split('/').map(encodeURIComponent).join('/')}`, what, { method: 'PATCH', body: { sha: commit.sha, force: false } }, true);
     return commit.sha;
   }
