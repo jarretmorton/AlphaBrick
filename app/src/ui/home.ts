@@ -204,6 +204,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
       replace(panel, h('p', { class: 'note blocked', role: 'note' }, h('strong', null, 'Can’t delete. '), block), h('div', { class: 'actions' }, back));
       return;
     }
+    const cancel = h('button', { type: 'button', class: 'small', onclick: () => menu(slug, panel) }, 'Cancel');
     const input = h('input', { type: 'text', 'aria-label': `Type ${slug} to confirm`, autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
     const out = h('div');
     const go = h(
@@ -237,17 +238,22 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
     replace(
       panel,
       h(
-        'p',
-        { class: 'note' },
-        'This removes ',
-        h('code', null, `models/${slug}/`),
-        ' (model, build.yaml, photos, check results and renders) in one commit under your name. History keeps it. Type ',
-        h('strong', null, slug),
-        ' to confirm.',
+        'div',
+        { class: 'ask loses', role: 'group', 'aria-label': `Delete ${slug}` },
+        h(
+          'p',
+          { class: 'note' },
+          'This removes ',
+          h('code', null, `models/${slug}/`),
+          ' (model, build.yaml, photos, check results and renders) in one commit under your name. History keeps it. Type ',
+          h('strong', null, slug),
+          ' to confirm.',
+        ),
+        h('div', { class: 'row' }, input, go, cancel),
+        out,
       ),
-      h('div', { class: 'row' }, input, go, back),
-      out,
     );
+    cancel.focus();
   };
 
   const draw = () => {

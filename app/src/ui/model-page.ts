@@ -222,7 +222,7 @@ export class ModelPage {
       h(
         'header',
         { class: 'model-bar' },
-        h('a', { class: 'back', href: '#/', 'aria-label': 'All models' }, '‹'),
+        h('a', { class: 'back', href: '#/' }, '← Models'),
         h('h1', null, route.slug),
         this.badgesEl,
         this.fileSelect,
@@ -443,7 +443,7 @@ export class ModelPage {
     const r = { ...this.route, ...patch };
     const hash = routeHash(r);
     if (replace) {
-      history.replaceState(null, '', hash);
+      history.replaceState(history.state, '', hash);
       this.update(r);
     } else location.hash = hash;
   }

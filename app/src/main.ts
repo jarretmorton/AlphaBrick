@@ -69,9 +69,24 @@ function updateBanner() {
 }
 
 let modelPage: ModelPage | null = null;
+let shown: Route['page'] | null = null;
+
+/** Mark a new history entry with whether the model list is the entry before it. */
+function markEntry(fromList: boolean) {
+  if (history.state == null) history.replaceState({ fromList }, '');
+}
+// "← Models" is the same as Back when the list is the page before (as in RockID)
+main.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('a.back') || e.ctrlKey || e.metaKey || e.shiftKey || !history.state?.fromList) return;
+  e.preventDefault();
+  history.back();
+});
 
 function render() {
   const r = parseRoute(location.hash);
+  const sameModel = r.page === 'model' && !!modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft && !modelPage.route.saved === !r.saved;
+  markEntry(shown === 'home' && r.page === 'model');
+  shown = r.page;
   updateBanner();
   for (const [k, a] of Object.entries(navLinks)) {
     const on = k === r.page || (k === 'home' && r.page === 'model');
@@ -80,8 +95,8 @@ function render() {
     else a.removeAttribute('aria-current');
   }
   document.body.classList.toggle('on-model', r.page === 'model');
-  if (r.page === 'model' && modelPage && modelPage.route.kind === r.kind && modelPage.route.slug === r.slug && !modelPage.route.draft === !r.draft && !modelPage.route.saved === !r.saved) {
-    modelPage.update(r);
+  if (sameModel) {
+    modelPage!.update(r);
     return;
   }
   modelPage?.dispose();
@@ -108,7 +123,7 @@ addEventListener(REOPEN, (e) => {
   if (!at) return;
   modelPage!.dispose();
   modelPage = null;
-  history.replaceState(null, '', `#/${at.kind}/${encodeURIComponent(at.slug)}`);
+  history.replaceState(history.state, '', `#/${at.kind}/${encodeURIComponent(at.slug)}`);
   render();
   (modelPage as ModelPage | null)?.tell((e as CustomEvent<string>).detail);
 });

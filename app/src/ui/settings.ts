@@ -2,6 +2,7 @@ import { GitHubClient, GitHubError, BrowserTextCache, parseRepoInput } from '../
 import { defaultDevice, forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
 import { aboutSection } from './about.ts';
+import { ask } from './ask.ts';
 import { h } from './dom.ts';
 
 /** GitHub's API cannot tell a page what a fine-grained token may do, so say so instead of guessing. */
@@ -136,15 +137,10 @@ function githubSection(onSaved: () => void): HTMLElement {
     status.replaceChildren(h('div', { class: 'ok' }, 'Token and cached files removed from this device. The repository, branch and device name stay.'));
     onSaved();
   };
-  const askForget = () =>
-    status.replaceChildren(
-      h(
-        'div',
-        { class: 'confirm', role: 'group', 'aria-label': 'Forget token' },
-        h('p', null, 'Forget the token on this device? Models in the repo won’t open here until you paste one again. The token itself stays valid on GitHub.'),
-        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'danger', onclick: () => void forgetNow() }, 'Forget it'), h('button', { type: 'button', onclick: () => status.replaceChildren() }, 'Cancel')),
-      ),
-    );
+  const askForget = async () => {
+    const text = 'Forget the token on this device? Models in the repo won’t open here until you paste one again. The token itself stays valid on GitHub.';
+    if (await ask(status, { text, yes: 'Forget it', danger: true })) await forgetNow();
+  };
   const forget = h('button', { type: 'button', class: 'danger', disabled: !s.token, onclick: askForget }, 'Forget token');
 
   return h(

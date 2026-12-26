@@ -30,7 +30,7 @@
   --swatch-line: rgba(0, 0, 0, 0.25);
   --top-bg: #1f2937;
   --top-active: #374151;
-  --top-h: 48px;
+  --top-h: calc(48px + env(safe-area-inset-top, 0px)); /* the banner, with room above it for the phone's status bar */
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--fg);
   background: var(--bg);
@@ -83,7 +83,7 @@ small { color: var(--muted); }
 header.top {
   position: sticky; top: 0; z-index: 10; height: var(--top-h);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 0 12px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
+  padding: env(safe-area-inset-top, 0px) 12px 0; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--top-bg); color: #fff;
 }
 /* the icon, name and version: one button that reloads the app */
@@ -146,6 +146,9 @@ button.manage-toggle { min-width: 36px; padding: 0 8px; font-weight: 700; }
 .manage { padding: 4px 2px 12px; }
 .manage .actions, .manage .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .manage .row input, .manage .row select { flex: 1 1 160px; min-width: 0; }
+/* the final step of deleting is one of the red questions */
+.manage .ask { margin: 0; }
+.manage .ask .note { margin-top: 0; }
 .manage .note { margin: 4px 0 8px; font-size: 0.9rem; }
 .manage .note.blocked { color: var(--err); }
 .manage .error { margin: 8px 0 0; font-size: 0.9rem; }
@@ -237,11 +240,8 @@ details.help { margin-top: 20px; }
 .ask { margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--soft); }
 .ask p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .ask .actions { margin: 0; }
-.ask.loses { background: var(--err-soft); box-shadow: inset 0 0 0 1px var(--err-line); }
+.ask.loses { background: var(--err-soft); border: 1px solid var(--err); }
 .ask.loses button.danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-.status .confirm { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
-.status .confirm p { margin: 0; }
-.status .confirm .actions { margin-bottom: 0; }
 details.help summary { cursor: pointer; font-weight: 600; }
 .prose { line-height: 1.5; }
 .disclaimer { background: var(--soft); padding: 10px 12px; border-radius: 8px; }
@@ -257,7 +257,8 @@ details.help summary { cursor: pointer; font-weight: 600; }
 .model-bar .model-badges { display: flex; gap: 4px; flex-shrink: 0; }
 .model-bar .check-line { flex: 1 1 auto; margin: 0; font-size: 0.85rem; }
 .model-bar .check-line button.link { color: var(--err); text-decoration: underline; min-height: 32px; }
-.model-bar .back { font-size: 1.8rem; line-height: 1; text-decoration: none; color: var(--fg); padding: 0 8px; }
+/* the way back, as in RockID: a plain link with a 44px touch area */
+.model-bar .back { display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; padding: 0 8px 0 2px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .file-select { max-width: 45%; min-height: 36px; border-radius: 8px; border: 1px solid var(--input-line); background: var(--input-bg); color: var(--fg); }
 .stage { position: relative; isolation: isolate; height: 52svh; min-height: 240px; background: var(--stage); touch-action: none; overflow: hidden; }
 canvas.view3d { display: block; touch-action: none; }
@@ -437,7 +438,8 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .cl-row .swatch { width: 28px; height: 28px; flex: none; border-radius: 6px; }
 .cl-made { margin-left: auto; }
 .cl-l4 { color: var(--warn, var(--err)); font-weight: 600; }
-button.danger { color: var(--err); border-color: var(--err-line); }
+/* deleting: a red outline to ask, solid red for the final yes (.ask.loses) */
+button.danger { color: var(--err); border-color: var(--err); }
 
 /* Photos tab: refs/ thumbnails and the full-screen view */
 .photo-grid { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }

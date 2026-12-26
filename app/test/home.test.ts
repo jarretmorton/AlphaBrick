@@ -174,6 +174,9 @@ describe('Delete model… (J7a)', () => {
     button(panel, 'Delete model…').click();
     const input = panel.querySelector('input') as HTMLInputElement;
     const del = button(panel, 'Delete model');
+    // the red question, with Cancel selected, which goes back to the actions
+    expect(del.closest('.ask.loses')).not.toBeNull();
+    expect(document.activeElement!.textContent).toBe('Cancel');
     expect(del.disabled).toBe(true);
     input.value = 'alph';
     input.dispatchEvent(new Event('input'));

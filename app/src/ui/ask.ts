@@ -4,8 +4,8 @@ import { h } from './dom.ts';
  * A question on the page, in place of the browser's confirm(). It fills `slot`
  * (put it under the button that asked) with the text, the button that says yes
  * and Cancel, which has the focus. Escape is Cancel. A slot cleared before an
- * answer counts as no answer: the promise stays open and nothing happens. `danger` is for a yes that loses
- * work: the box is tinted red and the button solid red.
+ * answer counts as no answer: the promise stays open and nothing happens.
+ * `danger` is for a yes that loses work: a red box, and a solid red button.
  */
 export function ask(slot: HTMLElement, o: { text: string; yes: string; danger?: boolean }): Promise<boolean> {
   const opener = document.activeElement as HTMLElement | null;
