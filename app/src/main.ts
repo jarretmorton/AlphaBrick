@@ -17,7 +17,7 @@ export function parseRoute(hash: string): Route {
   if (seg[0] === 'settings') return { page: 'settings' };
   // About is the bottom of Settings now; an old #/about link lands there
   if (seg[0] === 'about') return { page: 'settings', about: true };
-  if ((seg[0] === 'repo' || seg[0] === 'fixture') && seg[1]) {
+  if ((seg[0] === 'repo' || seg[0] === 'demo') && seg[1]) {
     const tab = (TABS.some((t) => t.id === seg[2]) ? seg[2] : 'view') as Tab;
     const step = q.get('step');
     return { page: 'model', kind: seg[0], slug: seg[1], tab, file: q.get('file') ?? undefined, step: step && /^\d+$/.test(step) ? Math.max(0, Number(step) - 1) : undefined, ...(seg[0] === 'repo' && q.get('draft') ? { draft: true } : {}), ...(seg[0] === 'repo' && q.get('saved') ? { saved: true } : {}) };

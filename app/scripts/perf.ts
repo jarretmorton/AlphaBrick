@@ -2,7 +2,7 @@
  * Measures model open time on a phone-sized viewport (plan Section 11:
  * ≤3 s on the phone). Builds the app with whatever fixtures exist (run
  * `npm run fixtures` first for the real-part models), serves dist/, and opens
- * each of them in headless Chromium emulating a Pixel 7 with 4x CPU
+ * each demo model in headless Chromium emulating a Pixel 7 with 4x CPU
  * throttling and a throttled network.
  *
  *   node scripts/perf.ts [--runs 3] [--cpu 4] [--no-build] [--models a,b]
@@ -66,7 +66,7 @@ for (const slug of models) {
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: (9e6 / 8), uploadThroughput: (3e6 / 8) });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(`${base}#/fixture/${encodeURIComponent(slug)}/view`);
+    await page.goto(`${base}#/demo/${encodeURIComponent(slug)}/view`);
     await page.waitForFunction(() => window.__alphabrick?.timing.total != null || window.__alphabrick?.error, null, { timeout: 120_000 });
     const a = await page.evaluate(() => window.__alphabrick!);
     if (a.error || errors.length) throw new Error(`${slug}: ${a.error ?? errors.join('; ')}`);

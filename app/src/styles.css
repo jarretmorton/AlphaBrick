@@ -36,6 +36,7 @@
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
   color-scheme: light;
+  accent-color: var(--accent); /* check marks and sliders, instead of the browser's blue */
 }
 :root {
   /* One set of sizes, shared with the other apps (see the style guide). Never
@@ -170,6 +171,10 @@ button.manage-toggle { min-width: 36px; padding: 0 8px; font-weight: 700; }
 .manage .note.blocked { color: var(--err); }
 .manage .error { margin: 8px 0 0; font-size: var(--fs-md); }
 .manage-status { background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin: 4px 0 8px; font-size: var(--fs-md); }
+.demos-hidden { font-size: var(--fs-md); }
+.settings-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.settings-switch label { font-size: var(--fs-md); }
+.settings-switch .hint { flex-basis: 100%; margin: 0; }
 .badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); background: var(--pill); color: var(--pill-fg); }
 .badge.status-ready { background: var(--ok-bg); color: var(--ok); }
 .badge.status-draft { background: var(--warn-bg); color: var(--warn); }

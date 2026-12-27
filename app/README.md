@@ -65,6 +65,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   branch head before the commit, and the builds repo's check blocks such a
   deletion too. A new version saved from the app (`-v2`) keeps its
   original's folder.
+- **The included model**, Alphy (`models/alphy/`), opens without a token. It is
+  hidden once a builds repo is connected (a token is set); **Show the
+  included model** in Settings lists it again (J7d). Git holds only its `model.mpd`;
+  the deploy workflow packs it with its LDraw parts into the site
+  (`scripts/pack-included.ts`), and without that file the app reads the parts
+  one by one from its LDraw mirror.
 - **Appearance**: Light, Dark or System (default; follows the device), picked in
   Settings and kept on this device. `index.html` applies it before first
   paint; the 3D background and faded parts follow it.
@@ -291,8 +297,8 @@ without closing it. Then **Models** (a 1×1 brick, the start page) and
 **Settings** (the gear, always last), as icons, with their names from 720px.
 The current page is a soft pill with a bold label and `aria-current`.
 
-Nothing is listed until a builds repo is connected: the model list then offers
-only **Open settings**.
+The included model works without a token; with a builds repo connected it shows
+only when Settings → **Show the included model** is on.
 
 ## Version
 
@@ -338,8 +344,9 @@ src/lib/       GitHub client, settings, colors, model loading, parts export, dif
                saving, library geometry, connection data, collision test
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
 src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)
-src/source.ts  repo source (GitHub) and the generated timing models
+src/source.ts  repo source (GitHub) and the included model
 test/          unit tests
+models/       the included model, Alphy (model.mpd and check.json)
 test-fixtures/ hand-written models for the tests; packed/ is generated and gitignored
 public/        icons (icon.svg is the master) and site.webmanifest
 scripts/       make-fixtures.ts, perf.ts, make-icons.ts, screenshots.ts (README images)
