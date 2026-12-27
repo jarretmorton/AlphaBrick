@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 /** What to call this device until it's given a name: the same guess HarkenJot makes. */
 export function defaultDevice(ua: string = navigator.userAgent): string {
-  return /android|iphone|ipad|ipod|mobile/i.test(ua) ? 'phone' : 'desktop';
+  return /android|iphone|ipad|ipod|mobile/i.test(ua) ? 'Phone' : 'Desktop';
 }
 
 const KEY = 'alphabrick.settings.v1';

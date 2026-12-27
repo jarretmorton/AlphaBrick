@@ -35,8 +35,8 @@ export function demoSwitch(): HTMLElement {
 function githubSection(onSaved: () => void): HTMLElement {
   const s = loadSettings(localStorage);
   const text = (id: string, value: string, placeholder: string) => h('input', { id, value, placeholder, autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
-  const repo = text('repo', s.repo, 'owner/name');
-  const branch = text('branch', s.branch || 'main', 'main');
+  const repo = text('repo', s.repo, 'Owner/name');
+  const branch = text('branch', s.branch ?? '', 'Almost always main');
   const device = text('device', s.device ?? '', defaultDevice());
   const token = h('input', { id: 'token', type: 'password', value: s.token, placeholder: 'github_pat_…', autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
   const expires = h('input', { id: 'expires', type: 'date', value: s.tokenExpires });
@@ -48,7 +48,7 @@ function githubSection(onSaved: () => void): HTMLElement {
     show.setAttribute('aria-label', on ? 'Hide token' : 'Show token');
   };
 
-  const read = (): AppSettings => ({ repo: repo.value.trim(), branch: branch.value.trim(), token: token.value.trim(), device: device.value.trim() || defaultDevice(), tokenExpires: expires.value });
+  const read = (): AppSettings => ({ repo: repo.value.trim(), branch: branch.value.trim() || 'main', token: token.value.trim(), device: device.value.trim() || defaultDevice(), tokenExpires: expires.value });
   const fail = (...message: (Node | string)[]) => status.replaceChildren(h('div', { class: 'error', role: 'alert' }, message));
 
   const expiryLine = h('p', { class: 'expiry' });
@@ -86,6 +86,7 @@ function githubSection(onSaved: () => void): HTMLElement {
     if (!v) return;
     saveSettings(localStorage, v);
     repo.value = v.repo;
+    branch.value = v.branch ?? '';
     device.value = v.device ?? '';
     forget.disabled = !v.token;
     status.replaceChildren(h('div', { class: 'ok' }, 'Saved on this device.'));
@@ -147,7 +148,7 @@ function githubSection(onSaved: () => void): HTMLElement {
     'section',
     { class: 'github-sync', 'aria-labelledby': 'github-sync-title' },
     h('h2', { id: 'github-sync-title' }, 'GitHub sync'),
-    h('p', { class: 'hint' }, 'Opens models from your private builds repo and saves changes back to it as commits.'),
+    h('p', { class: 'hint' }, 'Keeps your models in a private GitHub repo, shared by your devices.'),
     h(
       'form',
       { class: 'form', onsubmit: save },
@@ -155,7 +156,6 @@ function githubSection(onSaved: () => void): HTMLElement {
       repo,
       h('label', { for: 'branch' }, 'Branch'),
       branch,
-      h('p', { class: 'hint' }, 'Almost always main.'),
       h('label', { for: 'token' }, 'Access token'),
       h('div', { class: 'row' }, token, show),
       h('p', { class: 'hint token-hint' }, TOKEN_SCOPE_HINT),
@@ -164,7 +164,7 @@ function githubSection(onSaved: () => void): HTMLElement {
       expiryLine,
       h('label', { for: 'device' }, 'This device’s name'),
       device,
-      h('p', { class: 'hint' }, 'Added to each commit, so the repo shows which device made it.'),
+      h('p', { class: 'hint' }, 'Added to each change, so the repo shows which device made it.'),
       h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'Save'), h('button', { type: 'button', onclick: () => void test() }, 'Test connection'), forget),
       status,
     ),
@@ -176,8 +176,8 @@ function githubSection(onSaved: () => void): HTMLElement {
         'ol',
         null,
         h('li', null, 'Open ', h('a', { href: NEW_TOKEN_URL, target: '_blank', rel: 'noopener' }, 'GitHub → Fine-grained tokens → Generate new token'), '.'),
-        h('li', null, 'Name it for this device, e.g. ', h('code', null, 'alphabrick-builds-phone'), ', and set an expiry date.'),
-        h('li', null, 'Repository access: ', h('em', null, 'Only select repositories'), ' → the builds repo (', h('code', null, 'AlphaBrick-Builds'), ') and no other.'),
+        h('li', null, 'Name it for this device, e.g. ', h('em', null, 'alphabrick-builds-phone'), ', and set an expiry date.'),
+        h('li', null, 'Repository access: ', h('em', null, 'Only select repositories'), ' → your builds repo (', h('em', null, 'AlphaBrick-Builds'), ') and no other.'),
         h('li', null, 'Permissions → Repository → ', h('em', null, 'Contents: Read and write'), '. Nothing else (GitHub adds ', h('em', null, 'Metadata: Read-only'), ' by itself).'),
         h('li', null, 'Generate the token and paste it above.'),
         h('li', null, 'Copy its expiry date into “Token expires on”. GitHub doesn’t let a web page read it, so the app warns you from this date, starting 7 days before.'),

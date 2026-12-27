@@ -17,6 +17,6 @@ export function themePicker(): HTMLElement {
     { class: 'theme-picker' },
     h('h2', { id: 'theme-label' }, 'Appearance'),
     h('div', { class: 'segmented', role: 'group', 'aria-labelledby': 'theme-label' }, buttons),
-    h('p', { class: 'hint' }, 'System follows this device’s light or dark setting.'),
+    h('p', { class: 'hint' }, 'System follows this device’s setting.'),
   );
 }
