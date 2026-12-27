@@ -30,19 +30,21 @@ export interface RenderSettings {
 }
 
 export const DEFAULT_RENDER: RenderSettings = {
-  edges: 'on',
+  edges: 'soft',
   lighting: 'studio',
   background: 'theme',
   colorBy: 'color',
   camera: 'perspective',
-  shadow: false,
+  shadow: true,
   smooth: true,
   transOpacity: 0.55,
   fade: 1,
   quality: 'auto',
 };
 
-export const RENDER_KEY = 'alphabrick.render.v1';
+export const RENDER_KEY = 'alphabrick.render.v2';
+/** Before 0.30.0, when edges started On and the ground shadow off. */
+const OLD_RENDER_KEY = 'alphabrick.render.v1';
 
 /** Choices for each enumerated setting, in display order, with labels. */
 export const RENDER_CHOICES = {
@@ -81,7 +83,14 @@ export function normalizeRender(raw: unknown): RenderSettings {
 
 export function loadRender(storage: Pick<Storage, 'getItem'> = localStorage): RenderSettings {
   try {
-    return normalizeRender(JSON.parse(storage.getItem(RENDER_KEY) ?? 'null'));
+    const saved = storage.getItem(RENDER_KEY);
+    if (saved != null) return normalizeRender(JSON.parse(saved));
+    // Changing any one setting stored them all, so old defaults left in there
+    // weren't chosen: they become the new ones, and the rest carries over.
+    const old = JSON.parse(storage.getItem(OLD_RENDER_KEY) ?? 'null') ?? {};
+    if (old.edges === 'on') delete old.edges;
+    if (old.shadow === false) delete old.shadow;
+    return normalizeRender(old);
   } catch {
     return { ...DEFAULT_RENDER };
   }

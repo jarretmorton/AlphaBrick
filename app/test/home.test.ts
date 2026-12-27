@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** The model list (DECISIONS J7): folders, Move to folder…, Delete model…, and demo models hidden once connected. */
+/** The model list (DECISIONS J7): folders, Move to folder…, Delete model…, and the included model hidden once connected. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { demosShown, loadShowDemos, saveSettings, saveShowDemos } from '../src/lib/settings.ts';
 import { fromBase64, toBase64 } from '../src/lib/github.ts';
@@ -101,17 +101,17 @@ describe('model list grouped by folder (J7b)', () => {
     expect(page.querySelector('li[data-slug="omr-374-1-fire-station"] .batch')!.textContent).toBe('batch 1');
   });
 
-  it('folders collapse, and stay collapsed on this device', async () => {
+  it('folders start closed, and stay open on this device once opened', async () => {
     stubBuilds();
     let page = await openList();
+    expect(page.querySelectorAll('details.folder[open]')).toHaveLength(0);
     const evals = page.querySelector('details[data-folder="Evals"]') as HTMLDetailsElement;
-    expect(evals.open).toBe(true);
-    evals.open = false;
+    evals.open = true;
     evals.dispatchEvent(new Event('toggle'));
     page.remove();
     page = await openList();
-    expect((page.querySelector('details[data-folder="Evals"]') as HTMLDetailsElement).open).toBe(false);
-    expect((page.querySelector('details[data-folder="My builds"]') as HTMLDetailsElement).open).toBe(true);
+    expect((page.querySelector('details[data-folder="Evals"]') as HTMLDetailsElement).open).toBe(true);
+    expect((page.querySelector('details[data-folder="My builds"]') as HTMLDetailsElement).open).toBe(false);
   });
 
   it('without folders.yaml, groups by folder: lines alone', async () => {
@@ -218,24 +218,23 @@ describe('Delete model… (J7a)', () => {
   });
 });
 
-describe('demo models (J7d)', () => {
-  it('are shown with no builds repo connected, hidden once one is, and shown again by the Settings switch', async () => {
-    expect(homePage().querySelector('.card.demos')).not.toBeNull();
+describe('the included model (J7d)', () => {
+  it('is Alphy, shown with no builds repo connected, hidden once one is, and shown again by the Settings switch', async () => {
+    expect([...homePage().querySelectorAll('.card.demos li')].map((li) => li.getAttribute('data-slug'))).toEqual(['alphy']);
     stubBuilds();
     let page = await openList();
     expect(page.querySelector('.card.demos')).toBeNull();
-    expect(page.querySelector('li[data-slug="small-cart"]')).toBeNull();
-    expect(page.querySelector('.demos-hidden')!.textContent).toBe('Demo models are hidden while a builds repo is connected. Show them in Settings.');
+    expect(page.querySelector('.demos-hidden')!.textContent).toBe('The included model is hidden while a builds repo is connected. Show it in Settings.');
     const settings = settingsPage(() => {});
     const box = settings.querySelector('#show-demos') as HTMLInputElement;
     expect(box.checked).toBe(false);
-    expect(settings.querySelector('label[for="show-demos"]')!.textContent).toBe('Show demo models');
+    expect(settings.querySelector('label[for="show-demos"]')!.textContent).toBe('Show the included model');
     box.checked = true;
     box.dispatchEvent(new Event('change'));
     expect(loadShowDemos(localStorage)).toBe(true);
     page.remove();
     page = await openList();
-    expect(page.querySelector('.card.demos li[data-slug="small-cart"]')).not.toBeNull();
+    expect(page.querySelector('.card.demos li[data-slug="alphy"]')).not.toBeNull();
     expect(page.querySelector('.demos-hidden')).toBeNull();
     saveShowDemos(localStorage, false);
     expect(loadShowDemos(localStorage)).toBe(false);

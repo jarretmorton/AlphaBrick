@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /** 3D view settings: storage, helpers, what the scene draws, and the on-screen panel. */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { loadModel } from '../src/lib/model.ts';
@@ -11,6 +11,7 @@ import {
 import { SCENE_COLORS } from '../src/lib/theme.ts';
 import { renderPanel } from '../src/ui/render-panel.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
+import { noNetwork } from './included.ts';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +21,7 @@ beforeEach(() => {
   localStorage.clear();
   document.body.replaceChildren();
 });
+afterEach(() => vi.unstubAllGlobals());
 
 describe('render settings', () => {
   it('defaults, and tolerant reading of stored values', () => {
@@ -32,6 +34,18 @@ describe('render settings', () => {
       transOpacity: 0.1,
       camera: 'ortho',
     });
+  });
+  it('starts with soft edges and the ground shadow on', () => {
+    expect(loadRender()).toMatchObject({ edges: 'soft', shadow: true });
+  });
+  it('settings saved before 0.30.0 take the new defaults, keeping what was changed', () => {
+    const old = (o: object) => localStorage.setItem('alphabrick.render.v1', JSON.stringify({ ...DEFAULT_RENDER, edges: 'on', shadow: false, ...o }));
+    old({ lighting: 'bright', fade: 0.5 });
+    expect(loadRender()).toEqual({ ...DEFAULT_RENDER, lighting: 'bright', fade: 0.5 });
+    old({ edges: 'off' });
+    expect(loadRender()).toEqual({ ...DEFAULT_RENDER, edges: 'off' });
+    saveRender({ ...DEFAULT_RENDER, edges: 'on', shadow: false }); // chosen since: it stays
+    expect(loadRender()).toMatchObject({ edges: 'on', shadow: false });
   });
   it('reads settings stored with the old colourBy spelling', () => {
     expect(normalizeRender({ colourBy: 'colour' }).colorBy).toBe('color');
@@ -142,17 +156,17 @@ describe('render panel', () => {
     expect([...p.el.querySelectorAll('.rp-label')].map((l) => l.textContent)).toEqual([
       'Edges', 'Lighting', 'Background', 'Color by', 'Camera', 'Ground shadow', 'Smooth shading', 'See-through parts', 'Fade strength', 'Quality',
     ]);
-    expect(btn('edges', 'on').getAttribute('aria-pressed')).toBe('true');
-    expect(btn('shadow', 'false').getAttribute('aria-pressed')).toBe('true');
+    expect(btn('edges', 'soft').getAttribute('aria-pressed')).toBe('true');
+    expect(btn('shadow', 'true').getAttribute('aria-pressed')).toBe('true');
   });
   it('a tap changes the setting at once; sliders change it while dragging; Reset restores defaults', () => {
     const t = setup();
     t.btn('edges', 'off').click();
     expect(t.get().edges).toBe('off');
     expect(t.btn('edges', 'off').getAttribute('aria-pressed')).toBe('true');
-    t.btn('shadow', 'true').click();
+    t.btn('shadow', 'false').click();
     t.btn('camera', 'ortho').click();
-    expect(t.get()).toMatchObject({ edges: 'off', shadow: true, camera: 'ortho' });
+    expect(t.get()).toMatchObject({ edges: 'off', shadow: false, camera: 'ortho' });
     const slider = t.p.el.querySelector('input[data-key="transOpacity"]') as HTMLInputElement;
     slider.value = '30';
     slider.dispatchEvent(new Event('input'));
@@ -189,7 +203,8 @@ describe('settings panel placement on the model page', () => {
     };
   }
   async function page() {
-    const p = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'view' });
+    noNetwork();
+    const p = new ModelPage({ kind: 'demo', slug: 'alphy', tab: 'view' });
     document.body.append(p.el);
     // the 3D view can't start without WebGL here; the stage and gear exist regardless
     await new Promise((r) => setTimeout(r, 50));
@@ -231,7 +246,8 @@ describe('settings panel placement on the model page', () => {
 
 describe('full screen', () => {
   async function page(tab: 'view' | 'steps') {
-    const p = new ModelPage({ kind: 'demo', slug: 'small-cart', tab, ...(tab === 'steps' ? { step: 0 } : {}) });
+    noNetwork();
+    const p = new ModelPage({ kind: 'demo', slug: 'alphy', tab, ...(tab === 'steps' ? { step: 0 } : {}) });
     document.body.append(p.el);
     await new Promise((r) => setTimeout(r, 50));
     return p;
