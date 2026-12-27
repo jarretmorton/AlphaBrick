@@ -1,9 +1,10 @@
 /**
- * The 3D view settings panel, opened from the gear on the 3D view so changes
+ * The 3D view settings panel, opened from the sliders on the 3D view so changes
  * show on the model straight away. Kept per device.
  */
 import { DEFAULT_RENDER, RENDER_CHOICES, type RenderSettings } from '../lib/render-settings.ts';
 import { h, replace } from './dom.ts';
+import { icon } from './icons.ts';
 
 export interface RenderPanelOptions {
   get: () => RenderSettings;
@@ -106,7 +107,7 @@ export function renderPanel(o: RenderPanelOptions): { el: HTMLElement; redraw: (
         { class: 'rp-head' },
         h('strong', null, '3D view'),
         h('button', { type: 'button', class: 'small', onclick: () => update({ ...DEFAULT_RENDER }) }, 'Reset'),
-        h('button', { type: 'button', class: 'small rp-close', 'aria-label': 'Close', onclick: o.close }, '×'),
+        h('button', { type: 'button', class: 'small rp-close', 'aria-label': 'Close', onclick: o.close }, icon('close')),
       ),
       segmented('edges'),
       segmented('lighting'),

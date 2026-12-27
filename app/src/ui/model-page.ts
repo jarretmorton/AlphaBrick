@@ -143,7 +143,7 @@ export class ModelPage {
   private diffScene: ModelScene | null = null;
   /** Re-applies the diff colors (after a theme change). */
   private diffApply: (() => void) | null = null;
-  /** 3D view settings (per device) and their panel, opened from the gear on the 3D view. */
+  /** 3D view settings (per device) and their panel, opened from the sliders on the 3D view. */
   private renderSettings: RenderSettings = loadRender();
   private renderPanelEl: { el: HTMLElement; redraw: () => void } | null = null;
   private renderBtn: HTMLButtonElement;
@@ -207,7 +207,7 @@ export class ModelPage {
     this.fileSelect.hidden = true;
     this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
     this.infoCard = h('div', { class: 'info-card', hidden: true });
-    this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, '⚙');
+    this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, icon('sliders'));
     this.saveBar = h('div', { class: 'save-bar', hidden: true, role: 'status' });
     this.fsBtn = h('button', { type: 'button', class: 'fs-toggle', 'aria-label': 'Full screen', title: 'Full screen', 'aria-pressed': 'false', hidden: true, onclick: () => this.setFullscreen(!this.fullscreen) }, icon('fullscreen'));
     this.fsBar = h('div', { class: 'fs-steps', hidden: true });
@@ -571,7 +571,7 @@ export class ModelPage {
     const c = m.colors.get(p.color);
     replace(
       this.infoCard,
-      h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, '×'),
+      h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, icon('close')),
       h('div', { class: 'name' }, m.partName(p.part)),
       h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
       h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
@@ -1047,7 +1047,7 @@ export class ModelPage {
       p.replaceChildren(h('p', null, 'No check.json next to this model yet. The builds-repo Action writes it after `brick check`.'));
       return;
     }
-    const icon = { pass: '✓', fail: '✗', warn: '!', skip: '–', unknown: '?' };
+    const mark = { pass: () => icon('check'), fail: () => icon('close'), warn: () => '!', skip: () => icon('dash'), unknown: () => '?' };
     const meta = [
       c.blocking != null ? `${c.blocking} blocking` : '',
       c.warnings != null ? `${c.warnings} warning${c.warnings === 1 ? '' : 's'}` : '',
@@ -1103,7 +1103,7 @@ export class ModelPage {
           h(
             'li',
             { class: `level status-${l.status}` },
-            h('div', { class: 'level-head' }, h('span', { class: 'icon' }, icon[l.status]), h('strong', null, `${l.id} ${l.label}`), h('span', { class: 'gate' }, l.gate), h('span', { class: 'st' }, `${l.status}${l.items.length ? ` (${l.items.length})` : ''}`)),
+            h('div', { class: 'level-head' }, h('span', { class: 'level-icon' }, mark[l.status]()), h('strong', null, `${l.id} ${l.label}`), h('span', { class: 'gate' }, l.gate), h('span', { class: 'st' }, `${l.status}${l.items.length ? ` (${l.items.length})` : ''}`)),
             l.note ? h('p', { class: 'note' }, l.note) : null,
             itemsEl(l),
           ),
@@ -2415,7 +2415,7 @@ export class ModelPage {
             { type: 'button', class: `pk-row cl-row${c.code === ref.color ? ' on' : ''}`, 'data-code': String(c.code), onclick: () => void apply(c.code, slot) },
             swatch(c.value),
             h('span', { class: 'pk-text' }, h('span', { class: 'pk-name' }, c.name), h('small', null, `LDraw ${c.code}${c.produced ? ' · produced in this part' : ''}`)),
-            c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this color' }, '✓') : null,
+            c.produced ? h('span', { class: 'badge cl-made', title: 'Rebrickable lists this part in this color' }, icon('check')) : null,
           ),
           slot,
         );
@@ -2424,7 +2424,7 @@ export class ModelPage {
         lists,
         produced.available
           ? produced.codes
-            ? h('p', { class: 'muted hint' }, `✓ marks the ${produced.codes.length} color${produced.codes.length === 1 ? '' : 's'} Rebrickable lists ${id} in, first in each group. Others get an L4 warning.`)
+            ? h('p', { class: 'muted hint' }, `A tick marks the ${produced.codes.length} color${produced.codes.length === 1 ? '' : 's'} Rebrickable lists ${id} in, first in each group. Others get an L4 warning.`)
             : h('p', { class: 'muted hint' }, `Rebrickable has no record of ${id}, so no color is marked.`)
           : h('p', { class: 'muted hint' }, 'Produced colors are not available yet, so none is marked.'),
         ...(groups.length

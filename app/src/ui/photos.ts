@@ -6,6 +6,7 @@
  */
 import { photoLabel, type Photo } from '../lib/photos.ts';
 import { errorBox, h } from './dom.ts';
+import { icon } from './icons.ts';
 
 export interface PhotoLoader {
   /** Object URL for a photo, loaded once and kept until dispose. */
@@ -62,7 +63,7 @@ export function openLightbox(photos: Photo[], start: number, slug: string, loade
   const caption = h('p', { class: 'lb-caption' });
   const prev = h('button', { type: 'button', class: 'lb-nav lb-prev', 'aria-label': 'Previous photo', onclick: () => show(i - 1) }, '‹');
   const next = h('button', { type: 'button', class: 'lb-nav lb-next', 'aria-label': 'Next photo', onclick: () => show(i + 1) }, '›');
-  const closeBtn = h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close', onclick: () => close() }, '×');
+  const closeBtn = h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close', onclick: () => close() }, icon('close'));
   const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Photo' }, frame, caption, prev, next, closeBtn);
   const many = photos.length > 1;
   prev.hidden = next.hidden = !many;
