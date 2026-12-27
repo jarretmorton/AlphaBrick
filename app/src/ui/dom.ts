@@ -33,7 +33,7 @@ export function download(name: string, text: string, type: string) {
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // some browsers are still reading it
 }
 
 export async function copyText(text: string): Promise<boolean> {

@@ -100,8 +100,13 @@ describe('index.html sets the theme before first paint', () => {
       it(`stored ${stored}, device ${dark ? 'dark' : 'light'}: same answer as theme.ts`, () => {
         systemDark(dark);
         if (stored) localStorage.setItem(THEME_KEY, stored);
+        const bar = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]') ?? document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
+        bar.content = '';
         new Function(script)();
         expect(document.documentElement.dataset.theme).toBe(resolveTheme(loadThemeMode(), dark));
+        const early = bar.content;
+        applyTheme();
+        expect(early).toBe(bar.content); // the phone's bar doesn't change color once the app starts
       });
 });
 
