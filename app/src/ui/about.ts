@@ -8,7 +8,6 @@ export function aboutSection(): HTMLElement {
     { class: 'about prose', id: 'about' },
     h('summary', null, 'About'),
     h('p', { class: 'version-line' }, 'AlphaBrick ', versionEl()),
-    h('p', { class: 'tagline' }, 'A brick-compatible viewer.'),
     h('p', null, 'AlphaBrick is a personal, brick-compatible CAD toolkit. This viewer opens models from a private builds repo: 3D view, step-by-step instructions, parts lists with BrickLink wanted-list and CSV export, check results and part-level diffs between commits.'),
     h('p', null, 'The icon is Alphy, the mascot: a small robot built from real bricks, and modelled in the builds repo like any other model.'),
     h('p', null, 'Source code: ', h('a', { href: 'https://github.com/jarretmorton/AlphaBrick' }, 'github.com/jarretmorton/AlphaBrick'), ' (MIT license).'),
