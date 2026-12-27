@@ -11,7 +11,7 @@ import {
 import { SCENE_COLORS } from '../src/lib/theme.ts';
 import { renderPanel } from '../src/ui/render-panel.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
-import { noNetwork } from './included.ts';
+import { saveSettings } from '../src/lib/settings.ts';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +22,12 @@ beforeEach(() => {
   document.body.replaceChildren();
 });
 afterEach(() => vi.unstubAllGlobals());
+
+/** A builds repo holding one model, the small cart. */
+function stubCart() {
+  saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: 'main', tokenExpires: '' });
+  vi.stubGlobal('fetch', async (url: string) => (url.includes('/contents/models/cart/packed.mpd') ? new Response(CART) : new Response('{"message":"Not Found"}', { status: 404 })));
+}
 
 describe('render settings', () => {
   it('defaults, and tolerant reading of stored values', () => {
@@ -203,8 +209,8 @@ describe('settings panel placement on the model page', () => {
     };
   }
   async function page() {
-    noNetwork();
-    const p = new ModelPage({ kind: 'demo', slug: 'alphy', tab: 'view' });
+    stubCart();
+    const p = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view' });
     document.body.append(p.el);
     // the 3D view can't start without WebGL here; the stage and gear exist regardless
     await new Promise((r) => setTimeout(r, 50));
@@ -246,8 +252,8 @@ describe('settings panel placement on the model page', () => {
 
 describe('full screen', () => {
   async function page(tab: 'view' | 'steps') {
-    noNetwork();
-    const p = new ModelPage({ kind: 'demo', slug: 'alphy', tab, ...(tab === 'steps' ? { step: 0 } : {}) });
+    stubCart();
+    const p = new ModelPage({ kind: 'repo', slug: 'cart', tab, ...(tab === 'steps' ? { step: 0 } : {}) });
     document.body.append(p.el);
     await new Promise((r) => setTimeout(r, 50));
     return p;

@@ -1,6 +1,6 @@
 /**
- * Where models come from: the private builds repo (GitHub contents API) or
- * the model that comes with the app, Alphy (no token needed).
+ * Where models come from: the private builds repo (GitHub contents API), or
+ * in a local build the generated timing models.
  */
 import { GitHubClient, BrowserTextCache, type CommitInfo } from './lib/github.ts';
 import { readFoldersYaml, type Folder } from './lib/folders.ts';
@@ -23,7 +23,7 @@ export interface ModelSummary {
 }
 
 export interface ModelSource {
-  readonly kind: 'repo' | 'demo';
+  readonly kind: 'repo' | 'fixture';
   /**
    * Text of packed.mpd (model plus its parts), or model.mpd if no packed file
    * exists yet, or kind 'none' with build.yaml when the folder has no model.
@@ -31,7 +31,7 @@ export interface ModelSource {
   packed(slug: string): Promise<PackedResult>;
   /** check.json next to the model, parsed, or null. */
   check(slug: string): Promise<unknown | null>;
-  /** build.yaml, read, or null when there is none (the included model has none). */
+  /** build.yaml, read, or null when there is none (timing models have none). */
   build(slug: string): Promise<BuildInfo | null>;
   /** verdicts.yaml, the test record of a held-out or reference set (DECISIONS J9), or null. */
   verdicts(slug: string): Promise<VerdictRecord | null>;
@@ -192,51 +192,27 @@ export class RepoSource implements ModelSource {
   }
 }
 
-// The model that comes with the app, Alphy (app/models/). Only its model.mpd is
-// in git; scripts/pack-included.ts adds the LDraw parts to the built site
-// (models/alphy.mpd). `npm run fixtures` adds timing models, never committed.
-const INCLUDED = 'alphy';
-const INCLUDED_TITLE = 'Alphy (AlphaBrick mascot)';
+// Timing models with real LDraw parts, for scripts/perf.ts. They exist only where
+// `npm run fixtures` has been run (never committed), so the site has none.
 const fixtures = import.meta.glob('../test-fixtures/packed/*.mpd', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
-const fixtureKey = (path: string) => `packed~${path.replace(/^.*\//, '').replace(/\.mpd$/, '')}`;
+const fixtureKey = (path: string) => path.replace(/^.*\//, '').replace(/\.mpd$/, '');
 
-export class DemoSource implements ModelSource {
-  readonly kind = 'demo' as const;
+export class FixtureSource implements ModelSource {
+  readonly kind = 'fixture' as const;
   static list(): ModelSummary[] {
-    return [
-      { slug: INCLUDED, title: INCLUDED_TITLE },
-      ...Object.keys(fixtures)
-        .map(fixtureKey)
-        .sort()
-        .map((slug) => ({ slug, title: `${slug.replace(/^packed~/, '').replace(/-/g, ' ')} (timing)` })),
-    ];
+    return Object.keys(fixtures).map(fixtureKey).sort().map((slug) => ({ slug, title: slug.replace(/-/g, ' ') }));
   }
-  /** With its parts when the site has them; else model.mpd alone, and the page reads the parts from the LDraw mirror. */
-  async packed(slug: string): Promise<PackedResult> {
-    if (slug === INCLUDED) {
-      const text = await this.sitePacked();
-      return text ? { kind: 'model', text, file: 'packed.mpd' } : { kind: 'model', text: await this.model(slug), file: 'model.mpd' };
-    }
-    return { kind: 'model', text: await this.model(slug), file: 'packed.mpd' };
-  }
-  private async sitePacked(): Promise<string | null> {
-    try {
-      const res = await fetch(new URL(`models/${INCLUDED}.mpd`, document.baseURI).href);
-      const text = res.ok ? await res.text() : '';
-      return text.startsWith('0 FILE ') ? text : null; // a dev server answers a missing file with a web page
-    } catch {
-      return null;
-    }
-  }
-  private async model(slug: string): Promise<string> {
-    if (slug === INCLUDED) return (await import('../models/alphy/model.mpd?raw')).default;
+  private async text(slug: string): Promise<string> {
     const path = Object.keys(fixtures).find((p) => fixtureKey(p) === slug);
-    if (!path) throw new NotFoundError(`No model “${slug}” comes with the app.`);
+    if (!path) throw new NotFoundError(`No timing model “${slug}” in this build.`);
     return fixtures[path]();
   }
-  async check(slug: string): Promise<unknown | null> {
-    return slug === INCLUDED ? (await import('../models/alphy/check.json')).default : null;
+  async packed(slug: string): Promise<PackedResult> {
+    return { kind: 'model', text: await this.text(slug), file: 'packed.mpd' };
+  }
+  async check() {
+    return null;
   }
   async build(): Promise<BuildInfo | null> {
     return null;
@@ -244,18 +220,17 @@ export class DemoSource implements ModelSource {
   async verdicts(): Promise<VerdictRecord | null> {
     return null;
   }
-  /** One version only, so there is nothing to compare. */
   async commits(): Promise<CommitInfo[]> {
     return [];
   }
   async at(slug: string) {
-    const t = await this.model(slug);
+    const t = await this.text(slug);
     return { model: t, packed: t };
   }
   async photos(): Promise<Photo[]> {
     return [];
   }
   async photo(p: Photo): Promise<Blob> {
-    throw new NotFoundError(`The included model has no photos (${p.name}).`);
+    throw new NotFoundError(`Timing models have no photos (${p.name}).`);
   }
 }

@@ -1,5 +1,5 @@
 import { GitHubClient, GitHubError, BrowserTextCache, parseRepoInput } from '../lib/github.ts';
-import { defaultDevice, forgetToken, loadSettings, loadShowDemos, saveSettings, saveShowDemos, tokenExpiry, type AppSettings } from '../lib/settings.ts';
+import { defaultDevice, forgetToken, loadSettings, saveSettings, tokenExpiry, type AppSettings } from '../lib/settings.ts';
 import { themePicker } from './theme-picker.ts';
 import { aboutSection } from './about.ts';
 import { ask } from './ask.ts';
@@ -17,18 +17,6 @@ export function expiryBadge(s: AppSettings): HTMLElement | null {
   if (!s.token) return null;
   const e = tokenExpiry(s.tokenExpires);
   return h('span', { class: `badge expiry-${e.state}` }, e.text);
-}
-
-/** DECISIONS J7d: the included model is hidden once a builds repo is connected; this shows it again. Kept on this device. */
-export function demoSwitch(): HTMLElement {
-  const box = h('input', { id: 'show-demos', type: 'checkbox', checked: loadShowDemos(localStorage), onchange: () => saveShowDemos(localStorage, box.checked) });
-  return h(
-    'div',
-    { class: 'settings-switch' },
-    box,
-    h('label', { for: 'show-demos' }, 'Show the included model'),
-    h('p', { class: 'hint' }, 'Alphy, the model that comes with the app, is hidden from the model list while a builds repo is connected. Turn this on to list it too.'),
-  );
 }
 
 /** The GitHub sync section. HarkenJot's has the same fields, buttons and words, in the same order; keep the two alike (app style guide). */
@@ -187,5 +175,5 @@ function githubSection(onSaved: () => void): HTMLElement {
 }
 
 export function settingsPage(onSaved: () => void): HTMLElement {
-  return h('section', { class: 'page settings' }, h('h1', null, 'Settings'), themePicker(), githubSection(onSaved), demoSwitch(), aboutSection());
+  return h('section', { class: 'page settings' }, h('h1', null, 'Settings'), themePicker(), githubSection(onSaved), aboutSection());
 }

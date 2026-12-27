@@ -30,7 +30,7 @@ import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { isVerdict, runLabel, runsTitle, scoreHistory, VERDICT_DESC, VERDICT_LABEL, VerdictIndex, type VerdictEntry, type VerdictRecord } from '../lib/verdicts.ts';
-import { DemoSource, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
+import { FixtureSource, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { looksSame } from '../viewer/partgeom.ts';
 import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
 import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
@@ -65,7 +65,7 @@ export const TABS: { id: Tab; label: string }[] = [
 ];
 
 export interface ModelRoute {
-  kind: 'repo' | 'demo';
+  kind: 'repo' | 'fixture';
   slug: string;
   tab: Tab;
   file?: string;
@@ -202,7 +202,7 @@ export class ModelPage {
 
   constructor(route: ModelRoute) {
     this.route = route;
-    this.source = route.kind === 'demo' ? new DemoSource() : new RepoSource(loadSettings(localStorage));
+    this.source = route.kind === 'fixture' ? new FixtureSource() : new RepoSource(loadSettings(localStorage));
     this.fileSelect = h('select', { class: 'file-select', 'aria-label': 'Model or submodel', onchange: () => this.go({ file: this.fileSelect.value || undefined, step: undefined }) });
     this.fileSelect.hidden = true;
     this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
@@ -296,7 +296,6 @@ export class ModelPage {
         const { text, file } = result;
         t.bytes = text.length;
         this.packedFile = file;
-        if (this.route.kind === 'demo') this.library.enabled = true; // its parts, when the site has no packed copy
         this.model = await loadModel(text, file, { library: this.library });
       }
       if (!this.model) return;
@@ -739,7 +738,7 @@ export class ModelPage {
         h('dt', null, 'Submodels'),
         h('dd', null, m.files.length - 1),
       ),
-      this.packedFile === 'model.mpd' && this.route.kind === 'repo'
+      this.packedFile === 'model.mpd'
         ? h('p', { class: 'warn' }, 'No packed.mpd yet, so library parts have no geometry and show as boxes. The builds-repo Action writes packed.mpd after `brick pack`.')
         : null,
       missing.length ? h('p', { class: 'warn' }, `${missing.length} part file(s) missing from ${this.packedFile} (shown as boxes): ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? '…' : ''}`) : null,
@@ -981,7 +980,7 @@ export class ModelPage {
       return;
     }
     // null: build.yaml could not be read, so whether the model is locked is not known
-    const locked = this.route.kind === 'demo' ? false : await this.source.build(this.route.slug).then((b) => b?.locked === true, () => null);
+    const locked = this.route.kind === 'fixture' ? false : await this.source.build(this.route.slug).then((b) => b?.locked === true, () => null);
     if (this.disposed || (!standalone && (this.route.tab !== 'photos' || !p.contains(loading)))) return;
     const add = this.addPhotosFor(photos, locked, () => {
       this.photoList = null; // saved: list refs/ again
@@ -995,7 +994,7 @@ export class ModelPage {
       loading.replaceWith(
         ...[
           standalone && locked === false && this.source instanceof RepoSource ? buildWithClaude(this.source.client.settings.repo, this.route.slug, false, false) : null,
-          h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'The included model has no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+          h('p', { class: 'muted photos-note' }, this.route.kind === 'fixture' ? 'Timing models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
           missingEl,
           add,
         ].filter((x): x is HTMLElement => !!x),
@@ -1235,7 +1234,7 @@ export class ModelPage {
   /** Approve a floating group as loose: one undoable step, saved with the other changes. */
   private approveLoose(i: CheckItem, draw: (note?: Node) => void) {
     if (!(this.source instanceof RepoSource)) {
-      draw(h('p', { class: 'error', role: 'alert' }, 'Changes to the included model can’t be saved.'));
+      draw(h('p', { class: 'error', role: 'alert' }, 'Timing models cannot be saved.'));
       return;
     }
     const g = groupKey(i.group!);
@@ -2624,7 +2623,7 @@ export class ModelPage {
         ? h(
             'span',
             { class: 'actions' },
-            h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Changes to the included model can’t be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
+            h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Timing models cannot be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
             h('button', { type: 'button', class: 'small', disabled: this.saving || !this.undoStack.length, onclick: () => this.undo() }, 'Undo'),
             h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => this.undoAll() }, 'Undo all'),
           )

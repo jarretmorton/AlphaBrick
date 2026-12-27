@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-/** The model list (DECISIONS J7): folders, Move to folder…, Delete model…, and the included model hidden once connected. */
+/** The model list (DECISIONS J7): folders, Move to folder…, Delete model…. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { demosShown, loadShowDemos, saveSettings, saveShowDemos } from '../src/lib/settings.ts';
+import { saveSettings } from '../src/lib/settings.ts';
 import { fromBase64, toBase64 } from '../src/lib/github.ts';
 import { homePage } from '../src/ui/home.ts';
 import { settingsPage } from '../src/ui/settings.ts';
@@ -218,30 +218,12 @@ describe('Delete model… (J7a)', () => {
   });
 });
 
-describe('the included model (J7d)', () => {
-  it('is Alphy, shown with no builds repo connected, hidden once one is, and shown again by the Settings switch', async () => {
-    expect([...homePage().querySelectorAll('.card.demos li')].map((li) => li.getAttribute('data-slug'))).toEqual(['alphy']);
-    stubBuilds();
-    let page = await openList();
-    expect(page.querySelector('.card.demos')).toBeNull();
-    expect(page.querySelector('.demos-hidden')!.textContent).toBe('The included model is hidden while a builds repo is connected. Show it in Settings.');
-    const settings = settingsPage(() => {});
-    const box = settings.querySelector('#show-demos') as HTMLInputElement;
-    expect(box.checked).toBe(false);
-    expect(settings.querySelector('label[for="show-demos"]')!.textContent).toBe('Show the included model');
-    box.checked = true;
-    box.dispatchEvent(new Event('change'));
-    expect(loadShowDemos(localStorage)).toBe(true);
-    page.remove();
-    page = await openList();
-    expect(page.querySelector('.card.demos li[data-slug="alphy"]')).not.toBeNull();
-    expect(page.querySelector('.demos-hidden')).toBeNull();
-    saveShowDemos(localStorage, false);
-    expect(loadShowDemos(localStorage)).toBe(false);
-  });
-  it('demosShown: no token, or the switch on', () => {
-    expect(demosShown({ token: '' }, false)).toBe(true);
-    expect(demosShown({ token: 't' }, false)).toBe(false);
-    expect(demosShown({ token: 't' }, true)).toBe(true);
+describe('with no builds repo connected', () => {
+  it('offers Settings and lists no models, and Settings has no switch for any', () => {
+    const page = homePage();
+    expect(page.querySelectorAll('.card')).toHaveLength(1);
+    expect(page.querySelector('a.button')!.getAttribute('href')).toBe('#/settings');
+    expect(page.querySelector('li[data-slug]')).toBeNull();
+    expect(settingsPage(() => {}).querySelector('input[type="checkbox"]')).toBeNull();
   });
 });

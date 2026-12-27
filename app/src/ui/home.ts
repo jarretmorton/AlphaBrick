@@ -2,8 +2,8 @@ import { deleteBlock, folderNames, folderOf, groupByFolder, moveBlock, UNFILED, 
 import { GitHubError } from '../lib/github.ts';
 import { deleteModel, moveModel } from '../lib/manage.ts';
 import { createModel } from '../lib/new-model.ts';
-import { demosShown, loadSettings, loadShowDemos, type KV } from '../lib/settings.ts';
-import { DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
+import { loadSettings, type KV } from '../lib/settings.ts';
+import { FixtureSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
 import { readCheck } from '../lib/check.ts';
 import { runLabel, runsTitle, scoreHistory } from '../lib/verdicts.ts';
 import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
@@ -25,7 +25,7 @@ function modelLink(source: ModelSource, m: ModelSummary, check: () => Promise<un
       { class: 'meta' },
       kind === 'repo' ? m.slug : '',
       m.holdout != null ? h('span', { class: 'batch', title: 'Held-out batch (build.yaml holdout:)' }, `batch ${m.holdout}`) : null,
-      kind === 'repo' ? stateBadge(m) : h('span', { class: 'badge status-demo' }, 'included'),
+      kind === 'repo' ? stateBadge(m) : null,
       pending,
     ),
   );
@@ -316,20 +316,11 @@ export function homePage(): HTMLElement {
       });
   }
 
-  if (demosShown(s, loadShowDemos(localStorage))) {
-    const demos = DemoSource.list();
-    const demo = new DemoSource();
-    page.append(
-      h(
-        'div',
-        { class: 'card demos' },
-        h('h2', null, 'Included model'),
-        h('p', { class: 'muted' }, 'No token needed.'),
-        h('ul', { class: 'models' }, demos.map((m) => h('li', { 'data-slug': m.slug }, modelLink(demo, m)))),
-      ),
-    );
-  } else {
-    page.append(h('p', { class: 'muted demos-hidden' }, 'The included model is hidden while a builds repo is connected. ', h('a', { href: '#/settings' }, 'Show it in Settings'), '.'));
+  const fixtures = FixtureSource.list();
+  if (fixtures.length) {
+    // local builds only: what scripts/perf.ts times
+    const source = new FixtureSource();
+    page.append(h('div', { class: 'card fixtures' }, h('h2', null, 'Timing models'), h('ul', { class: 'models' }, fixtures.map((m) => h('li', { 'data-slug': m.slug }, modelLink(source, m))))));
   }
   return page;
 }

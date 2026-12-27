@@ -4,7 +4,7 @@
 
 **Brick-compatible builds that an AI can work on, and a checker that keeps it honest**
 
-**[Open AlphaBrick →](https://jarretmorton.github.io/AlphaBrick/)**: a phone-first viewer that runs in your browser. Alphy, the mascot, opens without any setup. Your own models open from a private GitHub repo, with a token kept on your device.
+**[Open AlphaBrick →](https://jarretmorton.github.io/AlphaBrick/)**: a phone-first viewer that runs in your browser. Your models open from a private GitHub repo, with a token kept on your device.
 
 AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as LDraw files in a private GitHub repo. An AI agent or a person edits them directly and commits to `main`, and every push runs `brick check`. The check asks whether the parts exist, whether any of them collide, whether they all hold together, and whether the parts could be bought. The viewer shows the model, its build steps, its parts list and its check results on a phone or a desktop, and can make small edits itself.
 
@@ -66,7 +66,7 @@ Connections come from the [LDCad Shadow Library](https://github.com/RolandMelker
 
 ## Getting started
 
-Open the viewer and open Alphy, the model that comes with it. To use your own builds:
+To use the viewer with your own builds:
 
 1. **Create a private repository** for your models, laid out as `models/<slug>/model.mpd` plus `build.yaml`.
 2. **Create a fine-grained personal access token** (GitHub → Settings → Developer settings). Give it access to that one repository only, with **Contents: Read and write**, and an expiry date. A read-only token works too, but it can only view.

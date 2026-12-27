@@ -1,15 +1,13 @@
 // @vitest-environment happy-dom
-/** UI tests: fixes from the first look at the live app (settings note, no-model page; the included model); D7 state badges. */
+/** UI tests: fixes from the first look at the live app (settings note, no-model page); D7 state badges. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadSettings, saveSettings, saveShowDemos } from '../src/lib/settings.ts';
-import { DemoSource } from '../src/source.ts';
+import { loadSettings, saveSettings } from '../src/lib/settings.ts';
 import { homePage } from '../src/ui/home.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
 import { settingsPage, TOKEN_SCOPE_HINT, TOKEN_SCOPE_NOTE } from '../src/ui/settings.ts';
 import { deviceOf, GitHubClient, parseRepoInput } from '../src/lib/github.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 import { failingReport, passingReport } from './check-reports.ts';
-import { noNetwork } from './included.ts';
 import { SPIKE_NOTES, SPIKE_YAML } from './spike-rover-yaml.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -161,27 +159,6 @@ describe('Settings: GitHub sync (kept like HarkenJot’s)', () => {
   });
 });
 
-describe('the included model (Alphy)', () => {
-  const PACKED = '0 FILE model.ldr\n0 Alphy, packed\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat\n0 STEP\n';
-  it('opens the copy packed with its parts when the site has one', async () => {
-    const asked: string[] = [];
-    vi.stubGlobal('fetch', async (url: string) => (asked.push(url), new Response(PACKED)));
-    expect(await new DemoSource().packed('alphy')).toEqual({ kind: 'model', text: PACKED, file: 'packed.mpd' });
-    expect(asked[0]).toMatch(/models\/alphy\.mpd$/);
-  });
-  it('falls back to model.mpd: no packed copy, a web page in its place, or offline', async () => {
-    for (const reply of [async () => new Response('', { status: 404 }), async () => new Response('<!doctype html>'), async () => { throw new TypeError('offline'); }]) {
-      vi.stubGlobal('fetch', reply);
-      const r = await new DemoSource().packed('alphy');
-      expect(r).toMatchObject({ kind: 'model', file: 'model.mpd' });
-      expect(r.kind === 'model' && r.text).toMatch(/4733\.dat/);
-    }
-  });
-  it('a model that no longer comes with the app says so', async () => {
-    await expect(new DemoSource().packed('small-cart')).rejects.toThrow('No model “small-cart” comes with the app.');
-  });
-});
-
 describe('a model folder with build.yaml but no model.mpd', () => {
   it('shows title, status and notes with "No model yet", not an error', async () => {
     saveSettings(localStorage, { repo: 'me/builds', token: 't', branch: '', tokenExpires: '' });
@@ -239,10 +216,9 @@ describe('D7 model states and check results', () => {
       'models/verified/check.json': passingReport,
       'models/bare/build.yaml': 'title: Bare\n',
     });
-    saveShowDemos(localStorage, true); // the included model is hidden once a repo is connected, unless shown (J7d)
     const page = homePage();
     document.body.append(page);
-    await until(() => page.querySelectorAll('li[data-slug]').length > 5 && !page.querySelector('.check-pending'));
+    await until(() => page.querySelectorAll('li[data-slug]').length > 4 && !page.querySelector('.check-pending'));
     const row = (slug: string) => badges(page.querySelector(`li[data-slug="${slug}"]`)!);
     expect(row('island')).toEqual(['Draft', 'failing (6 blocking)']);
     expect(row('rover')).toEqual(['Ready', 'passing']);
@@ -250,8 +226,6 @@ describe('D7 model states and check results', () => {
     expect(row('bare')).toEqual(['Draft', 'not checked yet']);
     expect(row('noyaml')).toEqual(['Draft', 'not checked yet']);
     expect(page.querySelector('li[data-slug="island"] .badge.check-failing')).not.toBeNull();
-    // the included model keeps its own badge and gets a check badge from its check.json
-    expect(row('alphy')).toEqual(['included', 'passing']);
   });
 
   it('model page: a failing draft shows the badges and a blocking summary that opens the Check tab', async () => {
@@ -288,15 +262,5 @@ describe('D7 model states and check results', () => {
       page.dispose();
       vi.unstubAllGlobals();
     }
-  });
-
-  it('included model page: check badge, no state badge or blocking line', async () => {
-    noNetwork();
-    const page = new ModelPage({ kind: 'demo', slug: 'alphy', tab: 'view' });
-    await until(() => !page.el.querySelector('.check-pending'));
-    expect(badges(page.el.querySelector('.model-bar')!)).toEqual(['passing']);
-    expect((page.el.querySelector('.check-line') as HTMLElement).hidden).toBe(true);
-    await until(() => !!window.__alphabrick?.error || window.__alphabrick?.timing.total != null);
-    page.dispose();
   });
 });

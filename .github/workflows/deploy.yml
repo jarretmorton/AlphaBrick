@@ -16,8 +16,6 @@ on:
       - data/part-map.json
       - data/part-index.json
       - scripts/build-app-parts.ts
-      - scripts/pack-included.ts
-      - packages/cli/src/commands/pack.ts
       - scripts/keep-releases.ts
       - .github/workflows/deploy.yml
   pull_request:
@@ -30,8 +28,6 @@ on:
       - data/part-map.json
       - data/part-index.json
       - scripts/build-app-parts.ts
-      - scripts/pack-included.ts
-      - packages/cli/src/commands/pack.ts
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
@@ -69,9 +65,6 @@ jobs:
       # without these the app still works; the newest parts can't be added in it
       - name: Part files the app's LDraw mirror lacks
         run: (node scripts/fetch-ldraw.ts && node scripts/build-app-parts.ts) || echo "::warning::part files not built; parts missing from the mirror can't be shown"
-      # without it the app reads Alphy's parts one by one from the mirror
-      - name: The included model with its parts
-        run: node scripts/pack-included.ts || echo "::warning::the included model was not packed; it opens more slowly"
       # a page left open across a deploy still loads pieces of its own release
       - name: Recent releases' files
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
