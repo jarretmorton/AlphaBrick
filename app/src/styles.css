@@ -266,7 +266,8 @@ details.help { margin-top: 20px; }
 .ask .actions { margin: 0; }
 .ask.loses { background: var(--err-soft); border: 1px solid var(--err); }
 .ask.loses button.danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-details.help summary { cursor: pointer; font-size: var(--fs-md); font-weight: 600; }
+details.help { font-size: var(--fs-md); line-height: 1.5; color: var(--muted); }
+details.help summary { cursor: pointer; font-weight: 600; }
 .prose { line-height: 1.5; }
 .disclaimer { background: var(--soft); padding: 10px 12px; border-radius: 8px; }
 

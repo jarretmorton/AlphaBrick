@@ -56,7 +56,7 @@ describe('token text (plan D16 amended: Contents read and write on the builds re
     expect(page.querySelector('.token-hint')!.textContent).toBe(TOKEN_SCOPE_HINT);
     const steps = [...page.querySelectorAll('.help li')].map((li) => li.textContent);
     expect(steps).toContain('Permissions → Repository → Contents: Read and write. Nothing else (GitHub adds Metadata: Read-only by itself).');
-    expect(steps.some((x) => /Only select repositories → the builds repo \(AlphaBrick-Builds\) and no other/.test(x ?? ''))).toBe(true);
+    expect(steps.some((x) => /Only select repositories → your builds repo \(AlphaBrick-Builds\) and no other/.test(x ?? ''))).toBe(true);
     expect(text).not.toMatch(/Read-only token|Contents: Read-only\./);
   });
   it('home page asks for the same token', () => {
@@ -81,7 +81,8 @@ describe('Settings: GitHub sync (kept like HarkenJot’s)', () => {
     const sync = settingsPage(() => {}).querySelector('.github-sync')!;
     expect([...sync.querySelectorAll('.form label')].map((l) => l.textContent)).toEqual(['Repository', 'Branch', 'Access token', 'Token expires on', 'This device’s name']);
     expect([...sync.querySelectorAll('.form > .actions button')].map((b) => b.textContent)).toEqual(['Save', 'Test connection', 'Forget token']);
-    expect((sync.querySelector('#branch') as HTMLInputElement).value).toBe('main');
+    const branch = sync.querySelector('#branch') as HTMLInputElement;
+    expect([branch.value, branch.placeholder]).toEqual(['', 'Almost always main']);
     expect((sync.querySelector('details.help') as HTMLDetailsElement).open).toBe(false);
   });
   it('saves the device name; Show reveals the token; Forget asks first and keeps the rest', async () => {
@@ -101,6 +102,12 @@ describe('Settings: GitHub sync (kept like HarkenJot’s)', () => {
     await until(() => /Token and cached files removed/.test(page.querySelector('.status')!.textContent ?? ''));
     expect(loadSettings(localStorage)).toEqual({ repo: 'me/builds', token: '', branch: 'main', device: 'kitchen tablet', tokenExpires: '' });
     expect(token.value).toBe('');
+  });
+  it('a branch left empty is saved as main', () => {
+    const page = settingsPage(() => {});
+    page.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(loadSettings(localStorage).branch).toBe('main');
+    expect((page.querySelector('#branch') as HTMLInputElement).value).toBe('main');
   });
   it('a branch that isn’t there is named, with the repo’s own main branch', async () => {
     vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/repos/me/builds') ? json({ full_name: 'me/builds', private: true, default_branch: 'trunk' }) : json({ message: 'Not Found' }, 404)));
