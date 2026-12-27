@@ -3,7 +3,7 @@ import { GitHubError } from '../lib/github.ts';
 import { deleteModel, moveModel } from '../lib/manage.ts';
 import { createModel } from '../lib/new-model.ts';
 import { demosShown, loadSettings, loadShowDemos, type KV } from '../lib/settings.ts';
-import { DEMO_NOTE, DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
+import { DemoSource, RepoSource, type ModelSource, type ModelSummary } from '../source.ts';
 import { readCheck } from '../lib/check.ts';
 import { runLabel, runsTitle, scoreHistory } from '../lib/verdicts.ts';
 import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
@@ -25,29 +25,29 @@ function modelLink(source: ModelSource, m: ModelSummary, check: () => Promise<un
       { class: 'meta' },
       kind === 'repo' ? m.slug : '',
       m.holdout != null ? h('span', { class: 'batch', title: 'Held-out batch (build.yaml holdout:)' }, `batch ${m.holdout}`) : null,
-      kind === 'repo' ? stateBadge(m) : h('span', { class: 'badge status-demo' }, 'demo'),
+      kind === 'repo' ? stateBadge(m) : h('span', { class: 'badge status-demo' }, 'included'),
       pending,
     ),
   );
 }
 
-const CLOSED_KEY = 'alphabrick.foldersClosed.v1';
+const OPEN_KEY = 'alphabrick.foldersOpen.v1';
 
-/** Folders collapsed on this device, by name. */
-function closedFolders(store: KV): Set<string> {
+/** Folders opened on this device, by name. The rest are closed, as all are to start with. */
+function openFolders(store: KV): Set<string> {
   try {
-    const j = JSON.parse(store.getItem(CLOSED_KEY) ?? '[]');
+    const j = JSON.parse(store.getItem(OPEN_KEY) ?? '[]');
     return new Set(Array.isArray(j) ? j.filter((x) => typeof x === 'string') : []);
   } catch {
     return new Set();
   }
 }
 
-function setClosed(store: KV, name: string, closed: boolean) {
-  const s = closedFolders(store);
-  if (closed) s.add(name);
+function setOpen(store: KV, name: string, open: boolean) {
+  const s = openFolders(store);
+  if (open) s.add(name);
   else s.delete(name);
-  store.setItem(CLOSED_KEY, JSON.stringify([...s]));
+  store.setItem(OPEN_KEY, JSON.stringify([...s]));
 }
 
 const short = (sha: string) => sha.slice(0, 7);
@@ -259,7 +259,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
 
   const draw = () => {
     const store = localStorage;
-    const closed = closedFolders(store);
+    const opened = openFolders(store);
     const groups = groupByFolder(models, folders);
     replace(
       groupsEl,
@@ -268,7 +268,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
         const sorted = [...g.models].sort((a, b) => (a.holdout ?? 0) - (b.holdout ?? 0));
         const details = h(
           'details',
-          { class: 'folder', 'data-folder': name, open: !closed.has(name) },
+          { class: 'folder', 'data-folder': name, open: opened.has(name) },
           h(
             'summary',
             null,
@@ -278,7 +278,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
           ),
           sorted.length ? h('ul', { class: 'models' }, sorted.map(row)) : h('p', { class: 'muted empty-folder' }, 'No models here yet.'),
         );
-        details.addEventListener('toggle', () => setClosed(store, name, !details.open));
+        details.addEventListener('toggle', () => setOpen(store, name, details.open));
         return details;
       }),
     );
@@ -323,14 +323,13 @@ export function homePage(): HTMLElement {
       h(
         'div',
         { class: 'card demos' },
-        h('h2', null, 'Demo models'),
-        h('p', { class: 'demo-note' }, DEMO_NOTE),
+        h('h2', null, 'Included model'),
         h('p', { class: 'muted' }, 'No token needed.'),
         h('ul', { class: 'models' }, demos.map((m) => h('li', { 'data-slug': m.slug }, modelLink(demo, m)))),
       ),
     );
   } else {
-    page.append(h('p', { class: 'muted demos-hidden' }, 'Demo models are hidden while a builds repo is connected. ', h('a', { href: '#/settings' }, 'Show them in Settings'), '.'));
+    page.append(h('p', { class: 'muted demos-hidden' }, 'The included model is hidden while a builds repo is connected. ', h('a', { href: '#/settings' }, 'Show it in Settings'), '.'));
   }
   return page;
 }

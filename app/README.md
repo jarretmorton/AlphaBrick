@@ -41,8 +41,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   Check tab.
 - **Folders** (DECISIONS J7b): the model list is grouped by folder, in the
   order of `folders.yaml` at the builds repo root, each folder with its
-  one-line description and model count; a folder collapses (remembered on
-  this device). A model is in the folder its `build.yaml` names
+  one-line description and model count; folders start closed, and
+  the ones you open stay open on this device. A model is in the folder its `build.yaml` names
   (`folder: My builds`); a locked model, whose `build.yaml` is never edited,
   is placed by slug under the folder's `models:` in `folders.yaml`. Folders
   that only a `build.yaml` names come next, then **Unfiled**. Held-out sets
@@ -65,8 +65,12 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   branch head before the commit, and the builds repo's check blocks such a
   deletion too. A new version saved from the app (`-v2`) keeps its
   original's folder.
-- **Demo models** are hidden once a builds repo is connected (a token is
-  set); **Show demo models** in Settings lists them again (J7d).
+- **The included model**, Alphy (`models/alphy/`), opens without a token. It is
+  hidden once a builds repo is connected (a token is set); **Show the
+  included model** in Settings lists it again (J7d). Git holds only its `model.mpd`;
+  the deploy workflow packs it with its LDraw parts into the site
+  (`scripts/pack-included.ts`), and without that file the app reads the parts
+  one by one from its LDraw mirror.
 - **Appearance**: Light, Dark or System (default; follows the device), picked in
   Settings and kept on this device. `index.html` applies it before first
   paint; the 3D background and faded parts follow it.
@@ -198,9 +202,9 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   brick. A pulse runs for 30 s, then stays as a steady glow; with reduced
   motion set on the device it is steady from the start.
 - **3D view settings** (sliders on the 3D view; kept per device): edges
-  (on / soft / off), lighting (studio / soft / bright), background (theme /
+  (on / soft / off; soft to start), lighting (studio / soft / bright), background (theme /
   white / gray / gradient), color by (color / top-level submodel / step,
-  with a legend), camera (perspective / orthographic), ground shadow (a soft
+  with a legend), camera (perspective / orthographic), ground shadow (on to start: a soft
   contact shadow, redrawn only when the shown parts change), smooth shading,
   see-through opacity, fade strength, quality (auto / high / saver: saver
   renders at 1× and drops edges above 100k triangles). On desktop the panel
@@ -293,9 +297,8 @@ without closing it. Then **Models** (a 1×1 brick, the start page) and
 **Settings** (the gear, always last), as icons, with their names from 720px.
 The current page is a soft pill with a bold label and `aria-current`.
 
-Demo models (`test-fixtures/*.mpd`, hand-written with box stand-ins for parts)
-work without a token; with a builds repo connected they show only when
-Settings → **Show demo models** is on.
+The included model works without a token; with a builds repo connected it shows
+only when Settings → **Show the included model** is on.
 
 ## Version
 
@@ -341,9 +344,10 @@ src/lib/       GitHub client, settings, colors, model loading, parts export, dif
                saving, library geometry, connection data, collision test
 src/viewer/    part geometry (core meshes + edge lines), instanced scene, renderer and controls
 src/ui/        pages: models, settings, about, model (3D, steps, parts, check, diff)
-src/source.ts  repo source (GitHub) and demo source (bundled fixtures)
+src/source.ts  repo source (GitHub) and the included model
 test/          unit tests
-test-fixtures/ hand-written models; packed/ is generated and gitignored
+models/       the included model, Alphy (model.mpd and check.json)
+test-fixtures/ hand-written models for the tests; packed/ is generated and gitignored
 public/        icons (icon.svg is the master) and site.webmanifest
 scripts/       make-fixtures.ts, perf.ts, make-icons.ts, screenshots.ts (README images)
 ```

@@ -30,7 +30,7 @@ import { loadSettings } from '../lib/settings.ts';
 import { currentTheme } from '../lib/theme.ts';
 import { blockingLine, checkResult } from '../lib/state.ts';
 import { isVerdict, runLabel, runsTitle, scoreHistory, VERDICT_DESC, VERDICT_LABEL, VerdictIndex, type VerdictEntry, type VerdictRecord } from '../lib/verdicts.ts';
-import { DemoSource, demoNotice, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
+import { DemoSource, readBuildYaml, RepoSource, type BuildInfo, type ModelSource } from '../source.ts';
 import { looksSame } from '../viewer/partgeom.ts';
 import { ModelScene, partGeometry, type InstanceState } from '../viewer/scene.ts';
 import { AXIS_COLORS, RotateGuide } from '../viewer/rotate-guide.ts';
@@ -227,7 +227,6 @@ export class ModelPage {
         this.badgesEl,
         this.fileSelect,
         this.checkLineEl,
-        route.kind === 'demo' && demoNotice(route.slug) ? h('p', { class: 'demo-note model-note', role: 'note' }, demoNotice(route.slug)) : null,
       ),
       this.stage,
       h('div', { class: 'side' }, this.tabsEl, this.panel),
@@ -297,6 +296,7 @@ export class ModelPage {
         const { text, file } = result;
         t.bytes = text.length;
         this.packedFile = file;
+        if (this.route.kind === 'demo') this.library.enabled = true; // its parts, when the site has no packed copy
         this.model = await loadModel(text, file, { library: this.library });
       }
       if (!this.model) return;
@@ -739,7 +739,7 @@ export class ModelPage {
         h('dt', null, 'Submodels'),
         h('dd', null, m.files.length - 1),
       ),
-      this.packedFile === 'model.mpd'
+      this.packedFile === 'model.mpd' && this.route.kind === 'repo'
         ? h('p', { class: 'warn' }, 'No packed.mpd yet, so library parts have no geometry and show as boxes. The builds-repo Action writes packed.mpd after `brick pack`.')
         : null,
       missing.length ? h('p', { class: 'warn' }, `${missing.length} part file(s) missing from ${this.packedFile} (shown as boxes): ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? '…' : ''}`) : null,
@@ -995,7 +995,7 @@ export class ModelPage {
       loading.replaceWith(
         ...[
           standalone && locked === false && this.source instanceof RepoSource ? buildWithClaude(this.source.client.settings.repo, this.route.slug, false, false) : null,
-          h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'Demo models have no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
+          h('p', { class: 'muted photos-note' }, this.route.kind === 'demo' ? 'The included model has no reference photos.' : `No photos in models/${this.route.slug}/refs/ yet.`),
           missingEl,
           add,
         ].filter((x): x is HTMLElement => !!x),
@@ -1235,7 +1235,7 @@ export class ModelPage {
   /** Approve a floating group as loose: one undoable step, saved with the other changes. */
   private approveLoose(i: CheckItem, draw: (note?: Node) => void) {
     if (!(this.source instanceof RepoSource)) {
-      draw(h('p', { class: 'error', role: 'alert' }, 'Demo models cannot be saved.'));
+      draw(h('p', { class: 'error', role: 'alert' }, 'Changes to the included model can’t be saved.'));
       return;
     }
     const g = groupKey(i.group!);
@@ -2624,7 +2624,7 @@ export class ModelPage {
         ? h(
             'span',
             { class: 'actions' },
-            h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Demo models cannot be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
+            h('button', { type: 'button', class: 'small primary', disabled: !canSave || this.saving, title: canSave ? 'Commit to the builds repo' : 'Changes to the included model can’t be saved', onclick: () => void this.save() }, this.saving ? 'Saving…' : 'Save'),
             h('button', { type: 'button', class: 'small', disabled: this.saving || !this.undoStack.length, onclick: () => this.undo() }, 'Undo'),
             h('button', { type: 'button', class: 'small', disabled: this.saving, onclick: () => this.undoAll() }, 'Undo all'),
           )

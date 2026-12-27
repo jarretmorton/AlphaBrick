@@ -19,15 +19,15 @@ export function expiryBadge(s: AppSettings): HTMLElement | null {
   return h('span', { class: `badge expiry-${e.state}` }, e.text);
 }
 
-/** DECISIONS J7d: demo models are hidden once a builds repo is connected; this shows them again. Kept on this device. */
+/** DECISIONS J7d: the included model is hidden once a builds repo is connected; this shows it again. Kept on this device. */
 export function demoSwitch(): HTMLElement {
   const box = h('input', { id: 'show-demos', type: 'checkbox', checked: loadShowDemos(localStorage), onchange: () => saveShowDemos(localStorage, box.checked) });
   return h(
     'div',
     { class: 'settings-switch' },
     box,
-    h('label', { for: 'show-demos' }, 'Show demo models'),
-    h('p', { class: 'hint' }, 'The bundled demo models (box stand-ins) are hidden from the model list while a builds repo is connected. Turn this on to list them too.'),
+    h('label', { for: 'show-demos' }, 'Show the included model'),
+    h('p', { class: 'hint' }, 'Alphy, the model that comes with the app, is hidden from the model list while a builds repo is connected. Turn this on to list it too.'),
   );
 }
 

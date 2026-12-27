@@ -79,11 +79,11 @@ export function tokenExpiry(date: string, now: Date = new Date()): Expiry {
   return { state: 'ok', days, text: `Token expires ${date} (in ${days} days).` };
 }
 
-// ---- demo models (DECISIONS J7d) ---------------------------------------------
+// ---- the included model (DECISIONS J7d) ---------------------------------------------
 
 const DEMOS_KEY = 'alphabrick.showDemos.v1';
 
-/** The Settings switch: show the bundled demo models even with a builds repo connected. Off unless turned on. */
+/** The Settings switch: show the included model even with a builds repo connected. Off unless turned on. */
 export function loadShowDemos(store: Pick<KV, 'getItem'>): boolean {
   return store.getItem(DEMOS_KEY) === 'true';
 }
@@ -93,7 +93,7 @@ export function saveShowDemos(store: KV, on: boolean) {
   else store.removeItem(DEMOS_KEY);
 }
 
-/** Demo models are hidden once a builds repo is connected (a token is set), unless the switch shows them. */
+/** The included model is hidden once a builds repo is connected (a token is set), unless the switch shows it. */
 export function demosShown(s: Pick<AppSettings, 'token'>, showDemos: boolean): boolean {
   return !s.token || showDemos;
 }
