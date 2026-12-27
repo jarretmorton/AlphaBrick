@@ -165,7 +165,7 @@ function githubSection(onSaved: () => void): HTMLElement {
       h('label', { for: 'device' }, 'This device’s name'),
       device,
       h('p', { class: 'hint' }, 'Added to each change, so the repo shows which device made it.'),
-      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'Save'), h('button', { type: 'button', onclick: () => void test() }, 'Test connection'), forget),
+      h('div', { class: 'actions token-actions' }, h('button', { type: 'submit', class: 'primary' }, 'Save'), h('button', { type: 'button', onclick: () => void test() }, 'Test connection'), forget),
       status,
     ),
     h(

@@ -16,3 +16,7 @@ Models live in the private AlphaBrick-Builds repo, which has its own rules.
    `npm test -w app` for viewer changes). A push to `main` deploys the app.
 5. This repo is public. Don't copy anything here from `STATUS.md`,
    `DECISIONS.md` or a private model unless Jarret asks.
+6. This app follows the app style guide (`2026-12-25-app-style-guide.md` in the private `notes` repo), shared by
+   HarkenJot, DinnerCart, RockID, Addonaut, AtomiTron and AlphaBrick. Before changing anything people can see, read
+   the part it touches. Before asking for a look or a merge, do its section "Before Jarret looks": run the style
+   check, compare with the sibling apps, look for the same fault in all six, and say what only a real device can show.
