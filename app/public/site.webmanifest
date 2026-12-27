@@ -1,7 +1,7 @@
 {
   "name": "AlphaBrick",
   "short_name": "AlphaBrick",
-  "description": "Brick-compatible models from a private builds repo: 3D, steps, parts lists, checks and diffs.",
+  "description": "AI assisted Lego building",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

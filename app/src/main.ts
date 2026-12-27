@@ -45,13 +45,15 @@ root.append(
   h(
     'header',
     { class: 'top' },
-    // the icon, name and version are one button that reloads the app, so a new version arrives
+    // the icon, name, version and tagline are one button that reloads the app, so a new version arrives
     h(
       'button',
       { type: 'button', class: 'brand', title: 'Reload', 'aria-label': `AlphaBrick v${APP_BUILD.version}. Reload`, onclick: () => location.reload() },
-      h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 32, height: 32, alt: '' }),
-      // one line of text, so the name and version share a baseline (as in RockID)
-      h('span', { class: 'brand-text' }, h('span', { class: 'brand-name' }, 'AlphaBrick'), ' ', h('span', { class: 'app-version' }, `v${APP_BUILD.version}`)),
+      h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 36, height: 36, alt: '' }),
+      h('span', { class: 'brand-text' },
+        // one line of text, so the name and version share a baseline (as in RockID)
+        h('span', { class: 'brand-line' }, h('span', { class: 'brand-name' }, 'AlphaBrick'), ' ', h('span', { class: 'app-version' }, `v${APP_BUILD.version}`)),
+        h('span', { class: 'brand-tagline' }, 'AI assisted Lego building')),
     ),
     h('nav', { 'aria-label': 'Pages' }, navLinks.home, navLinks.settings),
   ),
