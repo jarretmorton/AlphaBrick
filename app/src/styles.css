@@ -574,7 +574,8 @@ body.lb-open { overflow: hidden; }
   body { overflow: hidden; }
   #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   header.top, .banner { flex: none; }
-  main { flex: 1; min-height: 0; overflow-y: scroll; }
+  /* the scrollbar shows only when there is more to see; its 8px are kept free either way, so nothing shifts */
+  main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
   main:focus { outline: none; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: var(--soft); }
@@ -585,6 +586,6 @@ body.lb-open { overflow: hidden; }
   }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  body.on-model main { overflow: hidden; } /* the view stays; its side panel scrolls */
+  body.on-model main { overflow: hidden; scrollbar-gutter: auto; } /* the view stays; its side panel scrolls */
   .model-page { height: 100%; }
 }
