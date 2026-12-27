@@ -116,7 +116,7 @@ header.top nav a {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0;
   border-radius: 8px; color: #d1d5db; text-decoration: none; font-size: var(--fs-md);
 }
-header.top .nav-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+header.top .nav-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 header.top .nav-label { display: none; }
 /* the current page: a soft pill with a bold label, so it never relies on colour alone */
 header.top nav a.active { background: var(--top-active); color: #fff; font-weight: 700; }

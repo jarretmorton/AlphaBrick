@@ -32,7 +32,7 @@ const main = h('main', { tabindex: '-1' });
 /** A header page: an icon, with its name beside it from 720px. */
 function navLink(href: string, name: string, paths: string): HTMLElement {
   const a = h('a', { href, 'aria-label': name, title: name });
-  a.innerHTML = `<svg class="nav-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">${paths}</svg>`;
+  a.innerHTML = `<svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">${paths}</svg>`;
   a.append(h('span', { class: 'nav-label' }, name));
   return a;
 }
@@ -49,7 +49,7 @@ root.append(
     h(
       'button',
       { type: 'button', class: 'brand', title: 'Reload', 'aria-label': `AlphaBrick v${APP_BUILD.version}. Reload`, onclick: () => location.reload() },
-      h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 30, height: 30, alt: '' }),
+      h('img', { class: 'logo', src: `${import.meta.env.BASE_URL}favicon.svg`, width: 32, height: 32, alt: '' }),
       // one line of text, so the name and version share a baseline (as in RockID)
       h('span', { class: 'brand-text' }, h('span', { class: 'brand-name' }, 'AlphaBrick'), ' ', h('span', { class: 'app-version' }, `v${APP_BUILD.version}`)),
     ),
