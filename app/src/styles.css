@@ -568,7 +568,8 @@ body.lb-open main { overflow: hidden; }
 /* Only the page under the banner scrolls, on every device, like the other apps:
    pulled past its end, it bounces and the banner stays still. */
 body { overflow: hidden; }
-#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+/* In the installed app the screen reaches behind the phone's navigation bar, so stop above it. */
+#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
 header.top, .banner { flex: none; }
 main { flex: 1; min-height: 0; overflow-y: auto; }
 main:focus { outline: none; }
