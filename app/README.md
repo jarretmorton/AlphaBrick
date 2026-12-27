@@ -197,7 +197,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   added or changed glows green and cyan, so neither depends on the color of the
   brick. A pulse runs for 30 s, then stays as a steady glow; with reduced
   motion set on the device it is steady from the start.
-- **3D view settings** (gear on the 3D view; kept per device): edges
+- **3D view settings** (sliders on the 3D view; kept per device): edges
   (on / soft / off), lighting (studio / soft / bright), background (theme /
   white / gray / gradient), color by (color / top-level submodel / step,
   with a legend), camera (perspective / orthographic), ground shadow (a soft

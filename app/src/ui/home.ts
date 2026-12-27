@@ -8,6 +8,7 @@ import { readCheck } from '../lib/check.ts';
 import { runLabel, runsTitle, scoreHistory } from '../lib/verdicts.ts';
 import { loadCheckBadge, pendingCheckBadge, stateBadge } from './badges.ts';
 import { errorBox, h, replace } from './dom.ts';
+import { icon } from './icons.ts';
 import { newModelPanel } from './new-model.ts';
 
 /** One row: title, slug, state badge (repo models) and check badge, filled in when check.json arrives. */
@@ -125,7 +126,7 @@ function repoList(repo: RepoSource, initial: ModelSummary[], folders: Folder[]):
           if (open) menu(m.slug, panel);
         },
       },
-      '⋯',
+      icon('more'),
     );
     li = h('li', { 'data-slug': m.slug }, h('div', { class: 'model-row' }, modelLink(repo, m, () => check), toggle), record, panel);
     rows.set(m.slug, li);
