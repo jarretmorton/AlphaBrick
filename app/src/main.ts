@@ -2,7 +2,7 @@ import './styles.css';
 import { loadSettings, tokenExpiry } from './lib/settings.ts';
 import { initTheme } from './lib/theme.ts';
 import { onMissingPiece, updatedNote } from './lib/update.ts';
-import { h, scroller } from './ui/dom.ts';
+import { h } from './ui/dom.ts';
 import { homePage } from './ui/home.ts';
 import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-page.ts';
 import { settingsPage } from './ui/settings.ts';
@@ -109,7 +109,7 @@ function render() {
   }
   modelPage?.dispose();
   modelPage = null;
-  scroller().scrollTo(0, 0);
+  main.scrollTo(0, 0);
   document.title = 'AlphaBrick';
   if (r.page === 'model') {
     modelPage = new ModelPage(r);
@@ -124,7 +124,7 @@ function render() {
   }
   else main.replaceChildren(homePage());
   // so Page Down and the arrow keys scroll it straight away
-  if (scroller() !== window && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
+  if (!main.contains(document.activeElement)) main.focus({ preventScroll: true });
 }
 
 addEventListener('hashchange', render);
