@@ -2,11 +2,11 @@
 
 <img width="120" height="120" alt="AlphaBrick icon: Alphy, a small white brick robot with round eyes, a fin and both clip hands raised, on a green baseplate" src="app/public/icon-512.png"/>
 
-**Brick-compatible builds that an AI can work on, and a checker that keeps it honest**
+**AI assisted Lego building**
 
-**[Open AlphaBrick →](https://jarretmorton.github.io/AlphaBrick/)**: a phone-first viewer that runs in your browser. Alphy, the mascot, opens without any setup. Your own models open from a private GitHub repo, with a token kept on your device.
+**[Open AlphaBrick →](https://jarretmorton.github.io/AlphaBrick/)** It runs in your browser. Alphy, the mascot, opens without any setup. Your own models open from a private GitHub repo, with a token kept on your device.
 
-AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as LDraw files in a private GitHub repo. An AI agent or a person edits them directly and commits to `main`, and every push runs `brick check`. The check asks whether the parts exist, whether any of them collide, whether they all hold together, and whether the parts could be bought. The viewer shows the model, its build steps, its parts list and its check results on a phone or a desktop, and can make small edits itself.
+AlphaBrick is a personal CAD toolkit for brick-compatible models: builds that an AI can work on, and a checker that keeps it honest. Builds live as LDraw files in a private GitHub repo. An AI agent or a person edits them directly and commits to `main`, and every push runs `brick check`. The check asks whether the parts exist, whether any of them collide, whether they all hold together, and whether the parts could be bought. The viewer shows the model, its build steps, its parts list and its check results on a phone or a desktop, and can make small edits itself.
 
 <img src="docs/screenshots/desktop.png" width="720" alt="The 1621-1 Lunar MPV Vehicle in the desktop viewer: the model in 3D on the left, and part, step and submodel counts on the right">
 
@@ -24,12 +24,11 @@ AlphaBrick is a personal CAD toolkit for brick-compatible models. Builds live as
 - **Test record**: each held-out and reference set shows its score history in its folder, from the official run to the latest check ("119 → 3, all model errors"). On the Check tab each issue carries its verdict (model error, open, known limit…) and a note from the set's `verdicts.yaml`, and the failures fixed since are listed below.
 - **Folders**: the model list is grouped into folders (My builds, Reference, Evals, Held-out), each with a one-line description. **Move to folder…** and **Delete model…** (unlocked models only; you type the model's name to confirm) are on each model.
 - **Model states**: each model is Draft, Ready (it must pass the blocking checks) or Locked (nothing may change it), shown on every model in the list.
-- **Light and dark themes**: light, dark or follow the system, chosen per device.
-- **Add to Home Screen**: installs on a phone as an app, with its own icon.
+- **Light and dark themes**: Light, Dark or System, chosen per device in Settings.
 
 | Models | 3D | Steps | Parts |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/models.png" width="200" alt="Model list grouped into folders (My builds, Reference), each build with its Draft, Ready or Locked state and whether its check passes"> | <img src="docs/screenshots/view.png" width="200" alt="3D tab: the Lunar MPV Vehicle with its part, step and submodel counts and how long it took to open"> | <img src="docs/screenshots/steps.png" width="200" alt="Steps tab: Alphy part-built, with the parts of the current step bright and earlier ones faded"> | <img src="docs/screenshots/parts.png" width="200" alt="Parts tab: every part with a checkbox, and BrickLink XML and CSV export buttons"> |
+| <img src="docs/screenshots/models.png" width="200" alt="Model list grouped into folders, with Reference open: each model with its Locked state, whether its check passes, and its score history"> | <img src="docs/screenshots/view.png" width="200" alt="3D tab: the Lunar MPV Vehicle with its part, step and submodel counts and how long it took to open"> | <img src="docs/screenshots/steps.png" width="200" alt="Steps tab: Alphy part-built, with the parts of the current step bright and earlier ones faded"> | <img src="docs/screenshots/parts.png" width="200" alt="Parts tab: every part with a checkbox, and BrickLink XML and CSV export buttons"> |
 | **Check** | **Photos** | **Alphy** | **Dark theme** |
 | <img src="docs/screenshots/check.png" width="200" alt="Check tab for an imported Studio model: the overall result, then each issue by level, with Alternates for parts named only in Studio"> | <img src="docs/screenshots/photos.png" width="200" alt="Photos tab: Alphy in 3D above the photos of the real build he was modelled from"> | <img src="docs/screenshots/alphy.png" width="200" alt="Alphy, the mascot, in 3D"> | <img src="docs/screenshots/view-dark.png" width="200" alt="3D tab in the dark theme"> |
 
@@ -74,7 +73,20 @@ Open the viewer and open Alphy, the model that comes with it. To use your own bu
 
 GitHub doesn't let a web page read a token's expiry, so you type the expiry date into Settings, and the app warns you 7 days before it runs out.
 
-## Working on it
+## Add to your Home Screen
+
+- **iPhone or iPad (Safari):** Share → **Add to Home Screen**
+- **Android (Chrome or Edge):** ⋮ → **Add to Home screen**, or **Install app**
+
+It needs an internet connection, even when installed.
+
+## Data and backup
+
+The viewer has no server and no account. Your token and settings stay in that browser's local storage, and requests go straight from your browser to the GitHub API. Part geometry and connection data come from public GitHub copies of the LDraw library and the LDCad Shadow Library. The part pictures in the Alternates picker come from Rebrickable.
+
+Your models are in your GitHub repo, which keeps every version, so there is no separate backup.
+
+## Local development
 
 ```bash
 npm install
@@ -88,13 +100,6 @@ npm run build -w app              # type-check, then build to app/dist
 
 More detail: [the viewer](app/README.md), [the CLI](packages/cli/README.md) and [the `check.json` format](packages/check/CHECK-JSON.md).
 
-### Deploy to GitHub Pages
-
-The viewer is live at <https://jarretmorton.github.io/AlphaBrick/>. It has a build step, so it deploys through GitHub Actions.
-
-1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Push to `main`. [The workflow](.github/workflows/deploy.yml) runs the tests, builds, and publishes `app/dist/`. If any test fails, nothing deploys.
-
 ### Icons
 
 The icon is Alphy, the mascot, on a green baseplate: head, torso and raised clip hands, moved up so the bottom-right corner, where Android adds the browser's badge, stays clear. `app/public/icon.svg` is the master; `favicon.svg`, for the browser tab and the header, drops the studs, which turn to noise at small sizes. Android home screens use `icon-maskable-*.png`, the only icons in the manifest: the same picture at two-thirds size on a baseplate that runs to the edges, because Android shows only the middle two-thirds of a web app's icon (without it, Alphy came out zoomed 1.5×). To regenerate the PNGs, run `npm run icons -w app`.
@@ -103,9 +108,12 @@ The icon is Alphy, the mascot, on a green baseplate: head, torso and raised clip
 
 To retake the screenshots above from a local checkout of the builds repo, run `node app/scripts/screenshots.ts --builds <path>`. The script answers the viewer's GitHub API calls from the checkout, so it needs no token.
 
-## Data & privacy
+## Deploy to GitHub Pages
 
-The viewer has no server and no account. Your token and settings stay in that browser's local storage, and requests go straight from your browser to the GitHub API. Part geometry and connection data come from public GitHub copies of the LDraw library and the LDCad Shadow Library. The part pictures in the Alternates picker come from Rebrickable.
+The viewer is live at <https://jarretmorton.github.io/AlphaBrick/>. It has a build step, so it deploys through GitHub Actions.
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main`. [The workflow](.github/workflows/deploy.yml) runs the tests, builds, and publishes `app/dist/`. If any test fails, nothing deploys.
 
 ## Credits
 
