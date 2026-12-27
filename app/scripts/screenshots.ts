@@ -25,7 +25,7 @@ const opt = (k: string, d: string) => (args.includes(k) ? args[args.indexOf(k) +
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
 const builds = resolve(opt('--builds', join(root, '../../alphabrick-builds')));
-const outDir = resolve(root, '../docs/screenshots');
+const outDir = resolve(opt('--out', join(root, '../docs/screenshots')));
 const only = opt('--only', '').split(',').filter(Boolean);
 const REPO = 'jarretmorton/AlphaBrick-Builds';
 
@@ -105,12 +105,12 @@ async function shot(name: string, hash: string, opts: { theme?: 'light' | 'dark'
 }
 
 /** Scrolls the page so the first element with this text sits just under the sticky header. */
-async function top(page: any, text: string, offset = 64) {
-  await page.getByText(text, { exact: false }).first().evaluate((el: Element, off: number) => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -off); }, offset);
+async function top(page: any, text: string, offset = 12) {
+  await page.getByText(text, { exact: false }).first().evaluate((el: Element, off: number) => { el.scrollIntoView({ block: 'start' }); document.querySelector('main')!.scrollBy(0, -off); }, offset);
 }
 
 const LUNAR = 'omr-1621-1-lunar-mpv-vehicle';
-await shot('models', '#/', { wait: 'Alphy' });
+await shot('models', '#/', { wait: 'Reference', then: (p) => p.locator('details.folder', { hasText: 'Reference' }).locator('summary').first().click() });
 await shot('view', `#/repo/${LUNAR}/view`, { wait: 'Opened in' });
 await shot('alphy', '#/repo/alphy/view', { wait: 'Opened in' });
 await shot('steps', '#/repo/alphy/steps?step=8', { wait: 'Step 8' });
