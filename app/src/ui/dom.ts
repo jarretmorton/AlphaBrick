@@ -64,8 +64,7 @@ export function replace(el: Element, ...children: (Child | Child[])[]) {
   append(el, children);
 }
 
-/** What scrolls the page: with a mouse, the part under the banner; on a phone, the window. */
-export function scroller(): Window | HTMLElement {
-  const main = document.querySelector('main');
-  return main && matchMedia('(hover: hover) and (pointer: fine)').matches ? main : window;
+/** What scrolls the page: the part under the banner, never the window. */
+export function scroller(): HTMLElement | null {
+  return document.querySelector('main');
 }

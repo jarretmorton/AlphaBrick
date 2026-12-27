@@ -2076,7 +2076,7 @@ export class ModelPage {
       this.el.classList.add('rp-open');
       // opened from far down the Check tab: bring it up under the pinned view
       const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
-      if (Math.abs(gap) > 1) scroller().scrollBy?.(0, gap);
+      if (Math.abs(gap) > 1) scroller()?.scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;
   }
