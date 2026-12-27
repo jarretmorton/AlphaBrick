@@ -8,6 +8,12 @@ import { ModelPage, REOPEN, TABS, type ModelRoute, type Tab } from './ui/model-p
 import { settingsPage } from './ui/settings.ts';
 import { APP_BUILD } from './lib/version.ts';
 
+declare global {
+  interface Window {
+    appStarted?: boolean;
+  }
+}
+
 type Route = { page: 'home' } | { page: 'settings'; about?: true } | ({ page: 'model' } & ModelRoute);
 
 export function parseRoute(hash: string): Route {
@@ -132,6 +138,7 @@ addEventListener(REOPEN, (e) => {
   (modelPage as ModelPage | null)?.tell((e as CustomEvent<string>).detail);
 });
 render();
+window.appStarted = true; // index.html says so when this is never reached
 
 // a piece of the app that is loaded when first needed did not come
 addEventListener('vite:preloadError', (e) => {
