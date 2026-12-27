@@ -6,6 +6,7 @@ import { orderPhotos, photoLabel } from '../src/lib/photos.ts';
 import { saveSettings } from '../src/lib/settings.ts';
 import { RepoSource } from '../src/source.ts';
 import { ModelPage } from '../src/ui/model-page.ts';
+import { noNetwork } from './included.ts';
 import CART from '../test-fixtures/small-cart.mpd?raw';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -89,7 +90,8 @@ describe('Photos tab', () => {
     });
 
   it('is a tab between Parts and Check', async () => {
-    const page = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'view' });
+    noNetwork();
+    const page = new ModelPage({ kind: 'demo', slug: 'alphy', tab: 'view' });
     await until(() => page.el.querySelectorAll('.tabs a').length > 0);
     expect([...page.el.querySelectorAll('.tabs a')].map((a) => a.textContent)).toEqual(['3D', 'Steps', 'Parts', 'Photos', 'Check', 'Diff']);
     page.dispose();
@@ -144,15 +146,16 @@ describe('Photos tab', () => {
     page.dispose();
   });
 
-  it('a model with no photos, and a demo model, say so', async () => {
+  it('a model with no photos, and the included model, say so', async () => {
     stubRepo({ 'models/rover/packed.mpd': CART, 'models/rover/build.yaml': 'title: Rover\n' });
     const page = new ModelPage({ kind: 'repo', slug: 'rover', tab: 'photos' });
     await until(() => /No photos/.test(page.el.querySelector('.panel')!.textContent ?? ''));
     expect(page.el.querySelector('.photos-note')!.textContent).toBe('No photos in models/rover/refs/ yet.');
     expect(page.el.querySelector('.photos-missing')!.textContent).toBe('missing: front, side, top');
     page.dispose();
+    noNetwork();
     const demo = new ModelPage({ kind: 'demo', slug: 'small-cart', tab: 'photos' });
-    await until(() => /Demo models/.test(demo.el.querySelector('.panel')!.textContent ?? ''));
+    await until(() => /included model/.test(demo.el.querySelector('.panel')!.textContent ?? ''));
     demo.dispose();
   });
 

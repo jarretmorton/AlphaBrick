@@ -1,6 +1,6 @@
 /**
  * Where models come from: the private builds repo (GitHub contents API) or
- * the demo fixtures bundled with the app (no token needed).
+ * the model that comes with the app, Alphy (no token needed).
  */
 import { GitHubClient, BrowserTextCache, type CommitInfo } from './lib/github.ts';
 import { readFoldersYaml, type Folder } from './lib/folders.ts';
@@ -31,7 +31,7 @@ export interface ModelSource {
   packed(slug: string): Promise<PackedResult>;
   /** check.json next to the model, parsed, or null. */
   check(slug: string): Promise<unknown | null>;
-  /** build.yaml, read, or null when there is none (demo models have none). */
+  /** build.yaml, read, or null when there is none (the included model has none). */
   build(slug: string): Promise<BuildInfo | null>;
   /** verdicts.yaml, the test record of a held-out or reference set (DECISIONS J9), or null. */
   verdicts(slug: string): Promise<VerdictRecord | null>;
@@ -192,53 +192,51 @@ export class RepoSource implements ModelSource {
   }
 }
 
-// Demo fixtures: hand-written ones are committed; packed ones with real LDraw
-// parts exist only where `npm run fixtures` has been run (never committed).
-const demoFiles = import.meta.glob('../test-fixtures/**/*.mpd', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
-const demoChecks = import.meta.glob('../test-fixtures/**/*.check.json', { import: 'default' }) as Record<string, () => Promise<unknown>>;
+// The model that comes with the app, Alphy (app/models/). Only its model.mpd is
+// in git; scripts/pack-included.ts adds the LDraw parts to the built site
+// (models/alphy.mpd). `npm run fixtures` adds timing models, never committed.
+const INCLUDED = 'alphy';
+const INCLUDED_TITLE = 'Alphy (AlphaBrick mascot)';
+const fixtures = import.meta.glob('../test-fixtures/packed/*.mpd', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
-function demoKey(path: string) {
-  return path.replace(/^.*test-fixtures\//, '').replace(/\.mpd$/, '').replace(/\//g, '~');
-}
-
-/** Versions of a demo model, for the diff: name-v2.mpd is a later version of name.mpd. */
-function demoVersions(slug: string): string[] {
-  const keys = Object.keys(demoFiles).map(demoKey);
-  const base = slug.replace(/-v\d+$/, '');
-  return keys.filter((k) => k === base || new RegExp(`^${base}-v\\d+$`).test(k)).sort();
-}
-
-/** Shown wherever bundled demo models appear: they carry box stand-ins, not LDraw parts. */
-export const DEMO_NOTE = 'Demo: parts shown as boxes. Real parts appear for models in AlphaBrick-Builds.';
-
-/**
- * The notice for a demo model, or null. Packed fixtures with real parts exist
- * only in local builds (`npm run fixtures`), never on the deployed site.
- */
-export function demoNotice(slug: string): string | null {
-  return slug.startsWith('packed~') ? null : DEMO_NOTE;
-}
+const fixtureKey = (path: string) => `packed~${path.replace(/^.*\//, '').replace(/\.mpd$/, '')}`;
 
 export class DemoSource implements ModelSource {
   readonly kind = 'demo' as const;
   static list(): ModelSummary[] {
-    return Object.keys(demoFiles)
-      .map(demoKey)
-      .filter((k) => !/-v\d+$/.test(k))
-      .sort()
-      .map((slug) => ({ slug, title: slug.replace(/^packed~/, '').replace(/-/g, ' ') + (slug.startsWith('packed~') ? ' (real parts)' : ''), status: 'demo' }));
+    return [
+      { slug: INCLUDED, title: INCLUDED_TITLE },
+      ...Object.keys(fixtures)
+        .map(fixtureKey)
+        .sort()
+        .map((slug) => ({ slug, title: `${slug.replace(/^packed~/, '').replace(/-/g, ' ')} (timing)` })),
+    ];
   }
-  private async file(key: string) {
-    const path = Object.keys(demoFiles).find((p) => demoKey(p) === key);
-    if (!path) throw new NotFoundError(`No demo model “${key}”.`);
-    return demoFiles[path]();
-  }
+  /** With its parts when the site has them; else model.mpd alone, and the page reads the parts from the LDraw mirror. */
   async packed(slug: string): Promise<PackedResult> {
-    return { kind: 'model', text: await this.file(slug), file: 'packed.mpd' };
+    if (slug === INCLUDED) {
+      const text = await this.sitePacked();
+      return text ? { kind: 'model', text, file: 'packed.mpd' } : { kind: 'model', text: await this.model(slug), file: 'model.mpd' };
+    }
+    return { kind: 'model', text: await this.model(slug), file: 'packed.mpd' };
   }
-  async check(slug: string) {
-    const path = Object.keys(demoChecks).find((p) => p.replace(/^.*test-fixtures\//, '').replace(/\.check\.json$/, '').replace(/\//g, '~') === slug);
-    return path ? demoChecks[path]() : null;
+  private async sitePacked(): Promise<string | null> {
+    try {
+      const res = await fetch(new URL(`models/${INCLUDED}.mpd`, document.baseURI).href);
+      const text = res.ok ? await res.text() : '';
+      return text.startsWith('0 FILE ') ? text : null; // a dev server answers a missing file with a web page
+    } catch {
+      return null;
+    }
+  }
+  private async model(slug: string): Promise<string> {
+    if (slug === INCLUDED) return (await import('../models/alphy/model.mpd?raw')).default;
+    const path = Object.keys(fixtures).find((p) => fixtureKey(p) === slug);
+    if (!path) throw new NotFoundError(`No model “${slug}” comes with the app.`);
+    return fixtures[path]();
+  }
+  async check(slug: string): Promise<unknown | null> {
+    return slug === INCLUDED ? (await import('../models/alphy/check.json')).default : null;
   }
   async build(): Promise<BuildInfo | null> {
     return null;
@@ -246,19 +244,18 @@ export class DemoSource implements ModelSource {
   async verdicts(): Promise<VerdictRecord | null> {
     return null;
   }
-  async commits(slug: string): Promise<CommitInfo[]> {
-    return demoVersions(slug)
-      .reverse()
-      .map((k, i) => ({ sha: k, message: i === 0 ? `${k}: latest demo version` : `${k}: earlier demo version`, author: 'demo', date: '', bot: false }));
+  /** One version only, so there is nothing to compare. */
+  async commits(): Promise<CommitInfo[]> {
+    return [];
   }
-  async at(_slug: string, ref: string) {
-    const t = await this.file(ref);
+  async at(slug: string) {
+    const t = await this.model(slug);
     return { model: t, packed: t };
   }
   async photos(): Promise<Photo[]> {
     return [];
   }
   async photo(p: Photo): Promise<Blob> {
-    throw new NotFoundError(`Demo models have no photos (${p.name}).`);
+    throw new NotFoundError(`The included model has no photos (${p.name}).`);
   }
 }
