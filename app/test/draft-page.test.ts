@@ -93,6 +93,36 @@ describe('the shared draft in the page', () => {
     expect(gh.read('main', FILE)).toBe(gh.read(DRAFT, FILE));
   }, 30_000);
 
+  it('Redo brings back an undone step next to what Claude added since, and a new edit clears it', async () => {
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+    const p = page as any;
+    await p.model.resolver.loadTree('3001.dat');
+    const at = (x: number) => Float64Array.of(x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1);
+    const key = (k: string, more = {}) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, ctrlKey: true, ...more }));
+    expect(button('Redo').disabled).toBe(true);
+    p.putPart('3001', 4, at(100));
+    await until('it saves', () => refs(gh.read(DRAFT, FILE)).includes('3001.dat'));
+    button('Undo').click();
+    expect(refs(p.draftText)).toEqual(['3020.dat']);
+    await until('the undo saves', () => !refs(gh.read(DRAFT, FILE)).includes('3001.dat'));
+    gh.push(DRAFT, FILE, `${gh.read(DRAFT, FILE)!.trimEnd()}\n1 4 200 0 0 1 0 0 0 1 0 0 0 1 3022.dat\n`, 'cart: add 3022');
+    await until('the pushed part shows', () => refs(p.draftText).includes('3022.dat'));
+    button('Redo').click();
+    expect(refs(p.draftText).sort()).toEqual(['3001.dat', '3020.dat', '3022.dat']);
+    expect(button('Redo').disabled).toBe(true);
+    // the same from the keyboard
+    key('z');
+    expect(refs(p.draftText)).not.toContain('3001.dat');
+    key('Z', { shiftKey: true });
+    expect(refs(p.draftText)).toContain('3001.dat');
+    key('z');
+    p.putPart('3001', 4, at(300));
+    expect(button('Redo').disabled).toBe(true);
+    expect(refs(p.draftText).filter((r) => r === '3001.dat')).toHaveLength(1);
+  }, 30_000);
+
   it('Discard draft asks on the page first; Cancel keeps the draft', async () => {
     gh.push(DRAFT, FILE, `${MODEL}1 4 200 0 0 1 0 0 0 1 0 0 0 1 3022.dat\n`, 'x');
     page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
@@ -175,7 +205,7 @@ describe('the shared draft in the page', () => {
     await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
     const p = page as any;
     const names = (el: Element) => [...el.querySelectorAll('.part-tools button')].map((b) => b.textContent);
-    const all = ['Other spot', 'Undo', 'Rotate', 'Connect', 'Color', 'Swap', 'Delete'];
+    const all = ['Other spot', 'Undo', 'Redo', 'Rotate', 'Connect', 'Color', 'Swap', 'Delete'];
     p.onPick(p.current.parts[0]);
     expect(names(p.infoCard)).toEqual(all);
     button('Rotate').click();

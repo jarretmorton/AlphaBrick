@@ -563,6 +563,9 @@ body.lb-open main { overflow: hidden; }
 .draft-card .hint { margin: 0 0 8px; }
 .draft-card .actions { margin: 0; }
 .draft-card .draft-actions { margin: 0 0 10px; }
+/* Add part has its own row, so the other three never break onto a second one */
+.draft-actions .draft-add { flex: 1 1 100%; }
+.draft-actions button { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
 .pal-status p { margin: 4px 0; }
 .pal-status .actions { margin: 4px 0 8px; }
 .pal-error { color: var(--err); }
@@ -571,7 +574,7 @@ body.lb-open main { overflow: hidden; }
 .pal-pick { display: flex; align-items: center; gap: 4px; flex: 1 1 45%; min-width: 0; }
 .pal-color { flex: 1; min-width: 0; min-height: var(--btn-lg); border: 2px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--fg); }
 @media (max-width: 599px) {
-  .draft-actions button { min-height: var(--btn-lg); flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
+  .draft-actions button { min-height: var(--btn-lg); }
   .palette button.small { min-height: var(--btn-md); font-size: var(--fs-md); }
 }
 

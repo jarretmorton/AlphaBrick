@@ -78,8 +78,8 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   step and source line. Renders on demand only. Shows how long the model took
   to open, split into fetch, parse, meshes and first frame.
 - **Part card tools**: a tapped part's card and the Add part palette (for the
-  part just added) have the same buttons. First row: **Other spot** and
-  **Undo**. Second row, each an icon (`src/ui/icons.ts`) with a word:
+  part just added) have the same buttons. First row: **Other spot**, **Undo**
+  and, in a shared draft, **Redo**. Second row, each an icon (`src/ui/icons.ts`) with a word:
   **Rotate**, **Connect**, **Color**, **Swap** (Alternates) and **Delete**. A
   tool opened from the palette goes back to it when it closes. On screens under 600 px wide the
   buttons show the icon only; the tool's name stays the button's label (read
@@ -180,13 +180,15 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   Edits to different parts are combined part by part
   (`packages/core/src/merge.ts`); when both changed the same part, yours stays
   and a message names it. Edits not saved yet are kept on the device through a
-  reload or a lost connection. **Undo** takes back only your own steps.
+  reload or a lost connection. **Undo** takes back only your own steps,
+  and **Redo** brings them back, next to whatever Claude changed since (Ctrl+Z
+  and Ctrl+Shift+Z or Ctrl+Y on a computer).
   Collisions and loose groups are counted in the bar by the checker's own L1
   to L3 code, run in a worker (`src/lib/live-check.ts`). **Save finished**
   makes one commit on the main branch, where the full check runs; **Discard
   draft** goes back to the saved version. Locked and imported models need a
   copy first. A model with no `model.mpd` yet offers **Start building**.
-- **Add part** (in a shared draft; it sits with **Undo** and **Save finished**
+- **Add part** (in a shared draft; it sits with **Undo**, **Redo** and **Save finished**
   under the model on the 3D tab): search every official part by number or
   name, pick a color, tap. The part goes on the tapped part, or on the last
   one added, at the first spot its connections fit without a collision;

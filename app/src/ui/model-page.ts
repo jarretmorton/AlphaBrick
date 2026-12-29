@@ -162,6 +162,8 @@ export class ModelPage {
   private looseDraws = new Map<string, (note?: Node) => void>();
   /** One entry per step, for Undo: the lines as they were before it, or a loose approval it added. */
   private undoStack: ({ before: string; after: string } | { lines: { ref: RefLine; part: string; matrix: Mat; color: number; hidden: string | null }[] } | { loose: string })[] = [];
+  /** Steps of the shared draft that Undo took back, for Redo; a new step clears it. */
+  private redoStack: { before: string; after: string }[] = [];
   /** The open tool panel (Alternates, Color, Rotate or Connect). */
   private toolEl: HTMLElement | null = null;
   private saveBar: HTMLElement;
@@ -585,7 +587,7 @@ export class ModelPage {
     return h(
       'div',
       { class: 'part-tools' },
-      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.undoButton()),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.undoButtons()),
       h(
         'div',
         { class: 'actions' },
@@ -598,17 +600,42 @@ export class ModelPage {
     );
   }
 
-  private undoButton() {
-    return h('button', { type: 'button', class: 'small', disabled: !this.undoStack.length, onclick: () => {
-      this.undo();
-      this.say(this.picked ? 'Undone.' : 'Taken back.');
-    } }, 'Undo');
+  private undoButtons() {
+    const button = (text: string, can: boolean, onclick: () => void) => h('button', { type: 'button', class: 'small', disabled: !can, onclick }, text);
+    return [
+      button('Undo', this.undoStack.length > 0, () => this.userUndo()),
+      this.draft ? button('Redo', this.redoStack.length > 0, () => this.redo()) : null,
+    ];
+  }
+
+  /** The person asked for Undo, so Redo can bring the step back. (Tools also call undo() to take back their own previews.) */
+  private userUndo() {
+    const step = this.undoStack.at(-1);
+    if (!step) return;
+    this.undo();
+    if ('before' in step) this.redoStack.push(step);
+    this.drawTools();
+    this.drawDraftBar();
+    this.say(this.picked ? 'Undone.' : 'Taken back.');
+  }
+
+  /** Do the last undone step again, on top of what Claude changed since. */
+  private redo() {
+    const step = this.redoStack.pop();
+    if (!step || !this.model || !this.draft) return;
+    this.spots = null;
+    this.undoStack.push(step);
+    const text = mergeModels(step.before, step.after, this.draft.text, 'mine').text;
+    const { added } = partChanges(this.draftText, text);
+    this.showText(text, undefined, added.length === 1 ? added[0].line : undefined);
+    this.draft.edit(this.draftText);
+    this.say('Done again.');
   }
 
   /** Redraw the picked part's buttons where they are shown now. */
   private drawTools() {
     const p = this.picked;
-    if (this.palette) replace(this.palette.tools, p && this.refOf(p) ? this.partTools(p) : this.undoStack.length ? h('div', { class: 'actions' }, this.undoButton()) : null);
+    if (this.palette) replace(this.palette.tools, p && this.refOf(p) ? this.partTools(p) : this.undoStack.length || this.redoStack.length ? h('div', { class: 'actions' }, this.undoButtons()) : null);
     else if (this.connecting) replace(this.connectButtons!, p ? this.partTools(p) : null);
     else if (!this.infoCard.hidden) this.drawCard();
   }
@@ -640,11 +667,23 @@ export class ModelPage {
       this.setFullscreen(false);
       return;
     }
+    if (this.draft && this.editKey(e)) return e.preventDefault();
     if (this.route.tab !== 'steps' || !this.model || (e.target as HTMLElement)?.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.go({ step: Math.min(this.stepIndex() + 1, this.stepCount() - 1) }, true);
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.go({ step: Math.max(this.stepIndex() - 1, 0) }, true);
     else return;
     e.preventDefault();
+  }
+
+  /** Editing keys in a shared draft; true when the key did something. */
+  private editKey(e: KeyboardEvent): boolean {
+    if ((e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]') || this.connecting || this.matching) return false;
+    const key = e.key.toLowerCase();
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return false;
+    if (key === 'z' && !e.shiftKey) this.userUndo();
+    else if (key === 'y' || (key === 'z' && e.shiftKey)) this.redo();
+    else return false;
+    return true;
   }
 
   /**
@@ -1682,6 +1721,7 @@ export class ModelPage {
 
   private takeEdit(text: string, lines?: Map<number, number>, pick?: number) {
     this.undoStack.push({ before: this.draftText, after: text });
+    this.redoStack = [];
     this.showText(text, lines, pick);
     this.draft!.edit(text);
   }
@@ -1761,10 +1801,12 @@ export class ModelPage {
       ...draftActions({
         status,
         canUndo: this.undoStack.length > 0,
+        canRedo: this.redoStack.length > 0,
         busy: this.finishing,
         confirming: !!this.confirmTimer,
         add: () => void this.openPalette(),
-        undo: () => this.undo(),
+        undo: () => this.userUndo(),
+        redo: () => this.redo(),
         finish: () => void this.finishDraft(),
       }),
     );
@@ -1812,6 +1854,7 @@ export class ModelPage {
       this.closeTool();
       await this.draft!.discard();
       this.undoStack = [];
+      this.redoStack = [];
       this.log.say('The draft is back to the saved version.');
     } catch (e) {
       this.failed('Not discarded.', e as Error);
@@ -2311,7 +2354,7 @@ export class ModelPage {
         row('Tip (side axis)', 'x'),
         row('Roll (front axis)', 'z'),
         pivotLine,
-        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.undo() }, 'Undo')),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.userUndo() }, 'Undo')),
         status,
       ),
     );
@@ -2520,7 +2563,7 @@ export class ModelPage {
         status,
         search,
         lists,
-        readOnly ? null : h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.undo() }, 'Undo')),
+        readOnly ? null : h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.userUndo() }, 'Undo')),
       ),
     );
     this.toolRefresh = () => {

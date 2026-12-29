@@ -73,11 +73,13 @@ export interface DraftBarOptions {
 export interface DraftActionsOptions {
   status: DraftStatus;
   canUndo: boolean;
+  canRedo: boolean;
   busy: boolean;
   /** Save finished was tapped once and waits for the second tap. */
   confirming: boolean;
   add(): void;
   undo(): void;
+  redo(): void;
   finish(): void;
 }
 
@@ -86,6 +88,7 @@ export function draftActions(o: DraftActionsOptions): HTMLElement[] {
   return [
     h('button', { type: 'button', class: 'primary draft-add', onclick: o.add }, '+ Add part'),
     h('button', { type: 'button', disabled: !o.canUndo, onclick: o.undo }, 'Undo'),
+    h('button', { type: 'button', disabled: !o.canRedo, onclick: o.redo }, 'Redo'),
     h('button', { type: 'button', disabled: o.busy || o.status.state === 'stopped', onclick: o.finish }, o.busy ? 'Saving…' : o.confirming ? 'Tap again to save' : 'Save finished'),
   ];
 }
