@@ -1,0 +1,10 @@
+# livewire set 294 model 322: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28088
+## downloadModel: HTTP 200, 130154 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6990 - Monorail Transport System.mpd (85658 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6990 - Monorail Transport System.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"89JYaSyKOptf2sdYntRe","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/322/6990-1.png?v=1795735316
+## viewModel: HTTP 200, 15979 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":322,"mainModelName":"6990-1.mpd"}},{"name":"sync-action-modals","params":{"id":"89JYaSyKOptf2sdYntRe","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/322/6990-1.png?v=1795735316

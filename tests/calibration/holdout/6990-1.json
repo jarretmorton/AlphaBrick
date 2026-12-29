@@ -1,0 +1,2457 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6990---monorail-transport-system.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 60,
+    "warnings": 7,
+    "parts": 1141,
+    "submodels": 43,
+    "steps": 44,
+    "ms": 3124
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "3710.dat is mirrored (det -1.000)",
+          "parts": [
+            {
+              "id": 6,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6990 - track - rise.ldr",
+              "line": 1669
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "3710.dat is mirrored (det -1.000)",
+          "parts": [
+            {
+              "id": 283,
+              "part": "3710.dat",
+              "color": 7,
+              "file": "6990 - track - rise.ldr",
+              "line": 1669
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -20.026)",
+          "parts": [
+            {
+              "id": 885,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1687
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.342)",
+          "parts": [
+            {
+              "id": 886,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1689
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -4.161)",
+          "parts": [
+            {
+              "id": 887,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1691
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -5.087)",
+          "parts": [
+            {
+              "id": 888,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1693
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -7.434)",
+          "parts": [
+            {
+              "id": 889,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1695
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -25.487)",
+          "parts": [
+            {
+              "id": 890,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1697
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -6.064)",
+          "parts": [
+            {
+              "id": 891,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1699
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -4.730)",
+          "parts": [
+            {
+              "id": 892,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1701
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.996)",
+          "parts": [
+            {
+              "id": 893,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1703
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.430)",
+          "parts": [
+            {
+              "id": 894,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1705
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.016)",
+          "parts": [
+            {
+              "id": 895,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1707
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.954)",
+          "parts": [
+            {
+              "id": 896,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1709
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.565)",
+          "parts": [
+            {
+              "id": 897,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1711
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.254)",
+          "parts": [
+            {
+              "id": 898,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1713
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -5.271)",
+          "parts": [
+            {
+              "id": 899,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1715
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.426)",
+          "parts": [
+            {
+              "id": 900,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1717
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.539)",
+          "parts": [
+            {
+              "id": 901,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1719
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.544)",
+          "parts": [
+            {
+              "id": 902,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1721
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.575)",
+          "parts": [
+            {
+              "id": 903,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1723
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.660)",
+          "parts": [
+            {
+              "id": 904,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1725
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.435)",
+          "parts": [
+            {
+              "id": 905,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1727
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.670)",
+          "parts": [
+            {
+              "id": 906,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1729
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.872)",
+          "parts": [
+            {
+              "id": 907,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1731
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.986)",
+          "parts": [
+            {
+              "id": 908,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1733
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.091)",
+          "parts": [
+            {
+              "id": 909,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1735
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -1.966)",
+          "parts": [
+            {
+              "id": 910,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1737
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.210)",
+          "parts": [
+            {
+              "id": 911,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1739
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.360)",
+          "parts": [
+            {
+              "id": 912,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1741
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -2.641)",
+          "parts": [
+            {
+              "id": 913,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1743
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -3.730)",
+          "parts": [
+            {
+              "id": 914,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1745
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -4.367)",
+          "parts": [
+            {
+              "id": 915,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1747
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -5.100)",
+          "parts": [
+            {
+              "id": 916,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1749
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -6.167)",
+          "parts": [
+            {
+              "id": 917,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1751
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -7.802)",
+          "parts": [
+            {
+              "id": 918,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1753
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -10.559)",
+          "parts": [
+            {
+              "id": 919,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1755
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -14.663)",
+          "parts": [
+            {
+              "id": 920,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1757
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -15.734)",
+          "parts": [
+            {
+              "id": 921,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1759
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -12.741)",
+          "parts": [
+            {
+              "id": 922,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1761
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "mirrored",
+          "message": "993.dat is mirrored (det -12.504)",
+          "parts": [
+            {
+              "id": 923,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1763
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 1141,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2678.dat \"Monorail Track Ramp Upper Section\" (line 1588 of 6990 - track.ldr, instance at root line 10) intersects s/2684s01.dat \"Monorail Motor - Brass Metal Twelve Tooth Gear (Obsolete)\" (line 697 of 6990 - train 2.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 287,
+              "part": "2678.dat",
+              "color": 7,
+              "file": "6990 - track.ldr",
+              "line": 1588
+            },
+            {
+              "id": 660,
+              "part": "s/2684s01.dat",
+              "color": 334,
+              "file": "6990 - train 2.ldr",
+              "line": 697
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4285a.dat \"Dish 6 x 6 Inverted Webbed Type 1\" (line 1295 of 6990 - station 1 - antenna.ldr, instance at root line 10) intersects 4740.dat \"Dish 2 x 2 Inverted\" (line 1296 of 6990 - station 1 - antenna.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 116,
+              "part": "4285a.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1295
+            },
+            {
+              "id": 117,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1296
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "u9068.dat \"Rack Winder 2 x 4 x 2 Axle\" (line 1027 of 6990 - station 1.ldr, instance at root line 10) intersects 2428.dat \"Rack 1 x 20\" (line 1290 of 6990 - station 1 - antenna.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 95,
+              "part": "u9068.dat",
+              "color": 0,
+              "file": "6990 - station 1.ldr",
+              "line": 1027
+            },
+            {
+              "id": 111,
+              "part": "2428.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1290
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "u9068.dat \"Rack Winder 2 x 4 x 2 Axle\" (line 1379 of 6990 - station 2.ldr, instance at root line 10) intersects 2428.dat \"Rack 1 x 20\" (line 1430 of 6990 - station 2 - platform.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 345,
+              "part": "u9068.dat",
+              "color": 0,
+              "file": "6990 - station 2.ldr",
+              "line": 1379
+            },
+            {
+              "id": 360,
+              "part": "2428.dat",
+              "color": 15,
+              "file": "6990 - station 2 - platform.ldr",
+              "line": 1430
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 3828,
+        "testedPairs": 2087,
+        "fitPairs": 26,
+        "meshingPairs": 0,
+        "collisions": 4,
+        "ms": 376,
+        "inset": 0.5,
+        "exempt": "752.dat 755.dat 756.dat 2446.dat 2447.dat 3626bp01.dat 3838.dat 973p6c.dat 3815.dat 3818.dat 3819.dat 3820.dat 4360.dat 3816.dat 3817.dat 3959.dat 973p6e.dat 3962a.dat 4006.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "52 parts have no (or only generic) connection data and count as connected by contact: u9068.dat×2, 2686.dat×2, 2688.dat×6, 2684.dat×1, 2682.dat×1, s/2684s01.dat×1, 993.dat×39",
+          "parts": [
+            {
+              "id": 95,
+              "part": "u9068.dat",
+              "color": 0,
+              "file": "6990 - station 1.ldr",
+              "line": 1027
+            },
+            {
+              "id": 345,
+              "part": "u9068.dat",
+              "color": 0,
+              "file": "6990 - station 2.ldr",
+              "line": 1379
+            },
+            {
+              "id": 651,
+              "part": "2686.dat",
+              "color": 0,
+              "file": "6990 - train 3.ldr",
+              "line": 903
+            },
+            {
+              "id": 652,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 3.ldr",
+              "line": 905
+            },
+            {
+              "id": 653,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 3.ldr",
+              "line": 907
+            },
+            {
+              "id": 656,
+              "part": "2684.dat",
+              "color": 0,
+              "file": "6990 - train 2.ldr",
+              "line": 693
+            },
+            {
+              "id": 657,
+              "part": "2682.dat",
+              "color": 0,
+              "file": "6990 - train 2.ldr",
+              "line": 694
+            },
+            {
+              "id": 658,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 2.ldr",
+              "line": 695
+            },
+            {
+              "id": 659,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 2.ldr",
+              "line": 696
+            },
+            {
+              "id": 660,
+              "part": "s/2684s01.dat",
+              "color": 334,
+              "file": "6990 - train 2.ldr",
+              "line": 697
+            },
+            {
+              "id": 861,
+              "part": "2686.dat",
+              "color": 0,
+              "file": "6990 - train 1.ldr",
+              "line": 550
+            },
+            {
+              "id": 862,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 1.ldr",
+              "line": 552
+            },
+            {
+              "id": 863,
+              "part": "2688.dat",
+              "color": 0,
+              "file": "6990 - train 1.ldr",
+              "line": 554
+            },
+            {
+              "id": 885,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1687
+            },
+            {
+              "id": 886,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1689
+            },
+            {
+              "id": 887,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1691
+            },
+            {
+              "id": 888,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1693
+            },
+            {
+              "id": 889,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1695
+            },
+            {
+              "id": 890,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1697
+            },
+            {
+              "id": 891,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1699
+            },
+            {
+              "id": 892,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1701
+            },
+            {
+              "id": 893,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1703
+            },
+            {
+              "id": 894,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1705
+            },
+            {
+              "id": 895,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1707
+            },
+            {
+              "id": 896,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1709
+            },
+            {
+              "id": 897,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1711
+            },
+            {
+              "id": 898,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1713
+            },
+            {
+              "id": 899,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1715
+            },
+            {
+              "id": 900,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1717
+            },
+            {
+              "id": 901,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1719
+            },
+            {
+              "id": 902,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1721
+            },
+            {
+              "id": 903,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1723
+            },
+            {
+              "id": 904,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1725
+            },
+            {
+              "id": 905,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1727
+            },
+            {
+              "id": 906,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1729
+            },
+            {
+              "id": 907,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1731
+            },
+            {
+              "id": 908,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1733
+            },
+            {
+              "id": 909,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1735
+            },
+            {
+              "id": 910,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1737
+            },
+            {
+              "id": 911,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1739
+            },
+            {
+              "id": 912,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1741
+            },
+            {
+              "id": 913,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1743
+            },
+            {
+              "id": 914,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1745
+            },
+            {
+              "id": 915,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1747
+            },
+            {
+              "id": 916,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1749
+            },
+            {
+              "id": 917,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1751
+            },
+            {
+              "id": 918,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1753
+            },
+            {
+              "id": 919,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1755
+            },
+            {
+              "id": 920,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1757
+            },
+            {
+              "id": 921,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1759
+            },
+            {
+              "id": 922,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1761
+            },
+            {
+              "id": 923,
+              "part": "993.dat",
+              "color": 0,
+              "file": "6990 - track + train.ldr",
+              "line": 1763
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 3024.dat (line 750), 3024.dat (line 751), 752.dat (line 758), 752.dat (line 759)",
+          "parts": [
+            {
+              "id": 551,
+              "part": "755.dat",
+              "color": 511,
+              "file": "6990 - train 3.ldr",
+              "line": 761
+            },
+            {
+              "id": 603,
+              "part": "756.dat",
+              "color": 511,
+              "file": "6990 - train 3.ldr",
+              "line": 865
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 3024.dat (line 403), 3024.dat (line 404), 752.dat (line 411), 752.dat (line 412)",
+          "parts": [
+            {
+              "id": 721,
+              "part": "755.dat",
+              "color": 511,
+              "file": "6990 - train 1.ldr",
+              "line": 413
+            },
+            {
+              "id": 773,
+              "part": "756.dat",
+              "color": 511,
+              "file": "6990 - train 1.ldr",
+              "line": 516
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 44), 4081b.dat (line 45), 752.dat (line 69), 752.dat (line 70)",
+          "parts": [
+            {
+              "id": 1007,
+              "part": "755.dat",
+              "color": 511,
+              "file": "6990 - vehicle 2.ldr",
+              "line": 72
+            },
+            {
+              "id": 1059,
+              "part": "756.dat",
+              "color": 511,
+              "file": "6990 - vehicle 2.ldr",
+              "line": 176
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 752.dat (line 178), 752.dat (line 179), 2446.dat (line 1830), 3626bp01.dat (line 1809), …",
+          "parts": [
+            {
+              "id": 1062,
+              "part": "755.dat",
+              "color": 511,
+              "file": "6990 - vehicle 2.ldr",
+              "line": 181
+            },
+            {
+              "id": 1114,
+              "part": "756.dat",
+              "color": 511,
+              "file": "6990 - vehicle 2.ldr",
+              "line": 285
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 52 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 1046), 752.dat (line 1057), 752.dat (line 1059)",
+          "parts": [
+            {
+              "id": 150,
+              "part": "755.dat",
+              "color": 256,
+              "file": "6990 - station 1.ldr",
+              "line": 1062
+            },
+            {
+              "id": 201,
+              "part": "756.dat",
+              "color": 256,
+              "file": "6990 - station 1.ldr",
+              "line": 1164
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "flexible run of 52 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 1047), 752.dat (line 1058), 752.dat (line 1060)",
+          "parts": [
+            {
+              "id": 202,
+              "part": "755.dat",
+              "color": 256,
+              "file": "6990 - station 1.ldr",
+              "line": 1167
+            },
+            {
+              "id": 253,
+              "part": "756.dat",
+              "color": 256,
+              "file": "6990 - station 1.ldr",
+              "line": 1269
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "6990 - vehicle 2 + minifig.ldr stand apart from the main body (separate model in this file); 42 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "42 parts not connected to the main body in 6990 - monorail transport system.ldr: 3035.dat (line 597), 3710.dat (line 598), 3710.dat (line 599), 3004.dat (line 600), 3004.dat (line 601), 3937.dat (line 602), …",
+          "parts": [
+            {
+              "id": 819,
+              "part": "3035.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 597
+            },
+            {
+              "id": 820,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 598
+            },
+            {
+              "id": 821,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 599
+            },
+            {
+              "id": 822,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 600
+            },
+            {
+              "id": 823,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 601
+            },
+            {
+              "id": 824,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 602
+            },
+            {
+              "id": 825,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 603
+            },
+            {
+              "id": 826,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 604
+            },
+            {
+              "id": 827,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 605
+            },
+            {
+              "id": 828,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 606
+            },
+            {
+              "id": 829,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 607
+            },
+            {
+              "id": 830,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 608
+            },
+            {
+              "id": 831,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 609
+            },
+            {
+              "id": 832,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 610
+            },
+            {
+              "id": 833,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 611
+            },
+            {
+              "id": 834,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 612
+            },
+            {
+              "id": 835,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 613
+            },
+            {
+              "id": 836,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 614
+            },
+            {
+              "id": 837,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 615
+            },
+            {
+              "id": 838,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 616
+            },
+            {
+              "id": 839,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 617
+            },
+            {
+              "id": 840,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container.ldr",
+              "line": 618
+            },
+            {
+              "id": 841,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 631
+            },
+            {
+              "id": 842,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 632
+            },
+            {
+              "id": 843,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 633
+            },
+            {
+              "id": 844,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 634
+            },
+            {
+              "id": 845,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 635
+            },
+            {
+              "id": 846,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 636
+            },
+            {
+              "id": 847,
+              "part": "3008.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 637
+            },
+            {
+              "id": 848,
+              "part": "3034.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 638
+            },
+            {
+              "id": 849,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 639
+            },
+            {
+              "id": 850,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 640
+            },
+            {
+              "id": 851,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 649
+            },
+            {
+              "id": 852,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 650
+            },
+            {
+              "id": 853,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 651
+            },
+            {
+              "id": 854,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 652
+            },
+            {
+              "id": 855,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 653
+            },
+            {
+              "id": 856,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 654
+            },
+            {
+              "id": 857,
+              "part": "3008.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 655
+            },
+            {
+              "id": 858,
+              "part": "3034.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 656
+            },
+            {
+              "id": 859,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 657
+            },
+            {
+              "id": 860,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 658
+            }
+          ],
+          "group": "6990 - train 1 - container.ldr: 42 parts #9b3b2df3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "42 parts, Plate 4 x 8, 2 × Plate 1 x 4 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "42 parts not connected to the main body in 6990 - monorail transport system.ldr: 3035.dat (line 314), 3710.dat (line 315), 3710.dat (line 316), 3004.dat (line 317), 3004.dat (line 318), 3937.dat (line 319), …",
+          "parts": [
+            {
+              "id": 963,
+              "part": "3035.dat",
+              "color": 0,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 314
+            },
+            {
+              "id": 964,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 315
+            },
+            {
+              "id": 965,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 316
+            },
+            {
+              "id": 966,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 317
+            },
+            {
+              "id": 967,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 318
+            },
+            {
+              "id": 968,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 319
+            },
+            {
+              "id": 969,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 320
+            },
+            {
+              "id": 970,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 321
+            },
+            {
+              "id": 971,
+              "part": "3937.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 322
+            },
+            {
+              "id": 972,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 323
+            },
+            {
+              "id": 973,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 324
+            },
+            {
+              "id": 974,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 325
+            },
+            {
+              "id": 975,
+              "part": "4865a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 326
+            },
+            {
+              "id": 976,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 327
+            },
+            {
+              "id": 977,
+              "part": "3004.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 328
+            },
+            {
+              "id": 978,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 329
+            },
+            {
+              "id": 979,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 330
+            },
+            {
+              "id": 980,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 331
+            },
+            {
+              "id": 981,
+              "part": "3069b.dat",
+              "color": 15,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 332
+            },
+            {
+              "id": 982,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 333
+            },
+            {
+              "id": 983,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 334
+            },
+            {
+              "id": 984,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - vehicle 2 - container.ldr",
+              "line": 335
+            },
+            {
+              "id": 985,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 631
+            },
+            {
+              "id": 986,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 632
+            },
+            {
+              "id": 987,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 633
+            },
+            {
+              "id": 988,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 634
+            },
+            {
+              "id": 989,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 635
+            },
+            {
+              "id": 990,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 636
+            },
+            {
+              "id": 991,
+              "part": "3008.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 637
+            },
+            {
+              "id": 992,
+              "part": "3034.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 638
+            },
+            {
+              "id": 993,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 639
+            },
+            {
+              "id": 994,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container - door 1.ldr",
+              "line": 640
+            },
+            {
+              "id": 995,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 649
+            },
+            {
+              "id": 996,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 650
+            },
+            {
+              "id": 997,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 651
+            },
+            {
+              "id": 998,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 652
+            },
+            {
+              "id": 999,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 653
+            },
+            {
+              "id": 1000,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 654
+            },
+            {
+              "id": 1001,
+              "part": "3008.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 655
+            },
+            {
+              "id": 1002,
+              "part": "3034.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 656
+            },
+            {
+              "id": 1003,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 657
+            },
+            {
+              "id": 1004,
+              "part": "3069b.dat",
+              "color": 0,
+              "file": "6990 - train 1 - container - door 2.ldr",
+              "line": 658
+            }
+          ],
+          "group": "6990 - vehicle 2 - container.ldr: 42 parts #b3110150",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "42 parts, Plate 4 x 8, 2 × Plate 1 x 4 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "6990 - minifig 3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "9 parts not connected to the main body in 6990 - monorail transport system.ldr: 2422.dat (line 1281), 3020.dat (line 1282), 3024.dat (line 1283), 3024.dat (line 1284), 3710.dat (line 1285), 3710.dat (line 1286), …",
+          "parts": [
+            {
+              "id": 102,
+              "part": "2422.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1281
+            },
+            {
+              "id": 103,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1282
+            },
+            {
+              "id": 104,
+              "part": "3024.dat",
+              "color": 36,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1283
+            },
+            {
+              "id": 105,
+              "part": "3024.dat",
+              "color": 36,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1284
+            },
+            {
+              "id": 106,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1285
+            },
+            {
+              "id": 107,
+              "part": "3710.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1286
+            },
+            {
+              "id": 108,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1287
+            },
+            {
+              "id": 109,
+              "part": "2431.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1288
+            },
+            {
+              "id": 110,
+              "part": "3010.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1289
+            }
+          ],
+          "group": "6990 - station 1 - antenna.ldr: 9 parts #c2acacde",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Bracket 2 x 2 - 1 x 4, Plate 2 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "8 parts not connected to the main body in 6990 - monorail transport system.ldr: 4032a.dat (line 23), 4032a.dat (line 24), 3020.dat (line 25), 4070.dat (line 26), 4070.dat (line 27), 2342.dat (line 28), …",
+          "parts": [
+            {
+              "id": 877,
+              "part": "4032a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 23
+            },
+            {
+              "id": 878,
+              "part": "4032a.dat",
+              "color": 15,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 24
+            },
+            {
+              "id": 879,
+              "part": "3020.dat",
+              "color": 0,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 25
+            },
+            {
+              "id": 880,
+              "part": "4070.dat",
+              "color": 15,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 26
+            },
+            {
+              "id": 881,
+              "part": "4070.dat",
+              "color": 15,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 27
+            },
+            {
+              "id": 882,
+              "part": "2342.dat",
+              "color": 15,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 28
+            },
+            {
+              "id": 883,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 29
+            },
+            {
+              "id": 884,
+              "part": "3062b.dat",
+              "color": 36,
+              "file": "6990 - vehicle 1.ldr",
+              "line": 30
+            }
+          ],
+          "group": "6990 - vehicle 1.ldr: 8 parts #65a06405",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 2 x 2 Round with Axlehole, Plate 2 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "4 parts not connected to the main body in 6990 - monorail transport system.ldr: 3794a.dat (line 1293), 3794a.dat (line 1294), 4285a.dat (line 1295), 4740.dat (line 1296)",
+          "parts": [
+            {
+              "id": 114,
+              "part": "3794a.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1293
+            },
+            {
+              "id": 115,
+              "part": "3794a.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1294
+            },
+            {
+              "id": 116,
+              "part": "4285a.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1295
+            },
+            {
+              "id": 117,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1296
+            }
+          ],
+          "group": "6990 - station 1 - antenna.ldr: 4 parts #0015d13f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 1 x 2 without Groove with 1 Centre Stud, Dish 6 x 6 Inverted Webbed Type 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "4 parts not connected to the main body in 6990 - monorail transport system.ldr: 2426c01.dat (line 1378), u9068.dat (line 1379), 3941.dat (line 1380), 2428.dat (line 1430)",
+          "parts": [
+            {
+              "id": 344,
+              "part": "2426c01.dat",
+              "color": 0,
+              "file": "6990 - station 2.ldr",
+              "line": 1378
+            },
+            {
+              "id": 345,
+              "part": "u9068.dat",
+              "color": 0,
+              "file": "6990 - station 2.ldr",
+              "line": 1379
+            },
+            {
+              "id": 346,
+              "part": "3941.dat",
+              "color": 15,
+              "file": "6990 - station 2.ldr",
+              "line": 1380
+            },
+            {
+              "id": 360,
+              "part": "2428.dat",
+              "color": 15,
+              "file": "6990 - station 2 - platform.ldr",
+              "line": 1430
+            }
+          ],
+          "group": "6990 - station 2.ldr: 4 parts #4ea73e11",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 2 x 2 Round without Reinforcement)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "3 parts not connected to the main body in 6990 - monorail transport system.ldr: 6141.dat (line 699), 4740.dat (line 700), 6141.dat (line 701)",
+          "parts": [
+            {
+              "id": 662,
+              "part": "6141.dat",
+              "color": 33,
+              "file": "6990 - train 2.ldr",
+              "line": 699
+            },
+            {
+              "id": 663,
+              "part": "4740.dat",
+              "color": 33,
+              "file": "6990 - train 2.ldr",
+              "line": 700
+            },
+            {
+              "id": 664,
+              "part": "6141.dat",
+              "color": 33,
+              "file": "6990 - train 2.ldr",
+              "line": 701
+            }
+          ],
+          "group": "6990 - train 2.ldr: 3 parts #baaab9cd",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Plate 1 x 1 Round, Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "2 parts not connected to the main body in 6990 - monorail transport system.ldr: 3957a.dat (line 1518), 4740.dat (line 1519)",
+          "parts": [
+            {
+              "id": 396,
+              "part": "3957a.dat",
+              "color": 15,
+              "file": "6990 - station 2 - door 2 - antenna.ldr",
+              "line": 1518
+            },
+            {
+              "id": 397,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "6990 - station 2 - door 2 - antenna.ldr",
+              "line": 1519
+            }
+          ],
+          "group": "6990 - station 2 - door 2 - antenna.ldr: 2 parts #5be292b0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "2 parts not connected to the main body in 6990 - monorail transport system.ldr: 3957a.dat (line 1518), 4740.dat (line 1519)",
+          "parts": [
+            {
+              "id": 427,
+              "part": "3957a.dat",
+              "color": 15,
+              "file": "6990 - station 2 - door 2 - antenna.ldr",
+              "line": 1518
+            },
+            {
+              "id": 428,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "6990 - station 2 - door 2 - antenna.ldr",
+              "line": 1519
+            }
+          ],
+          "group": "6990 - station 2 - door 2 - antenna.ldr: 2 parts #5be292b0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "1 part not connected to the main body in 6990 - monorail transport system.ldr: 4477.dat (line 1291)",
+          "parts": [
+            {
+              "id": 112,
+              "part": "4477.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1291
+            }
+          ],
+          "group": "6990 - station 1 - antenna.ldr: 1 part #7bbb87f3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 10)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "1 part not connected to the main body in 6990 - monorail transport system.ldr: 3710.dat (line 1292)",
+          "parts": [
+            {
+              "id": 113,
+              "part": "3710.dat",
+              "color": 0,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1292
+            }
+          ],
+          "group": "6990 - station 1 - antenna.ldr: 1 part #d0878bd6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "1 part not connected to the main body in 6990 - monorail transport system.ldr: 2681.dat (line 1575)",
+          "parts": [
+            {
+              "id": 272,
+              "part": "2681.dat",
+              "color": 0,
+              "file": "6990 - track.ldr",
+              "line": 1575
+            }
+          ],
+          "group": "6990 - track.ldr: 1 part #509f325e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Support 6 x 6 x 10 Stanchion)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - monorail transport system.ldr",
+          "message": "1 part not connected to the main body in 6990 - monorail transport system.ldr: 3021.dat (line 1431)",
+          "parts": [
+            {
+              "id": 361,
+              "part": "3021.dat",
+              "color": 15,
+              "file": "6990 - station 2 - platform.ldr",
+              "line": 1431
+            }
+          ],
+          "group": "6990 - station 2 - platform.ldr: 1 part #b17c9874",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 3)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - train 3.ldr",
+          "message": "14 parts not connected to the main body in 6990 - train 3.ldr: 3035.dat (line 920), 3460.dat (line 921), 3460.dat (line 922), 3460.dat (line 923), 3460.dat (line 924), 4760p01c01.dat (line 925), …",
+          "parts": [
+            {
+              "id": 134,
+              "part": "3035.dat",
+              "color": 0,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 920
+            },
+            {
+              "id": 135,
+              "part": "3460.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 921
+            },
+            {
+              "id": 136,
+              "part": "3460.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 922
+            },
+            {
+              "id": 137,
+              "part": "3460.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 923
+            },
+            {
+              "id": 138,
+              "part": "3460.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 924
+            },
+            {
+              "id": 139,
+              "part": "4760p01c01.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 925
+            },
+            {
+              "id": 140,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 926
+            },
+            {
+              "id": 141,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 927
+            },
+            {
+              "id": 142,
+              "part": "3022.dat",
+              "color": 0,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 928
+            },
+            {
+              "id": 143,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 929
+            },
+            {
+              "id": 144,
+              "part": "3069bp06.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 930
+            },
+            {
+              "id": 145,
+              "part": "73666.dat",
+              "color": 15,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 931
+            },
+            {
+              "id": 146,
+              "part": "4770.dat",
+              "color": 36,
+              "file": "6990 - train 3 - battery.ldr",
+              "line": 932
+            },
+            {
+              "id": 147,
+              "part": "2726c01.dat",
+              "color": 0,
+              "file": "6990 - train 3.ldr",
+              "line": 901
+            }
+          ],
+          "group": "6990 - train 3 - battery.ldr: 14 parts #5684bc69",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 4 x 8, 4 × Plate 1 x 8)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6990 - station 1 - antenna.ldr",
+          "message": "1 part not connected to the main body in 6990 - station 1 - antenna.ldr: 2428.dat (line 1290)",
+          "parts": [
+            {
+              "id": 9,
+              "part": "2428.dat",
+              "color": 15,
+              "file": "6990 - station 1 - antenna.ldr",
+              "line": 1290
+            }
+          ],
+          "group": "6990 - station 1 - antenna.ldr: 1 part #c1528319",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Rack 1 x 20)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 9547,
+        "snapEdges": 920,
+        "contactEdges": 1296,
+        "components": 16,
+        "floating": 120,
+        "flexibleRuns": 6,
+        "ms": 949,
+        "submodelFloating": 401,
+        "repeatsDropped": 52
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "pass",
+      "issues": [],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

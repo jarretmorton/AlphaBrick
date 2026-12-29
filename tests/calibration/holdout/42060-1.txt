@@ -1,0 +1,37 @@
+brick 0.1.0 (fc328349facb)
+brick check .cache/alphabrick/omr/42060---roadwork-crew.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     10 issues
+  L3 connectivity  FAIL     7 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     1 issue
+  pool             skipped  no pool in build.yaml
+  FAIL: 14 blocking, 4 warnings; 365 parts, 10 submodels, 53 steps, 0.7 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 93 of 42060 - truck.ldr, instance at root line 8) intersects 32523.dat "Technic Beam 3" (line 150 of 42060 - truck.ldr, instance at root line 8)
+  ✗ L2 collision: 6558.dat "Technic Pin Long with Friction and Slot" (line 280 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat "Technic Chain Tread 2.5 Wide" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)
+  ✗ L2 collision: 60483.dat "Technic Beam 2 Liftarm" (line 290 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat "Technic Chain Tread 2.5 Wide" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)
+  ✗ L2 collision: 6558.dat "Technic Pin Long with Friction and Slot" (line 280 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat "Technic Chain Tread 2.5 Wide" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)
+  ✗ L2 collision: 48989.dat "Technic Cross Block 1 x 3 (Pin/Pin/Pin) with 4 Pins" (line 318 of 42060 - excavator.ldr, instance at root line 10) intersects 32002.dat "Technic Pin 3/4" (line 380 of 42060 - excavator.ldr, instance at root line 10)
+  ✗ L2 collision: 32316.dat "Technic Beam 5" (line 374 of 42060 - excavator.ldr, instance at root line 10) intersects 4519.dat "Technic Axle 3" (line 382 of 42060 - excavator.ldr, instance at root line 10)
+  ✗ L2 collision: 42060 - 33299b.dat "33299b" (line 384 of 42060 - excavator.ldr, instance at root line 10) intersects 32523.dat "Technic Beam 3" (line 387 of 42060 - excavator.ldr, instance at root line 10)
+  ✗ L2 collision: 41239.dat "Technic Beam 13" (line 42 of 42060 - truck.ldr, instance at root line 8) intersects 32316.dat "Technic Beam 5" (line 53 of 42060 - truck.ldr, instance at root line 8)
+  ✗ L2 collision: 60483.dat "Technic Beam 2 Liftarm" (line 289 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat "Technic Chain Tread 2.5 Wide" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)
+  ✗ L2 collision: 60483.dat "Technic Beam 2 Liftarm" (line 116 of 42060 - truck.ldr, instance at root line 8) intersects 32523.dat "Technic Beam 3" (line 150 of 42060 - truck.ldr, instance at root line 8)
+  ✗ L3 floating: 23 parts not connected to the main body in 42060 - main.ldr: 3873.dat (line 470), 3873.dat (line 471), 3873.dat (line 472), 3873.dat (line 473), 3873.dat (line 474), 3873.dat (line 475), …
+  ✗ L3 floating: 23 parts not connected to the main body in 42060 - main.ldr: 3873.dat (line 470), 3873.dat (line 471), 3873.dat (line 472), 3873.dat (line 473), 3873.dat (line 474), 3873.dat (line 475), …
+  ✗ L3 floating: 3 parts not connected to the main body in 42060 - main.ldr: 4519.dat (line 382), 59443.dat (line 383), 42060 - 33299b.dat (line 384)
+  ✗ L3 floating: 16 parts not connected to the main body in 42060 - excavatortracks.ldr: 32524.dat (line 424), 48989.dat (line 425), 87082.dat (line 426), 32524.dat (line 427), 3749.dat (line 429), 94925.dat (line 430), …
+  ! L3 no-connection-data: 7 parts have no (or only generic) connection data and count as connected by contact: 58090.dat×4, 42060 - 92409.dat×2, 30394.dat×1
+  ! L3 loose-item: 1 part not connected to the main body in 42060 - main.ldr: 3837.dat (line 182) (a small item often left loose, so it does not block)
+  ! L3 loose-item: 1 part not connected to the main body in 42060 - main.ldr: 3836.dat (line 183) (a small item often left loose, so it does not block)
+  ! step floating-at-step: 42060 - excavator.ldr step 10: 3 parts in 1 separate group until a later step
+  · L3 embedded-official: embedded 42060 - 18575.dat checked with the connection data and description of official 18575.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42060 - 27938.dat checked with the connection data and description of official 27938.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42060 - 27940.dat checked with the connection data and description of official 27940.dat (bounding boxes agree within 0.5 LDU)
+  · L3 embedded-official: embedded 42060 - 32523p01.dat checked with the connection data and description of official 32523p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42060 - 33299b.dat checked with the connection data and description of official 33299b.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42060 - 92409.dat checked with the connection data and description of official 92409.dat (bounding boxes agree within 0 LDU)
+  · L3 separate-model: 42060 - excavator.ldr stand apart from the main body (separate model in this file); 49 of its parts are reported on their own
+wrote tests/calibration/holdout/42060-1.json
+exit 1

@@ -1,0 +1,81 @@
+brick 0.1.0 (fc328349facb)
+brick check .cache/alphabrick/omr/6990---monorail-transport-system.mpd
+  L1 file          FAIL     41 issues
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     22 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             pass     L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed.
+  pool             skipped  no pool in build.yaml
+  FAIL: 60 blocking, 7 warnings; 1141 parts, 43 submodels, 44 steps, 3.1 s (inset 0.5 LDU)
+
+  ✗ L1 mirrored: 3710.dat is mirrored (det -1.000)
+  ✗ L1 mirrored: 3710.dat is mirrored (det -1.000)
+  ✗ L1 mirrored: 993.dat is mirrored (det -20.026)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.342)
+  ✗ L1 mirrored: 993.dat is mirrored (det -4.161)
+  ✗ L1 mirrored: 993.dat is mirrored (det -5.087)
+  ✗ L1 mirrored: 993.dat is mirrored (det -7.434)
+  ✗ L1 mirrored: 993.dat is mirrored (det -25.487)
+  ✗ L1 mirrored: 993.dat is mirrored (det -6.064)
+  ✗ L1 mirrored: 993.dat is mirrored (det -4.730)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.996)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.430)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.016)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.954)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.565)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.254)
+  ✗ L1 mirrored: 993.dat is mirrored (det -5.271)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.426)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.539)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.544)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.575)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.660)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.435)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.670)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.872)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.986)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.091)
+  ✗ L1 mirrored: 993.dat is mirrored (det -1.966)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.210)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.360)
+  ✗ L1 mirrored: 993.dat is mirrored (det -2.641)
+  ✗ L1 mirrored: 993.dat is mirrored (det -3.730)
+  ✗ L1 mirrored: 993.dat is mirrored (det -4.367)
+  ✗ L1 mirrored: 993.dat is mirrored (det -5.100)
+  ✗ L1 mirrored: 993.dat is mirrored (det -6.167)
+  ✗ L1 mirrored: 993.dat is mirrored (det -7.802)
+  ✗ L1 mirrored: 993.dat is mirrored (det -10.559)
+  ✗ L1 mirrored: 993.dat is mirrored (det -14.663)
+  ✗ L1 mirrored: 993.dat is mirrored (det -15.734)
+  ✗ L1 mirrored: 993.dat is mirrored (det -12.741)
+  ✗ L1 mirrored: 993.dat is mirrored (det -12.504)
+  ✗ L2 collision: 2678.dat "Monorail Track Ramp Upper Section" (line 1588 of 6990 - track.ldr, instance at root line 10) intersects s/2684s01.dat "Monorail Motor - Brass Metal Twelve Tooth Gear (Obsolete)" (line 697 of 6990 - train 2.ldr, instance at root line 10)
+  ✗ L2 collision: 4285a.dat "Dish 6 x 6 Inverted Webbed Type 1" (line 1295 of 6990 - station 1 - antenna.ldr, instance at root line 10) intersects 4740.dat "Dish 2 x 2 Inverted" (line 1296 of 6990 - station 1 - antenna.ldr, instance at root line 10)
+  ✗ L2 collision: u9068.dat "Rack Winder 2 x 4 x 2 Axle" (line 1027 of 6990 - station 1.ldr, instance at root line 10) intersects 2428.dat "Rack 1 x 20" (line 1290 of 6990 - station 1 - antenna.ldr, instance at root line 10)
+  ✗ L2 collision: u9068.dat "Rack Winder 2 x 4 x 2 Axle" (line 1379 of 6990 - station 2.ldr, instance at root line 10) intersects 2428.dat "Rack 1 x 20" (line 1430 of 6990 - station 2 - platform.ldr, instance at root line 10)
+  ✗ L3 floating: 42 parts not connected to the main body in 6990 - monorail transport system.ldr: 3035.dat (line 597), 3710.dat (line 598), 3710.dat (line 599), 3004.dat (line 600), 3004.dat (line 601), 3937.dat (line 602), …
+  ✗ L3 floating: 42 parts not connected to the main body in 6990 - monorail transport system.ldr: 3035.dat (line 314), 3710.dat (line 315), 3710.dat (line 316), 3004.dat (line 317), 3004.dat (line 318), 3937.dat (line 319), …
+  ✗ L3 floating: 9 parts not connected to the main body in 6990 - monorail transport system.ldr: 2422.dat (line 1281), 3020.dat (line 1282), 3024.dat (line 1283), 3024.dat (line 1284), 3710.dat (line 1285), 3710.dat (line 1286), …
+  ✗ L3 floating: 8 parts not connected to the main body in 6990 - monorail transport system.ldr: 4032a.dat (line 23), 4032a.dat (line 24), 3020.dat (line 25), 4070.dat (line 26), 4070.dat (line 27), 2342.dat (line 28), …
+  ✗ L3 floating: 4 parts not connected to the main body in 6990 - monorail transport system.ldr: 3794a.dat (line 1293), 3794a.dat (line 1294), 4285a.dat (line 1295), 4740.dat (line 1296)
+  ✗ L3 floating: 4 parts not connected to the main body in 6990 - monorail transport system.ldr: 2426c01.dat (line 1378), u9068.dat (line 1379), 3941.dat (line 1380), 2428.dat (line 1430)
+  ✗ L3 floating: 3 parts not connected to the main body in 6990 - monorail transport system.ldr: 6141.dat (line 699), 4740.dat (line 700), 6141.dat (line 701)
+  ✗ L3 floating: 2 parts not connected to the main body in 6990 - monorail transport system.ldr: 3957a.dat (line 1518), 4740.dat (line 1519)
+  ✗ L3 floating: 2 parts not connected to the main body in 6990 - monorail transport system.ldr: 3957a.dat (line 1518), 4740.dat (line 1519)
+  ✗ L3 floating: 1 part not connected to the main body in 6990 - monorail transport system.ldr: 4477.dat (line 1291)
+  ✗ L3 floating: 1 part not connected to the main body in 6990 - monorail transport system.ldr: 3710.dat (line 1292)
+  ✗ L3 floating: 1 part not connected to the main body in 6990 - monorail transport system.ldr: 2681.dat (line 1575)
+  ✗ L3 floating: 1 part not connected to the main body in 6990 - monorail transport system.ldr: 3021.dat (line 1431)
+  ✗ L3 floating: 14 parts not connected to the main body in 6990 - train 3.ldr: 3035.dat (line 920), 3460.dat (line 921), 3460.dat (line 922), 3460.dat (line 923), 3460.dat (line 924), 4760p01c01.dat (line 925), …
+  ✗ L3 floating: 1 part not connected to the main body in 6990 - station 1 - antenna.ldr: 2428.dat (line 1290)
+  ! L3 no-connection-data: 52 parts have no (or only generic) connection data and count as connected by contact: u9068.dat×2, 2686.dat×2, 2688.dat×6, 2684.dat×1, 2682.dat×1, s/2684s01.dat×1, 993.dat×39
+  ! L3 flexible-run: flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 3024.dat (line 750), 3024.dat (line 751), 752.dat (line 758), 752.dat (line 759)
+  ! L3 flexible-run: flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 3024.dat (line 403), 3024.dat (line 404), 752.dat (line 411), 752.dat (line 412)
+  ! L3 flexible-run: flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 44), 4081b.dat (line 45), 752.dat (line 69), 752.dat (line 70)
+  ! L3 flexible-run: flexible run of 53 segments (755.dat, 756.dat) checked as one body: its ends connect 752.dat (line 178), 752.dat (line 179), 2446.dat (line 1830), 3626bp01.dat (line 1809), …
+  ! L3 flexible-run: flexible run of 52 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 1046), 752.dat (line 1057), 752.dat (line 1059)
+  ! L3 flexible-run: flexible run of 52 segments (755.dat, 756.dat) checked as one body: its ends connect 4081b.dat (line 1047), 752.dat (line 1058), 752.dat (line 1060)
+  · L3 separate-model: 6990 - vehicle 2 + minifig.ldr stand apart from the main body (separate model in this file); 42 of its parts are reported on their own
+  · L3 separate-model: 6990 - minifig 3.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/6990-1.json
+exit 1

@@ -1,0 +1,908 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/3315---olivia's-house.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 18,
+    "warnings": 13,
+    "parts": 728,
+    "submodels": 30,
+    "steps": 101,
+    "ms": 782
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 728,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "92198p08.dat \"Figure Friends Female Head with Light Brown Eyes, Pink Lips and Closed Mouth Pattern\" (line 1086 of 3315 - olivia.ldr, instance at root line 21) intersects 92256.dat \"Figure Friends Hair Long Wavy\" (line 1087 of 3315 - olivia.ldr, instance at root line 21)",
+          "parts": [
+            {
+              "id": 719,
+              "part": "92198p08.dat",
+              "color": 78,
+              "file": "3315 - olivia.ldr",
+              "line": 1086
+            },
+            {
+              "id": 720,
+              "part": "92256.dat",
+              "color": 70,
+              "file": "3315 - olivia.ldr",
+              "line": 1087
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3020.dat \"Plate 2 x 4\" (line 952 of 3315 - garden.ldr, instance at root line 18) intersects 92253p01.dat \"Figure Friends Legs with Trousers with Dark Tan Shoes Pattern\" (line 1065 of 3315 - peter.ldr, instance at root line 22)",
+          "parts": [
+            {
+              "id": 666,
+              "part": "3020.dat",
+              "color": 27,
+              "file": "3315 - garden.ldr",
+              "line": 952
+            },
+            {
+              "id": 721,
+              "part": "92253p01.dat",
+              "color": 272,
+              "file": "3315 - peter.ldr",
+              "line": 1065
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "97782.dat \"Figure Friends Cutlery Knife\" (line 298 of 3315 - kitchen.ldr, instance at root line 9) intersects 97781.dat \"Figure Friends Cutlery Fork\" (line 299 of 3315 - kitchen.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 206,
+              "part": "97782.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 298
+            },
+            {
+              "id": 207,
+              "part": "97781.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 299
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "97781.dat \"Figure Friends Cutlery Fork\" (line 297 of 3315 - kitchen.ldr, instance at root line 9) intersects 97782.dat \"Figure Friends Cutlery Knife\" (line 300 of 3315 - kitchen.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 205,
+              "part": "97781.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 297
+            },
+            {
+              "id": 208,
+              "part": "97782.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 300
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1162,
+        "testedPairs": 1132,
+        "fitPairs": 28,
+        "meshingPairs": 0,
+        "collisions": 4,
+        "ms": 233,
+        "inset": 0.5,
+        "exempt": "33051.dat 22667.dat 3315 - 33009.dat 4094b.dat 33172.dat 33183.dat 33057.dat 33078.dat 2343.dat 3900.dat 30377.dat 98397.dat 62810.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 30151.dat",
+          "message": "embedded 3315 - 30151.dat checked with the connection data and description of official 30151.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 33009.dat",
+          "message": "embedded 3315 - 33009.dat checked with the connection data and description of official 33009.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 3665a.dat",
+          "message": "embedded 3315 - 3665a.dat checked with the connection data and description of official 3665a.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "3315 - 3852.dat",
+          "message": "embedded part without connection data: 3315 - 3852.dat (bounding box differs from official 3852.dat by 2.095 LDU); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 4865b.dat",
+          "message": "embedded 3315 - 4865b.dat checked with the connection data and description of official 4865b.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 93089p02.dat",
+          "message": "embedded 3315 - 93089p02.dat checked with the connection data and description of official 93089p02.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 95827.dat",
+          "message": "embedded 3315 - 95827.dat checked with the connection data and description of official 95827.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "3315 - 95828.dat",
+          "message": "embedded 3315 - 95828.dat checked with the connection data and description of official 95828.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "3315 - main.ldr",
+          "message": "11 parts have no (or only generic) connection data and count as connected by contact: 4536.dat×5, 3315 - 93089p02.dat×1, 3315 - 3852.dat×1, 3315 - 33009.dat×1, 3315 - 95828.dat×2, 33057.dat×1",
+          "parts": [
+            {
+              "id": 203,
+              "part": "4536.dat",
+              "color": 15,
+              "file": "3315 - kitchen.ldr",
+              "line": 295
+            },
+            {
+              "id": 204,
+              "part": "4536.dat",
+              "color": 15,
+              "file": "3315 - kitchen.ldr",
+              "line": 296
+            },
+            {
+              "id": 327,
+              "part": "3315 - 93089p02.dat",
+              "color": 15,
+              "file": "3315 - bedroom.ldr",
+              "line": 468
+            },
+            {
+              "id": 329,
+              "part": "4536.dat",
+              "color": 29,
+              "file": "3315 - dressingtable.ldr",
+              "line": 514
+            },
+            {
+              "id": 346,
+              "part": "3315 - 3852.dat",
+              "color": 191,
+              "file": "3315 - dressingtable.ldr",
+              "line": 532
+            },
+            {
+              "id": 377,
+              "part": "3315 - 33009.dat",
+              "color": 26,
+              "file": "3315 - bedroom.ldr",
+              "line": 476
+            },
+            {
+              "id": 460,
+              "part": "4536.dat",
+              "color": 29,
+              "file": "3315 - bathroom.ldr",
+              "line": 678
+            },
+            {
+              "id": 461,
+              "part": "4536.dat",
+              "color": 29,
+              "file": "3315 - bathroom.ldr",
+              "line": 679
+            },
+            {
+              "id": 506,
+              "part": "3315 - 95828.dat",
+              "color": 4,
+              "file": "3315 - terrace.ldr",
+              "line": 741
+            },
+            {
+              "id": 550,
+              "part": "3315 - 95828.dat",
+              "color": 4,
+              "file": "3315 - roof.ldr",
+              "line": 833
+            },
+            {
+              "id": 675,
+              "part": "33057.dat",
+              "color": 484,
+              "file": "3315 - garden.ldr",
+              "line": 962
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "3315 - main.ldr",
+          "message": "3315 - garden.ldr, 3315 - anna.ldr, 3315 - olivia.ldr, 3315 - peter.ldr stand apart from the main body (separate model in this file); 6 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "3315 - main.ldr",
+          "message": "3315 - driveway.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "5 parts not connected to the main body in 3315 - main.ldr: 6255.dat (line 771), 3741a.dat (line 772), 95832.dat (line 773), 95832.dat (line 774), 95832.dat (line 775)",
+          "parts": [
+            {
+              "id": 501,
+              "part": "6255.dat",
+              "color": 2,
+              "file": "3315 - plant.ldr",
+              "line": 771
+            },
+            {
+              "id": 502,
+              "part": "3741a.dat",
+              "color": 2,
+              "file": "3315 - plant.ldr",
+              "line": 772
+            },
+            {
+              "id": 503,
+              "part": "95832.dat",
+              "color": 4,
+              "file": "3315 - plant.ldr",
+              "line": 773
+            },
+            {
+              "id": 504,
+              "part": "95832.dat",
+              "color": 4,
+              "file": "3315 - plant.ldr",
+              "line": 774
+            },
+            {
+              "id": 505,
+              "part": "95832.dat",
+              "color": 4,
+              "file": "3315 - plant.ldr",
+              "line": 775
+            }
+          ],
+          "group": "3315 - plant.ldr: 5 parts #1686c15e",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Plant 1 x 1 x 0.667 Round with 3 Large Leaves, Plant Flower Stem) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "5 parts not connected to the main body in 3315 - main.ldr: 4727.dat (line 1025), 3062b.dat (line 1026), 3900.dat (line 1027), 4728.dat (line 1028), 6141.dat (line 1029)",
+          "parts": [
+            {
+              "id": 687,
+              "part": "4727.dat",
+              "color": 10,
+              "file": "3315 - sunflower.ldr",
+              "line": 1025
+            },
+            {
+              "id": 688,
+              "part": "3062b.dat",
+              "color": 27,
+              "file": "3315 - sunflower.ldr",
+              "line": 1026
+            },
+            {
+              "id": 689,
+              "part": "3900.dat",
+              "color": 14,
+              "file": "3315 - sunflower.ldr",
+              "line": 1027
+            },
+            {
+              "id": 690,
+              "part": "4728.dat",
+              "color": 14,
+              "file": "3315 - sunflower.ldr",
+              "line": 1028
+            },
+            {
+              "id": 691,
+              "part": "6141.dat",
+              "color": 70,
+              "file": "3315 - sunflower.ldr",
+              "line": 1029
+            }
+          ],
+          "group": "3315 - sunflower.ldr: 5 parts #f5677012",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 1 x 1 Round with Hollow Stud, Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "2 parts not connected to the main body in 3315 - main.ldr: 4218b.dat (line 673), 4218b.dat (line 674)",
+          "parts": [
+            {
+              "id": 455,
+              "part": "4218b.dat",
+              "color": 43,
+              "file": "3315 - bathroom.ldr",
+              "line": 673
+            },
+            {
+              "id": 456,
+              "part": "4218b.dat",
+              "color": 43,
+              "file": "3315 - bathroom.ldr",
+              "line": 674
+            }
+          ],
+          "group": "3315 - bathroom.ldr: 2 parts #29ce3fec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Roller Door Normal)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "2 parts not connected to the main body in 3315 - main.ldr: 4218b.dat (line 675), 4218b.dat (line 676)",
+          "parts": [
+            {
+              "id": 457,
+              "part": "4218b.dat",
+              "color": 43,
+              "file": "3315 - bathroom.ldr",
+              "line": 675
+            },
+            {
+              "id": 458,
+              "part": "4218b.dat",
+              "color": 43,
+              "file": "3315 - bathroom.ldr",
+              "line": 676
+            }
+          ],
+          "group": "3315 - bathroom.ldr: 2 parts #29ce3fec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Roller Door Normal)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 342)",
+          "parts": [
+            {
+              "id": 214,
+              "part": "6141.dat",
+              "color": 27,
+              "file": "3315 - blender.ldr",
+              "line": 342
+            }
+          ],
+          "group": "3315 - blender.ldr: 1 part #dfae7b01",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 343)",
+          "parts": [
+            {
+              "id": 215,
+              "part": "6141.dat",
+              "color": 29,
+              "file": "3315 - blender.ldr",
+              "line": 343
+            }
+          ],
+          "group": "3315 - blender.ldr: 1 part #d9ae718f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 97785.dat (line 376)",
+          "parts": [
+            {
+              "id": 230,
+              "part": "97785.dat",
+              "color": 73,
+              "file": "3315 - stove.ldr",
+              "line": 376
+            }
+          ],
+          "group": "3315 - stove.ldr: 1 part #7ba02b63",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Figure Friends Dish Rectangular)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 97781.dat (line 307)",
+          "parts": [
+            {
+              "id": 232,
+              "part": "97781.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 307
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #0542759c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Figure Friends Cutlery Fork)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 97782.dat (line 308)",
+          "parts": [
+            {
+              "id": 233,
+              "part": "97782.dat",
+              "color": 73,
+              "file": "3315 - kitchen.ldr",
+              "line": 308
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #d6d7805b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Figure Friends Cutlery Knife)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 311)",
+          "parts": [
+            {
+              "id": 236,
+              "part": "6141.dat",
+              "color": 29,
+              "file": "3315 - kitchen.ldr",
+              "line": 311
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #64b20017",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 324)",
+          "parts": [
+            {
+              "id": 273,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "3315 - kitchen.ldr",
+              "line": 324
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #e9acc148",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "loose-item",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 33051.dat (line 326) (a small item often left loose, so it does not block)",
+          "parts": [
+            {
+              "id": 275,
+              "part": "33051.dat",
+              "color": 10,
+              "file": "3315 - kitchen.ldr",
+              "line": 326
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #078790d5",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Apple) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "loose-item",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 22667.dat (line 327) (a small item often left loose, so it does not block)",
+          "parts": [
+            {
+              "id": 276,
+              "part": "22667.dat",
+              "color": 4,
+              "file": "3315 - kitchen.ldr",
+              "line": 327
+            }
+          ],
+          "group": "3315 - kitchen.ldr: 1 part #84586f19",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Cherry) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "loose-item",
+          "model": "3315 - main.ldr",
+          "message": "1 part not connected to the main body in 3315 - main.ldr: 33078.dat (line 963) (a small item often left loose, so it does not block)",
+          "parts": [
+            {
+              "id": 676,
+              "part": "33078.dat",
+              "color": 4,
+              "file": "3315 - garden.ldr",
+              "line": 963
+            }
+          ],
+          "group": "3315 - garden.ldr: 1 part #8f3a5ab0",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Food Sausage) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - garden.ldr",
+          "message": "15 parts not connected to the main body in 3315 - garden.ldr: 3022.dat (line 1039), 2540.dat (line 1040), 6141.dat (line 1041), 6141.dat (line 1042), 4150.dat (line 1043), 4081b.dat (line 1045), …",
+          "parts": [
+            {
+              "id": 98,
+              "part": "3022.dat",
+              "color": 71,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1039
+            },
+            {
+              "id": 99,
+              "part": "2540.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1040
+            },
+            {
+              "id": 100,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1041
+            },
+            {
+              "id": 101,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1042
+            },
+            {
+              "id": 102,
+              "part": "4150.dat",
+              "color": 14,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1043
+            },
+            {
+              "id": 103,
+              "part": "4081b.dat",
+              "color": 14,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1045
+            },
+            {
+              "id": 104,
+              "part": "4081b.dat",
+              "color": 14,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1046
+            },
+            {
+              "id": 105,
+              "part": "4081b.dat",
+              "color": 14,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1047
+            },
+            {
+              "id": 106,
+              "part": "4081b.dat",
+              "color": 14,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1048
+            },
+            {
+              "id": 107,
+              "part": "6141.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1049
+            },
+            {
+              "id": 108,
+              "part": "6141.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1050
+            },
+            {
+              "id": 109,
+              "part": "6141.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1051
+            },
+            {
+              "id": 110,
+              "part": "6141.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1052
+            },
+            {
+              "id": 111,
+              "part": "30377.dat",
+              "color": 0,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1054
+            },
+            {
+              "id": 112,
+              "part": "98397.dat",
+              "color": 71,
+              "file": "3315 - lawnmower.ldr",
+              "line": 1055
+            }
+          ],
+          "group": "3315 - lawnmower.ldr: 15 parts #fca17365",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "minifig parts (Minifig Mechanical Arm with Clips Parallel) not joined to their figure; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - plant.ldr",
+          "message": "1 part not connected to the main body in 3315 - plant.ldr: 3941.dat (line 770)",
+          "parts": [
+            {
+              "id": 0,
+              "part": "3941.dat",
+              "color": 70,
+              "file": "3315 - plant.ldr",
+              "line": 770
+            }
+          ],
+          "group": "3315 - plant.ldr: 1 part #0a9a1953",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 2 x 2 Round without Reinforcement)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "3315 - sunflower.ldr",
+          "message": "1 part not connected to the main body in 3315 - sunflower.ldr: 3941.dat (line 1024)",
+          "parts": [
+            {
+              "id": 0,
+              "part": "3941.dat",
+              "color": 19,
+              "file": "3315 - sunflower.ldr",
+              "line": 1024
+            }
+          ],
+          "group": "3315 - sunflower.ldr: 1 part #d1b97dc6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Brick 2 x 2 Round without Reinforcement)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 8919,
+        "snapEdges": 903,
+        "contactEdges": 21,
+        "components": 17,
+        "floating": 24,
+        "flexibleRuns": 0,
+        "ms": 182,
+        "submodelFloating": 44,
+        "repeatsDropped": 17,
+        "looseItems": 3
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - main.ldr",
+          "step": 1,
+          "message": "3315 - main.ldr step 1: 9 parts in 9 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - main.ldr",
+          "step": 2,
+          "message": "3315 - main.ldr step 2: 13 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - main.ldr",
+          "step": 3,
+          "message": "3315 - main.ldr step 3: 18 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - main.ldr",
+          "step": 4,
+          "message": "3315 - main.ldr step 4: 174 parts in 17 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - kitchen.ldr",
+          "step": 10,
+          "message": "3315 - kitchen.ldr step 10: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - kitchen.ldr",
+          "step": 11,
+          "message": "3315 - kitchen.ldr step 11: 6 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - bathroom.ldr",
+          "step": 7,
+          "message": "3315 - bathroom.ldr step 7: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "3315 - garden.ldr",
+          "step": 8,
+          "message": "3315 - garden.ldr step 8: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

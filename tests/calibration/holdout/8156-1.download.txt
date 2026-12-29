@@ -1,0 +1,10 @@
+# livewire set 1184 model 1466: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28067
+## downloadModel: HTTP 200, 56072 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8156 - Ferrari FXX 117.mpd (30111 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8156 - Ferrari FXX 117.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"4QRkZoS36hksvtIdlbbC","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1466/8156-1.png?v=1795740268
+## viewModel: HTTP 200, 15973 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1466,"mainModelName":"8156-1.mpd"}},{"name":"sync-action-modals","params":{"id":"4QRkZoS36hksvtIdlbbC","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1466/8156-1.png?v=1795740268

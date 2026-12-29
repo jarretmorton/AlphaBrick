@@ -1,0 +1,61 @@
+brick 0.1.0 (fc328349facb)
+brick check .cache/alphabrick/omr/8865---test-car.mpd
+  L1 file          warn     2 issues
+  L2 collisions    FAIL     20 issues
+  L3 connectivity  FAIL     4 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     23 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 23 blocking, 26 warnings; 910 parts, 13 submodels, 70 steps, 1.3 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 2738.dat "Technic Suspension Arm 2 x 6.5 Type 1" (line 58 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat "Wheel 24 x 43 Technic" (line 1010 of 8865 - wheel.ldr, instance at root line 8)
+  ✗ L2 collision: 2738.dat "Technic Suspension Arm 2 x 6.5 Type 1" (line 361 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat "Wheel 24 x 43 Technic" (line 1010 of 8865 - wheel.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 597 of 8865 - vehicle.ldr, instance at root line 8) intersects 3895.dat "Technic Brick 1 x 12 with Holes" (line 602 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 2739a.dat "Technic Steering Link 6L Type 1" (line 301 of 8865 - vehicle.ldr, instance at root line 8) intersects 2736.dat "Technic Axle Towball" (line 413 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 592 of 8865 - vehicle.ldr, instance at root line 8) intersects 3703.dat "Technic Brick 1 x 16 with Holes" (line 624 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 948 of 8865 - front frame.ldr, instance at root line 8) intersects 3703.dat "Technic Brick 1 x 16 with Holes" (line 624 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 3651.dat "Technic Connector (Pin/Bush) with 2 Studs" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3832.dat "Plate 2 x 10" (line 546 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 73129.dat "Technic Shock Absorber 6.5L (Complete)" (line 278 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat "Technic Bush with Two Flanges" (line 330 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 73129.dat "Technic Shock Absorber 6.5L (Complete)" (line 279 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat "Technic Bush with Two Flanges" (line 335 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 4019.dat "Technic Gear 16 Tooth" (line 740 of 8865 - motor block.ldr, instance at root line 8) intersects 4019.dat "Technic Gear 16 Tooth" (line 741 of 8865 - motor block.ldr, instance at root line 8)
+  ✗ L2 collision: 3651.dat "Technic Connector (Pin/Bush) with 2 Studs" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3710.dat "Plate 1 x 4" (line 550 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 3651.dat "Technic Connector (Pin/Bush) with 2 Studs" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3832.dat "Plate 2 x 10" (line 545 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 73129.dat "Technic Shock Absorber 6.5L (Complete)" (line 276 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat "Technic Bush with Two Flanges" (line 326 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 73129.dat "Technic Shock Absorber 6.5L (Complete)" (line 277 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat "Technic Bush with Two Flanges" (line 321 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 2739a.dat "Technic Steering Link 6L Type 1" (line 302 of 8865 - vehicle.ldr, instance at root line 8) intersects 2736.dat "Technic Axle Towball" (line 414 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 2738.dat "Technic Suspension Arm 2 x 6.5 Type 1" (line 57 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat "Wheel 24 x 43 Technic" (line 1010 of 8865 - wheel.ldr, instance at root line 8)
+  ✗ L2 collision: 2738.dat "Technic Suspension Arm 2 x 6.5 Type 1" (line 360 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat "Wheel 24 x 43 Technic" (line 1010 of 8865 - wheel.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 584 of 8865 - vehicle.ldr, instance at root line 8) intersects 3895.dat "Technic Brick 1 x 12 with Holes" (line 601 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 591 of 8865 - vehicle.ldr, instance at root line 8) intersects 3703.dat "Technic Brick 1 x 16 with Holes" (line 623 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L2 collision: 4459.dat "Technic Pin with Friction" (line 945 of 8865 - front frame.ldr, instance at root line 8) intersects 3703.dat "Technic Brick 1 x 16 with Holes" (line 623 of 8865 - vehicle.ldr, instance at root line 8)
+  ✗ L3 floating: 10 parts not connected to the main body in 8865 - test car.ldr: 4262.dat (line 634), 4262.dat (line 635), 4477.dat (line 636), 2736.dat (line 637), 2736.dat (line 638), 4265a.dat (line 639), …
+  ✗ L3 floating: 1 part not connected to the main body in 8865 - test car.ldr: 3703.dat (line 623)
+  ✗ L3 floating: 1 part not connected to the main body in 8865 - test car.ldr: 3703.dat (line 624)
+  ! L1 rotation-rounded: 3703.dat rotation is imprecise (error 0.0186); checked as the nearest rotation
+  ! L1 rotation-rounded: 3703.dat rotation is imprecise (error 0.0186); checked as the nearest rotation
+  ! L3 no-connection-data: 4 parts have no (or only generic) connection data and count as connected by contact: 3740.dat×4
+  ! step floating-at-step: 8865 - vehicle.ldr step 1: 26 parts in 4 separate groups until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 2: 15 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 3: 23 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 4: 29 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 10: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 11: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 12: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 13: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 14: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 15: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 16: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 17: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 18: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 19: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 20: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 21: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 22: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - vehicle.ldr step 23: 13 parts in 3 separate groups until a later step
+  ! step floating-at-step: 8865 - rear axis mounting.ldr step 1: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 8865 - motor block.ldr step 4: 60 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8865 - rear frame bottom.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 8865 - front frame.ldr step 1: 14 parts in 6 separate groups until a later step
+  ! step floating-at-step: 8865 - front frame.ldr step 2: 19 parts in 4 separate groups until a later step
+wrote tests/calibration/holdout/8865-1.json
+exit 1

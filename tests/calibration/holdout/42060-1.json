@@ -1,0 +1,963 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/42060---roadwork-crew.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 14,
+    "warnings": 4,
+    "parts": 365,
+    "submodels": 10,
+    "steps": 53,
+    "ms": 699
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 365,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32524.dat \"Technic Beam 7\" (line 93 of 42060 - truck.ldr, instance at root line 8) intersects 32523.dat \"Technic Beam 3\" (line 150 of 42060 - truck.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 65,
+              "part": "32524.dat",
+              "color": 25,
+              "file": "42060 - truck.ldr",
+              "line": 93
+            },
+            {
+              "id": 132,
+              "part": "32523.dat",
+              "color": 71,
+              "file": "42060 - truck.ldr",
+              "line": 150
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6558.dat \"Technic Pin Long with Friction and Slot\" (line 280 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 203,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42060 - trailer.ldr",
+              "line": 280
+            },
+            {
+              "id": 352,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60483.dat \"Technic Beam 2 Liftarm\" (line 290 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 212,
+              "part": "60483.dat",
+              "color": 25,
+              "file": "42060 - trailer.ldr",
+              "line": 290
+            },
+            {
+              "id": 352,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6558.dat \"Technic Pin Long with Friction and Slot\" (line 280 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 203,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42060 - trailer.ldr",
+              "line": 280
+            },
+            {
+              "id": 329,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "48989.dat \"Technic Cross Block 1 x 3 (Pin/Pin/Pin) with 4 Pins\" (line 318 of 42060 - excavator.ldr, instance at root line 10) intersects 32002.dat \"Technic Pin 3/4\" (line 380 of 42060 - excavator.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 231,
+              "part": "48989.dat",
+              "color": 71,
+              "file": "42060 - excavator.ldr",
+              "line": 318
+            },
+            {
+              "id": 285,
+              "part": "32002.dat",
+              "color": 19,
+              "file": "42060 - excavator.ldr",
+              "line": 380
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32316.dat \"Technic Beam 5\" (line 374 of 42060 - excavator.ldr, instance at root line 10) intersects 4519.dat \"Technic Axle 3\" (line 382 of 42060 - excavator.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 280,
+              "part": "32316.dat",
+              "color": 25,
+              "file": "42060 - excavator.ldr",
+              "line": 374
+            },
+            {
+              "id": 286,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42060 - excavator.ldr",
+              "line": 382
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "42060 - 33299b.dat \"33299b\" (line 384 of 42060 - excavator.ldr, instance at root line 10) intersects 32523.dat \"Technic Beam 3\" (line 387 of 42060 - excavator.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 288,
+              "part": "42060 - 33299b.dat",
+              "color": 256,
+              "file": "42060 - excavator.ldr",
+              "line": 384
+            },
+            {
+              "id": 297,
+              "part": "32523.dat",
+              "color": 256,
+              "file": "42060 - excavator.ldr",
+              "line": 387
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "41239.dat \"Technic Beam 13\" (line 42 of 42060 - truck.ldr, instance at root line 8) intersects 32316.dat \"Technic Beam 5\" (line 53 of 42060 - truck.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 21,
+              "part": "41239.dat",
+              "color": 0,
+              "file": "42060 - truck.ldr",
+              "line": 42
+            },
+            {
+              "id": 31,
+              "part": "32316.dat",
+              "color": 71,
+              "file": "42060 - truck.ldr",
+              "line": 53
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60483.dat \"Technic Beam 2 Liftarm\" (line 289 of 42060 - trailer.ldr, instance at root line 9) intersects 3873.dat \"Technic Chain Tread 2.5 Wide\" (line 480 of 42060 - technicchaintread17closed-1.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 211,
+              "part": "60483.dat",
+              "color": 25,
+              "file": "42060 - trailer.ldr",
+              "line": 289
+            },
+            {
+              "id": 329,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60483.dat \"Technic Beam 2 Liftarm\" (line 116 of 42060 - truck.ldr, instance at root line 8) intersects 32523.dat \"Technic Beam 3\" (line 150 of 42060 - truck.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 85,
+              "part": "60483.dat",
+              "color": 25,
+              "file": "42060 - truck.ldr",
+              "line": 116
+            },
+            {
+              "id": 132,
+              "part": "32523.dat",
+              "color": 71,
+              "file": "42060 - truck.ldr",
+              "line": 150
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 676,
+        "testedPairs": 661,
+        "fitPairs": 402,
+        "meshingPairs": 82,
+        "collisions": 10,
+        "ms": 62,
+        "inset": 0.5,
+        "exempt": "3837.dat 3836.dat 58090.dat 42060 - 92409.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 18575.dat",
+          "message": "embedded 42060 - 18575.dat checked with the connection data and description of official 18575.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 27938.dat",
+          "message": "embedded 42060 - 27938.dat checked with the connection data and description of official 27938.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 27940.dat",
+          "message": "embedded 42060 - 27940.dat checked with the connection data and description of official 27940.dat (bounding boxes agree within 0.5 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 32523p01.dat",
+          "message": "embedded 42060 - 32523p01.dat checked with the connection data and description of official 32523p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 33299b.dat",
+          "message": "embedded 42060 - 33299b.dat checked with the connection data and description of official 33299b.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42060 - 92409.dat",
+          "message": "embedded 42060 - 92409.dat checked with the connection data and description of official 92409.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "42060 - main.ldr",
+          "message": "7 parts have no (or only generic) connection data and count as connected by contact: 58090.dat×4, 42060 - 92409.dat×2, 30394.dat×1",
+          "parts": [
+            {
+              "id": 195,
+              "part": "58090.dat",
+              "color": 256,
+              "file": "42060 - truck.ldr",
+              "line": 185
+            },
+            {
+              "id": 197,
+              "part": "58090.dat",
+              "color": 256,
+              "file": "42060 - truck.ldr",
+              "line": 187
+            },
+            {
+              "id": 199,
+              "part": "58090.dat",
+              "color": 256,
+              "file": "42060 - truck.ldr",
+              "line": 189
+            },
+            {
+              "id": 201,
+              "part": "58090.dat",
+              "color": 256,
+              "file": "42060 - truck.ldr",
+              "line": 191
+            },
+            {
+              "id": 226,
+              "part": "42060 - 92409.dat",
+              "color": 256,
+              "file": "42060 - trailer.ldr",
+              "line": 306
+            },
+            {
+              "id": 227,
+              "part": "42060 - 92409.dat",
+              "color": 256,
+              "file": "42060 - trailer.ldr",
+              "line": 307
+            },
+            {
+              "id": 294,
+              "part": "30394.dat",
+              "color": 256,
+              "file": "42060 - excavatorbucket.ldr",
+              "line": 402
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "42060 - main.ldr",
+          "message": "42060 - excavator.ldr stand apart from the main body (separate model in this file); 49 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42060 - main.ldr",
+          "message": "23 parts not connected to the main body in 42060 - main.ldr: 3873.dat (line 470), 3873.dat (line 471), 3873.dat (line 472), 3873.dat (line 473), 3873.dat (line 474), 3873.dat (line 475), …",
+          "parts": [
+            {
+              "id": 319,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 470
+            },
+            {
+              "id": 320,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 471
+            },
+            {
+              "id": 321,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 472
+            },
+            {
+              "id": 322,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 473
+            },
+            {
+              "id": 323,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 474
+            },
+            {
+              "id": 324,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 475
+            },
+            {
+              "id": 325,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 476
+            },
+            {
+              "id": 326,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 477
+            },
+            {
+              "id": 327,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 478
+            },
+            {
+              "id": 328,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 479
+            },
+            {
+              "id": 329,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            },
+            {
+              "id": 330,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 481
+            },
+            {
+              "id": 331,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 482
+            },
+            {
+              "id": 332,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 483
+            },
+            {
+              "id": 333,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 484
+            },
+            {
+              "id": 334,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 485
+            },
+            {
+              "id": 335,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 486
+            },
+            {
+              "id": 336,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 487
+            },
+            {
+              "id": 337,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 488
+            },
+            {
+              "id": 338,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 489
+            },
+            {
+              "id": 339,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 490
+            },
+            {
+              "id": 340,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 491
+            },
+            {
+              "id": 341,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 492
+            }
+          ],
+          "group": "42060 - technicchaintread17closed-1.ldr: 23 parts #077cb99b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "23 parts, 23 × Technic Chain Tread 2.5 Wide among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42060 - main.ldr",
+          "message": "23 parts not connected to the main body in 42060 - main.ldr: 3873.dat (line 470), 3873.dat (line 471), 3873.dat (line 472), 3873.dat (line 473), 3873.dat (line 474), 3873.dat (line 475), …",
+          "parts": [
+            {
+              "id": 342,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 470
+            },
+            {
+              "id": 343,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 471
+            },
+            {
+              "id": 344,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 472
+            },
+            {
+              "id": 345,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 473
+            },
+            {
+              "id": 346,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 474
+            },
+            {
+              "id": 347,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 475
+            },
+            {
+              "id": 348,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 476
+            },
+            {
+              "id": 349,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 477
+            },
+            {
+              "id": 350,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 478
+            },
+            {
+              "id": 351,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 479
+            },
+            {
+              "id": 352,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 480
+            },
+            {
+              "id": 353,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 481
+            },
+            {
+              "id": 354,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 482
+            },
+            {
+              "id": 355,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 483
+            },
+            {
+              "id": 356,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 484
+            },
+            {
+              "id": 357,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 485
+            },
+            {
+              "id": 358,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 486
+            },
+            {
+              "id": 359,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 487
+            },
+            {
+              "id": 360,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 488
+            },
+            {
+              "id": 361,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 489
+            },
+            {
+              "id": 362,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 490
+            },
+            {
+              "id": 363,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 491
+            },
+            {
+              "id": 364,
+              "part": "3873.dat",
+              "color": 256,
+              "file": "42060 - technicchaintread17closed-1.ldr",
+              "line": 492
+            }
+          ],
+          "group": "42060 - technicchaintread17closed-1.ldr: 23 parts #077cb99b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "23 parts, 23 × Technic Chain Tread 2.5 Wide among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42060 - main.ldr",
+          "message": "3 parts not connected to the main body in 42060 - main.ldr: 4519.dat (line 382), 59443.dat (line 383), 42060 - 33299b.dat (line 384)",
+          "parts": [
+            {
+              "id": 286,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42060 - excavator.ldr",
+              "line": 382
+            },
+            {
+              "id": 287,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42060 - excavator.ldr",
+              "line": 383
+            },
+            {
+              "id": 288,
+              "part": "42060 - 33299b.dat",
+              "color": 256,
+              "file": "42060 - excavator.ldr",
+              "line": 384
+            }
+          ],
+          "group": "42060 - excavator.ldr: 3 parts #5d15724b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Axle 3, Technic Axle Joiner Inline Smooth)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "loose-item",
+          "model": "42060 - main.ldr",
+          "message": "1 part not connected to the main body in 42060 - main.ldr: 3837.dat (line 182) (a small item often left loose, so it does not block)",
+          "parts": [
+            {
+              "id": 192,
+              "part": "3837.dat",
+              "color": 72,
+              "file": "42060 - truck.ldr",
+              "line": 182
+            }
+          ],
+          "group": "42060 - truck.ldr: 1 part #bddc8dfb",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Shovel) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "loose-item",
+          "model": "42060 - main.ldr",
+          "message": "1 part not connected to the main body in 42060 - main.ldr: 3836.dat (line 183) (a small item often left loose, so it does not block)",
+          "parts": [
+            {
+              "id": 193,
+              "part": "3836.dat",
+              "color": 70,
+              "file": "42060 - truck.ldr",
+              "line": 183
+            }
+          ],
+          "group": "42060 - truck.ldr: 1 part #7046c008",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Minifig Pushbroom) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42060 - excavatortracks.ldr",
+          "message": "16 parts not connected to the main body in 42060 - excavatortracks.ldr: 32524.dat (line 424), 48989.dat (line 425), 87082.dat (line 426), 32524.dat (line 427), 3749.dat (line 429), 94925.dat (line 430), …",
+          "parts": [
+            {
+              "id": 0,
+              "part": "32524.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 424
+            },
+            {
+              "id": 1,
+              "part": "48989.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 425
+            },
+            {
+              "id": 2,
+              "part": "87082.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 426
+            },
+            {
+              "id": 3,
+              "part": "32524.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 427
+            },
+            {
+              "id": 4,
+              "part": "3749.dat",
+              "color": 19,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 429
+            },
+            {
+              "id": 5,
+              "part": "94925.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 430
+            },
+            {
+              "id": 6,
+              "part": "94925.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 431
+            },
+            {
+              "id": 7,
+              "part": "3749.dat",
+              "color": 19,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 432
+            },
+            {
+              "id": 8,
+              "part": "94925.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 433
+            },
+            {
+              "id": 9,
+              "part": "3749.dat",
+              "color": 19,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 434
+            },
+            {
+              "id": 10,
+              "part": "94925.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 435
+            },
+            {
+              "id": 11,
+              "part": "3749.dat",
+              "color": 19,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 436
+            },
+            {
+              "id": 12,
+              "part": "2780.dat",
+              "color": 256,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 437
+            },
+            {
+              "id": 13,
+              "part": "2780.dat",
+              "color": 256,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 438
+            },
+            {
+              "id": 14,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 439
+            },
+            {
+              "id": 15,
+              "part": "32316.dat",
+              "color": 71,
+              "file": "42060 - excavatortracks.ldr",
+              "line": 441
+            }
+          ],
+          "group": "42060 - excavatortracks.ldr: 16 parts #0924acaa",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Technic Beam 7, Technic Pin Long with Pin Hole Type 1)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 1553,
+        "snapEdges": 458,
+        "contactEdges": 13,
+        "components": 7,
+        "floating": 51,
+        "flexibleRuns": 0,
+        "ms": 354,
+        "submodelFloating": 90,
+        "repeatsDropped": 6,
+        "looseItems": 2
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42060 - excavator.ldr",
+          "step": 10,
+          "message": "42060 - excavator.ldr step 10: 3 parts in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

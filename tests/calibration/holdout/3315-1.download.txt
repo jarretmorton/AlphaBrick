@@ -1,0 +1,10 @@
+# livewire set 314 model 1100: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28076
+## downloadModel: HTTP 200, 469305 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 3315 - Olivia's House.mpd (340032 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"3315 - Olivia's House.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"62e6CCzrCPatRPOsfQbU","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1100/3315-1.png?v=1758944930
+## viewModel: HTTP 200, 15979 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1100,"mainModelName":"3315-1.mpd"}},{"name":"sync-action-modals","params":{"id":"62e6CCzrCPatRPOsfQbU","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1100/3315-1.png?v=1758944930

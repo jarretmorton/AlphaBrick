@@ -1,0 +1,892 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8865---test-car.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 23,
+    "warnings": 26,
+    "parts": 910,
+    "submodels": 13,
+    "steps": 70,
+    "ms": 1254
+  },
+  "levels": {
+    "L1": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3703.dat rotation is imprecise (error 0.0186); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 908,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 623
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3703.dat rotation is imprecise (error 0.0186); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 909,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 624
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 910,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2738.dat \"Technic Suspension Arm 2 x 6.5 Type 1\" (line 58 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat \"Wheel 24 x 43 Technic\" (line 1010 of 8865 - wheel.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 38,
+              "part": "2738.dat",
+              "color": 1,
+              "file": "8865 - vehicle.ldr",
+              "line": 58
+            },
+            {
+              "id": 902,
+              "part": "3739.dat",
+              "color": 15,
+              "file": "8865 - wheel.ldr",
+              "line": 1010
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2738.dat \"Technic Suspension Arm 2 x 6.5 Type 1\" (line 361 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat \"Wheel 24 x 43 Technic\" (line 1010 of 8865 - wheel.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 345,
+              "part": "2738.dat",
+              "color": 1,
+              "file": "8865 - vehicle.ldr",
+              "line": 361
+            },
+            {
+              "id": 902,
+              "part": "3739.dat",
+              "color": 15,
+              "file": "8865 - wheel.ldr",
+              "line": 1010
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 597 of 8865 - vehicle.ldr, instance at root line 8) intersects 3895.dat \"Technic Brick 1 x 12 with Holes\" (line 602 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 879,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 597
+            },
+            {
+              "id": 884,
+              "part": "3895.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 602
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2739a.dat \"Technic Steering Link 6L Type 1\" (line 301 of 8865 - vehicle.ldr, instance at root line 8) intersects 2736.dat \"Technic Axle Towball\" (line 413 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 288,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 301
+            },
+            {
+              "id": 425,
+              "part": "2736.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 413
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 592 of 8865 - vehicle.ldr, instance at root line 8) intersects 3703.dat \"Technic Brick 1 x 16 with Holes\" (line 624 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 769,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 592
+            },
+            {
+              "id": 909,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 624
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 948 of 8865 - front frame.ldr, instance at root line 8) intersects 3703.dat \"Technic Brick 1 x 16 with Holes\" (line 624 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 816,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - front frame.ldr",
+              "line": 948
+            },
+            {
+              "id": 909,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 624
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3651.dat \"Technic Connector (Pin/Bush) with 2 Studs\" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3832.dat \"Plate 2 x 10\" (line 546 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "3651.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 145
+            },
+            {
+              "id": 692,
+              "part": "3832.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 546
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "73129.dat \"Technic Shock Absorber 6.5L (Complete)\" (line 278 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 330 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 259,
+              "part": "73129.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 278
+            },
+            {
+              "id": 316,
+              "part": "3713.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 330
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "73129.dat \"Technic Shock Absorber 6.5L (Complete)\" (line 279 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 335 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 260,
+              "part": "73129.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 279
+            },
+            {
+              "id": 321,
+              "part": "3713.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 335
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4019.dat \"Technic Gear 16 Tooth\" (line 740 of 8865 - motor block.ldr, instance at root line 8) intersects 4019.dat \"Technic Gear 16 Tooth\" (line 741 of 8865 - motor block.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 627,
+              "part": "4019.dat",
+              "color": 7,
+              "file": "8865 - motor block.ldr",
+              "line": 740
+            },
+            {
+              "id": 628,
+              "part": "4019.dat",
+              "color": 7,
+              "file": "8865 - motor block.ldr",
+              "line": 741
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3651.dat \"Technic Connector (Pin/Bush) with 2 Studs\" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3710.dat \"Plate 1 x 4\" (line 550 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "3651.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 145
+            },
+            {
+              "id": 696,
+              "part": "3710.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 550
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3651.dat \"Technic Connector (Pin/Bush) with 2 Studs\" (line 145 of 8865 - vehicle.ldr, instance at root line 8) intersects 3832.dat \"Plate 2 x 10\" (line 545 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "3651.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 145
+            },
+            {
+              "id": 691,
+              "part": "3832.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 545
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "73129.dat \"Technic Shock Absorber 6.5L (Complete)\" (line 276 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 326 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 257,
+              "part": "73129.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 276
+            },
+            {
+              "id": 312,
+              "part": "3713.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 326
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "73129.dat \"Technic Shock Absorber 6.5L (Complete)\" (line 277 of 8865 - vehicle.ldr, instance at root line 8) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 321 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 258,
+              "part": "73129.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 277
+            },
+            {
+              "id": 307,
+              "part": "3713.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 321
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2739a.dat \"Technic Steering Link 6L Type 1\" (line 302 of 8865 - vehicle.ldr, instance at root line 8) intersects 2736.dat \"Technic Axle Towball\" (line 414 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 289,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 302
+            },
+            {
+              "id": 426,
+              "part": "2736.dat",
+              "color": 7,
+              "file": "8865 - vehicle.ldr",
+              "line": 414
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2738.dat \"Technic Suspension Arm 2 x 6.5 Type 1\" (line 57 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat \"Wheel 24 x 43 Technic\" (line 1010 of 8865 - wheel.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 37,
+              "part": "2738.dat",
+              "color": 1,
+              "file": "8865 - vehicle.ldr",
+              "line": 57
+            },
+            {
+              "id": 898,
+              "part": "3739.dat",
+              "color": 15,
+              "file": "8865 - wheel.ldr",
+              "line": 1010
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2738.dat \"Technic Suspension Arm 2 x 6.5 Type 1\" (line 360 of 8865 - vehicle.ldr, instance at root line 8) intersects 3739.dat \"Wheel 24 x 43 Technic\" (line 1010 of 8865 - wheel.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 344,
+              "part": "2738.dat",
+              "color": 1,
+              "file": "8865 - vehicle.ldr",
+              "line": 360
+            },
+            {
+              "id": 898,
+              "part": "3739.dat",
+              "color": 15,
+              "file": "8865 - wheel.ldr",
+              "line": 1010
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 584 of 8865 - vehicle.ldr, instance at root line 8) intersects 3895.dat \"Technic Brick 1 x 12 with Holes\" (line 601 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 761,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 584
+            },
+            {
+              "id": 883,
+              "part": "3895.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 601
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 591 of 8865 - vehicle.ldr, instance at root line 8) intersects 3703.dat \"Technic Brick 1 x 16 with Holes\" (line 623 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 768,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 591
+            },
+            {
+              "id": 908,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 623
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4459.dat \"Technic Pin with Friction\" (line 945 of 8865 - front frame.ldr, instance at root line 8) intersects 3703.dat \"Technic Brick 1 x 16 with Holes\" (line 623 of 8865 - vehicle.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 813,
+              "part": "4459.dat",
+              "color": 0,
+              "file": "8865 - front frame.ldr",
+              "line": 945
+            },
+            {
+              "id": 908,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 623
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1887,
+        "testedPairs": 1861,
+        "fitPairs": 635,
+        "meshingPairs": 16,
+        "collisions": 20,
+        "ms": 250,
+        "inset": 0.5,
+        "exempt": "3740.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8865 - test car.ldr",
+          "message": "4 parts have no (or only generic) connection data and count as connected by contact: 3740.dat×4",
+          "parts": [
+            {
+              "id": 899,
+              "part": "3740.dat",
+              "color": 256,
+              "file": "8865 - wheel.ldr",
+              "line": 1011
+            },
+            {
+              "id": 901,
+              "part": "3740.dat",
+              "color": 256,
+              "file": "8865 - wheel.ldr",
+              "line": 1011
+            },
+            {
+              "id": 903,
+              "part": "3740.dat",
+              "color": 256,
+              "file": "8865 - wheel.ldr",
+              "line": 1011
+            },
+            {
+              "id": 905,
+              "part": "3740.dat",
+              "color": 256,
+              "file": "8865 - wheel.ldr",
+              "line": 1011
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8865 - test car.ldr",
+          "message": "10 parts not connected to the main body in 8865 - test car.ldr: 4262.dat (line 634), 4262.dat (line 635), 4477.dat (line 636), 2736.dat (line 637), 2736.dat (line 638), 4265a.dat (line 639), …",
+          "parts": [
+            {
+              "id": 280,
+              "part": "4262.dat",
+              "color": 0,
+              "file": "8865 - steering rack.ldr",
+              "line": 634
+            },
+            {
+              "id": 281,
+              "part": "4262.dat",
+              "color": 0,
+              "file": "8865 - steering rack.ldr",
+              "line": 635
+            },
+            {
+              "id": 282,
+              "part": "4477.dat",
+              "color": 0,
+              "file": "8865 - steering rack.ldr",
+              "line": 636
+            },
+            {
+              "id": 283,
+              "part": "2736.dat",
+              "color": 7,
+              "file": "8865 - steering rack.ldr",
+              "line": 637
+            },
+            {
+              "id": 284,
+              "part": "2736.dat",
+              "color": 7,
+              "file": "8865 - steering rack.ldr",
+              "line": 638
+            },
+            {
+              "id": 285,
+              "part": "4265a.dat",
+              "color": 7,
+              "file": "8865 - steering rack.ldr",
+              "line": 639
+            },
+            {
+              "id": 286,
+              "part": "4265a.dat",
+              "color": 7,
+              "file": "8865 - steering rack.ldr",
+              "line": 640
+            },
+            {
+              "id": 287,
+              "part": "3743.dat",
+              "color": 7,
+              "file": "8865 - steering rack.ldr",
+              "line": 641
+            },
+            {
+              "id": 288,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 301
+            },
+            {
+              "id": 289,
+              "part": "2739a.dat",
+              "color": 0,
+              "file": "8865 - vehicle.ldr",
+              "line": 302
+            }
+          ],
+          "group": "8865 - steering rack.ldr: 10 parts #f339ea5b",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (2 × Technic Plate 1 x 6 with Holes, Plate 1 x 10)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8865 - test car.ldr",
+          "message": "1 part not connected to the main body in 8865 - test car.ldr: 3703.dat (line 623)",
+          "parts": [
+            {
+              "id": 908,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 623
+            }
+          ],
+          "group": "8865 - vehicle.ldr: 1 part #29fc62e0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Brick 1 x 16 with Holes)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8865 - test car.ldr",
+          "message": "1 part not connected to the main body in 8865 - test car.ldr: 3703.dat (line 624)",
+          "parts": [
+            {
+              "id": 909,
+              "part": "3703.dat",
+              "color": 4,
+              "file": "8865 - vehicle.ldr",
+              "line": 624
+            }
+          ],
+          "group": "8865 - vehicle.ldr: 1 part #29fc62e0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Brick 1 x 16 with Holes)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 11026,
+        "snapEdges": 1271,
+        "contactEdges": 10,
+        "components": 4,
+        "floating": 12,
+        "flexibleRuns": 0,
+        "ms": 456,
+        "submodelFloating": 12,
+        "repeatsDropped": 3
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 1,
+          "message": "8865 - vehicle.ldr step 1: 26 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 2,
+          "message": "8865 - vehicle.ldr step 2: 15 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 3,
+          "message": "8865 - vehicle.ldr step 3: 23 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 4,
+          "message": "8865 - vehicle.ldr step 4: 29 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 10,
+          "message": "8865 - vehicle.ldr step 10: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 11,
+          "message": "8865 - vehicle.ldr step 11: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 12,
+          "message": "8865 - vehicle.ldr step 12: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 13,
+          "message": "8865 - vehicle.ldr step 13: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 14,
+          "message": "8865 - vehicle.ldr step 14: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 15,
+          "message": "8865 - vehicle.ldr step 15: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 16,
+          "message": "8865 - vehicle.ldr step 16: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 17,
+          "message": "8865 - vehicle.ldr step 17: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 18,
+          "message": "8865 - vehicle.ldr step 18: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 19,
+          "message": "8865 - vehicle.ldr step 19: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 20,
+          "message": "8865 - vehicle.ldr step 20: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 21,
+          "message": "8865 - vehicle.ldr step 21: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 22,
+          "message": "8865 - vehicle.ldr step 22: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - vehicle.ldr",
+          "step": 23,
+          "message": "8865 - vehicle.ldr step 23: 13 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - rear axis mounting.ldr",
+          "step": 1,
+          "message": "8865 - rear axis mounting.ldr step 1: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - motor block.ldr",
+          "step": 4,
+          "message": "8865 - motor block.ldr step 4: 60 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - rear frame bottom.ldr",
+          "step": 1,
+          "message": "8865 - rear frame bottom.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - front frame.ldr",
+          "step": 1,
+          "message": "8865 - front frame.ldr step 1: 14 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8865 - front frame.ldr",
+          "step": 2,
+          "message": "8865 - front frame.ldr step 2: 19 parts in 4 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

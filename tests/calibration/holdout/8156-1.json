@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8156---ferrari-fxx-117.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 22,
+    "warnings": 8,
+    "parts": 624,
+    "submodels": 10,
+    "steps": 24,
+    "ms": 716
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 624,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60477.dat \"Slope Brick 18 4 x 1\" (line 167 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 170 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 132,
+              "part": "60477.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 167
+            },
+            {
+              "id": 135,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 170
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32523.dat \"Technic Beam 3\" (line 117 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 82,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "8156 - 8156-1.ldr",
+              "line": 117
+            },
+            {
+              "id": 485,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32530.dat \"Technic Tile 1 x 2 with Two Holes\" (line 114 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 79,
+              "part": "32530.dat",
+              "color": 72,
+              "file": "8156 - 8156-1.ldr",
+              "line": 114
+            },
+            {
+              "id": 485,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32523.dat \"Technic Beam 3\" (line 49 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 14,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "8156 - 8156-1.ldr",
+              "line": 49
+            },
+            {
+              "id": 490,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32530.dat \"Technic Tile 1 x 2 with Two Holes\" (line 46 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 11)",
+          "parts": [
+            {
+              "id": 11,
+              "part": "32530.dat",
+              "color": 72,
+              "file": "8156 - 8156-1.ldr",
+              "line": 46
+            },
+            {
+              "id": 490,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6541.dat \"Technic Brick 1 x 1 with Hole\" (line 158 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 169 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 123,
+              "part": "6541.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 158
+            },
+            {
+              "id": 134,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 169
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60477.dat \"Slope Brick 18 4 x 1\" (line 166 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 168 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 131,
+              "part": "60477.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 166
+            },
+            {
+              "id": 133,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 168
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 414 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3706.dat \"Technic Axle 6\" (line 513 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 431,
+              "part": "3795.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 414
+            },
+            {
+              "id": 516,
+              "part": "3706.dat",
+              "color": 0,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 513
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60481.dat \"Moved to 60481a\" (line 427 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3706.dat \"Technic Axle 6\" (line 513 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 444,
+              "part": "60481.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 427
+            },
+            {
+              "id": 516,
+              "part": "3706.dat",
+              "color": 0,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 513
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60481.dat \"Moved to 60481a\" (line 428 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3706.dat \"Technic Axle 6\" (line 513 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 445,
+              "part": "60481.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 428
+            },
+            {
+              "id": 516,
+              "part": "3706.dat",
+              "color": 0,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 513
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3068b.dat \"Tile 2 x 2 with Groove\" (line 439 of 8156 - 8156-1.ldr, instance at root line 9) intersects 2654.dat \"Moved to 2654a\" (line 608 of 8156 - 8156-4.ldr, instance at root line 17)",
+          "parts": [
+            {
+              "id": 456,
+              "part": "3068b.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 439
+            },
+            {
+              "id": 524,
+              "part": "2654.dat",
+              "color": 72,
+              "file": "8156 - 8156-4.ldr",
+              "line": 608
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 414 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 514 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 431,
+              "part": "3795.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 414
+            },
+            {
+              "id": 517,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 514
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3795.dat \"Plate 2 x 6\" (line 414 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 515 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 431,
+              "part": "3795.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 414
+            },
+            {
+              "id": 518,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 515
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60481.dat \"Moved to 60481a\" (line 427 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 514 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 444,
+              "part": "60481.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 427
+            },
+            {
+              "id": 517,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 514
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60481.dat \"Moved to 60481a\" (line 428 of 8156 - 8156-1.ldr, instance at root line 9) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 515 of 8156 - 8156-2-1.ldr, instance at root line 16)",
+          "parts": [
+            {
+              "id": 445,
+              "part": "60481.dat",
+              "color": 0,
+              "file": "8156 - 8156-1.ldr",
+              "line": 428
+            },
+            {
+              "id": 518,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8156 - 8156-2-1.ldr",
+              "line": 515
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32530.dat \"Technic Tile 1 x 2 with Two Holes\" (line 203 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 167,
+              "part": "32530.dat",
+              "color": 72,
+              "file": "8156 - 8156-1.ldr",
+              "line": 203
+            },
+            {
+              "id": 495,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32523.dat \"Technic Beam 3\" (line 206 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 170,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "8156 - 8156-1.ldr",
+              "line": 206
+            },
+            {
+              "id": 495,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32530.dat \"Technic Tile 1 x 2 with Two Holes\" (line 271 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 235,
+              "part": "32530.dat",
+              "color": 72,
+              "file": "8156 - 8156-1.ldr",
+              "line": 271
+            },
+            {
+              "id": 500,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32523.dat \"Technic Beam 3\" (line 274 of 8156 - 8156-1.ldr, instance at root line 9) intersects 32209.dat \"Technic Axle 5.5 with Stop Type 1\" (line 496 of 8156 - 8156-1-3.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 238,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "8156 - 8156-1.ldr",
+              "line": 274
+            },
+            {
+              "id": 500,
+              "part": "32209.dat",
+              "color": 72,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 496
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60477.dat \"Slope Brick 18 4 x 1\" (line 323 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 325 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 287,
+              "part": "60477.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 323
+            },
+            {
+              "id": 289,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 325
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6541.dat \"Technic Brick 1 x 1 with Hole\" (line 315 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 326 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 279,
+              "part": "6541.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 315
+            },
+            {
+              "id": 290,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 326
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "60477.dat \"Slope Brick 18 4 x 1\" (line 324 of 8156 - 8156-1.ldr, instance at root line 9) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 327 of 8156 - 8156-1.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 288,
+              "part": "60477.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 324
+            },
+            {
+              "id": 291,
+              "part": "50967.dat",
+              "color": 4,
+              "file": "8156 - 8156-1.ldr",
+              "line": 327
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1196,
+        "testedPairs": 1138,
+        "fitPairs": 84,
+        "meshingPairs": 0,
+        "collisions": 22,
+        "ms": 243,
+        "inset": 0.5,
+        "exempt": "44309.dat 30377.dat"
+      }
+    },
+    "L3": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8156 - 8156.ldr",
+          "message": "8 parts have no (or only generic) connection data and count as connected by contact: 44309.dat×4, 61738.dat×4",
+          "parts": [
+            {
+              "id": 487,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 498
+            },
+            {
+              "id": 488,
+              "part": "61738.dat",
+              "color": 0,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 499
+            },
+            {
+              "id": 492,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 498
+            },
+            {
+              "id": 493,
+              "part": "61738.dat",
+              "color": 0,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 499
+            },
+            {
+              "id": 497,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 498
+            },
+            {
+              "id": 498,
+              "part": "61738.dat",
+              "color": 0,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 499
+            },
+            {
+              "id": 502,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 498
+            },
+            {
+              "id": 503,
+              "part": "61738.dat",
+              "color": 0,
+              "file": "8156 - 8156-1-3.ldr",
+              "line": 499
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 6059,
+        "snapEdges": 866,
+        "contactEdges": 24,
+        "components": 1,
+        "floating": 0,
+        "flexibleRuns": 0,
+        "ms": 276,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 3,
+          "message": "8156 - 8156-1.ldr step 3: 32 parts in 16 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 4,
+          "message": "8156 - 8156-1.ldr step 4: 64 parts in 32 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 5,
+          "message": "8156 - 8156-1.ldr step 5: 52 parts in 24 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 6,
+          "message": "8156 - 8156-1.ldr step 6: 52 parts in 24 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 7,
+          "message": "8156 - 8156-1.ldr step 7: 52 parts in 24 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 8,
+          "message": "8156 - 8156-1.ldr step 8: 4 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8156 - 8156-1.ldr",
+          "step": 9,
+          "message": "8156 - 8156-1.ldr step 9: 4 parts in 4 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

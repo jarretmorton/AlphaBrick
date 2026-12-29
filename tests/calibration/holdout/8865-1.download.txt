@@ -1,0 +1,10 @@
+# livewire set 1040 model 1241: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28027
+## downloadModel: HTTP 200, 75089 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8865 - Test Car.mpd (44401 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8865 - Test Car.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"66F58IJPtBVcEHnkuNJ2","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1241/8865-1.png?v=1795739180
+## viewModel: HTTP 200, 15941 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1241,"mainModelName":"8865-1.mpd"}},{"name":"sync-action-modals","params":{"id":"66F58IJPtBVcEHnkuNJ2","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1241/8865-1.png?v=1795739180

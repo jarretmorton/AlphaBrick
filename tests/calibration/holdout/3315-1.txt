@@ -1,0 +1,52 @@
+brick 0.1.0 (fc328349facb)
+brick check .cache/alphabrick/omr/3315---olivia's-house.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     19 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     8 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 18 blocking, 13 warnings; 728 parts, 30 submodels, 101 steps, 0.8 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 92198p08.dat "Figure Friends Female Head with Light Brown Eyes, Pink Lips and Closed Mouth Pattern" (line 1086 of 3315 - olivia.ldr, instance at root line 21) intersects 92256.dat "Figure Friends Hair Long Wavy" (line 1087 of 3315 - olivia.ldr, instance at root line 21)
+  ✗ L2 collision: 3020.dat "Plate 2 x 4" (line 952 of 3315 - garden.ldr, instance at root line 18) intersects 92253p01.dat "Figure Friends Legs with Trousers with Dark Tan Shoes Pattern" (line 1065 of 3315 - peter.ldr, instance at root line 22)
+  ✗ L2 collision: 97782.dat "Figure Friends Cutlery Knife" (line 298 of 3315 - kitchen.ldr, instance at root line 9) intersects 97781.dat "Figure Friends Cutlery Fork" (line 299 of 3315 - kitchen.ldr, instance at root line 9)
+  ✗ L2 collision: 97781.dat "Figure Friends Cutlery Fork" (line 297 of 3315 - kitchen.ldr, instance at root line 9) intersects 97782.dat "Figure Friends Cutlery Knife" (line 300 of 3315 - kitchen.ldr, instance at root line 9)
+  ✗ L3 floating: 5 parts not connected to the main body in 3315 - main.ldr: 6255.dat (line 771), 3741a.dat (line 772), 95832.dat (line 773), 95832.dat (line 774), 95832.dat (line 775)
+  ✗ L3 floating: 5 parts not connected to the main body in 3315 - main.ldr: 4727.dat (line 1025), 3062b.dat (line 1026), 3900.dat (line 1027), 4728.dat (line 1028), 6141.dat (line 1029)
+  ✗ L3 floating: 2 parts not connected to the main body in 3315 - main.ldr: 4218b.dat (line 673), 4218b.dat (line 674)
+  ✗ L3 floating: 2 parts not connected to the main body in 3315 - main.ldr: 4218b.dat (line 675), 4218b.dat (line 676)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 342)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 343)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 97785.dat (line 376)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 97781.dat (line 307)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 97782.dat (line 308)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 311)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - main.ldr: 6141.dat (line 324)
+  ✗ L3 floating: 15 parts not connected to the main body in 3315 - garden.ldr: 3022.dat (line 1039), 2540.dat (line 1040), 6141.dat (line 1041), 6141.dat (line 1042), 4150.dat (line 1043), 4081b.dat (line 1045), …
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - plant.ldr: 3941.dat (line 770)
+  ✗ L3 floating: 1 part not connected to the main body in 3315 - sunflower.ldr: 3941.dat (line 1024)
+  ! L3 embedded-no-connection-data: embedded part without connection data: 3315 - 3852.dat (bounding box differs from official 3852.dat by 2.095 LDU); it connects only by its studs and by contact
+  ! L3 no-connection-data: 11 parts have no (or only generic) connection data and count as connected by contact: 4536.dat×5, 3315 - 93089p02.dat×1, 3315 - 3852.dat×1, 3315 - 33009.dat×1, 3315 - 95828.dat×2, 33057.dat×1
+  ! L3 loose-item: 1 part not connected to the main body in 3315 - main.ldr: 33051.dat (line 326) (a small item often left loose, so it does not block)
+  ! L3 loose-item: 1 part not connected to the main body in 3315 - main.ldr: 22667.dat (line 327) (a small item often left loose, so it does not block)
+  ! L3 loose-item: 1 part not connected to the main body in 3315 - main.ldr: 33078.dat (line 963) (a small item often left loose, so it does not block)
+  ! step floating-at-step: 3315 - main.ldr step 1: 9 parts in 9 separate groups until a later step
+  ! step floating-at-step: 3315 - main.ldr step 2: 13 parts in 11 separate groups until a later step
+  ! step floating-at-step: 3315 - main.ldr step 3: 18 parts in 12 separate groups until a later step
+  ! step floating-at-step: 3315 - main.ldr step 4: 174 parts in 17 separate groups until a later step
+  ! step floating-at-step: 3315 - kitchen.ldr step 10: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 3315 - kitchen.ldr step 11: 6 parts in 6 separate groups until a later step
+  ! step floating-at-step: 3315 - bathroom.ldr step 7: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 3315 - garden.ldr step 8: 1 part in 1 separate group until a later step
+  · L3 embedded-official: embedded 3315 - 30151.dat checked with the connection data and description of official 30151.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 33009.dat checked with the connection data and description of official 33009.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 3665a.dat checked with the connection data and description of official 3665a.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 4865b.dat checked with the connection data and description of official 4865b.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 93089p02.dat checked with the connection data and description of official 93089p02.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 95827.dat checked with the connection data and description of official 95827.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 3315 - 95828.dat checked with the connection data and description of official 95828.dat (bounding boxes agree within 0 LDU)
+  · L3 separate-model: 3315 - garden.ldr, 3315 - anna.ldr, 3315 - olivia.ldr, 3315 - peter.ldr stand apart from the main body (separate model in this file); 6 of its parts are reported on their own
+  · L3 separate-model: 3315 - driveway.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/3315-1.json
+exit 1
