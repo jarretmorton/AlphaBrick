@@ -26,7 +26,7 @@ export function makeCollider(resolver: Resolver): Collider {
   const compliantStore = new MeshStore(resolver, Math.max(COMPLIANT_INSET, DEFAULT_INSET));
   const desc = (part: string) => partDescription(resolver, part);
   const opts = {
-    exempt: (part: string) => FLEXIBLE_DESCRIPTION.test(desc(part)) || MINIFIG_DESCRIPTION.test(desc(part)),
+    exempt: ({ part }: PartInstance) => FLEXIBLE_DESCRIPTION.test(desc(part)) || MINIFIG_DESCRIPTION.test(desc(part)),
     exemptPair: (a: string, b: string) => figurePair(desc(a), desc(b)),
     compliant: { test: (part: string) => COMPLIANT_DESCRIPTION.test(desc(part)), store: compliantStore },
   };
