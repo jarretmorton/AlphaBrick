@@ -416,6 +416,61 @@ once, result recorded unchanged. A flag is a false alarm when its cause is the c
 data or a known limit (J10f), loose items included (J21); a low-confidence call is unsettled
 (J17a).
 
+## Held-out result 8
+
+Recorded unchanged (holdout Action on main 9b33f1f, checker 16e4f6e; raw output in
+`tests/calibration/holdout/`):
+
+| Set | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|
+| 42123-1 McLaren Senna GTR | 825 | FAIL: 8 blocking | L2 collision 5, L3 floating 3 | 1.2 s |
+| 42043-1 Mercedes-Benz Arocs 3245 | 7324 | FAIL: 70 blocking | L1 duplicate 2, L2 collision 57, L3 floating 11 | 29.5 s |
+| 8868-1 Airtech Claw Rig | 3354 | FAIL: 426 blocking | L1 rotation 401, L2 collision 23, L3 floating 2 | 11.5 s |
+| 8274-1 Combine Harvester | 1140 | FAIL: 21 blocking | L2 collision 17, L3 floating 4 | 1.7 s |
+| 31313-1 Mindstorms EV3, Spike3r | 3360 | FAIL: 13 blocking | L2 collision 5, L3 floating 8 | 29.3 s |
+| 31038-1 Changing Seasons | 545 | FAIL: 3 blocking | L2 collision 1, L3 floating 2 | 1.0 s |
+| 733-1 Universal Building Set, Factory and Truck | 363 | FAIL: 15 blocking | L3 floating 15 | 0.9 s |
+| 4955-1 Big Rig | 548 | FAIL: 7 blocking | L2 collision 7 | 1.1 s |
+| 6389-1 Fire Control Center | 639 | FAIL: 112 blocking | L2 collision 59, L3 floating 53 | 1.7 s |
+| 60216-1 Downtown Fire Brigade | 1403 | FAIL: 42 blocking | L1 duplicate 1, L2 collision 4, L3 floating 37 | 6.4 s |
+
+**False alarms: 481 of 717 (67.1%), 6 unsettled. Far over the 10% target.** 401 of the
+481 are the drawn cable and two rubber bands of 8868-1; without them it would be 80 of 316 (25.3%).
+
+| Set | Flags | False alarms | Model errors | Unsettled |
+|---|---|---|---|---|
+| 42123-1 | 8 | 2 (25%) | 6 |  |
+| 42043-1 | 70 | 12 (17%) | 54 | 4 |
+| 8868-1 | 426 | 402 (94%) | 24 |  |
+| 8274-1 | 21 | 2 (10%) | 19 |  |
+| 31313-1 | 13 | 6 (46%) | 7 |  |
+| 31038-1 | 3 | 2 (67%) | 1 |  |
+| 733-1 | 15 | 3 (20%) | 12 |  |
+| 4955-1 | 7 | 6 (86%) | 1 |  |
+| 6389-1 | 112 | 9 (8%) | 101 | 2 |
+| 60216-1 | 42 | 37 (88%) | 5 |  |
+| **all** | **717** | **481 (67.1%)** | **230** | **6** |
+
+| Cause of the false alarms | Flags |
+|---|---|
+| A cable (122) and two rubber bands (279) in 8868-1, drawn as stretched pieces: J42 taught the checker that such a cable may be mirrored, not that it may be stretched | 401 |
+| Loose on purpose, not covered by J26 or J35: water shots (14), flame dishes (5), sliding flames (3), balls in a magazine (3), hoppers (2), vehicles, a crane on rails, a remote control, a letter and others (8) | 35 |
+| Missing connection data: flames in a dish's hollow studs (10), roller door slats in grooved bricks (9), shock absorbers (3), pneumatic cylinders (2), an EV3 motor hub (1), a pin stud in a plate's tube (1) | 26 |
+| Exact joints whose drawings overlap by a hair: shock absorbers (6), 50967 slopes (4), 30360 cylinders (2), dishes on a valve wheel (2), two cross blocks (1) | 15 |
+| Joined in the whole model, loose only in its sub-model | 3 |
+| A gear on a turntable (J8b) | 1 |
+
+- Without the stretched pieces, the share falls from 46.9% in set 7 (without its cable) to 25.3%, and false alarms
+  per 1000 parts from 12.2 to 4.1. The models differ too, so this is a hint that J42 carried over, not proof.
+- The three models with the most real mistakes, 6389-1 (101), 42043-1 (54) and 8868-1 (24), give 179 of the 230 model errors.
+- Per 1000 parts: 24.7 false alarms and 11.8 model errors. The part counts of 42043-1, 8868-1 and 31313-1 include
+  the pieces of their hoses and cables, which lowers both.
+- 24 of the false alarms and 63 of the model errors are medium-confidence calls. The 6 unsettled are two hub caps
+  (6389-1) and four overlaps at the cabin roof (42043-1). The session that ran the set also judged it.
+- In `verdicts.yaml` a false alarm that a rule or data change could still fix is `open` with "false alarm" in its
+  note, as in held-out 6 and 7; those count as false alarms here.
+- Nothing is fixed from this set. Held-out runs pause here (Jarret, Dec 29). Triage: `triage.md`, "Triage of held-out 8".
+
 ## False alarms per 1000 parts (J32, Dec 25)
 
 The share of flags depends on how many real mistakes a model has: a clean model has
@@ -432,10 +487,11 @@ which has no target.
 | 5 | 3574 | 165 | 57 | 34.5% | 15.9 | 29.4 |
 | 6 | 1650 | 17 | 5 | 29.4% | 3.0 | 7.3 |
 | 7 | 3768 | 137 | 85 | 62.0% | 22.6 | 13.8 |
+| 8 | 19501 | 717 | 481 | 67.1% | 24.7 | 11.8 |
 
 Parts and flags are those of each official run; verdicts are as of Dec 25 (J21
 applied). Unsettled flags are not counted as false alarms: 12, 13, 0, 13 (low
-confidence, counted as model errors here), 3, 0 and 0. Sets 1-5 are the checker as it was
+confidence, counted as model errors here), 3, 0, 0 and 6. Sets 1-5 are the checker as it was
 then, before their fixes. Set 6's models also have far fewer mistakes, so its low
 number is partly the models, not only the checker.
 
