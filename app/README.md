@@ -194,7 +194,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   one added, at the first spot its connections fit without a collision;
   it then has the same buttons as a part card. A spot that would clash is never
   offered, and when every spot is taken nothing is added. A part that has nothing to fit there stands beside the model.
-- **Moving parts** (in a shared draft, on the 3D tab; `src/ui/part-drag.ts`): tap a
+- **Moving parts** (in a shared draft, on the 3D and Steps tabs; `src/ui/part-drag.ts`): tap a
   part, then drag it. It is drawn where it would land, and a see-through copy
   stays where it was. Over another part it goes to the nearest place where their
   connection points fit (`landings` in `src/lib/connect.ts`) and nothing
@@ -207,6 +207,16 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   as one step. **Copy** puts a copy at the nearest clear place, on top when it
   holds there (`src/lib/copy-spot.ts`), and selects it. On a computer: Ctrl+C and
   Ctrl+V, Ctrl+D to copy at once, Delete.
+- **Submodels** (in a shared draft; `src/lib/submodels.ts`): select two or more
+  parts, then **Make submodel** and name it. It goes into its own `0 FILE`,
+  placed once where the parts were. In the draft a placed submodel is one piece:
+  a tap on any of its parts selects all of it, to drag, copy, rotate, connect,
+  **Rename** or **Ungroup**. **Open** shows it alone; a change there shows in
+  every copy. A submodel nothing places any more goes with its last copy.
+- **Steps** (in a shared draft): on the Steps tab, add a step, join two, move one
+  earlier or later, and add parts to the shown step. A part's card says which
+  step it is in; the arrows move it, and **New step** gives it one of its own. A
+  step left empty that way goes. On the 3D tab new parts go into the last step.
 - **Messages** (`src/ui/stage-log.ts`): what Claude changed, and what saving did,
   types itself out from the top of the view, behind the build (the canvas is
   see-through and the page paints the background), and fades after about 5 to

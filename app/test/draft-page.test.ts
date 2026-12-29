@@ -218,7 +218,7 @@ describe('the shared draft in the page', () => {
     const names = (el: Element) => [...el.querySelectorAll('.part-tools button')].map((b) => b.textContent);
     const all = ['Other spot', 'Copy', 'Undo', 'Redo', 'Rotate', 'Connect', 'Color', 'Swap', 'Select', 'Delete'];
     p.onPick(p.current.parts[0]);
-    expect(names(p.infoCard)).toEqual(all);
+    expect(names(p.infoCard)).toEqual(['‹', '›', 'New step', ...all]);
     button('Rotate').click();
     button('Done').click();
     expect(p.infoCard.hidden).toBe(false);
@@ -234,6 +234,87 @@ describe('the shared draft in the page', () => {
     (document.querySelector('.palette [data-tool=delete]') as HTMLElement).click();
     await until('the part goes', () => !refs(p.draftText).length);
     expect(document.querySelector('.palette')).not.toBeNull();
+  }, 30_000);
+
+  it('makes a submodel that is selected, copied, changed inside and ungrouped as one piece', async () => {
+    const at = (x: number, part: string) => `1 4 ${x} 0 0 1 0 0 0 1 0 0 0 1 ${part}`;
+    gh.push('main', FILE, `0 FILE cart.ldr\n0 cart\n${at(0, '3020.dat')}\n0 STEP\n${at(100, '3020.dat')}\n${at(200, '3020.dat')}\n`, 'x');
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+    document.body.append(page.el);
+    await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+    const p = page as any;
+    const lib = await import('../src/lib/connect.ts');
+    p.collider = () => false;
+    p.loadConnect = async () => ({ lib, cm: { preload: async () => {}, snaps: () => [] } });
+    p.go = (patch: object) => p.update({ ...p.route, ...patch });
+    p.onPick(p.current.parts[1]);
+    p.onPick(p.current.parts[2], true);
+    button('Make submodel').click();
+    const field = document.querySelector('.name-form input') as HTMLInputElement;
+    expect(field.value).toBe('Submodel 1');
+    field.value = 'Rear';
+    // a change from Claude while the name is typed leaves the field alone
+    p.drawTools();
+    expect(document.querySelector('.name-form input')).toBe(field);
+    (document.querySelector('.name-form') as HTMLFormElement).dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(refs(p.draftText)).toEqual(['3020.dat', 'Rear.ldr', '3020.dat', '3020.dat']);
+    expect(p.infoCard.textContent).toContain('Submodel · 2 parts · used once');
+    // any of its parts selects the whole of it
+    p.onPick(null);
+    p.onPick(p.current.parts[2]);
+    expect(p.selectedParts()).toHaveLength(2);
+    await p.copyParts(p.selectedRefs());
+    expect(p.infoCard.textContent).toContain('used 2 times');
+    expect(p.current.parts).toHaveLength(5);
+    expect(p.selectedParts().map((x: any) => x.topLine)).toEqual([p.picked.topLine, p.picked.topLine]);
+    // open it, take one part out: both copies change
+    button('Open').click();
+    expect(p.insideEl.hidden).toBe(false);
+    expect(p.insideEl.textContent).toContain('A change here shows in both.');
+    p.onPick(p.current.parts[0]);
+    p.deleteSelected();
+    await new Promise((r) => setTimeout(r, 0));
+    button('Back to whole build').click();
+    expect(p.current.parts).toHaveLength(3);
+    p.onPick(p.current.parts[2]);
+    button('Ungroup').click();
+    expect(refs(p.draftText).filter((r) => r === 'Rear.ldr')).toHaveLength(1);
+    // the last copy takes the submodel with it, and Undo brings both back
+    p.onPick(p.current.parts[1]);
+    p.deleteSelected();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(p.draftText).not.toContain('Rear');
+    button('Undo').click();
+    expect(p.draftText).toContain('0 FILE Rear.ldr');
+    for (let i = 0; i < 4; i++) p.userUndo();
+    expect(refs(p.draftText)).toEqual(['3020.dat', '3020.dat', '3020.dat']);
+  }, 30_000);
+
+  it('changes the steps, and puts new parts in the shown one', async () => {
+    gh.push('main', FILE, `${MODEL}0 STEP\n1 4 100 0 0 1 0 0 0 1 0 0 0 1 3020.dat\n`, 'x');
+    page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'steps', draft: true });
+    document.body.append(page.el);
+    await until('the steps show', () => button('+ Step after this'));
+    const p = page as any;
+    p.go = (patch: object) => p.update({ ...p.route, ...patch });
+    await p.model.resolver.loadTree('3001.dat');
+    const body = () => (p.draftText as string).split('\n').filter((l) => /^1|^0 STEP/.test(l)).map((l) => l.split(' ').pop());
+    button('+ Step after this').click();
+    expect(p.el.querySelector('.step-label').textContent).toBe('Step 3 of 3');
+    p.putPart('3001', 4, Float64Array.of(200, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1));
+    expect(body()).toEqual(['3020.dat', 'STEP', '3020.dat', 'STEP', '3001.dat']);
+    // the arrow moves it, its step goes, and the page follows
+    p.drawCard();
+    (p.infoCard.querySelector('.step-to') as HTMLElement).click();
+    expect(body()).toEqual(['3020.dat', 'STEP', '3020.dat', '3001.dat']);
+    expect(p.infoCard.textContent).toContain('Now in step 2 of 2.');
+    p.onPick(null);
+    button('Move earlier').click();
+    expect(body()).toEqual(['3020.dat', '3001.dat', 'STEP', '3020.dat']);
+    expect(p.route.step).toBe(0);
+    p.go({ step: 1 });
+    button('Join with step 1').click();
+    expect(body()).toEqual(['3020.dat', '3001.dat', '3020.dat']);
   }, 30_000);
 
   describe('several parts', () => {

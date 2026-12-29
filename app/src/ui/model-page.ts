@@ -14,12 +14,13 @@ import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
-import { boxCentre, localAfter, parseStep, rotateAbout, translation, worldBox, type RotateAxis } from '../lib/edit.ts';
+import { boxCentre, parseStep, rotateAbout, tidy, translation, worldBox, type RotateAxis } from '../lib/edit.ts';
 import { copySpot } from '../lib/copy-spot.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { DraftSession, draftBlocked, NoModelError, opensAsDraft, type DraftStatus, type RemoteChange } from '../lib/draft.ts';
 import { addPartLine, addPartLines, changeSummary, partChanges } from '../lib/draft-edit.ts';
+import { addStep, dropUnused, freeTitle, joinStep, makeSubmodel, moveStep, moveToStep, renameSubmodel, ungroup, usesOf, writtenSteps, type TextEdit } from '../lib/submodels.ts';
 import { LiveCheck, type LiveResult } from '../lib/live-check.ts';
 import { saveEdits } from '../lib/save.ts';
 import { applyEdits, colorCode, editKind, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
@@ -124,6 +125,8 @@ function loadPartMap(): Promise<PartMap | null> {
 }
 
 /** A part-card tool button: its icon, and its word on screens wider than a phone (the name is always its accessible label). */
+const times = (n: number) => (n === 1 ? 'once' : `${n} times`);
+
 function tool(name: ToolIcon, label: string, word: string, onclick: () => void, fill?: string, cls = '') {
   return h('button', { type: 'button', class: `small tool-btn ${cls}`.trim(), 'aria-label': label, title: label, 'data-tool': name, onclick }, icon(name, fill), h('span', { class: 'tool-word' }, word));
 }
@@ -137,6 +140,8 @@ export class ModelPage {
   private tabsEl: HTMLElement;
   private fileSelect: HTMLSelectElement;
   private infoCard: HTMLElement;
+  /** Says which submodel is open in a shared draft, under any part's card. */
+  private insideEl: HTMLElement;
   private overlay: HTMLElement;
   private view: View3D | null = null;
   private model: LoadedModel | null = null;
@@ -211,11 +216,12 @@ export class ModelPage {
     this.fileSelect.hidden = true;
     this.overlay = h('div', { class: 'overlay' }, h('div', { class: 'spinner' }), 'Loading…');
     this.infoCard = h('div', { class: 'info-card', hidden: true });
+    this.insideEl = h('div', { class: 'info-card inside-card', hidden: true });
     this.renderBtn = h('button', { type: 'button', class: 'render-toggle', 'aria-label': '3D view settings', title: '3D view settings', 'aria-expanded': 'false', hidden: true, onclick: () => this.toggleRenderPanel() }, icon('sliders'));
     this.saveBar = h('div', { class: 'save-bar', hidden: true, role: 'status' });
     this.fsBtn = h('button', { type: 'button', class: 'fs-toggle', 'aria-label': 'Full screen', title: 'Full screen', 'aria-pressed': 'false', hidden: true, onclick: () => this.setFullscreen(!this.fullscreen) }, icon('fullscreen'));
     this.fsBar = h('div', { class: 'fs-steps', hidden: true });
-    this.stage = h('div', { class: 'stage' }, this.log.el, this.overlay, this.infoCard, this.saveBar, this.renderBtn, this.fsBtn, this.fsBar);
+    this.stage = h('div', { class: 'stage' }, this.log.el, this.overlay, this.infoCard, this.insideEl, this.saveBar, this.renderBtn, this.fsBtn, this.fsBar);
     this.tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     this.panel = h('div', { class: 'panel' });
     this.badgesEl = h('span', { class: 'model-badges' }, pendingCheckBadge());
@@ -466,6 +472,7 @@ export class ModelPage {
       this.picked = null;
       this.also.clear();
       this.selecting = false;
+      this.nameForm = null;
       this.highlight = null;
       this.issueIds = null;
       this.infoCard.hidden = true;
@@ -494,20 +501,36 @@ export class ModelPage {
     } else if (refit) this.view.fit();
     scene.apply(this.stateFn());
     this.view.requestRender();
+    this.drawInside();
+  }
+
+  private drawInside() {
+    const file = this.fileName();
+    const inside = !!this.draft && this.route.tab === 'view' && file !== this.model!.doc.main;
+    this.insideEl.hidden = !inside;
+    if (!inside) return;
+    const uses = usesOf(this.model!.doc, file);
+    replace(
+      this.insideEl,
+      h('div', { class: 'name' }, `Inside ${this.model!.files.find((f) => f.name === file)?.title ?? file}`),
+      h('div', { class: 'muted' }, uses > 1 ? `Used ${times(uses)}. A change here shows in ${uses === 2 ? 'both' : 'all of them'}.` : 'Only its own parts show here.'),
+      h('div', { class: 'part-tools' }, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => this.go({ file: undefined, step: undefined }) }, '← Back to whole build'))),
+    );
   }
 
   private stateFn(): (p: PartInstance) => InstanceState {
     const view = this.baseState();
-    const lifted = this.dragging ? this.lineKeys(new Set(this.selectedRefs())) : null;
+    const lifted = this.dragging ? this.selectedLines() : null;
     // a dragged part is drawn where it would land; where it was shows see-through
-    const base = lifted ? (p: PartInstance) => (lifted.has(`${p.file}|${p.line}`) ? { visible: true, ghost: true } : { ...view(p), fade: 0 }) : view;
+    const base = lifted ? (p: PartInstance) => (lifted.has(p.topLine) ? { visible: true, ghost: true } : { ...view(p), fade: 0 }) : view;
     if (!this.draft || this.route.tab === 'steps' || this.issueIds) return base;
     // a part someone else just changed glows for a moment; colliding parts for as long as they collide
     const [red, green] = [this.lineKeys(this.collided), this.lineKeys(this.flash)];
     if (!red.size && !green.size) return base;
+    const shown = this.fileName();
     return (p) => {
       const k = `${p.file}|${p.line}`;
-      const pulse = green.has(k) ? 'new' : red.has(k) ? 'clash' : null;
+      const pulse = green.has(k) || green.has(`${shown}|${p.topLine}`) ? 'new' : red.has(k) ? 'clash' : null;
       return pulse ? { ...base(p), fade: 0, pulse } : base(p);
     };
   }
@@ -516,6 +539,10 @@ export class ModelPage {
     const tab = this.route.tab;
     if (tab === 'steps') {
       const step = this.stepIndex();
+      if (this.picked && this.draft) {
+        const own = this.selectedLines();
+        return (p) => (p.step > step ? { visible: false } : { visible: true, fade: own.has(p.topLine) ? 0 : 0.7 });
+      }
       return (p) => (p.step > step ? { visible: false } : { visible: true, fade: p.step < step ? FADE : 0 });
     }
     if (this.issueIds) {
@@ -530,6 +557,10 @@ export class ModelPage {
     if (this.picked) {
       const id = this.picked.id;
       const fade = this.palette ? 0.35 : 0.7;
+      if (this.draft) {
+        const own = this.selectedLines();
+        return (p) => ({ visible: true, fade: own.has(p.topLine) ? 0 : fade });
+      }
       const also = this.lineKeys(this.also);
       return (p) => ({ visible: true, fade: p.id === id || also.has(`${p.file}|${p.line}`) ? 0 : fade });
     }
@@ -537,7 +568,10 @@ export class ModelPage {
   }
 
   private stepCount(): number {
-    const f = this.model!.files.find((x) => x.name === this.fileName());
+    const name = this.fileName();
+    // an empty last step that was just added; the file's own closing 0 STEP is not one
+    if (this.draft && this.openStep === name) return writtenSteps(this.model!.doc.files.get(name)!);
+    const f = this.model!.files.find((x) => x.name === name);
     return Math.max(1, f?.stepCount ?? 1);
   }
 
@@ -566,6 +600,7 @@ export class ModelPage {
     }
     this.highlight = null;
     this.cardNote = '';
+    this.nameForm = null;
     if (this.palette) {
       this.infoCard.hidden = true;
       this.addPoint = p ? (this.current?.lastPoint ?? null) : null;
@@ -573,16 +608,21 @@ export class ModelPage {
       this.drawPaletteTarget();
       this.drawTools();
     } else this.drawCard();
-    if (this.route.tab !== 'steps') this.render();
+    if (this.route.tab !== 'steps' || this.draft) this.render();
   }
 
   /** What the last Other spot or Undo on the card did. */
   private cardNote = '';
+  /** The card's name field, while it asks for one. */
+  private nameForm: HTMLElement | null = null;
 
   /** The picked part's card, or none. */
   private drawCard() {
     this.infoCard.hidden = !this.picked;
-    if (!this.picked) return;
+    if (!this.picked) {
+      this.nameForm = null;
+      return;
+    }
     this.fillCard(this.picked);
     this.placeCard();
   }
@@ -605,6 +645,11 @@ export class ModelPage {
 
   private fillCard(p: PartInstance) {
     const m = this.model!;
+    if (this.nameForm) {
+      // a change from Claude redraws the card: what is being typed stays
+      if (!this.infoCard.contains(this.nameForm)) replace(this.infoCard, this.nameForm);
+      return;
+    }
     const c = m.colors.get(p.color);
     const close = h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.deselect() }, icon('close'));
     const note = this.cardNote ? h('div', { class: 'card-note', 'aria-live': 'polite' }, this.cardNote) : null;
@@ -613,10 +658,25 @@ export class ModelPage {
       replace(
         this.infoCard,
         close,
-        h('div', { class: 'name' }, `${n} part${n === 1 ? '' : 's'} selected`),
+        h('div', { class: 'name' }, `${n} ${this.selectedRefs().some((r) => this.isSub(r)) ? 'piece' : 'part'}${n === 1 ? '' : 's'} selected`),
         h('div', { class: 'muted' }, this.selecting ? 'Tap parts to add them or take them out.' : 'Drag one to move them all.'),
         note,
         this.groupTools(),
+      );
+      return;
+    }
+    const unit = this.unitOf(p);
+    if (unit && this.isSub(unit)) {
+      const n = m.flatten(unit.file).length;
+      const uses = usesOf(m.doc, unit.file);
+      replace(
+        this.infoCard,
+        close,
+        h('div', { class: 'name' }, this.unitName(unit)),
+        h('div', { class: 'muted' }, `Submodel · ${n} part${n === 1 ? '' : 's'} · used ${times(uses)}`),
+        this.canSelect() && !note ? h('div', { class: 'muted' }, 'Drag it to move it.') : null,
+        note,
+        this.subTools(p, unit),
       );
       return;
     }
@@ -625,18 +685,21 @@ export class ModelPage {
       close,
       h('div', { class: 'name' }, m.partName(p.part)),
       h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
-      h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
+      this.canSelect() ? null : h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
       this.canSelect() && !note ? h('div', { class: 'muted' }, 'Drag it to move it.') : null,
       note,
-      this.refOf(p) ? this.partTools(p) : null,
+      this.unitOf(p) ? this.partTools(p) : null,
     );
   }
 
   /** The buttons for a part, the same on its card, in Add part and in Connect. */
   private partTools(p: PartInstance): HTMLElement {
+    const unit = this.unitOf(p);
+    if (unit && this.isSub(unit)) return this.subTools(p, unit);
     return h(
       'div',
       { class: 'part-tools' },
+      this.stepRow(),
       h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.draft && !this.connecting ? this.copyButton() : null, this.undoButtons()),
       h(
         'div',
@@ -651,17 +714,139 @@ export class ModelPage {
     );
   }
 
-  /** The buttons for several parts at once. */
-  private groupTools(): HTMLElement {
-    const p = this.picked!;
+  /** The buttons for a placed submodel, which is one piece here: its parts are changed inside it. */
+  private subTools(p: PartInstance, ref: RefLine): HTMLElement {
+    const small = (label: string, onclick: () => void, cls = '') => h('button', { type: 'button', class: `small ${cls}`.trim(), onclick }, label);
     return h(
       'div',
       { class: 'part-tools' },
+      this.stepRow(),
+      h(
+        'div',
+        { class: 'actions' },
+        this.toolEl ? (this.connecting ? small('Other spot', () => void this.otherSpot()) : null) : small('Open', () => this.go({ file: ref.file, step: undefined }), 'primary'),
+        this.toolEl ? null : small('Rename', () => this.askName('Rename the submodel', this.unitName(ref), 'Rename', (name) => this.takeText((t) => renameSubmodel(t, ref.file, name), { keep: true, said: 'Renamed.' }))),
+        this.undoButtons(),
+      ),
+      h(
+        'div',
+        { class: 'actions' },
+        tool('rotate', 'Rotate', 'Rotate', () => this.openRotate(p)),
+        this.connecting ? null : tool('connect', 'Connect', 'Connect', () => this.openConnect(p)),
+        this.connecting ? null : this.copyButton(),
+        this.toolEl ? null : small('Ungroup', () => this.takeText((t) => ungroup(t, this.fileName(), ref.line), { said: 'Ungrouped: these are loose parts again.' })),
+        tool('delete', 'Delete', 'Delete', () => this.deletePart(p), undefined, 'danger'),
+      ),
+    );
+  }
+
+  /** Which step the selection is in, with buttons to move it to another. */
+  private stepRow(): HTMLElement | null {
+    if (!this.canSelect()) return null;
+    const refs = this.selectedRefs();
+    if (!refs.length) return null;
+    const n = this.stepCount();
+    const [lo, hi] = [Math.min(...refs.map((r) => r.step)), Math.max(...refs.map((r) => r.step))];
+    const to = (k: number | 'new') => () => this.toStep(k);
+    // from several steps, the arrows bring them together in the first or the last of those
+    const [down, up] = lo === hi ? [lo - 1, hi + 1] : [lo, hi];
+    return h(
+      'div',
+      { class: 'step-row' },
+      h('strong', null, 'Step'),
+      h('button', { type: 'button', class: 'small step-to', disabled: down < 0, 'aria-label': down < 0 ? 'Already in the first step' : `Move to step ${down + 1}`, onclick: to(down) }, '‹'),
+      h('span', { class: 'step-at' }, h('strong', null, lo === hi ? lo + 1 : `${lo + 1} to ${hi + 1}`), ` of ${n}`),
+      h('button', { type: 'button', class: 'small step-to', disabled: up >= n, 'aria-label': up >= n ? 'Already in the last step' : `Move to step ${up + 1}`, onclick: to(up) }, '›'),
+      h('button', { type: 'button', class: 'small', onclick: to('new') }, 'New step'),
+    );
+  }
+
+  private toStep(k: number | 'new') {
+    const refs = this.selectedRefs();
+    const alone = k === 'new' && refs.every((r) => r.step === refs[0].step) && this.model!.doc.files.get(this.fileName())!.refs.filter((r) => r.step === refs[0].step).length === refs.length;
+    if (alone) return this.say(refs.length === 1 ? 'It already has a step to itself.' : 'They already have a step to themselves.');
+    const e = this.takeText((t) => moveToStep(t, this.fileName(), refs.map((r) => r.line), k));
+    if (!e) return;
+    this.showStep(e.step);
+    this.say(`Now in step ${e.step + 1} of ${this.stepCount()}.`);
+  }
+
+  /** On the Steps tab, go to this step without closing the card. */
+  private showStep(step: number) {
+    if (this.route.tab === 'steps' && this.route.step !== step) this.go({ step }, true);
+  }
+
+  /** The card asks for a name, in place of its buttons. */
+  private askName(title: string, value: string, action: string, yes: (name: string) => void) {
+    const input = h('input', { type: 'text', id: 'submodel-name', value, maxlength: '60', autocomplete: 'off' });
+    const over = () => {
+      this.nameForm = null;
+      this.drawCard();
+    };
+    this.nameForm = h(
+      'form',
+      {
+        class: 'form name-form',
+        onsubmit: (e: Event) => {
+          e.preventDefault();
+          const name = input.value.trim();
+          if (!name) return input.focus();
+          this.nameForm = null;
+          yes(name);
+          this.drawCard();
+        },
+        onkeydown: (e: KeyboardEvent) => {
+          if (e.key !== 'Escape') return;
+          e.stopPropagation();
+          over();
+        },
+      },
+      h('div', { class: 'name' }, title),
+      h('label', { for: 'submodel-name' }, 'Name'),
+      input,
+      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, action), h('button', { type: 'button', onclick: over }, 'Cancel')),
+    );
+    this.drawCard();
+    input.focus();
+    input.select();
+  }
+
+  private askSubmodel() {
+    const n = this.selectedRefs().length;
+    this.askName(`New submodel from ${n} ${this.selectedRefs().some((r) => this.isSub(r)) ? 'pieces' : 'parts'}`, freeTitle(this.model!.doc), 'Make submodel', (name) => {
+      this.selecting = false;
+      this.takeText((t) => makeSubmodel(t, this.fileName(), this.selectedRefs().map((r) => r.line), name), { said: 'One piece now. Drag it to move it.' });
+    });
+  }
+
+  /** One undoable text change; `keep`: leave the selection as it is. Null when it could not be done. */
+  private takeText(change: (text: string) => TextEdit, o: { keep?: boolean; said?: string } = {}): TextEdit | null {
+    this.spots = null;
+    try {
+      const e = change(this.draftText);
+      if (e.text !== this.draftText) this.takeEdit(e.text, e.lines, o.keep || !e.pick.length ? undefined : e.pick);
+      if (o.said) this.say(o.said);
+      return e;
+    } catch (err) {
+      this.say((err as Error).message);
+      return null;
+    }
+  }
+
+  /** The buttons for several parts at once. */
+  private groupTools(): HTMLElement {
+    const p = this.picked!;
+    const refs = this.selectedRefs();
+    return h(
+      'div',
+      { class: 'part-tools' },
+      refs.length > 1 ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primary make-sub', onclick: () => this.askSubmodel() }, icon('submodel'), 'Make submodel')) : null,
+      this.stepRow(),
       h('div', { class: 'actions' }, this.copyButton(), this.undoButtons()),
       h(
         'div',
         { class: 'actions' },
-        tool('color', 'Color', 'Color', () => void this.openColor(p, this.selectedRefs()), this.model!.colors.get(p.color).value),
+        refs.some((r) => this.isSub(r)) ? null : tool('color', 'Color', 'Color', () => void this.openColor(p, this.selectedRefs()), this.model!.colors.get(p.color).value),
         this.selectButton(),
         tool('delete', 'Delete', 'Delete', () => this.deleteSelected(), undefined, 'danger'),
       ),
@@ -718,7 +903,7 @@ export class ModelPage {
   /** Redraw the picked part's buttons where they are shown now. */
   private drawTools() {
     const p = this.picked;
-    if (this.palette) replace(this.palette.tools, p && this.refOf(p) ? this.partTools(p) : this.undoStack.length || this.redoStack.length ? h('div', { class: 'actions' }, this.undoButtons()) : null);
+    if (this.palette) replace(this.palette.tools, p && this.unitOf(p) ? this.partTools(p) : this.undoStack.length || this.redoStack.length ? h('div', { class: 'actions' }, this.undoButtons()) : null);
     else if (this.connecting) replace(this.connectButtons!, p ? this.partTools(p) : null);
     else if (!this.infoCard.hidden) this.drawCard();
   }
@@ -984,7 +1169,7 @@ export class ModelPage {
           h('span', { class: 'qty' }, `${qty}×`),
           h('span', { class: 'sub-icon' }, '▣'),
           h('span', { class: 'pname' }, `Submodel: ${f?.title ?? sub}`),
-          h('button', { class: 'small', onclick: () => this.go({ file: sub, step: 0 }) }, 'Build it'),
+          h('button', { class: 'small', onclick: () => this.go({ file: sub, step: 0 }) }, this.draft ? 'Open' : 'Build it'),
         ),
       );
     }
@@ -994,12 +1179,42 @@ export class ModelPage {
     }
     if (!here.length) list.append(h('li', { class: 'muted' }, 'No parts in this step.'));
     const total = steps.slice(0, k + 1).reduce((a, s) => a + s.length, 0);
-    p.append(
+    append(p, [
       nav,
       slider,
-      h('p', { class: 'muted' }, `${here.length} new part(s) in this step (bright); ${total - here.length} from earlier steps (faded).`),
+      this.draft ? this.stepTools(k, n) : null,
+      this.draft ? h('p', { class: 'muted' }, `New parts go into step ${k + 1}. Tap a part in the model to move it to another step.`) : h('p', { class: 'muted' }, `${here.length} new part(s) in this step (bright); ${total - here.length} from earlier steps (faded).`),
       list,
-      h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view'), file !== m.doc.main ? h('button', { onclick: () => this.go({ file: undefined, step: undefined }) }, 'Back to whole build') : null),
+      h('div', { class: 'actions' }, this.draft ? this.undoButtons() : null, h('button', { onclick: () => this.view?.fit() }, 'Fit view'), file !== m.doc.main ? h('button', { onclick: () => this.go({ file: undefined, step: undefined }) }, 'Back to whole build') : null),
+    ]);
+  }
+
+  /** An empty last step was added to this file here; the parser leaves such a step out. */
+  private openStep: string | null = null;
+
+  /** Buttons that change the steps themselves, in a shared draft. */
+  private stepTools(k: number, n: number): HTMLElement {
+    const file = this.fileName();
+    const change = (edit: (text: string) => TextEdit) => () => {
+      const e = this.takeText(edit);
+      if (e) this.go({ step: e.step }, true);
+    };
+    const button = (label: string, onclick: () => void, disabled = false) => h('button', { type: 'button', disabled, onclick }, label);
+    return h(
+      'div',
+      { class: 'step-tools' },
+      h('button', { type: 'button', class: 'primary', onclick: () => void this.openPalette() }, `+ Add part to step ${k + 1}`),
+      button('+ Step after this', () => {
+        // a closing 0 STEP is already an empty step: show that one
+        const last = k === n - 1;
+        const spare = last && writtenSteps(this.model!.doc.files.get(file)!) > n;
+        if (last) this.openStep = file;
+        if (spare) this.go({ step: k + 1 }, true);
+        else change((t) => addStep(t, file, k))();
+      }),
+      button(k ? `Join with step ${k}` : 'Join with last', change((t) => joinStep(t, file, k)), k === 0),
+      button('Move earlier', change((t) => moveStep(t, file, k, -1)), k === 0),
+      button('Move later', change((t) => moveStep(t, file, k, 1)), k >= n - 1),
     );
   }
 
@@ -1553,6 +1768,31 @@ export class ModelPage {
     return this.model.doc.files.get(p.file)?.refs.find((r) => r.line === p.line) ?? null;
   }
 
+  /** The line of the shown file a tap selects: in a shared draft a placed submodel is one piece, elsewhere every part is its own. */
+  private unitOf(p: PartInstance): RefLine | null {
+    if (!this.draft || p.path.length < 2 || !this.model) return this.refOf(p);
+    return this.model.doc.files.get(this.fileName())?.refs.find((r) => r.line === p.topLine) ?? null;
+  }
+
+  private isSub(ref: RefLine): boolean {
+    return isSubmodel(this.model!.doc, ref.file);
+  }
+
+  private unitName(ref: RefLine): string {
+    const f = this.isSub(ref) ? this.model!.files.find((x) => x.name === ref.file) : null;
+    return f?.title ?? this.model!.partName(ref.file);
+  }
+
+  /** Every shown part of one selected line. */
+  private partsOf(ref: RefLine): PartInstance[] {
+    return this.current?.parts.filter((q) => (this.draft ? q.topLine === ref.line : this.refOf(q) === ref)) ?? [];
+  }
+
+  /** Lines of the shown file that are selected. */
+  private selectedLines(): Set<number> {
+    return new Set(this.selectedRefs().map((r) => r.line));
+  }
+
   /** Every model-file line, with the file it is in. */
   private modelRefs(): { file: string; ref: RefLine }[] {
     const m = this.model!;
@@ -1638,8 +1878,11 @@ export class ModelPage {
     const scene = this.sceneFor(this.fileName());
     this.current = scene;
     this.view?.setModel(scene, false);
-    const at = pickedRef === undefined ? old : pickedRef ? { file: this.textRefs.get(pickedRef)?.file, line: pickedRef.line } : null;
-    this.picked = at ? (scene.parts.find((q) => q.file === at.file && q.line === at.line) ?? null) : null;
+    if (pickedRef === undefined) this.picked = old ? (scene.parts.find((q) => q.file === old.file && q.line === old.line && (!this.draft || q.topLine === old.topLine)) ?? null) : null;
+    else {
+      const own = pickedRef ? this.partsOf(pickedRef) : [];
+      this.picked = own.find((q) => q.part === old?.part) ?? own[0] ?? null;
+    }
     if (!this.picked) this.infoCard.hidden = true;
     this.render();
     this.drawSaveBar();
@@ -1765,7 +2008,7 @@ export class ModelPage {
   private showText(text: string, lines?: Map<number, number>, pick?: number | number[]) {
     const m = this.model!;
     const picks = pick == null ? null : [pick].flat();
-    const picked = this.picked ? this.refOf(this.picked) : null;
+    const picked = this.picked ? this.unitOf(this.picked) : null;
     if (!m.setText(text, lines)) {
       // a part drawn inside the file changed: start the view again from the draft, which is saved or kept on this device
       this.draftText = text;
@@ -1822,35 +2065,32 @@ export class ModelPage {
   /** Lines copied with Ctrl+C. */
   private clip: RefLine[] = [];
 
-  /** Can parts be selected together, dragged and copied here? In a shared draft, on the 3D tab. */
+  /** Can parts be selected together, dragged and copied here? In a shared draft, on the 3D and Steps tabs. */
   private canSelect(): boolean {
-    return !!this.draft && this.route.tab === 'view' && !this.toolEl;
+    return !!this.draft && (this.route.tab === 'view' || this.route.tab === 'steps') && !this.toolEl;
   }
 
   private selectedRefs(): RefLine[] {
-    const ref = this.picked && this.refOf(this.picked);
+    const ref = this.picked && this.unitOf(this.picked);
     return ref ? [ref, ...[...this.also].filter((r) => r !== ref)] : [];
   }
 
-  /** The shown part of each selected line, the picked one first. */
+  /** The shown parts of the selected lines, the picked one first. */
   private selectedParts(): PartInstance[] {
-    const parts = this.current?.parts ?? [];
-    return this.selectedRefs().flatMap((r, i) => {
-      if (!i) return [this.picked!];
-      const file = this.textRefs.get(r)?.file;
-      return parts.find((p) => p.line === r.line && p.file === file) ?? [];
-    });
+    const own = this.selectedLines();
+    const p = this.picked;
+    return p && own.size ? [p, ...(this.current?.parts ?? []).filter((q) => q !== p && own.has(q.topLine))] : [];
   }
 
   /** Add a part to the selection or take it out; false when it can't be. */
   private toggle(p: PartInstance): boolean {
-    const ref = this.refOf(p);
+    const ref = this.unitOf(p);
     if (!ref) return false;
-    const now = this.picked && this.refOf(this.picked);
+    const now = this.picked && this.unitOf(this.picked);
     if (now === ref) {
       const next = [...this.also][0];
       this.also.delete(next);
-      this.picked = next ? (this.current!.parts.find((q) => this.refOf(q) === next) ?? null) : null;
+      this.picked = next ? (this.partsOf(next)[0] ?? null) : null;
       if (!this.picked) this.selecting = false;
     } else if (!this.also.delete(ref)) {
       if (now) this.also.add(now);
@@ -1878,10 +2118,11 @@ export class ModelPage {
     const p = this.picked;
     const scene = this.current;
     const view = this.view;
-    if (!p || !scene || !view || this.seeking || this.route.tab !== 'view' || !this.draft || (this.toolEl && !this.palette) || !this.refOf(p)) return null;
-    const refs = new Set(this.selectedRefs());
+    if (!p || !scene || !view || this.seeking || !['view', 'steps'].includes(this.route.tab) || !this.draft || (this.toolEl && !this.palette) || !this.unitOf(p)) return null;
+    const refs = this.selectedRefs();
+    const lines = this.selectedLines();
     const hit = view.pickAt(x, y);
-    const own = (q: PartInstance) => refs.has(this.refOf(q)!);
+    const own = (q: PartInstance) => lines.has(q.topLine);
     if (!hit || !own(hit)) {
       // a small part is hard to hit with a finger: near its middle is enough, unless another part is in front
       const [cx, cy] = view.screenOf(boxCentre(worldBox(p.matrix, partGeometry(this.model!, p.part))));
@@ -1900,14 +2141,13 @@ export class ModelPage {
         this.infoCard.hidden = true;
         this.render();
       },
-      dropped: (to, why) => this.dropped(parts, to, why),
+      dropped: (to, why) => this.dropped(refs, to, why),
     });
   }
 
-  private dropped(parts: PartInstance[], to: Drop | null, why: 'same' | 'full' | 'miss' | 'cancel') {
+  private dropped(refs: RefLine[], to: Drop | null, why: 'same' | 'full' | 'miss' | 'cancel') {
     this.dragging = false;
     const m = this.model!;
-    const refs = parts.map((p) => this.refOf(p)!);
     const at = refs.map((r) => r.matrix);
     const held = this.held.splice(0);
     for (const c of held) this.onRemote(c);
@@ -1916,7 +2156,7 @@ export class ModelPage {
     const changed = held.length > 0 && refs.some((r, i) => !this.textRefs.has(r) || r.matrix !== at[i] && r.matrix.some((v, k) => Math.abs(v - at[i][k]) > 1e-6));
     if (to && !changed) {
       const by = translation(to.by);
-      void this.act(refs, () => refs.forEach((r, i) => (r.matrix = localAfter(parts[i].matrix, at[i], by))));
+      void this.act(refs, () => refs.forEach((r, i) => (r.matrix = tidy(mul(by, at[i])))));
     } else this.render();
     this.drawCard();
     if (this.palette) this.infoCard.hidden = true;
@@ -1932,9 +2172,10 @@ export class ModelPage {
     const m = this.model;
     const scene = this.current;
     if (!m || !this.draft || !scene || this.seeking) return;
-    const parts = refs.flatMap((r) => scene.parts.find((p) => this.refOf(p) === r) ?? []);
+    const parts = refs.flatMap((r) => this.partsOf(r));
     if (!parts.length) return;
     this.seeking = true;
+    if (!this.collider) this.say('Copying…'); // the first one loads the connection data
     let by: Vec3 | null = null;
     try {
       const { lib, cm } = await this.loadConnect();
@@ -1948,16 +2189,7 @@ export class ModelPage {
     }
     const t = translation(by);
     const before = this.draftText;
-    let text = before;
-    // one model file at a time; a later file's new lines push nothing before them
-    const files = [...new Set(parts.map((p) => p.file))].sort((a, b) => (m.doc.files.get(b)!.refs[0]?.line ?? 0) - (m.doc.files.get(a)!.refs[0]?.line ?? 0));
-    let fresh: number[] = [];
-    for (const file of files) {
-      const own = parts.filter((p) => p.file === file).map((p) => ({ p, ref: this.refOf(p)! }));
-      const r = addPartLines(text, file, own.map(({ p, ref }) => ({ part: ref.file, color: ref.color, matrix: localAfter(p.matrix, ref.matrix, t) })));
-      text = r.text;
-      fresh = [...r.lines, ...fresh.map((l) => l + r.lines.length)];
-    }
+    const { text, lines: fresh } = addPartLines(before, this.fileName(), refs.map((r) => ({ part: r.rawFile, color: r.color, matrix: tidy(mul(t, r.matrix)) })), this.newStep());
     const added = new Set(fresh);
     const lines = new Map<number, number>();
     for (let i = 1, to = 1, n = before.split('\n').length; i <= n; i++, to++) {
@@ -1977,7 +2209,7 @@ export class ModelPage {
     const edits: LineEdit[] = refs.flatMap((ref) => {
       const t = this.textRefs.get(ref);
       if (!t) return [];
-      return [{ target: { file: t.file, main: t.file === m.doc.main, ordinal: t.ordinal, color: t.color, matrix: t.matrix, from: t.part }, part: ref.file, matrix: ref.matrix, deleted: m.hidden.has(ref), color: ref.color }];
+      return [{ target: { file: t.file, main: t.file === m.doc.main, ordinal: t.ordinal, color: t.color, matrix: t.matrix, from: t.part }, part: ref.file === t.part ? ref.rawFile : ref.file, matrix: ref.matrix, deleted: m.hidden.has(ref), color: ref.color }];
     });
     const real = edits.filter((e) => editKind(e) !== 'none');
     if (!real.length) {
@@ -1985,12 +2217,16 @@ export class ModelPage {
       return;
     }
     const before = this.draftText;
-    const { text, removed } = applyEdits(before, real);
+    const { text: edited, removed } = applyEdits(before, real);
+    // a submodel nothing places any more goes with its last copy
+    const subs = [...new Set(refs.filter((r) => m.hidden.has(r) && this.isSub(r)).map((r) => r.file))];
+    const { text, lines: kept } = subs.length ? dropUnused(edited, subs) : { text: edited, lines: null };
     const lines = new Map<number, number>();
     let gone = 0;
     for (let i = 1, n = before.split('\n').length; i <= n; i++) {
       if (removed[gone] === i) gone++;
-      else lines.set(i, i - gone);
+      else if (!kept) lines.set(i, i - gone);
+      else if (kept.has(i - gone)) lines.set(i, kept.get(i - gone)!);
     }
     this.takeEdit(text, lines);
   }
@@ -2222,10 +2458,11 @@ export class ModelPage {
    * is tested against every other part, the rest as they come up. `taken`:
    * it fits, but every place would clash.
    */
-  private async findSpots(moving: { part: string; world: Mat; local: Mat; tap?: Vec3 | null }, target: PartInstance, tap: Vec3, others: PartInstance[]): Promise<{ list: ConnectCandidate[]; taken: boolean }> {
+  private async findSpots(moving: { part: string; world: Mat; local: Mat; tap?: Vec3 | null }, target: PartInstance, tap: Vec3, others: PartInstance[], own: PartInstance[] = []): Promise<{ list: ConnectCandidate[]; taken: boolean }> {
     const { lib, cm } = await this.loadConnect();
     await Promise.all([cm.preload(moving.part), cm.preload(target.part)]);
-    const clash = (w: Mat) => this.collider!({ part: moving.part, matrix: w }, others);
+    // a submodel's other parts come along and need room too
+    const clash = (w: Mat) => (own.length > 1 ? this.clashes(moving.world, w, own, others) : this.collider!({ part: moving.part, matrix: w }, others));
     const fits = (nearB?: number) => {
       const all = lib.connectCandidates(
         { world: moving.world, local: moving.local, snaps: cm.snaps(moving.part), tap: moving.tap, target: { world: target.matrix, snaps: cm.snaps(target.part), tap }, collides: clash },
@@ -2238,6 +2475,17 @@ export class ModelPage {
     const near = fits();
     // the places by the tap are taken: look over the whole part before giving up
     return near.taken ? fits(60) : near;
+  }
+
+  /** Would these parts hit the others once the one at `from` is at `to`? */
+  private clashes(from: Mat, to: Mat, own: PartInstance[], others: PartInstance[]): boolean {
+    const by = mul(to, invert(from));
+    return own.some((q) => this.collider!({ part: q.part, matrix: mul(by, q.matrix) }, others));
+  }
+
+  /** The shown parts that do not belong to this line. */
+  private outside(ref: RefLine): PartInstance[] {
+    return this.current!.parts.filter((q) => (this.draft ? q.topLine !== ref.line : this.refOf(q) !== ref));
   }
 
   /** Drop places that look the same as an earlier one, such as a 2 x 2 brick turned on the spot; the part's place now counts as itself. */
@@ -2283,7 +2531,7 @@ export class ModelPage {
   /** Move the picked part to the next free place on the part it is attached to. */
   private async otherSpot() {
     const p = this.picked;
-    const ref = p && this.refOf(p);
+    const ref = p && this.unitOf(p);
     if (!p || !ref || this.seeking) return;
     const m = this.model!;
     const at = ref.matrix;
@@ -2293,8 +2541,8 @@ export class ModelPage {
       this.say('Finding free spots…');
       try {
         const on = await this.heldBy(p);
-        const found = on && (await this.findSpots({ part: p.part, world: p.matrix, local: at }, on.part, on.point, this.current!.parts.filter((q) => q.file !== p.file || q.line !== p.line)));
-        if (this.disposed || !this.picked || this.refOf(this.picked) !== ref || !same(ref.matrix, at)) return this.say('');
+        const found = on && (await this.findSpots({ part: p.part, world: p.matrix, local: at }, on.part, on.point, this.outside(ref), this.partsOf(ref)));
+        if (this.disposed || !this.picked || this.unitOf(this.picked) !== ref || !same(ref.matrix, at)) return this.say('');
         if (!on || !found) return this.say(`${m.partName(p.part)} is not attached to anything. Use Connect to choose where it goes.`);
         this.spots = { ref, on: m.partName(on.part.part), list: found.list, at: found.list.findIndex((c) => same(c.world, p.matrix)), matrix: at, step: null };
       } catch (e) {
@@ -2310,18 +2558,19 @@ export class ModelPage {
   private async placeSpot(i: number) {
     const s = this.spots!;
     const p = this.picked!;
-    const others = this.current!.parts.filter((q) => q.file !== p.file || q.line !== p.line);
+    const others = this.outside(s.ref);
+    const own = this.partsOf(s.ref);
     let c: ConnectCandidate | null = null;
     while (!c && s.list.length && (i %= s.list.length) !== s.at) {
-      if (!this.collider!({ part: p.part, matrix: s.list[i].world }, others)) c = s.list[i];
+      if (!this.clashes(p.matrix, s.list[i].world, own, others)) c = s.list[i];
       else {
         s.list.splice(i, 1);
         if (i < s.at) s.at--;
       }
     }
     if (!c) return this.say(`No other free spot near there on ${s.on}. Use Connect to move it somewhere else.`);
+    const local = this.isSub(s.ref) ? tidy(mul(mul(c.world, invert(p.matrix)), s.ref.matrix)) : c.local;
     if (s.step && this.undoStack.at(-1) === s.step) this.undo();
-    const local = c.local;
     await this.act([s.ref], () => {
       s.ref.matrix = local;
     });
@@ -2339,9 +2588,14 @@ export class ModelPage {
     this.say(`Spot ${s.at + 1} of ${s.list.length} on ${s.on}: ${links} connection${links === 1 ? '' : 's'}.`);
   }
 
+  /** The step new parts go in: the shown one on the Steps tab, else the last. */
+  private newStep(): number | undefined {
+    return this.route.tab === 'steps' ? this.stepIndex() : undefined;
+  }
+
   private putPart(id: string, color: number, matrix: Mat) {
     const before = this.draftText;
-    const { text, line } = addPartLine(before, this.fileName(), `${id}.dat`, color, matrix);
+    const { text, line } = addPartLine(before, this.fileName(), `${id}.dat`, color, matrix, this.newStep());
     const lines = new Map<number, number>();
     for (let i = 1, n = before.split('\n').length; i <= n; i++) lines.set(i, i < line ? i : i + 1);
     this.addPoint = null; // the next part goes on top of this one
@@ -2465,7 +2719,7 @@ export class ModelPage {
   }
 
   private deletePart(p: PartInstance) {
-    const ref = this.refOf(p);
+    const ref = this.unitOf(p);
     if (!ref || !this.model) return;
     this.picked = null;
     if (!this.palette) this.doneTool();
@@ -2520,7 +2774,7 @@ export class ModelPage {
     };
     const a = box(inst);
     return this.current!.parts.filter((q) => {
-      if (q === inst) return false;
+      if (q === inst || (this.draft && q.topLine === inst.topLine)) return false;
       const b = box(q);
       return [0, 1, 2].every((k) => b.min[k] <= a.max[k] + 2 && b.max[k] >= a.min[k] - 2);
     });
@@ -2538,6 +2792,8 @@ export class ModelPage {
     try {
       const [lib, { connectionModel }] = await Promise.all([import('../lib/connect.ts'), import('../lib/connections.ts')]);
       const cm = await connectionModel(m.resolver);
+      const unit = this.unitOf(inst);
+      if (unit && this.isSub(unit)) return await this.findSubPivot(inst, unit, token);
       const near = this.touching(inst);
       await Promise.all([...new Set([inst.part, ...near.map((q) => q.part)])].map((part) => cm.preload(part)));
       const piv = lib.connectionPivot({ world: inst.matrix, snaps: cm.snaps(inst.part) }, near.map((q) => ({ world: q.matrix, snaps: cm.snaps(q.part) })));
@@ -2553,9 +2809,34 @@ export class ModelPage {
     }
   }
 
+  /** The same for a submodel: the middle of the joints all its parts have with the rest. */
+  private async findSubPivot(inst: PartInstance, unit: RefLine, token: object): Promise<string | null> {
+    const { lib, cm } = await this.loadConnect();
+    const pairs = this.partsOf(unit).map((q) => ({ q, near: this.touching(q) }));
+    await Promise.all([...new Set(pairs.flatMap(({ q, near }) => (near.length ? [q, ...near] : [])).map((q) => q.part))].map((part) => cm.preload(part)));
+    if (this.rotateToken !== token) return null;
+    const held = pairs.flatMap(({ q, near }) => {
+      const v = near.length ? lib.connectionPivot({ world: q.matrix, snaps: cm.snaps(q.part) }, near.map((x) => ({ world: x.matrix, snaps: cm.snaps(x.part) }))) : null;
+      return v?.kind === 'joint' ? [v] : [];
+    });
+    const n = held.reduce((t, v) => t + v.joints, 0);
+    if (!n) return 'Not connected to anything: it turns about its middle.';
+    const point = [0, 1, 2].map((k) => held.reduce((t, v) => t + v.point[k] * v.joints, 0) / n) as Vec3;
+    this.rotatePivot = apply(invert(inst.matrix), ...point);
+    this.drawRotateGuide();
+    return `Turns about ${n === 1 ? 'its joint' : `the middle of its ${n} joints`} with the rest.`;
+  }
+
+  /** Middle of the box round these parts. */
+  private middleOf(parts: PartInstance[]): Vec3 {
+    const boxes = parts.map((q) => worldBox(q.matrix, partGeometry(this.model!, q.part)));
+    const at = (pick: (...v: number[]) => number, end: 'min' | 'max') => [0, 1, 2].map((k) => pick(...boxes.map((b) => b[end][k]))) as Vec3;
+    return boxCentre({ min: at(Math.min, 'min'), max: at(Math.max, 'max') });
+  }
+
   private openRotate(p: PartInstance) {
     const m = this.model;
-    const ref = this.refOf(p);
+    const ref = this.unitOf(p);
     if (!m || !ref) return;
     const steps = this.rotateSteps;
     const fmtStep = (v: number) => String(Math.round(v * 100) / 100);
@@ -2570,7 +2851,7 @@ export class ModelPage {
       if (!inst) return;
       const pivot = this.pivotOf(inst);
       void this.act([ref], () => {
-        ref.matrix = rotateAbout(inst.matrix, ref.matrix, pivot, axis, (sign * steps[axis] * Math.PI) / 180);
+        ref.matrix = rotateAbout(this.isSub(ref) ? ref.matrix : inst.matrix, ref.matrix, pivot, axis, (sign * steps[axis] * Math.PI) / 180);
       });
     };
     const focus = (axis: RotateAxis | null, sign: 1 | -1 = 1) => {
@@ -2627,8 +2908,8 @@ export class ModelPage {
     this.showTool(
       this.toolPanel(
         'Rotate',
-        `Rotate ${m.partName(ref.file)}`,
-        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
+        `Rotate ${this.unitName(ref)}`,
+        h('p', { class: 'pk-current' }, `${this.unitName(ref)} · ${this.isSub(ref) ? 'submodel' : canonicalName(ref.file).replace(/\.dat$/, '')}`),
         row('Spin (up axis)', 'y'),
         row('Tip (side axis)', 'x'),
         row('Roll (front axis)', 'z'),
@@ -2639,7 +2920,8 @@ export class ModelPage {
     );
     const token = {};
     this.rotateToken = token;
-    this.rotatePivot = null;
+    // a submodel turns about its own middle, kept as a point on the tapped part
+    this.rotatePivot = this.isSub(ref) ? apply(invert(p.matrix), ...this.middleOf(this.partsOf(ref))) : null;
     this.drawRotateGuide();
     this.toolRefresh = () => this.drawRotateGuide();
     void this.findRotatePivot(p, token).then((text) => {
@@ -2865,16 +3147,16 @@ export class ModelPage {
 
   private openConnect(p: PartInstance) {
     const m = this.model;
-    const ref = this.refOf(p);
+    const ref = this.unitOf(p);
     if (!m || !ref) return;
     const tap = this.current?.lastPoint ?? null;
-    this.connectStatus = h('p', { 'aria-live': 'polite' }, `Tap the part to connect ${m.partName(ref.file)} to, at the spot where it should go.`);
+    this.connectStatus = h('p', { 'aria-live': 'polite' }, `Tap the part to connect ${this.unitName(ref)} to, at the spot where it should go.`);
     this.connectButtons = h('div');
     this.showTool(
       this.toolPanel(
         'Connect',
-        `Connect ${m.partName(ref.file)}`,
-        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${canonicalName(ref.file).replace(/\.dat$/, '')}`),
+        `Connect ${this.unitName(ref)}`,
+        h('p', { class: 'pk-current' }, `${this.unitName(ref)} · ${this.isSub(ref) ? 'submodel' : canonicalName(ref.file).replace(/\.dat$/, '')}`),
         this.connectStatus,
         this.connectButtons,
         h('p', { class: 'muted hint' }, 'Tap again, anywhere, to try there instead. Only places that fit and do not clash are offered, by the same rules as brick check. The part moves on its own: parts attached to it stay where they are.'),
@@ -2891,15 +3173,15 @@ export class ModelPage {
     const m = this.model;
     const point = this.current?.lastPoint;
     if (!c || !m || !point || this.seeking) return;
-    if (this.refOf(target) === c.ref) return this.say('Tap a different part: the one to connect to.');
+    if (this.unitOf(target) === c.ref) return this.say('Tap a different part: the one to connect to.');
     this.say('Finding free spots…');
     this.seeking = true;
     try {
       // a second try starts from where the part was
       if (this.spots?.ref === c.ref && this.spots.step && this.undoStack.at(-1) === this.spots.step) this.undo();
-      const moving = this.current!.parts.find((q) => this.refOf(q) === c.ref);
+      const moving = this.picked && this.unitOf(this.picked) === c.ref ? this.picked : this.partsOf(c.ref)[0];
       if (!moving) return;
-      const found = await this.findSpots({ part: moving.part, world: moving.matrix, local: c.ref.matrix, tap: c.tap }, target, point, this.current!.parts.filter((q) => q !== moving));
+      const found = await this.findSpots({ part: moving.part, world: moving.matrix, local: c.ref.matrix, tap: c.tap }, target, point, this.outside(c.ref), this.partsOf(c.ref));
       if (this.connecting !== c || !this.picked) return;
       if (!found.list.length) {
         const { cm } = await this.loadConnect();
