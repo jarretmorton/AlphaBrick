@@ -1,0 +1,3114 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/6389---fire-control-center.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 112,
+    "warnings": 44,
+    "parts": 639,
+    "submodels": 8,
+    "steps": 63,
+    "ms": 1674
+  },
+  "levels": {
+    "L1": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4218a.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 131,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 165
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4218a.dat rotation is imprecise (error 0.0069); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 151,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 186
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3937.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 202,
+              "part": "3937.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 241
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4592.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 215,
+              "part": "4592.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 255
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "6141.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 216,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 256
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "6141.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 217,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 257
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4276b.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 218,
+              "part": "4276b.dat",
+              "color": 0,
+              "file": "6389 - building.ldr",
+              "line": 258
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4593.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 222,
+              "part": "4593.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 262
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30065.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 235,
+              "part": "30065.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 277
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4589.dat rotation is imprecise (error 0.0082); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 273,
+              "part": "4589.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 316
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 639,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3582.dat \"Window 1 x 2 x 2 Shutter\" (line 528 of 6389 - car 1.ldr, instance at root line 13) intersects 3581.dat \"Brick 1 x 1 x 2 with Shutter Holder\" (line 537 of 6389 - car 1.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 508,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 528
+            },
+            {
+              "id": 517,
+              "part": "3581.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 537
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 526 of 6389 - car 1.ldr, instance at root line 13) intersects 3582.dat \"Window 1 x 2 x 2 Shutter\" (line 528 of 6389 - car 1.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 507,
+              "part": "2412b.dat",
+              "color": 7,
+              "file": "6389 - car 1.ldr",
+              "line": 526
+            },
+            {
+              "id": 508,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 528
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2412b.dat \"Tile 1 x 2 Grille with Groove\" (line 526 of 6389 - car 1.ldr, instance at root line 13) intersects 3582.dat \"Window 1 x 2 x 2 Shutter\" (line 529 of 6389 - car 1.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 507,
+              "part": "2412b.dat",
+              "color": 7,
+              "file": "6389 - car 1.ldr",
+              "line": 526
+            },
+            {
+              "id": 509,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 529
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3582.dat \"Window 1 x 2 x 2 Shutter\" (line 529 of 6389 - car 1.ldr, instance at root line 13) intersects 3581.dat \"Brick 1 x 1 x 2 with Shutter Holder\" (line 542 of 6389 - car 1.ldr, instance at root line 13)",
+          "parts": [
+            {
+              "id": 509,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 529
+            },
+            {
+              "id": 522,
+              "part": "3581.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 542
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6100p04.dat \"Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern\" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 698 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 25,
+              "part": "6100p04.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 55
+            },
+            {
+              "id": 463,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 698
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6100p04.dat \"Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern\" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 700 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 25,
+              "part": "6100p04.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 55
+            },
+            {
+              "id": 465,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 700
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6100p04.dat \"Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern\" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 697 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 25,
+              "part": "6100p04.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 55
+            },
+            {
+              "id": 462,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 697
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6100p04.dat \"Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern\" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 2583.dat \"Bar 1 x 8 x 3\" (line 298 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 25,
+              "part": "6100p04.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 55
+            },
+            {
+              "id": 255,
+              "part": "2583.dat",
+              "color": 14,
+              "file": "6389 - building.ldr",
+              "line": 298
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6100p04.dat \"Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern\" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 699 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 25,
+              "part": "6100p04.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 55
+            },
+            {
+              "id": 464,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 699
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4219a.dat \"Roller Door with Handle (Obsolete)\" (line 147 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 148 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 113,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 147
+            },
+            {
+              "id": 114,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 148
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 148 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 149 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 114,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 148
+            },
+            {
+              "id": 115,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 149
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 149 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 150 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 115,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 149
+            },
+            {
+              "id": 116,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 150
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 150 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 151 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 116,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 150
+            },
+            {
+              "id": 117,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 151
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 151 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 152 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 117,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 151
+            },
+            {
+              "id": 118,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 152
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 152 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 153 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 118,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 152
+            },
+            {
+              "id": 119,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 153
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 153 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 154 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 119,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 153
+            },
+            {
+              "id": 120,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 154
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 154 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 155 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 120,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 154
+            },
+            {
+              "id": 121,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 155
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 155 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 165 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 121,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 155
+            },
+            {
+              "id": 131,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 165
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4217.dat \"Brick 1 x 14 with Groove\" (line 145 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 165 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 111,
+              "part": "4217.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 145
+            },
+            {
+              "id": 131,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 165
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 208 of 6389 - building.ldr, instance at root line 10) intersects 3069bp02.dat \"Tile 1 x 2 with Tape Reels Pattern\" (line 223 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 171,
+              "part": "4070.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 208
+            },
+            {
+              "id": 185,
+              "part": "3069bp02.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 223
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 207 of 6389 - building.ldr, instance at root line 10) intersects 3069bp02.dat \"Tile 1 x 2 with Tape Reels Pattern\" (line 223 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 170,
+              "part": "4070.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 207
+            },
+            {
+              "id": 185,
+              "part": "3069bp02.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 223
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3937.dat \"Hinge 1 x 2 Base\" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 3938.dat \"Hinge 1 x 2 Top\" (line 242 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 202,
+              "part": "3937.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 241
+            },
+            {
+              "id": 203,
+              "part": "3938.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 242
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3937.dat \"Hinge 1 x 2 Base\" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 6141.dat \"Plate 1 x 1 Round\" (line 257 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 202,
+              "part": "3937.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 241
+            },
+            {
+              "id": 217,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 257
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3937.dat \"Hinge 1 x 2 Base\" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 6141.dat \"Plate 1 x 1 Round\" (line 256 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 202,
+              "part": "3937.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 241
+            },
+            {
+              "id": 216,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 256
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 698 of 6389 - car 2.ldr, instance at root line 12) intersects 6141.dat \"Plate 1 x 1 Round\" (line 705 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 463,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 698
+            },
+            {
+              "id": 469,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 705
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 118 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 183 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 85,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 118
+            },
+            {
+              "id": 148,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 183
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 119 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 180 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 86,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 119
+            },
+            {
+              "id": 145,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 180
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 119 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 182 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 86,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 119
+            },
+            {
+              "id": 147,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 182
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 120 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 181 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 87,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 120
+            },
+            {
+              "id": 146,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 181
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 121 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 178 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 88,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 121
+            },
+            {
+              "id": 143,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 178
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 121 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 179 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 88,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 121
+            },
+            {
+              "id": 144,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 179
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 122 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 177 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 89,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 122
+            },
+            {
+              "id": 142,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 177
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 123 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat \"Roller Door with Handle (Obsolete)\" (line 176 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 90,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 123
+            },
+            {
+              "id": 141,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 176
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 156 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 184 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 156
+            },
+            {
+              "id": 149,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 184
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 156 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 185 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 122,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 156
+            },
+            {
+              "id": 150,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 185
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4276b.dat \"Hinge Plate 1 x 2 with 2 Fingers and Hollow Studs\" (line 258 of 6389 - building.ldr, instance at root line 10) intersects 30065.dat \"=Dish 4 x 4 Inverted\" (line 277 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 218,
+              "part": "4276b.dat",
+              "color": 0,
+              "file": "6389 - building.ldr",
+              "line": 258
+            },
+            {
+              "id": 235,
+              "part": "30065.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 277
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "30065.dat \"=Dish 4 x 4 Inverted\" (line 277 of 6389 - building.ldr, instance at root line 10) intersects 4589.dat \"Cone 1 x 1\" (line 316 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 235,
+              "part": "30065.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 277
+            },
+            {
+              "id": 273,
+              "part": "4589.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 316
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4219a.dat \"Roller Door with Handle (Obsolete)\" (line 176 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 177 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 141,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 176
+            },
+            {
+              "id": 142,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 177
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 116 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat \"Roller Door with Handle (Obsolete)\" (line 176 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 83,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 116
+            },
+            {
+              "id": 141,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 176
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 117 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat \"Roller Door with Handle (Obsolete)\" (line 176 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 84,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 117
+            },
+            {
+              "id": 141,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 176
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 177 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 178 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 142,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 177
+            },
+            {
+              "id": 143,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 178
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 116 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 177 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 83,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 116
+            },
+            {
+              "id": 142,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 177
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 178 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 179 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 143,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 178
+            },
+            {
+              "id": 144,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 179
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 115 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 178 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 82,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 115
+            },
+            {
+              "id": 143,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 178
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 179 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 181 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 144,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 179
+            },
+            {
+              "id": 146,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 181
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 114 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 179 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 81,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 114
+            },
+            {
+              "id": 144,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 179
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 180 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 181 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 145,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 180
+            },
+            {
+              "id": 146,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 181
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 180 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 182 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 145,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 180
+            },
+            {
+              "id": 147,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 182
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 113 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 180 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 80,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 113
+            },
+            {
+              "id": 145,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 180
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 114 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 181 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 81,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 114
+            },
+            {
+              "id": 146,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 181
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 182 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 183 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 147,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 182
+            },
+            {
+              "id": 148,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 183
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 112 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 182 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 79,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 112
+            },
+            {
+              "id": 147,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 182
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 183 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 184 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 148,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 183
+            },
+            {
+              "id": 149,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 184
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 112 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 183 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 79,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 112
+            },
+            {
+              "id": 148,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 183
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4218a.dat \"Roller Door Normal (Obsolete)\" (line 184 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 185 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 149,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 184
+            },
+            {
+              "id": 150,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 185
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4216.dat \"Brick 1 x 2 with Groove\" (line 157 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 184 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 123,
+              "part": "4216.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 157
+            },
+            {
+              "id": 149,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 184
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4217.dat \"Brick 1 x 14 with Groove\" (line 172 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 185 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 137,
+              "part": "4217.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 172
+            },
+            {
+              "id": 150,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 185
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4217.dat \"Brick 1 x 14 with Groove\" (line 172 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat \"Roller Door Normal (Obsolete)\" (line 186 of 6389 - building.ldr, instance at root line 10)",
+          "parts": [
+            {
+              "id": 137,
+              "part": "4217.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 172
+            },
+            {
+              "id": 151,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 186
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4288.dat \"Wheel 13 x 20 Solid Rubber with Axle Hole\" (line 697 of 6389 - car 2.ldr, instance at root line 12) intersects 6141.dat \"Plate 1 x 1 Round\" (line 704 of 6389 - car 2.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 462,
+              "part": "4288.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 697
+            },
+            {
+              "id": 468,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 704
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 1675,
+        "testedPairs": 1269,
+        "fitPairs": 17,
+        "meshingPairs": 0,
+        "collisions": 59,
+        "ms": 308,
+        "inset": 0.5,
+        "exempt": "3838.dat 3837.dat 3962b.dat 73590b.dat 4079.dat 752.dat 755.dat 754.dat 756.dat 4084.dat 2446.dat 2447.dat 3626bp01.dat 973p21.dat 3815.dat 3819.dat 3818.dat 3820.dat 3817.dat 3816.dat 3834.dat 3901.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "6389 - main.ldr",
+          "message": "13 parts have no (or only generic) connection data and count as connected by contact: 2494.dat×7, 4084.dat×6",
+          "parts": [
+            {
+              "id": 55,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 87
+            },
+            {
+              "id": 57,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 89
+            },
+            {
+              "id": 59,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 91
+            },
+            {
+              "id": 61,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 93
+            },
+            {
+              "id": 63,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 95
+            },
+            {
+              "id": 229,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 270
+            },
+            {
+              "id": 231,
+              "part": "2494.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 272
+            },
+            {
+              "id": 583,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 613
+            },
+            {
+              "id": 585,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 615
+            },
+            {
+              "id": 587,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 617
+            },
+            {
+              "id": 589,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 619
+            },
+            {
+              "id": 591,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 621
+            },
+            {
+              "id": 593,
+              "part": "4084.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 623
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6389 - main.ldr",
+          "message": "flexible run of 42 segments (755.dat, 754.dat, 756.dat) checked as one body: its ends connect 3795.dat (line 340), 3747a.dat (line 345), 4070.dat (line 351), 4081b.dat (line 354), …",
+          "parts": [
+            {
+              "id": 328,
+              "part": "755.dat",
+              "color": 15,
+              "file": "6389 - helicopter - flexhose.ldr",
+              "line": 427
+            },
+            {
+              "id": 370,
+              "part": "754.dat",
+              "color": 15,
+              "file": "6389 - helicopter - flexhose.ldr",
+              "line": 471
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "6389 - main.ldr",
+          "message": "flexible run of 42 segments (755.dat, 754.dat, 756.dat) checked as one body: its ends connect 4070.dat (line 350), 4081b.dat (line 353), 752.dat (line 426), 752.dat (line 429)",
+          "parts": [
+            {
+              "id": 372,
+              "part": "755.dat",
+              "color": 15,
+              "file": "6389 - helicopter - flexhose.ldr",
+              "line": 427
+            },
+            {
+              "id": 414,
+              "part": "754.dat",
+              "color": 15,
+              "file": "6389 - helicopter - flexhose.ldr",
+              "line": 471
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - car 1.ldr stand apart from the main body (separate model in this file); 17 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - car 2.ldr stand apart from the main body (separate model in this file); 8 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - minifig 1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - minifig 2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - minifig 3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "6389 - main.ldr",
+          "message": "6389 - minifig 3.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "5 parts not connected to the main body in 6389 - main.ldr: 3938.dat (line 610), 3794a.dat (line 624), 3062b.dat (line 626), 3062b.dat (line 627), 4589.dat (line 628)",
+          "parts": [
+            {
+              "id": 581,
+              "part": "3938.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 610
+            },
+            {
+              "id": 594,
+              "part": "3794a.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 624
+            },
+            {
+              "id": 595,
+              "part": "3062b.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 626
+            },
+            {
+              "id": 596,
+              "part": "3062b.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 627
+            },
+            {
+              "id": 597,
+              "part": "4589.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 628
+            }
+          ],
+          "group": "6389 - car 1.ldr: 5 parts #abcbac48",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 1 x 2 Top, Plate 1 x 2 without Groove with 1 Centre Stud)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "2 parts not connected to the main body in 6389 - main.ldr: 4592.dat (line 255), 4593.dat (line 262)",
+          "parts": [
+            {
+              "id": 215,
+              "part": "4592.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 255
+            },
+            {
+              "id": 222,
+              "part": "4593.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 262
+            }
+          ],
+          "group": "6389 - building.ldr: 2 parts #60057163",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Control Stick Base, Hinge Control Stick)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "2 parts not connected to the main body in 6389 - main.ldr: 2584.dat (line 562), 2585.dat (line 563)",
+          "parts": [
+            {
+              "id": 540,
+              "part": "2584.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 562
+            },
+            {
+              "id": 541,
+              "part": "2585.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 563
+            }
+          ],
+          "group": "6389 - car 1.ldr: 2 parts #26838f9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hose Reel 2 x 2 Holder, Hose Reel 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 73590b.dat (line 133)",
+          "parts": [
+            {
+              "id": 100,
+              "part": "73590b.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 133
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #4313fd14",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hose Flexible 8.5L with Tabs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4219a.dat (line 147)",
+          "parts": [
+            {
+              "id": 113,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 147
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #d682fb73",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door with Handle (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 148)",
+          "parts": [
+            {
+              "id": 114,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 148
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #ae12b850",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 149)",
+          "parts": [
+            {
+              "id": 115,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 149
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #3a0ad066",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 150)",
+          "parts": [
+            {
+              "id": 116,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 150
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 151)",
+          "parts": [
+            {
+              "id": 117,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 151
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 152)",
+          "parts": [
+            {
+              "id": 118,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 152
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 153)",
+          "parts": [
+            {
+              "id": 119,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 153
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 154)",
+          "parts": [
+            {
+              "id": 120,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 154
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 155)",
+          "parts": [
+            {
+              "id": 121,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 155
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 165)",
+          "parts": [
+            {
+              "id": 131,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 165
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4219a.dat (line 176)",
+          "parts": [
+            {
+              "id": 141,
+              "part": "4219a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 176
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #d682fb73",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door with Handle (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 177)",
+          "parts": [
+            {
+              "id": 142,
+              "part": "4218a.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 177
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #ae12b850",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 178)",
+          "parts": [
+            {
+              "id": 143,
+              "part": "4218a.dat",
+              "color": 4,
+              "file": "6389 - building.ldr",
+              "line": 178
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #3a0ad066",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 179)",
+          "parts": [
+            {
+              "id": 144,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 179
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 180)",
+          "parts": [
+            {
+              "id": 145,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 180
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 181)",
+          "parts": [
+            {
+              "id": 146,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 181
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 182)",
+          "parts": [
+            {
+              "id": 147,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 182
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 183)",
+          "parts": [
+            {
+              "id": 148,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 183
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 184)",
+          "parts": [
+            {
+              "id": 149,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 184
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 185)",
+          "parts": [
+            {
+              "id": 150,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 185
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 186)",
+          "parts": [
+            {
+              "id": 151,
+              "part": "4218a.dat",
+              "color": 41,
+              "file": "6389 - building.ldr",
+              "line": 186
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #b605f8f5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Roller Door Normal (Obsolete))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3069bp02.dat (line 223)",
+          "parts": [
+            {
+              "id": 185,
+              "part": "3069bp02.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 223
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #44c1cc63",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Tape Reels Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3937.dat (line 241)",
+          "parts": [
+            {
+              "id": 202,
+              "part": "3937.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 241
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #a2c86faf",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 1 x 2 Base)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 242)",
+          "parts": [
+            {
+              "id": 203,
+              "part": "3938.dat",
+              "color": 7,
+              "file": "6389 - building.ldr",
+              "line": 242
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #aae90dbe",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 1 x 2 Top)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 256)",
+          "parts": [
+            {
+              "id": 216,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 256
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #f4c582b4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 257)",
+          "parts": [
+            {
+              "id": 217,
+              "part": "6141.dat",
+              "color": 46,
+              "file": "6389 - building.ldr",
+              "line": 257
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #f4c582b4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4276b.dat (line 258)",
+          "parts": [
+            {
+              "id": 218,
+              "part": "4276b.dat",
+              "color": 0,
+              "file": "6389 - building.ldr",
+              "line": 258
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #4a1929b7",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge Plate 1 x 2 with 2 Fingers and Hollow Studs)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 30065.dat (line 277)",
+          "parts": [
+            {
+              "id": 235,
+              "part": "30065.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 277
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #d6c732ee",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (=Dish 4 x 4 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2583.dat (line 298)",
+          "parts": [
+            {
+              "id": 255,
+              "part": "2583.dat",
+              "color": 14,
+              "file": "6389 - building.ldr",
+              "line": 298
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #4a53eb31",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Bar 1 x 8 x 3)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4589.dat (line 316)",
+          "parts": [
+            {
+              "id": 273,
+              "part": "4589.dat",
+              "color": 15,
+              "file": "6389 - building.ldr",
+              "line": 316
+            }
+          ],
+          "group": "6389 - building.ldr: 1 part #35e2580e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Cone 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2483.dat (line 391)",
+          "parts": [
+            {
+              "id": 324,
+              "part": "2483.dat",
+              "color": 41,
+              "file": "6389 - helicopter.ldr",
+              "line": 391
+            }
+          ],
+          "group": "6389 - helicopter.ldr: 1 part #f11276a3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Windscreen 4 x 4 x 3.667 Helicopter)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3024.dat (line 666)",
+          "parts": [
+            {
+              "id": 435,
+              "part": "3024.dat",
+              "color": 46,
+              "file": "6389 - car 2.ldr",
+              "line": 666
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #44c859cd",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3024.dat (line 667)",
+          "parts": [
+            {
+              "id": 436,
+              "part": "3024.dat",
+              "color": 46,
+              "file": "6389 - car 2.ldr",
+              "line": 667
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #44c859cd",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 668)",
+          "parts": [
+            {
+              "id": 437,
+              "part": "2412b.dat",
+              "color": 7,
+              "file": "6389 - car 2.ldr",
+              "line": 668
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #17e4d200",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2585.dat (line 683)",
+          "parts": [
+            {
+              "id": 450,
+              "part": "2585.dat",
+              "color": 0,
+              "file": "6389 - car 2.ldr",
+              "line": 683
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #b174cb02",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hose Reel 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 703)",
+          "parts": [
+            {
+              "id": 467,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 703
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #8626dee0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 704)",
+          "parts": [
+            {
+              "id": 468,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 704
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #8626dee0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 705)",
+          "parts": [
+            {
+              "id": 469,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 705
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #8626dee0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 706)",
+          "parts": [
+            {
+              "id": 470,
+              "part": "6141.dat",
+              "color": 15,
+              "file": "6389 - car 2.ldr",
+              "line": 706
+            }
+          ],
+          "group": "6389 - car 2.ldr: 1 part #8626dee0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 1 Round)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3582.dat (line 528)",
+          "parts": [
+            {
+              "id": 508,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 528
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #ebcb20f9",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 2 Shutter)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3582.dat (line 529)",
+          "parts": [
+            {
+              "id": 509,
+              "part": "3582.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 529
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #ebcb20f9",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 2 Shutter)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 538)",
+          "parts": [
+            {
+              "id": 518,
+              "part": "3938.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 538
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #20c7d274",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 1 x 2 Top)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 541)",
+          "parts": [
+            {
+              "id": 521,
+              "part": "3938.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 541
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #20c7d274",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Hinge 1 x 2 Top)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3020.dat (line 551)",
+          "parts": [
+            {
+              "id": 530,
+              "part": "3020.dat",
+              "color": 4,
+              "file": "6389 - car 1.ldr",
+              "line": 551
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #d488b38e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 3069bp25.dat (line 560)",
+          "parts": [
+            {
+              "id": 538,
+              "part": "3069bp25.dat",
+              "color": 15,
+              "file": "6389 - car 1.ldr",
+              "line": 560
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #488e7d80",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 with Computer Pattern)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4589.dat (line 561)",
+          "parts": [
+            {
+              "id": 539,
+              "part": "4589.dat",
+              "color": 7,
+              "file": "6389 - car 1.ldr",
+              "line": 561
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #8c245712",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Cone 1 x 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 568)",
+          "parts": [
+            {
+              "id": 545,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 568
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #b776aef0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 569)",
+          "parts": [
+            {
+              "id": 546,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "6389 - car 1.ldr",
+              "line": 569
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #b776aef0",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 2 Grille with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "6389 - main.ldr",
+          "message": "1 part not connected to the main body in 6389 - main.ldr: 4474.dat (line 592)",
+          "parts": [
+            {
+              "id": 565,
+              "part": "4474.dat",
+              "color": 41,
+              "file": "6389 - car 1.ldr",
+              "line": 592
+            }
+          ],
+          "group": "6389 - car 1.ldr: 1 part #e4613c17",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Windscreen 6 x 4 x 2 Canopy)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 5469,
+        "snapEdges": 649,
+        "contactEdges": 214,
+        "components": 60,
+        "floating": 59,
+        "flexibleRuns": 2,
+        "ms": 593,
+        "submodelFloating": 59,
+        "repeatsDropped": 53
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 1,
+          "message": "6389 - building.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 2,
+          "message": "6389 - building.ldr step 2: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 4,
+          "message": "6389 - building.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 5,
+          "message": "6389 - building.ldr step 5: 11 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 6,
+          "message": "6389 - building.ldr step 6: 22 parts in 22 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 7,
+          "message": "6389 - building.ldr step 7: 22 parts in 22 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 8,
+          "message": "6389 - building.ldr step 8: 22 parts in 22 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 9,
+          "message": "6389 - building.ldr step 9: 23 parts in 23 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 10,
+          "message": "6389 - building.ldr step 10: 25 parts in 25 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 11,
+          "message": "6389 - building.ldr step 11: 30 parts in 29 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 12,
+          "message": "6389 - building.ldr step 12: 30 parts in 29 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - building.ldr",
+          "step": 13,
+          "message": "6389 - building.ldr step 13: 31 parts in 30 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - helicopter.ldr",
+          "step": 1,
+          "message": "6389 - helicopter.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - helicopter.ldr",
+          "step": 2,
+          "message": "6389 - helicopter.ldr step 2: 4 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - helicopter.ldr",
+          "step": 13,
+          "message": "6389 - helicopter.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 8,
+          "message": "6389 - car 1.ldr step 8: 4 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 9,
+          "message": "6389 - car 1.ldr step 9: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 10,
+          "message": "6389 - car 1.ldr step 10: 9 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 11,
+          "message": "6389 - car 1.ldr step 11: 11 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 12,
+          "message": "6389 - car 1.ldr step 12: 11 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 13,
+          "message": "6389 - car 1.ldr step 13: 11 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 14,
+          "message": "6389 - car 1.ldr step 14: 11 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 15,
+          "message": "6389 - car 1.ldr step 15: 12 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 16,
+          "message": "6389 - car 1.ldr step 16: 12 parts in 11 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 17,
+          "message": "6389 - car 1.ldr step 17: 13 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 1.ldr",
+          "step": 18,
+          "message": "6389 - car 1.ldr step 18: 14 parts in 12 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 2.ldr",
+          "step": 6,
+          "message": "6389 - car 2.ldr step 6: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 2.ldr",
+          "step": 7,
+          "message": "6389 - car 2.ldr step 7: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 2.ldr",
+          "step": 8,
+          "message": "6389 - car 2.ldr step 8: 4 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 2.ldr",
+          "step": 9,
+          "message": "6389 - car 2.ldr step 9: 4 parts in 4 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "6389 - car 2.ldr",
+          "step": 10,
+          "message": "6389 - car 2.ldr step 10: 4 parts in 4 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

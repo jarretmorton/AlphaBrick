@@ -1,0 +1,12 @@
+# livewire set 53 model 57: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28935
+## downloadModel: HTTP 200, 1893039 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 42043 - Mercedes-Benz Arocs 3245.mpd (1403393 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"42043 - Mercedes-Benz Arocs 3245.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"mtM5KV3IplamSQT9PLsm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/57/42043-1.png?v=1795734830
+   url https://library.ldraw.org/media/omr_models/58/42043-1_Flatbed-Trailer.png?v=1795734858
+## viewModel: HTTP 200, 21884 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":57,"mainModelName":"42043-1.mpd"}},{"name":"sync-action-modals","params":{"id":"mtM5KV3IplamSQT9PLsm","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/57/42043-1.png?v=1795734830
+   url https://library.ldraw.org/media/omr_models/58/42043-1_Flatbed-Trailer.png?v=1795734858

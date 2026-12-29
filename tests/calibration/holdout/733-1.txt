@@ -1,0 +1,41 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/733---universal-building-set---factory-and-truck.mpd
+  L1 file          pass     
+  L2 collisions    pass     
+  L3 connectivity  FAIL     16 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     12 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 15 blocking, 13 warnings; 363 parts, 7 submodels, 39 steps, 0.9 s (inset 0.5 LDU)
+
+  ✗ L3 floating: 66 parts not connected to the main body in 733-1 - main.ldr: 3403.dat (line 467), 3460.dat (line 468), 3460.dat (line 469), 3660a.dat (line 470), 3660a.dat (line 471), 3020.dat (line 472), …; 733-1 - crane base.ldr, 733-1 - crane.ldr stand apart but rest on nothing: lowest point 284 LDU above the floor, it touches 3228b.dat (line 358), which does not hold it up
+  ✗ L3 floating: 6 parts not connected to the main body in 733-1 - main.ldr: 3795.dat (line 374), 3710.dat (line 375), 3069b.dat (line 376), 3069b.dat (line 377), 3069b.dat (line 378), 3660a.dat (line 379)
+  ✗ L3 floating: 6 parts not connected to the main body in 733-1 - main.ldr: 3795.dat (line 374), 3710.dat (line 375), 3069b.dat (line 376), 3069b.dat (line 377), 3069b.dat (line 378), 3660a.dat (line 379)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 196)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 197)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 199)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 200)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 202)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 203)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 205)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 206)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 100)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 101)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 102)
+  ✗ L3 floating: 1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 103)
+  ! L3 no-connection-data: 6 parts have no (or only generic) connection data and count as connected by contact: 313.dat×1, 3483.dat×4, 3492c01.dat×1
+  ! step floating-at-step: 733-1 - truck.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 733-1 - truck.ldr step 6: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 733-1 - truck.ldr step 7: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 5: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 6: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 7: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 8: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 9: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 10: 20 parts in 10 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 11: 20 parts in 10 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 12: 20 parts in 10 separate groups until a later step
+  ! step floating-at-step: 733-1 - building.ldr step 13: 20 parts in 10 separate groups until a later step
+  · L3 separate-model: 733-1 - truck.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own
+wrote tests/calibration/holdout/733-1.json
+exit 1

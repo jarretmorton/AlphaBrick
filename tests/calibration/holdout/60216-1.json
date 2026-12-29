@@ -1,0 +1,2730 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/60216---downtown-fire-brigade.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 42,
+    "warnings": 61,
+    "parts": 1403,
+    "submodels": 45,
+    "steps": 197,
+    "ms": 6358
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1166,
+              "part": "30553.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1214
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1167,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1215
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1168,
+              "part": "18654.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1216
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1169,
+              "part": "32013.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1218
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1170,
+              "part": "4274.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1219
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1171,
+              "part": "98138.dat",
+              "color": 57,
+              "file": "60216 - outrigger.ldr",
+              "line": 1220
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1172,
+              "part": "30553.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1214
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1173,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1215
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1174,
+              "part": "18654.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1216
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1175,
+              "part": "32013.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1218
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1176,
+              "part": "4274.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1219
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1177,
+              "part": "98138.dat",
+              "color": 57,
+              "file": "60216 - outrigger.ldr",
+              "line": 1220
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1178,
+              "part": "30553.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1214
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1179,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1215
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1180,
+              "part": "18654.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1216
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1181,
+              "part": "32013.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1218
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1182,
+              "part": "4274.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1219
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1183,
+              "part": "98138.dat",
+              "color": 57,
+              "file": "60216 - outrigger.ldr",
+              "line": 1220
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1184,
+              "part": "30553.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1214
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1185,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1215
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1186,
+              "part": "18654.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1216
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1187,
+              "part": "32013.dat",
+              "color": 15,
+              "file": "60216 - outrigger.ldr",
+              "line": 1218
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1188,
+              "part": "4274.dat",
+              "color": 71,
+              "file": "60216 - outrigger.ldr",
+              "line": 1219
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1189,
+              "part": "98138.dat",
+              "color": 57,
+              "file": "60216 - outrigger.ldr",
+              "line": 1220
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3818.dat rotation is imprecise (error 0.0026); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1325,
+              "part": "3818.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 50
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3820.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1328,
+              "part": "3820.dat",
+              "color": 72,
+              "file": "60216 - firefighter1.ldr",
+              "line": 53
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "60216 - 39802p01.dat rotation is imprecise (error 0.0046); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1345,
+              "part": "60216 - 39802p01.dat",
+              "color": 71,
+              "file": "60216 - main.ldr",
+              "line": 27
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 3010.dat at the same place",
+          "parts": [
+            {
+              "id": 64,
+              "part": "3010.dat",
+              "color": 71,
+              "file": "60216 - building.ldr",
+              "line": 1509
+            },
+            {
+              "id": 65,
+              "part": "3010.dat",
+              "color": 71,
+              "file": "60216 - building.ldr",
+              "line": 1510
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 1403,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "16091.dat \"Car Steering Wheel 2L Reinforced\" (line 1737 of 60216 - gascylinder.ldr, instance at root line 9) intersects 2654.dat \"Moved to 2654a\" (line 1321 of 60216 - firespot.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 77,
+              "part": "16091.dat",
+              "color": 71,
+              "file": "60216 - gascylinder.ldr",
+              "line": 1737
+            },
+            {
+              "id": 78,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "16091.dat \"Car Steering Wheel 2L Reinforced\" (line 1737 of 60216 - gascylinder.ldr, instance at root line 33) intersects 2654.dat \"Moved to 2654a\" (line 1321 of 60216 - firespot.ldr, instance at root line 33)",
+          "parts": [
+            {
+              "id": 1394,
+              "part": "16091.dat",
+              "color": 71,
+              "file": "60216 - gascylinder.ldr",
+              "line": 1737
+            },
+            {
+              "id": 1395,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2445.dat \"Plate 2 x 12\" (line 1455 of 60216 - building.ldr, instance at root line 9) intersects 3941.dat \"Brick 2 x 2 Round without Reinforcement\" (line 1732 of 60216 - gascylinder.ldr, instance at root line 33)",
+          "parts": [
+            {
+              "id": 6,
+              "part": "2445.dat",
+              "color": 70,
+              "file": "60216 - building.ldr",
+              "line": 1455
+            },
+            {
+              "id": 1390,
+              "part": "3941.dat",
+              "color": 15,
+              "file": "60216 - gascylinder.ldr",
+              "line": 1732
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3010.dat \"Brick 1 x 4\" (line 1509 of 60216 - building.ldr, instance at root line 9) intersects 3010.dat \"Brick 1 x 4\" (line 1510 of 60216 - building.ldr, instance at root line 9)",
+          "parts": [
+            {
+              "id": 64,
+              "part": "3010.dat",
+              "color": 71,
+              "file": "60216 - building.ldr",
+              "line": 1509
+            },
+            {
+              "id": 65,
+              "part": "3010.dat",
+              "color": 71,
+              "file": "60216 - building.ldr",
+              "line": 1510
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 5545,
+        "testedPairs": 2821,
+        "fitPairs": 119,
+        "meshingPairs": 0,
+        "collisions": 4,
+        "ms": 529,
+        "inset": 0.5,
+        "exempt": "12885.dat 6126b.dat 13793.dat 85959p02.dat 3899.dat 19220.dat 60216 - 39802p01.dat 87697.dat 6158.dat 60216 - 2447.dat 166.dat 30377.dat 87414.dat 50861.dat 30031.dat 60216 - 973p9o.dat 3819.dat 3820.dat 3626cp8q.dat 60216 - 16178p01.dat 30228.dat 3818.dat 3815b.dat 60216 - 3816bp70.dat 60216 - 3817bp70.dat 973p9q.dat 60216 - 3626cp75.dat 2446.dat 60216 - 973p9t.dat 60216 - 3626cp77.dat 3834.dat 3838.dat 60216 - 3816bp71.dat 60216 - 3817bp71.dat 60216 - 973p9r.dat 3626cpq0.dat 60216 - 973p9p.dat 60216 - 3626cp8h.dat 60216 - 973p9g.dat 60216 - 3626cp76.dat 60216 - 35660p01.dat 3816b.dat 3817b.dat 60216 - 3626cp74.dat 3833.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 15118.dat",
+          "message": "embedded 60216 - 15118.dat checked with the connection data and description of official 15118.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 15535p03.dat",
+          "message": "embedded 60216 - 15535p03.dat checked with the connection data and description of official 15535p03.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 16178p01.dat",
+          "message": "embedded 60216 - 16178p01.dat checked with the connection data and description of official 16178p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 165.dat",
+          "message": "embedded 60216 - 165.dat checked with the connection data and description of official 165.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 18895.dat",
+          "message": "embedded 60216 - 18895.dat checked with the connection data and description of official 18895.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 18896.dat",
+          "message": "embedded 60216 - 18896.dat checked with the connection data and description of official 18896.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 20310.dat",
+          "message": "embedded 60216 - 20310.dat checked with the connection data and description of official 20310.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 2357.dat",
+          "message": "embedded 60216 - 2357.dat checked with the connection data and description of official 2357.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 2447.dat",
+          "message": "embedded 60216 - 2447.dat checked with the connection data and description of official 2447.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 35660p01.dat",
+          "message": "embedded 60216 - 35660p01.dat checked with the connection data and description of official 35660p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3626cp74.dat",
+          "message": "embedded 60216 - 3626cp74.dat checked with the connection data and description of official 3626cp74.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3626cp75.dat",
+          "message": "embedded 60216 - 3626cp75.dat checked with the connection data and description of official 3626cp75.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3626cp76.dat",
+          "message": "embedded 60216 - 3626cp76.dat checked with the connection data and description of official 3626cp76.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3626cp77.dat",
+          "message": "embedded 60216 - 3626cp77.dat checked with the connection data and description of official 3626cp77.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3626cp8h.dat",
+          "message": "embedded 60216 - 3626cp8h.dat checked with the connection data and description of official 3626cp8h.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "60216 - 3815bc01.dat",
+          "message": "embedded part without connection data: 60216 - 3815bc01.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "60216 - 3815bp71c01.dat",
+          "message": "embedded part without connection data: 60216 - 3815bp71c01.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3816bp70.dat",
+          "message": "embedded 60216 - 3816bp70.dat checked with the connection data and description of official 3816bp70.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3816bp71.dat",
+          "message": "embedded 60216 - 3816bp71.dat checked with the connection data and description of official 3816bp71.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3817bp70.dat",
+          "message": "embedded 60216 - 3817bp70.dat checked with the connection data and description of official 3817bp70.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 3817bp71.dat",
+          "message": "embedded 60216 - 3817bp71.dat checked with the connection data and description of official 3817bp71.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 39802p01.dat",
+          "message": "embedded 60216 - 39802p01.dat checked with the connection data and description of official 39802p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 41815c01-f2.dat",
+          "message": "embedded 60216 - 41815c01-f2.dat checked with the connection data and description of official 41815c01-f2.dat (bounding boxes agree within 0.5 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 41817.dat",
+          "message": "embedded 60216 - 41817.dat checked with the connection data and description of official 41817.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 41818.dat",
+          "message": "embedded 60216 - 41818.dat checked with the connection data and description of official 41818.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 44301a.dat",
+          "message": "embedded 60216 - 44301a.dat checked with the connection data and description of official 44301a.dat (bounding boxes agree within 0.006 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 46524.dat",
+          "message": "embedded 60216 - 46524.dat checked with the connection data and description of official 46524.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 59349.dat",
+          "message": "embedded 60216 - 59349.dat checked with the connection data and description of official 59349.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 85984.dat",
+          "message": "embedded 60216 - 85984.dat checked with the connection data and description of official 85984.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 87913.dat",
+          "message": "embedded 60216 - 87913.dat checked with the connection data and description of official 87913.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 95347.dat",
+          "message": "embedded 60216 - 95347.dat checked with the connection data and description of official 95347.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 973p9g.dat",
+          "message": "embedded 60216 - 973p9g.dat checked with the connection data and description of official 973p9g.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 973p9o.dat",
+          "message": "embedded 60216 - 973p9o.dat checked with the connection data and description of official 973p9o.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 973p9p.dat",
+          "message": "embedded 60216 - 973p9p.dat checked with the connection data and description of official 973p9p.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 973p9r.dat",
+          "message": "embedded 60216 - 973p9r.dat checked with the connection data and description of official 973p9r.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "60216 - 973p9t.dat",
+          "message": "embedded 60216 - 973p9t.dat checked with the connection data and description of official 973p9t.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "60216 - ropethinlq-1.ldr",
+          "message": "embedded part without connection data: 60216 - ropethinlq-1.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "60216 - main.ldr",
+          "message": "24 parts have no (or only generic) connection data and count as connected by contact: 60216 - ropethinlq-1.ldr×1, 87697.dat×10, 60216 - 87913.dat×2, 60216 - 15118.dat×1, 60216 - 41818.dat×1, 60216 - 41815c01-f2.dat×1, 87414.dat×6, 50861.dat×2",
+          "parts": [
+            {
+              "id": 413,
+              "part": "60216 - ropethinlq-1.ldr",
+              "color": 0,
+              "file": "60216 - boom.ldr",
+              "line": 2001
+            },
+            {
+              "id": 525,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 364
+            },
+            {
+              "id": 527,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 366
+            },
+            {
+              "id": 529,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 368
+            },
+            {
+              "id": 531,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 370
+            },
+            {
+              "id": 533,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 372
+            },
+            {
+              "id": 535,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - firetruck.ldr",
+              "line": 374
+            },
+            {
+              "id": 723,
+              "part": "60216 - 87913.dat",
+              "color": 71,
+              "file": "60216 - ladder.ldr",
+              "line": 719
+            },
+            {
+              "id": 724,
+              "part": "60216 - 15118.dat",
+              "color": 71,
+              "file": "60216 - ladder.ldr",
+              "line": 720
+            },
+            {
+              "id": 726,
+              "part": "60216 - 87913.dat",
+              "color": 71,
+              "file": "60216 - laddertip.ldr",
+              "line": 733
+            },
+            {
+              "id": 736,
+              "part": "60216 - 41818.dat",
+              "color": 256,
+              "file": "60216 - laddersupport.ldr",
+              "line": 683
+            },
+            {
+              "id": 737,
+              "part": "60216 - 41815c01-f2.dat",
+              "color": 15,
+              "file": "60216 - laddersupport.ldr",
+              "line": 685
+            },
+            {
+              "id": 1191,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - trailer.ldr",
+              "line": 566
+            },
+            {
+              "id": 1193,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - trailer.ldr",
+              "line": 568
+            },
+            {
+              "id": 1195,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - trailer.ldr",
+              "line": 570
+            },
+            {
+              "id": 1197,
+              "part": "87697.dat",
+              "color": 256,
+              "file": "60216 - trailer.ldr",
+              "line": 572
+            },
+            {
+              "id": 1281,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1297
+            },
+            {
+              "id": 1282,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1298
+            },
+            {
+              "id": 1283,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1299
+            },
+            {
+              "id": 1284,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1300
+            },
+            {
+              "id": 1285,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1301
+            },
+            {
+              "id": 1286,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1302
+            },
+            {
+              "id": 1296,
+              "part": "50861.dat",
+              "color": 256,
+              "file": "60216 - motorcycle.ldr",
+              "line": 128
+            },
+            {
+              "id": 1299,
+              "part": "50861.dat",
+              "color": 256,
+              "file": "60216 - motorcycle.ldr",
+              "line": 131
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "60216 - main.ldr",
+          "message": "flexible run of 426 segments (166.dat) checked as one body: its ends connect 60216 - 41817.dat (line 682), 60216 - 165.dat (line 773), 60216 - 165.dat (line 776), 3818.dat (line 243)",
+          "parts": [
+            {
+              "id": 740,
+              "part": "166.dat",
+              "color": 256,
+              "file": "60216 - pneumatichoselq-1.ldr",
+              "line": 779
+            },
+            {
+              "id": 1165,
+              "part": "166.dat",
+              "color": 256,
+              "file": "60216 - pneumatichoselq-1.ldr",
+              "line": 1204
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - building.ldr, 60216 - toilets.ldr, 60216 - burninggascylinder.ldr stand apart from the main body (separate model in this file); 34 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - crane.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "62 parts not connected to the main body in 60216 - main.ldr: 43713.dat (line 155), 3003.dat (line 156), 3020.dat (line 157), 4871.dat (line 159), 15573.dat (line 160), 2432.dat (line 161), …; 60216 - helicopter.ldr, 60216 - firefighter1.ldr stand apart but rest on nothing: lowest point 488.94 LDU above the floor, it touches 24316.dat (line 207), which does not hold it up",
+          "parts": [
+            {
+              "id": 1198,
+              "part": "43713.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 155
+            },
+            {
+              "id": 1199,
+              "part": "3003.dat",
+              "color": 15,
+              "file": "60216 - helicopter.ldr",
+              "line": 156
+            },
+            {
+              "id": 1200,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "60216 - helicopter.ldr",
+              "line": 157
+            },
+            {
+              "id": 1201,
+              "part": "4871.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 159
+            },
+            {
+              "id": 1202,
+              "part": "15573.dat",
+              "color": 15,
+              "file": "60216 - helicopter.ldr",
+              "line": 160
+            },
+            {
+              "id": 1203,
+              "part": "2432.dat",
+              "color": 70,
+              "file": "60216 - helicopter.ldr",
+              "line": 161
+            },
+            {
+              "id": 1204,
+              "part": "3710.dat",
+              "color": 226,
+              "file": "60216 - helicopter.ldr",
+              "line": 162
+            },
+            {
+              "id": 1205,
+              "part": "3710.dat",
+              "color": 226,
+              "file": "60216 - helicopter.ldr",
+              "line": 163
+            },
+            {
+              "id": 1206,
+              "part": "90194.dat",
+              "color": 226,
+              "file": "60216 - helicopter.ldr",
+              "line": 164
+            },
+            {
+              "id": 1207,
+              "part": "3002.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 166
+            },
+            {
+              "id": 1208,
+              "part": "32064a.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 167
+            },
+            {
+              "id": 1209,
+              "part": "32064a.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 168
+            },
+            {
+              "id": 1210,
+              "part": "3747a.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 169
+            },
+            {
+              "id": 1211,
+              "part": "3245c.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 170
+            },
+            {
+              "id": 1212,
+              "part": "3245c.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 171
+            },
+            {
+              "id": 1213,
+              "part": "63864.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 173
+            },
+            {
+              "id": 1214,
+              "part": "63864.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 174
+            },
+            {
+              "id": 1215,
+              "part": "54200.dat",
+              "color": 33,
+              "file": "60216 - helicopter.ldr",
+              "line": 175
+            },
+            {
+              "id": 1216,
+              "part": "54200.dat",
+              "color": 33,
+              "file": "60216 - helicopter.ldr",
+              "line": 176
+            },
+            {
+              "id": 1217,
+              "part": "4592c01.dat",
+              "color": 15,
+              "file": "60216 - helicopter.ldr",
+              "line": 177
+            },
+            {
+              "id": 1218,
+              "part": "3034.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 178
+            },
+            {
+              "id": 1219,
+              "part": "3795.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 180
+            },
+            {
+              "id": 1220,
+              "part": "54200.dat",
+              "color": 33,
+              "file": "60216 - helicopter.ldr",
+              "line": 181
+            },
+            {
+              "id": 1221,
+              "part": "54200.dat",
+              "color": 33,
+              "file": "60216 - helicopter.ldr",
+              "line": 182
+            },
+            {
+              "id": 1222,
+              "part": "3022.dat",
+              "color": 71,
+              "file": "60216 - helicopter.ldr",
+              "line": 183
+            },
+            {
+              "id": 1223,
+              "part": "87580.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 184
+            },
+            {
+              "id": 1224,
+              "part": "87580.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 185
+            },
+            {
+              "id": 1225,
+              "part": "60470b.dat",
+              "color": 0,
+              "file": "60216 - helicopter.ldr",
+              "line": 186
+            },
+            {
+              "id": 1226,
+              "part": "3031.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 188
+            },
+            {
+              "id": 1227,
+              "part": "30248.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 189
+            },
+            {
+              "id": 1228,
+              "part": "2397.dat",
+              "color": 0,
+              "file": "60216 - helicopter.ldr",
+              "line": 190
+            },
+            {
+              "id": 1229,
+              "part": "87580.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 191
+            },
+            {
+              "id": 1230,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "60216 - helicopter.ldr",
+              "line": 192
+            },
+            {
+              "id": 1231,
+              "part": "59443.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 193
+            },
+            {
+              "id": 1232,
+              "part": "60479.dat",
+              "color": 4,
+              "file": "60216 - helicoptertail.ldr",
+              "line": 1875
+            },
+            {
+              "id": 1233,
+              "part": "2340.dat",
+              "color": 4,
+              "file": "60216 - helicoptertail.ldr",
+              "line": 1876
+            },
+            {
+              "id": 1234,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - helicoptertail.ldr",
+              "line": 1878
+            },
+            {
+              "id": 1235,
+              "part": "6636.dat",
+              "color": 4,
+              "file": "60216 - helicoptertail.ldr",
+              "line": 1879
+            },
+            {
+              "id": 1236,
+              "part": "18677.dat",
+              "color": 71,
+              "file": "60216 - helicopter.ldr",
+              "line": 197
+            },
+            {
+              "id": 1237,
+              "part": "3176.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 198
+            },
+            {
+              "id": 1238,
+              "part": "3673.dat",
+              "color": 71,
+              "file": "60216 - helicopter.ldr",
+              "line": 199
+            },
+            {
+              "id": 1239,
+              "part": "92842.dat",
+              "color": 0,
+              "file": "60216 - helicopter.ldr",
+              "line": 200
+            },
+            {
+              "id": 1240,
+              "part": "2460.dat",
+              "color": 72,
+              "file": "60216 - helicopter.ldr",
+              "line": 201
+            },
+            {
+              "id": 1241,
+              "part": "11289.dat",
+              "color": 43,
+              "file": "60216 - helicopter.ldr",
+              "line": 202
+            },
+            {
+              "id": 1242,
+              "part": "2479.dat",
+              "color": 0,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1889
+            },
+            {
+              "id": 1243,
+              "part": "30383.dat",
+              "color": 0,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1890
+            },
+            {
+              "id": 1244,
+              "part": "30383.dat",
+              "color": 0,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1891
+            },
+            {
+              "id": 1245,
+              "part": "14137.dat",
+              "color": 0,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1893
+            },
+            {
+              "id": 1246,
+              "part": "14137.dat",
+              "color": 0,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1894
+            },
+            {
+              "id": 1247,
+              "part": "63864.dat",
+              "color": 72,
+              "file": "60216 - helicopterrotor.ldr",
+              "line": 1895
+            },
+            {
+              "id": 1248,
+              "part": "41812.dat",
+              "color": 15,
+              "file": "60216 - helicopter.ldr",
+              "line": 206
+            },
+            {
+              "id": 1321,
+              "part": "3815b.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 46
+            },
+            {
+              "id": 1322,
+              "part": "60216 - 3816bp70.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 47
+            },
+            {
+              "id": 1323,
+              "part": "60216 - 3817bp70.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 48
+            },
+            {
+              "id": 1324,
+              "part": "973p9q.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 49
+            },
+            {
+              "id": 1325,
+              "part": "3818.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 50
+            },
+            {
+              "id": 1326,
+              "part": "3819.dat",
+              "color": 25,
+              "file": "60216 - firefighter1.ldr",
+              "line": 51
+            },
+            {
+              "id": 1327,
+              "part": "3820.dat",
+              "color": 72,
+              "file": "60216 - firefighter1.ldr",
+              "line": 52
+            },
+            {
+              "id": 1328,
+              "part": "3820.dat",
+              "color": 72,
+              "file": "60216 - firefighter1.ldr",
+              "line": 53
+            },
+            {
+              "id": 1329,
+              "part": "60216 - 3626cp75.dat",
+              "color": 14,
+              "file": "60216 - firefighter1.ldr",
+              "line": 54
+            },
+            {
+              "id": 1330,
+              "part": "2446.dat",
+              "color": 15,
+              "file": "60216 - firefighter1.ldr",
+              "line": 55
+            },
+            {
+              "id": 1331,
+              "part": "60216 - 2447.dat",
+              "color": 40,
+              "file": "60216 - firefighter1.ldr",
+              "line": 56
+            }
+          ],
+          "group": "60216 - helicopter.ldr: 62 parts #c6649067",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "62 parts, Wedge 6 x 4 Triple Curved Inverted, Brick 2 x 2 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - firefighterbot.ldr stand apart from the main body (separate model in this file); 7 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - motorcycle.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "13 parts not connected to the main body in 60216 - main.ldr: 99206.dat (line 1423), 99206.dat (line 1424), 3020.dat (line 1425), 99206.dat (line 1427), 99206.dat (line 1428), 3710.dat (line 1429), …",
+          "parts": [
+            {
+              "id": 329,
+              "part": "99206.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1423
+            },
+            {
+              "id": 330,
+              "part": "99206.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1424
+            },
+            {
+              "id": 331,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1425
+            },
+            {
+              "id": 332,
+              "part": "99206.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1427
+            },
+            {
+              "id": 333,
+              "part": "99206.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1428
+            },
+            {
+              "id": 334,
+              "part": "3710.dat",
+              "color": 71,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1429
+            },
+            {
+              "id": 335,
+              "part": "3035.dat",
+              "color": 1,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1431
+            },
+            {
+              "id": 336,
+              "part": "3035.dat",
+              "color": 1,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1432
+            },
+            {
+              "id": 337,
+              "part": "60596.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1433
+            },
+            {
+              "id": 338,
+              "part": "60616b.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1434
+            },
+            {
+              "id": 339,
+              "part": "6141.dat",
+              "color": 1,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1435
+            },
+            {
+              "id": 340,
+              "part": "74698.dat",
+              "color": 0,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1437
+            },
+            {
+              "id": 341,
+              "part": "3068b.dat",
+              "color": 15,
+              "file": "60216 - toiletscabin.ldr",
+              "line": 1438
+            }
+          ],
+          "group": "60216 - toiletscabin.ldr: 13 parts #7a315325",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (4 × Plate 2 x 2 x 0.667 with Two Studs On Side and Two Raised with Closed Understud, Plate 2 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "10 parts not connected to the main body in 60216 - main.ldr: 3815b.dat (line 220), 60216 - 3816bp71.dat (line 221), 60216 - 3817bp71.dat (line 222), 60216 - 973p9r.dat (line 223), 3819.dat (line 224), 3818.dat (line 225), …; 60216 - firefighter3.ldr stand apart but rest on nothing: lowest point 72.12 LDU above the floor, it touches 76766.dat (line 455), which does not hold it up",
+          "parts": [
+            {
+              "id": 1346,
+              "part": "3815b.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 220
+            },
+            {
+              "id": 1347,
+              "part": "60216 - 3816bp71.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 221
+            },
+            {
+              "id": 1348,
+              "part": "60216 - 3817bp71.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 222
+            },
+            {
+              "id": 1349,
+              "part": "60216 - 973p9r.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 223
+            },
+            {
+              "id": 1350,
+              "part": "3819.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 224
+            },
+            {
+              "id": 1351,
+              "part": "3818.dat",
+              "color": 0,
+              "file": "60216 - firefighter3.ldr",
+              "line": 225
+            },
+            {
+              "id": 1352,
+              "part": "3820.dat",
+              "color": 72,
+              "file": "60216 - firefighter3.ldr",
+              "line": 226
+            },
+            {
+              "id": 1353,
+              "part": "3820.dat",
+              "color": 72,
+              "file": "60216 - firefighter3.ldr",
+              "line": 227
+            },
+            {
+              "id": 1354,
+              "part": "3626cpq0.dat",
+              "color": 14,
+              "file": "60216 - firefighter3.ldr",
+              "line": 228
+            },
+            {
+              "id": 1355,
+              "part": "3834.dat",
+              "color": 4,
+              "file": "60216 - firefighter3.ldr",
+              "line": 229
+            }
+          ],
+          "group": "60216 - firefighter3.ldr: 10 parts #0afb9fc4",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "a minifig placed loose (standing or seated), touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - robotoperator.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - worker2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - worker1.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - firefighter2.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - burger.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)",
+          "parts": [
+            {
+              "id": 208,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1842
+            },
+            {
+              "id": 209,
+              "part": "85959p02.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1843
+            }
+          ],
+          "group": "60216 - slidingflame.ldr: 2 parts #75e981f1",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)",
+          "parts": [
+            {
+              "id": 210,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1842
+            },
+            {
+              "id": 211,
+              "part": "85959p02.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1843
+            }
+          ],
+          "group": "60216 - slidingflame.ldr: 2 parts #75e981f1",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)",
+          "parts": [
+            {
+              "id": 212,
+              "part": "4740.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1842
+            },
+            {
+              "id": 213,
+              "part": "85959p02.dat",
+              "color": 36,
+              "file": "60216 - slidingflame.ldr",
+              "line": 1843
+            }
+          ],
+          "group": "60216 - slidingflame.ldr: 2 parts #75e981f1",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 Inverted)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - bottle.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "60216 - main.ldr",
+          "message": "60216 - bottle.ldr stand apart from the main body (separate model in this file)"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)",
+          "parts": [
+            {
+              "id": 78,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #b4ede2ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)",
+          "parts": [
+            {
+              "id": 79,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1322
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)",
+          "parts": [
+            {
+              "id": 80,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1323
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)",
+          "parts": [
+            {
+              "id": 270,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #b4ede2ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)",
+          "parts": [
+            {
+              "id": 271,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1322
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)",
+          "parts": [
+            {
+              "id": 272,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1323
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)",
+          "parts": [
+            {
+              "id": 273,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #b4ede2ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)",
+          "parts": [
+            {
+              "id": 274,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1322
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)",
+          "parts": [
+            {
+              "id": 275,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1323
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)",
+          "parts": [
+            {
+              "id": 276,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #b4ede2ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)",
+          "parts": [
+            {
+              "id": 277,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1322
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)",
+          "parts": [
+            {
+              "id": 278,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1323
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 24316.dat (line 207)",
+          "parts": [
+            {
+              "id": 1249,
+              "part": "24316.dat",
+              "color": 70,
+              "file": "60216 - helicopter.ldr",
+              "line": 207
+            }
+          ],
+          "group": "60216 - helicopter.ldr: 1 part #4ffa51d5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Axle 3 with Stop)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 208)",
+          "parts": [
+            {
+              "id": 1250,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - helicopter.ldr",
+              "line": 208
+            }
+          ],
+          "group": "60216 - helicopter.ldr: 1 part #119e4ec6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 209)",
+          "parts": [
+            {
+              "id": 1251,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - helicopter.ldr",
+              "line": 209
+            }
+          ],
+          "group": "60216 - helicopter.ldr: 1 part #119e4ec6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 210)",
+          "parts": [
+            {
+              "id": 1252,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - helicopter.ldr",
+              "line": 210
+            }
+          ],
+          "group": "60216 - helicopter.ldr: 1 part #119e4ec6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 17)",
+          "parts": [
+            {
+              "id": 1253,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - main.ldr",
+              "line": 17
+            }
+          ],
+          "group": "60216 - main.ldr: 1 part #ce2436ae",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 19)",
+          "parts": [
+            {
+              "id": 1254,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - main.ldr",
+              "line": 19
+            }
+          ],
+          "group": "60216 - main.ldr: 1 part #ce2436ae",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "45.5 LDU from the nearest part; Tile 1 x 1 Round with Groove rarely sits loose"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 21)",
+          "parts": [
+            {
+              "id": 1255,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - main.ldr",
+              "line": 21
+            }
+          ],
+          "group": "60216 - main.ldr: 1 part #ce2436ae",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "48.1 LDU from the nearest part; Tile 1 x 1 Round with Groove rarely sits loose"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 24316.dat (line 1305)",
+          "parts": [
+            {
+              "id": 1288,
+              "part": "24316.dat",
+              "color": 70,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1305
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #5af0b9ac",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Axle 3 with Stop)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1306)",
+          "parts": [
+            {
+              "id": 1289,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1306
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1307)",
+          "parts": [
+            {
+              "id": 1290,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1307
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1308)",
+          "parts": [
+            {
+              "id": 1291,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1308
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1309)",
+          "parts": [
+            {
+              "id": 1292,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1309
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1310)",
+          "parts": [
+            {
+              "id": 1293,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1310
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1311)",
+          "parts": [
+            {
+              "id": 1294,
+              "part": "98138.dat",
+              "color": 43,
+              "file": "60216 - firefighterbot.ldr",
+              "line": 1311
+            }
+          ],
+          "group": "60216 - firefighterbot.ldr: 1 part #e879b063",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Tile 1 x 1 Round with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 30031.dat (line 134)",
+          "parts": [
+            {
+              "id": 1301,
+              "part": "30031.dat",
+              "color": 72,
+              "file": "60216 - motorcycle.ldr",
+              "line": 134
+            }
+          ],
+          "group": "60216 - motorcycle.ldr: 1 part #eb5ef77c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Handlebars)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)",
+          "parts": [
+            {
+              "id": 1395,
+              "part": "2654.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1321
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #b4ede2ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Dish 2 x 2 with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)",
+          "parts": [
+            {
+              "id": 1396,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1322
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)",
+          "parts": [
+            {
+              "id": 1397,
+              "part": "6126b.dat",
+              "color": 57,
+              "file": "60216 - firespot.ldr",
+              "line": 1323
+            }
+          ],
+          "group": "60216 - firespot.ldr: 1 part #36a6286a",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Flame with Rim)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "60216 - main.ldr",
+          "message": "1 part not connected to the main body in 60216 - main.ldr: 3838.dat (line 36)",
+          "parts": [
+            {
+              "id": 1402,
+              "part": "3838.dat",
+              "color": 1,
+              "file": "60216 - main.ldr",
+              "line": 36
+            }
+          ],
+          "group": "60216 - main.ldr: 1 part #97919edd",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Minifig Airtanks)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 10655,
+        "snapEdges": 1235,
+        "contactEdges": 2424,
+        "components": 49,
+        "floating": 122,
+        "flexibleRuns": 1,
+        "ms": 2011,
+        "submodelFloating": 48,
+        "repeatsDropped": 33
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - motorcycle.ldr",
+          "step": 2,
+          "message": "60216 - motorcycle.ldr step 2: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - firetruck.ldr",
+          "step": 14,
+          "message": "60216 - firetruck.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - firetruck.ldr",
+          "step": 15,
+          "message": "60216 - firetruck.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 13,
+          "message": "60216 - building.ldr step 13: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 14,
+          "message": "60216 - building.ldr step 14: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 15,
+          "message": "60216 - building.ldr step 15: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 16,
+          "message": "60216 - building.ldr step 16: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 17,
+          "message": "60216 - building.ldr step 17: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 18,
+          "message": "60216 - building.ldr step 18: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 19,
+          "message": "60216 - building.ldr step 19: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 20,
+          "message": "60216 - building.ldr step 20: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 21,
+          "message": "60216 - building.ldr step 21: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 22,
+          "message": "60216 - building.ldr step 22: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 23,
+          "message": "60216 - building.ldr step 23: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 24,
+          "message": "60216 - building.ldr step 24: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 25,
+          "message": "60216 - building.ldr step 25: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 26,
+          "message": "60216 - building.ldr step 26: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 27,
+          "message": "60216 - building.ldr step 27: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 28,
+          "message": "60216 - building.ldr step 28: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 29,
+          "message": "60216 - building.ldr step 29: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 30,
+          "message": "60216 - building.ldr step 30: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 31,
+          "message": "60216 - building.ldr step 31: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 32,
+          "message": "60216 - building.ldr step 32: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 33,
+          "message": "60216 - building.ldr step 33: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 34,
+          "message": "60216 - building.ldr step 34: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 35,
+          "message": "60216 - building.ldr step 35: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 36,
+          "message": "60216 - building.ldr step 36: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 37,
+          "message": "60216 - building.ldr step 37: 9 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "60216 - building.ldr",
+          "step": 38,
+          "message": "60216 - building.ldr step 38: 9 parts in 6 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

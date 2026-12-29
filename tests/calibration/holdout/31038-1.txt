@@ -1,0 +1,21 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/31038---changing-seasons.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     1 issue
+  L3 connectivity  FAIL     3 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     5 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 3 blocking, 6 warnings; 545 parts, 26 submodels, 174 steps, 1.0 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 30565.dat "Plate 4 x 4 with Corner Round" (line 179 of 31038 - changing seasons.ldr, instance at root line 7) intersects 3020.dat "Plate 2 x 4" (line 180 of 31038 - changing seasons.ldr, instance at root line 7)
+  ✗ L3 floating: 47 parts not connected to the main body in 31038 - main.ldr: 3795.dat (line 857), 3020.dat (line 859), 4600.dat (line 860), 4600.dat (line 861), 3795.dat (line 863), 3023.dat (line 865), …
+  ✗ L3 floating: 2 parts not connected to the main body in 31038 - main.ldr: 3023.dat (line 744), 3069bp01.dat (line 745)
+  ! L3 no-connection-data: 12 parts have no (or only generic) connection data and count as connected by contact: 60602.dat×2, 60601.dat×4, 87414.dat×6
+  ! step floating-at-step: 31038 - changing seasons.ldr step 36: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31038 - changing seasons.ldr step 70: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 31038 - changing seasons.ldr step 71: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 31038 - changing seasons.ldr step 72: 2 parts in 1 separate group until a later step
+  ! step floating-at-step: 31038 - corner.ldr step 3: 1 part in 1 separate group until a later step
+wrote tests/calibration/holdout/31038-1.json
+exit 1

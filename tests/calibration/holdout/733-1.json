@@ -1,0 +1,1067 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/733---universal-building-set---factory-and-truck.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 15,
+    "warnings": 13,
+    "parts": 363,
+    "submodels": 7,
+    "steps": 39,
+    "ms": 938
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 363,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "candidatePairs": 657,
+        "testedPairs": 644,
+        "fitPairs": 12,
+        "meshingPairs": 0,
+        "collisions": 0,
+        "ms": 225,
+        "inset": 0.5,
+        "exempt": "3959.dat 3483.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "733-1 - main.ldr",
+          "message": "6 parts have no (or only generic) connection data and count as connected by contact: 313.dat×1, 3483.dat×4, 3492c01.dat×1",
+          "parts": [
+            {
+              "id": 226,
+              "part": "313.dat",
+              "color": 4,
+              "file": "733-1 - truck.ldr",
+              "line": 32
+            },
+            {
+              "id": 289,
+              "part": "3483.dat",
+              "color": 256,
+              "file": "733-1 - truck.ldr",
+              "line": 96
+            },
+            {
+              "id": 290,
+              "part": "3483.dat",
+              "color": 256,
+              "file": "733-1 - truck.ldr",
+              "line": 97
+            },
+            {
+              "id": 291,
+              "part": "3483.dat",
+              "color": 256,
+              "file": "733-1 - truck.ldr",
+              "line": 98
+            },
+            {
+              "id": 292,
+              "part": "3483.dat",
+              "color": 256,
+              "file": "733-1 - truck.ldr",
+              "line": 99
+            },
+            {
+              "id": 358,
+              "part": "3492c01.dat",
+              "color": 14,
+              "file": "733-1 - crane.ldr",
+              "line": 449
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "separate-model",
+          "model": "733-1 - main.ldr",
+          "message": "733-1 - truck.ldr stand apart from the main body (separate model in this file); 4 of its parts are reported on their own"
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "66 parts not connected to the main body in 733-1 - main.ldr: 3403.dat (line 467), 3460.dat (line 468), 3460.dat (line 469), 3660a.dat (line 470), 3660a.dat (line 471), 3020.dat (line 472), …; 733-1 - crane base.ldr, 733-1 - crane.ldr stand apart but rest on nothing: lowest point 284 LDU above the floor, it touches 3228b.dat (line 358), which does not hold it up",
+          "parts": [
+            {
+              "id": 297,
+              "part": "3403.dat",
+              "color": 0,
+              "file": "733-1 - crane base.ldr",
+              "line": 467
+            },
+            {
+              "id": 298,
+              "part": "3460.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 468
+            },
+            {
+              "id": 299,
+              "part": "3460.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 469
+            },
+            {
+              "id": 300,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 470
+            },
+            {
+              "id": 301,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 471
+            },
+            {
+              "id": 302,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "733-1 - crane base.ldr",
+              "line": 472
+            },
+            {
+              "id": 303,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 473
+            },
+            {
+              "id": 304,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane base.ldr",
+              "line": 474
+            },
+            {
+              "id": 305,
+              "part": "3036.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 394
+            },
+            {
+              "id": 306,
+              "part": "3001.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 395
+            },
+            {
+              "id": 307,
+              "part": "3004.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 396
+            },
+            {
+              "id": 308,
+              "part": "3004.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 397
+            },
+            {
+              "id": 309,
+              "part": "3622.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 398
+            },
+            {
+              "id": 310,
+              "part": "3700.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 399
+            },
+            {
+              "id": 311,
+              "part": "3700.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 400
+            },
+            {
+              "id": 312,
+              "part": "3821.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 401
+            },
+            {
+              "id": 313,
+              "part": "3004.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 403
+            },
+            {
+              "id": 314,
+              "part": "3004.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 404
+            },
+            {
+              "id": 315,
+              "part": "3009.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 405
+            },
+            {
+              "id": 316,
+              "part": "3009.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 406
+            },
+            {
+              "id": 317,
+              "part": "3010.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 407
+            },
+            {
+              "id": 318,
+              "part": "3298.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 408
+            },
+            {
+              "id": 319,
+              "part": "3298.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 409
+            },
+            {
+              "id": 320,
+              "part": "3623.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 411
+            },
+            {
+              "id": 321,
+              "part": "3023.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 412
+            },
+            {
+              "id": 322,
+              "part": "4085a.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 413
+            },
+            {
+              "id": 323,
+              "part": "3623.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 414
+            },
+            {
+              "id": 324,
+              "part": "3003.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 415
+            },
+            {
+              "id": 325,
+              "part": "73037.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 416
+            },
+            {
+              "id": 326,
+              "part": "73037.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 418
+            },
+            {
+              "id": 327,
+              "part": "3003.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 419
+            },
+            {
+              "id": 328,
+              "part": "3004.dat",
+              "color": 47,
+              "file": "733-1 - crane.ldr",
+              "line": 420
+            },
+            {
+              "id": 329,
+              "part": "3004.dat",
+              "color": 47,
+              "file": "733-1 - crane.ldr",
+              "line": 421
+            },
+            {
+              "id": 330,
+              "part": "3004.dat",
+              "color": 47,
+              "file": "733-1 - crane.ldr",
+              "line": 422
+            },
+            {
+              "id": 331,
+              "part": "3004.dat",
+              "color": 47,
+              "file": "733-1 - crane.ldr",
+              "line": 423
+            },
+            {
+              "id": 332,
+              "part": "3002.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 425
+            },
+            {
+              "id": 333,
+              "part": "3002.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 426
+            },
+            {
+              "id": 334,
+              "part": "3939.dat",
+              "color": 47,
+              "file": "733-1 - crane.ldr",
+              "line": 427
+            },
+            {
+              "id": 335,
+              "part": "3795.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 429
+            },
+            {
+              "id": 336,
+              "part": "3795.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 430
+            },
+            {
+              "id": 337,
+              "part": "3795.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 431
+            },
+            {
+              "id": 338,
+              "part": "3020.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 433
+            },
+            {
+              "id": 339,
+              "part": "3022.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 434
+            },
+            {
+              "id": 340,
+              "part": "3747b.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 435
+            },
+            {
+              "id": 341,
+              "part": "3747b.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 436
+            },
+            {
+              "id": 342,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 437
+            },
+            {
+              "id": 343,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 438
+            },
+            {
+              "id": 344,
+              "part": "3597.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 439
+            },
+            {
+              "id": 345,
+              "part": "3404.dat",
+              "color": 0,
+              "file": "733-1 - crane.ldr",
+              "line": 441
+            },
+            {
+              "id": 346,
+              "part": "3315.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 488
+            },
+            {
+              "id": 347,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 489
+            },
+            {
+              "id": 348,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 490
+            },
+            {
+              "id": 349,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 491
+            },
+            {
+              "id": 350,
+              "part": "3034.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 492
+            },
+            {
+              "id": 351,
+              "part": "3839b.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 493
+            },
+            {
+              "id": 352,
+              "part": "3491.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 494
+            },
+            {
+              "id": 353,
+              "part": "3956.dat",
+              "color": 7,
+              "file": "733-1 - crane arm.ldr",
+              "line": 495
+            },
+            {
+              "id": 354,
+              "part": "3957a.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 445
+            },
+            {
+              "id": 355,
+              "part": "3062b.dat",
+              "color": 46,
+              "file": "733-1 - crane.ldr",
+              "line": 446
+            },
+            {
+              "id": 356,
+              "part": "3062b.dat",
+              "color": 46,
+              "file": "733-1 - crane.ldr",
+              "line": 447
+            },
+            {
+              "id": 357,
+              "part": "3956.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 448
+            },
+            {
+              "id": 358,
+              "part": "3492c01.dat",
+              "color": 14,
+              "file": "733-1 - crane.ldr",
+              "line": 449
+            },
+            {
+              "id": 359,
+              "part": "3004.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 450
+            },
+            {
+              "id": 360,
+              "part": "3700.dat",
+              "color": 1,
+              "file": "733-1 - crane.ldr",
+              "line": 451
+            },
+            {
+              "id": 361,
+              "part": "3749.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 452
+            },
+            {
+              "id": 362,
+              "part": "3482.dat",
+              "color": 7,
+              "file": "733-1 - crane.ldr",
+              "line": 453
+            }
+          ],
+          "group": "733-1 - crane base.ldr: 66 parts #b9328f8c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "66 parts, 2 × Plate 1 x 8, 6 × Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete) among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "6 parts not connected to the main body in 733-1 - main.ldr: 3795.dat (line 374), 3710.dat (line 375), 3069b.dat (line 376), 3069b.dat (line 377), 3069b.dat (line 378), 3660a.dat (line 379)",
+          "parts": [
+            {
+              "id": 154,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "733-1 - hopper.ldr",
+              "line": 374
+            },
+            {
+              "id": 155,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 375
+            },
+            {
+              "id": 156,
+              "part": "3069b.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 376
+            },
+            {
+              "id": 157,
+              "part": "3069b.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 377
+            },
+            {
+              "id": 158,
+              "part": "3069b.dat",
+              "color": 4,
+              "file": "733-1 - hopper.ldr",
+              "line": 378
+            },
+            {
+              "id": 159,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 379
+            }
+          ],
+          "group": "733-1 - hopper.ldr: 6 parts #a1b12680",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 6, Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "6 parts not connected to the main body in 733-1 - main.ldr: 3795.dat (line 374), 3710.dat (line 375), 3069b.dat (line 376), 3069b.dat (line 377), 3069b.dat (line 378), 3660a.dat (line 379)",
+          "parts": [
+            {
+              "id": 160,
+              "part": "3795.dat",
+              "color": 4,
+              "file": "733-1 - hopper.ldr",
+              "line": 374
+            },
+            {
+              "id": 161,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 375
+            },
+            {
+              "id": 162,
+              "part": "3069b.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 376
+            },
+            {
+              "id": 163,
+              "part": "3069b.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 377
+            },
+            {
+              "id": 164,
+              "part": "3069b.dat",
+              "color": 4,
+              "file": "733-1 - hopper.ldr",
+              "line": 378
+            },
+            {
+              "id": 165,
+              "part": "3660a.dat",
+              "color": 1,
+              "file": "733-1 - hopper.ldr",
+              "line": 379
+            }
+          ],
+          "group": "733-1 - hopper.ldr: 6 parts #a1b12680",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 6, Plate 1 x 4)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 196)",
+          "parts": [
+            {
+              "id": 54,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 196
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 197)",
+          "parts": [
+            {
+              "id": 55,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 197
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 199)",
+          "parts": [
+            {
+              "id": 57,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 199
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 200)",
+          "parts": [
+            {
+              "id": 58,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 200
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 202)",
+          "parts": [
+            {
+              "id": 60,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 202
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 203)",
+          "parts": [
+            {
+              "id": 61,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 203
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 205)",
+          "parts": [
+            {
+              "id": 63,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 205
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3854.dat (line 206)",
+          "parts": [
+            {
+              "id": 64,
+              "part": "3854.dat",
+              "color": 15,
+              "file": "733-1 - building.ldr",
+              "line": 206
+            }
+          ],
+          "group": "733-1 - building.ldr: 1 part #5e3a0201",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Window 1 x 2 x 3 Pane)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 100)",
+          "parts": [
+            {
+              "id": 293,
+              "part": "3022.dat",
+              "color": 1,
+              "file": "733-1 - truck.ldr",
+              "line": 100
+            }
+          ],
+          "group": "733-1 - truck.ldr: 1 part #9deb7c8c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 101)",
+          "parts": [
+            {
+              "id": 294,
+              "part": "3022.dat",
+              "color": 1,
+              "file": "733-1 - truck.ldr",
+              "line": 101
+            }
+          ],
+          "group": "733-1 - truck.ldr: 1 part #9deb7c8c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 102)",
+          "parts": [
+            {
+              "id": 295,
+              "part": "3022.dat",
+              "color": 1,
+              "file": "733-1 - truck.ldr",
+              "line": 102
+            }
+          ],
+          "group": "733-1 - truck.ldr: 1 part #9deb7c8c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "733-1 - main.ldr",
+          "message": "1 part not connected to the main body in 733-1 - main.ldr: 3022.dat (line 103)",
+          "parts": [
+            {
+              "id": 296,
+              "part": "3022.dat",
+              "color": 1,
+              "file": "733-1 - truck.ldr",
+              "line": 103
+            }
+          ],
+          "group": "733-1 - truck.ldr: 1 part #9deb7c8c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 2 x 2)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 6320,
+        "snapEdges": 504,
+        "contactEdges": 9,
+        "components": 17,
+        "floating": 90,
+        "flexibleRuns": 0,
+        "ms": 471,
+        "submodelFloating": 24,
+        "repeatsDropped": 14
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - truck.ldr",
+          "step": 1,
+          "message": "733-1 - truck.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - truck.ldr",
+          "step": 6,
+          "message": "733-1 - truck.ldr step 6: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - truck.ldr",
+          "step": 7,
+          "message": "733-1 - truck.ldr step 7: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 5,
+          "message": "733-1 - building.ldr step 5: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 6,
+          "message": "733-1 - building.ldr step 6: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 7,
+          "message": "733-1 - building.ldr step 7: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 8,
+          "message": "733-1 - building.ldr step 8: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 9,
+          "message": "733-1 - building.ldr step 9: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 10,
+          "message": "733-1 - building.ldr step 10: 20 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 11,
+          "message": "733-1 - building.ldr step 11: 20 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 12,
+          "message": "733-1 - building.ldr step 12: 20 parts in 10 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "733-1 - building.ldr",
+          "step": 13,
+          "message": "733-1 - building.ldr step 13: 20 parts in 10 separate groups until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

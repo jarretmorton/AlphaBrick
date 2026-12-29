@@ -1,0 +1,174 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/6389---fire-control-center.mpd
+  L1 file          warn     10 issues
+  L2 collisions    FAIL     59 issues
+  L3 connectivity  FAIL     56 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     31 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 112 blocking, 44 warnings; 639 parts, 8 submodels, 63 steps, 1.7 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 3582.dat "Window 1 x 2 x 2 Shutter" (line 528 of 6389 - car 1.ldr, instance at root line 13) intersects 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" (line 537 of 6389 - car 1.ldr, instance at root line 13)
+  ✗ L2 collision: 2412b.dat "Tile 1 x 2 Grille with Groove" (line 526 of 6389 - car 1.ldr, instance at root line 13) intersects 3582.dat "Window 1 x 2 x 2 Shutter" (line 528 of 6389 - car 1.ldr, instance at root line 13)
+  ✗ L2 collision: 2412b.dat "Tile 1 x 2 Grille with Groove" (line 526 of 6389 - car 1.ldr, instance at root line 13) intersects 3582.dat "Window 1 x 2 x 2 Shutter" (line 529 of 6389 - car 1.ldr, instance at root line 13)
+  ✗ L2 collision: 3582.dat "Window 1 x 2 x 2 Shutter" (line 529 of 6389 - car 1.ldr, instance at root line 13) intersects 3581.dat "Brick 1 x 1 x 2 with Shutter Holder" (line 542 of 6389 - car 1.ldr, instance at root line 13)
+  ✗ L2 collision: 6100p04.dat "Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 698 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L2 collision: 6100p04.dat "Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 700 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L2 collision: 6100p04.dat "Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 697 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L2 collision: 6100p04.dat "Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 2583.dat "Bar 1 x 8 x 3" (line 298 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 6100p04.dat "Baseplate 32 x 32 Road 9-Stud 3-Lane with Chevrons Pattern" (line 55 of 6389 - building.ldr, instance at root line 10) intersects 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 699 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L2 collision: 4219a.dat "Roller Door with Handle (Obsolete)" (line 147 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 148 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 148 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 149 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 149 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 150 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 150 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 151 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 151 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 152 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 152 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 153 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 153 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 154 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 154 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 155 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 155 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 165 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4217.dat "Brick 1 x 14 with Groove" (line 145 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 165 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 208 of 6389 - building.ldr, instance at root line 10) intersects 3069bp02.dat "Tile 1 x 2 with Tape Reels Pattern" (line 223 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 207 of 6389 - building.ldr, instance at root line 10) intersects 3069bp02.dat "Tile 1 x 2 with Tape Reels Pattern" (line 223 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 3937.dat "Hinge 1 x 2 Base" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 3938.dat "Hinge 1 x 2 Top" (line 242 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 3937.dat "Hinge 1 x 2 Base" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 6141.dat "Plate 1 x 1 Round" (line 257 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 3937.dat "Hinge 1 x 2 Base" (line 241 of 6389 - building.ldr, instance at root line 10) intersects 6141.dat "Plate 1 x 1 Round" (line 256 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 698 of 6389 - car 2.ldr, instance at root line 12) intersects 6141.dat "Plate 1 x 1 Round" (line 705 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 118 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 183 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 119 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 180 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 119 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 182 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 120 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 181 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 121 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 178 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 121 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 179 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 122 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 177 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 123 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat "Roller Door with Handle (Obsolete)" (line 176 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 156 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 184 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 156 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 185 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4276b.dat "Hinge Plate 1 x 2 with 2 Fingers and Hollow Studs" (line 258 of 6389 - building.ldr, instance at root line 10) intersects 30065.dat "=Dish 4 x 4 Inverted" (line 277 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 30065.dat "=Dish 4 x 4 Inverted" (line 277 of 6389 - building.ldr, instance at root line 10) intersects 4589.dat "Cone 1 x 1" (line 316 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4219a.dat "Roller Door with Handle (Obsolete)" (line 176 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 177 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 116 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat "Roller Door with Handle (Obsolete)" (line 176 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 117 of 6389 - building.ldr, instance at root line 10) intersects 4219a.dat "Roller Door with Handle (Obsolete)" (line 176 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 177 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 178 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 116 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 177 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 178 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 179 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 115 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 178 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 179 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 181 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 114 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 179 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 180 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 181 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 180 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 182 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 113 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 180 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 114 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 181 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 182 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 183 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 112 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 182 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 183 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 184 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 112 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 183 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4218a.dat "Roller Door Normal (Obsolete)" (line 184 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 185 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4216.dat "Brick 1 x 2 with Groove" (line 157 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 184 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4217.dat "Brick 1 x 14 with Groove" (line 172 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 185 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4217.dat "Brick 1 x 14 with Groove" (line 172 of 6389 - building.ldr, instance at root line 10) intersects 4218a.dat "Roller Door Normal (Obsolete)" (line 186 of 6389 - building.ldr, instance at root line 10)
+  ✗ L2 collision: 4288.dat "Wheel 13 x 20 Solid Rubber with Axle Hole" (line 697 of 6389 - car 2.ldr, instance at root line 12) intersects 6141.dat "Plate 1 x 1 Round" (line 704 of 6389 - car 2.ldr, instance at root line 12)
+  ✗ L3 floating: 5 parts not connected to the main body in 6389 - main.ldr: 3938.dat (line 610), 3794a.dat (line 624), 3062b.dat (line 626), 3062b.dat (line 627), 4589.dat (line 628)
+  ✗ L3 floating: 2 parts not connected to the main body in 6389 - main.ldr: 4592.dat (line 255), 4593.dat (line 262)
+  ✗ L3 floating: 2 parts not connected to the main body in 6389 - main.ldr: 2584.dat (line 562), 2585.dat (line 563)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 73590b.dat (line 133)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4219a.dat (line 147)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 148)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 149)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 150)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 151)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 152)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 153)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 154)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 155)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 165)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4219a.dat (line 176)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 177)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 178)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 179)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 180)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 181)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 182)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 183)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 184)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 185)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4218a.dat (line 186)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3069bp02.dat (line 223)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3937.dat (line 241)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 242)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 256)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 257)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4276b.dat (line 258)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 30065.dat (line 277)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2583.dat (line 298)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4589.dat (line 316)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2483.dat (line 391)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3024.dat (line 666)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3024.dat (line 667)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 668)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2585.dat (line 683)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 703)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 704)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 705)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 6141.dat (line 706)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3582.dat (line 528)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3582.dat (line 529)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 538)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3938.dat (line 541)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3020.dat (line 551)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 3069bp25.dat (line 560)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4589.dat (line 561)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 568)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 2412b.dat (line 569)
+  ✗ L3 floating: 1 part not connected to the main body in 6389 - main.ldr: 4474.dat (line 592)
+  ! L1 rotation-rounded: 4218a.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 4218a.dat rotation is imprecise (error 0.0069); checked as the nearest rotation
+  ! L1 rotation-rounded: 3937.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 4592.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 6141.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 6141.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 4276b.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 4593.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 30065.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L1 rotation-rounded: 4589.dat rotation is imprecise (error 0.0082); checked as the nearest rotation
+  ! L3 no-connection-data: 13 parts have no (or only generic) connection data and count as connected by contact: 2494.dat×7, 4084.dat×6
+  ! L3 flexible-run: flexible run of 42 segments (755.dat, 754.dat, 756.dat) checked as one body: its ends connect 3795.dat (line 340), 3747a.dat (line 345), 4070.dat (line 351), 4081b.dat (line 354), …
+  ! L3 flexible-run: flexible run of 42 segments (755.dat, 754.dat, 756.dat) checked as one body: its ends connect 4070.dat (line 350), 4081b.dat (line 353), 752.dat (line 426), 752.dat (line 429)
+  ! step floating-at-step: 6389 - building.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6389 - building.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6389 - building.ldr step 4: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6389 - building.ldr step 5: 11 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 6: 22 parts in 22 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 7: 22 parts in 22 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 8: 22 parts in 22 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 9: 23 parts in 23 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 10: 25 parts in 25 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 11: 30 parts in 29 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 12: 30 parts in 29 separate groups until a later step
+  ! step floating-at-step: 6389 - building.ldr step 13: 31 parts in 30 separate groups until a later step
+  ! step floating-at-step: 6389 - helicopter.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6389 - helicopter.ldr step 2: 4 parts in 1 separate group until a later step
+  ! step floating-at-step: 6389 - helicopter.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 8: 4 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 9: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 10: 9 parts in 8 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 11: 11 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 12: 11 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 13: 11 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 14: 11 parts in 10 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 15: 12 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 16: 12 parts in 11 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 17: 13 parts in 12 separate groups until a later step
+  ! step floating-at-step: 6389 - car 1.ldr step 18: 14 parts in 12 separate groups until a later step
+  ! step floating-at-step: 6389 - car 2.ldr step 6: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6389 - car 2.ldr step 7: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 6389 - car 2.ldr step 8: 4 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6389 - car 2.ldr step 9: 4 parts in 4 separate groups until a later step
+  ! step floating-at-step: 6389 - car 2.ldr step 10: 4 parts in 4 separate groups until a later step
+  · L3 separate-model: 6389 - car 1.ldr stand apart from the main body (separate model in this file); 17 of its parts are reported on their own
+  · L3 separate-model: 6389 - car 2.ldr stand apart from the main body (separate model in this file); 8 of its parts are reported on their own
+  · L3 separate-model: 6389 - minifig 1.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6389 - minifig 2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6389 - minifig 3.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 6389 - minifig 3.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/6389-1.json
+exit 1

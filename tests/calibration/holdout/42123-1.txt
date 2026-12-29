@@ -1,0 +1,54 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/42123---mclaren-senna-gtr.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     5 issues
+  L3 connectivity  FAIL     8 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     15 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 8 blocking, 20 warnings; 825 parts, 13 submodels, 127 steps, 1.2 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 42123 - 42531p02.dat "42531p02" (line 466 of 42123 - mclaren.ldr, instance at root line 8) intersects 42123 - 65487.dat "65487" (line 492 of 42123 - mclaren.ldr, instance at root line 8)
+  ✗ L2 collision: 11946.dat "Technic Panel Fairing Smooth #21 (Thin Short)" (line 1755 of 42123 - front2.ldr, instance at root line 8) intersects 42123 - 42531p02.dat "42531p02" (line 466 of 42123 - mclaren.ldr, instance at root line 8)
+  ✗ L2 collision: 42123 - 32523.dat "32523" (line 1605 of 42123 - spoiler.ldr, instance at root line 8) intersects 42123 - 32523.dat "32523" (line 1606 of 42123 - spoiler.ldr, instance at root line 8)
+  ✗ L2 collision: 32557.dat "Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)" (line 697 of 42123 - hood1.ldr, instance at root line 8) intersects 42123 - 65487.dat "65487" (line 698 of 42123 - hood1.ldr, instance at root line 8)
+  ✗ L2 collision: 11947.dat "Technic Panel Fairing Smooth #22 (Thin Short)" (line 1761 of 42123 - front2.ldr, instance at root line 8) intersects 42123 - 42531p01.dat "42531p01" (line 458 of 42123 - mclaren.ldr, instance at root line 8)
+  ✗ L3 floating: 3 parts not connected to the main body in 42123 - main.ldr: 11477.dat (line 491), 18677.dat (line 493), 3024.dat (line 494)
+  ✗ L3 floating: 1 part not connected to the main body in 42123 - main.ldr: 76324.dat (line 479)
+  ✗ L3 floating: 9 parts not connected to the main body in 42123 - hood1.ldr: 42123 - 65487.dat (line 698), 60485.dat (line 707), 41678.dat (line 708), 4274.dat (line 709), 4274.dat (line 710), 18654.dat (line 711), …
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42123 - technicflexaxle-studio-1.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42123 - technicflexaxle-studio-2.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42123 - technicflexaxle-studio-3.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42123 - technicflexaxle-studio-4.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 no-connection-data: 4 parts have no (or only generic) connection data and count as connected by contact: 30699.dat×2, 44309.dat×2
+  ! step floating-at-step: 42123 - mclaren.ldr step 23: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 24: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 25: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 26: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 27: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 28: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 29: 10 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 30: 12 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 31: 17 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 32: 25 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 33: 28 parts in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 62: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42123 - mclaren.ldr step 63: 4 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42123 - hood1.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42123 - hood1.ldr step 2: 1 part in 1 separate group until a later step
+  · L3 embedded-official: embedded 42123 - 32039.dat checked with the connection data and description of official 32039.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 32199.dat checked with the connection data and description of official 32199.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 32523.dat checked with the connection data and description of official 32523.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 32526.dat checked with the connection data and description of official 32526.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 42531p01.dat checked with the connection data and description of official 42531p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 42531p02.dat checked with the connection data and description of official 42531p02.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 42924.dat checked with the connection data and description of official 42924.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 44874.dat checked with the connection data and description of official 44874.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 56145.dat checked with the connection data and description of official 56145.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 60483.dat checked with the connection data and description of official 60483.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 62462.dat checked with the connection data and description of official 62462.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 65487.dat checked with the connection data and description of official 65487.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 65489.dat checked with the connection data and description of official 65489.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42123 - 71682.dat checked with the connection data and description of official 71682.dat (bounding boxes agree within 0 LDU)
+wrote tests/calibration/holdout/42123-1.json
+exit 1

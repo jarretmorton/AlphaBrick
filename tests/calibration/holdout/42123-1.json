@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/42123---mclaren-senna-gtr.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 8,
+    "warnings": 20,
+    "parts": 825,
+    "submodels": 13,
+    "steps": 127,
+    "ms": 1198
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 825,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "42123 - 42531p02.dat \"42531p02\" (line 466 of 42123 - mclaren.ldr, instance at root line 8) intersects 42123 - 65487.dat \"65487\" (line 492 of 42123 - mclaren.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 749,
+              "part": "42123 - 42531p02.dat",
+              "color": 1,
+              "file": "42123 - mclaren.ldr",
+              "line": 466
+            },
+            {
+              "id": 814,
+              "part": "42123 - 65487.dat",
+              "color": 0,
+              "file": "42123 - mclaren.ldr",
+              "line": 492
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "11946.dat \"Technic Panel Fairing Smooth #21 (Thin Short)\" (line 1755 of 42123 - front2.ldr, instance at root line 8) intersects 42123 - 42531p02.dat \"42531p02\" (line 466 of 42123 - mclaren.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 709,
+              "part": "11946.dat",
+              "color": 71,
+              "file": "42123 - front2.ldr",
+              "line": 1755
+            },
+            {
+              "id": 749,
+              "part": "42123 - 42531p02.dat",
+              "color": 1,
+              "file": "42123 - mclaren.ldr",
+              "line": 466
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "42123 - 32523.dat \"32523\" (line 1605 of 42123 - spoiler.ldr, instance at root line 8) intersects 42123 - 32523.dat \"32523\" (line 1606 of 42123 - spoiler.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 493,
+              "part": "42123 - 32523.dat",
+              "color": 0,
+              "file": "42123 - spoiler.ldr",
+              "line": 1605
+            },
+            {
+              "id": 494,
+              "part": "42123 - 32523.dat",
+              "color": 0,
+              "file": "42123 - spoiler.ldr",
+              "line": 1606
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32557.dat \"Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin)\" (line 697 of 42123 - hood1.ldr, instance at root line 8) intersects 42123 - 65487.dat \"65487\" (line 698 of 42123 - hood1.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 296,
+              "part": "32557.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 697
+            },
+            {
+              "id": 297,
+              "part": "42123 - 65487.dat",
+              "color": 1,
+              "file": "42123 - hood1.ldr",
+              "line": 698
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "11947.dat \"Technic Panel Fairing Smooth #22 (Thin Short)\" (line 1761 of 42123 - front2.ldr, instance at root line 8) intersects 42123 - 42531p01.dat \"42531p01\" (line 458 of 42123 - mclaren.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 714,
+              "part": "11947.dat",
+              "color": 71,
+              "file": "42123 - front2.ldr",
+              "line": 1761
+            },
+            {
+              "id": 742,
+              "part": "42123 - 42531p01.dat",
+              "color": 1,
+              "file": "42123 - mclaren.ldr",
+              "line": 458
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 2018,
+        "testedPairs": 1997,
+        "fitPairs": 1035,
+        "meshingPairs": 3,
+        "collisions": 5,
+        "ms": 185,
+        "inset": 0.5,
+        "exempt": "30699.dat 44309.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 32039.dat",
+          "message": "embedded 42123 - 32039.dat checked with the connection data and description of official 32039.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 32199.dat",
+          "message": "embedded 42123 - 32199.dat checked with the connection data and description of official 32199.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 32523.dat",
+          "message": "embedded 42123 - 32523.dat checked with the connection data and description of official 32523.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 32526.dat",
+          "message": "embedded 42123 - 32526.dat checked with the connection data and description of official 32526.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 42531p01.dat",
+          "message": "embedded 42123 - 42531p01.dat checked with the connection data and description of official 42531p01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 42531p02.dat",
+          "message": "embedded 42123 - 42531p02.dat checked with the connection data and description of official 42531p02.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 42924.dat",
+          "message": "embedded 42123 - 42924.dat checked with the connection data and description of official 42924.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 44874.dat",
+          "message": "embedded 42123 - 44874.dat checked with the connection data and description of official 44874.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 56145.dat",
+          "message": "embedded 42123 - 56145.dat checked with the connection data and description of official 56145.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 60483.dat",
+          "message": "embedded 42123 - 60483.dat checked with the connection data and description of official 60483.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 62462.dat",
+          "message": "embedded 42123 - 62462.dat checked with the connection data and description of official 62462.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 65487.dat",
+          "message": "embedded 42123 - 65487.dat checked with the connection data and description of official 65487.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 65489.dat",
+          "message": "embedded 42123 - 65489.dat checked with the connection data and description of official 65489.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42123 - 71682.dat",
+          "message": "embedded 42123 - 71682.dat checked with the connection data and description of official 71682.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42123 - technicflexaxle-studio-1.ldr",
+          "message": "embedded part without connection data: 42123 - technicflexaxle-studio-1.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42123 - technicflexaxle-studio-2.ldr",
+          "message": "embedded part without connection data: 42123 - technicflexaxle-studio-2.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42123 - technicflexaxle-studio-3.ldr",
+          "message": "embedded part without connection data: 42123 - technicflexaxle-studio-3.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42123 - technicflexaxle-studio-4.ldr",
+          "message": "embedded part without connection data: 42123 - technicflexaxle-studio-4.ldr (not named for an official part); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "42123 - main.ldr",
+          "message": "4 parts have no (or only generic) connection data and count as connected by contact: 30699.dat×2, 44309.dat×2",
+          "parts": [
+            {
+              "id": 819,
+              "part": "30699.dat",
+              "color": 256,
+              "file": "42123 - mclaren.ldr",
+              "line": 498
+            },
+            {
+              "id": 820,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "42123 - mclaren.ldr",
+              "line": 499
+            },
+            {
+              "id": 822,
+              "part": "30699.dat",
+              "color": 256,
+              "file": "42123 - mclaren.ldr",
+              "line": 501
+            },
+            {
+              "id": 824,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "42123 - mclaren.ldr",
+              "line": 503
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42123 - main.ldr",
+          "message": "3 parts not connected to the main body in 42123 - main.ldr: 11477.dat (line 491), 18677.dat (line 493), 3024.dat (line 494)",
+          "parts": [
+            {
+              "id": 813,
+              "part": "11477.dat",
+              "color": 0,
+              "file": "42123 - mclaren.ldr",
+              "line": 491
+            },
+            {
+              "id": 815,
+              "part": "18677.dat",
+              "color": 0,
+              "file": "42123 - mclaren.ldr",
+              "line": 493
+            },
+            {
+              "id": 816,
+              "part": "3024.dat",
+              "color": 0,
+              "file": "42123 - mclaren.ldr",
+              "line": 494
+            }
+          ],
+          "group": "42123 - mclaren.ldr: 3 parts #74398218",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Slope Brick Curved 2 x 1, Plate 1 x 2 with Offset Peghole on Underside)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42123 - main.ldr",
+          "message": "1 part not connected to the main body in 42123 - main.ldr: 76324.dat (line 479)",
+          "parts": [
+            {
+              "id": 802,
+              "part": "76324.dat",
+              "color": 0,
+              "file": "42123 - mclaren.ldr",
+              "line": 479
+            }
+          ],
+          "group": "42123 - mclaren.ldr: 1 part #f50665c8",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Flex-System Hose 9L (180LDU))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42123 - hood1.ldr",
+          "message": "9 parts not connected to the main body in 42123 - hood1.ldr: 42123 - 65487.dat (line 698), 60485.dat (line 707), 41678.dat (line 708), 4274.dat (line 709), 4274.dat (line 710), 18654.dat (line 711), …",
+          "parts": [
+            {
+              "id": 4,
+              "part": "42123 - 65487.dat",
+              "color": 1,
+              "file": "42123 - hood1.ldr",
+              "line": 698
+            },
+            {
+              "id": 11,
+              "part": "60485.dat",
+              "color": 71,
+              "file": "42123 - hood1.ldr",
+              "line": 707
+            },
+            {
+              "id": 12,
+              "part": "41678.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 708
+            },
+            {
+              "id": 13,
+              "part": "4274.dat",
+              "color": 1,
+              "file": "42123 - hood1.ldr",
+              "line": 709
+            },
+            {
+              "id": 14,
+              "part": "4274.dat",
+              "color": 1,
+              "file": "42123 - hood1.ldr",
+              "line": 710
+            },
+            {
+              "id": 15,
+              "part": "18654.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 711
+            },
+            {
+              "id": 16,
+              "part": "18654.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 712
+            },
+            {
+              "id": 17,
+              "part": "41677.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 713
+            },
+            {
+              "id": 18,
+              "part": "41677.dat",
+              "color": 0,
+              "file": "42123 - hood1.ldr",
+              "line": 714
+            }
+          ],
+          "group": "42123 - hood1.ldr: 9 parts #ea41f174",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pin with Friction with Perpendicular Pin Hole Type 2, Technic Axle 9)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 3140,
+        "snapEdges": 1085,
+        "contactEdges": 8,
+        "components": 3,
+        "floating": 4,
+        "flexibleRuns": 0,
+        "ms": 378,
+        "submodelFloating": 13,
+        "repeatsDropped": 2
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 23,
+          "message": "42123 - mclaren.ldr step 23: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 24,
+          "message": "42123 - mclaren.ldr step 24: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 25,
+          "message": "42123 - mclaren.ldr step 25: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 26,
+          "message": "42123 - mclaren.ldr step 26: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 27,
+          "message": "42123 - mclaren.ldr step 27: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 28,
+          "message": "42123 - mclaren.ldr step 28: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 29,
+          "message": "42123 - mclaren.ldr step 29: 10 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 30,
+          "message": "42123 - mclaren.ldr step 30: 12 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 31,
+          "message": "42123 - mclaren.ldr step 31: 17 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 32,
+          "message": "42123 - mclaren.ldr step 32: 25 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 33,
+          "message": "42123 - mclaren.ldr step 33: 28 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 62,
+          "message": "42123 - mclaren.ldr step 62: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - mclaren.ldr",
+          "step": 63,
+          "message": "42123 - mclaren.ldr step 63: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - hood1.ldr",
+          "step": 1,
+          "message": "42123 - hood1.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42123 - hood1.ldr",
+          "step": 2,
+          "message": "42123 - hood1.ldr step 2: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

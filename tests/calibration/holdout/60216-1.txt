@@ -1,0 +1,160 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/60216---downtown-fire-brigade.mpd
+  L1 file          FAIL     28 issues
+  L2 collisions    FAIL     4 issues
+  L3 connectivity  FAIL     42 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     29 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 42 blocking, 61 warnings; 1403 parts, 45 submodels, 197 steps, 6.4 s (inset 0.5 LDU)
+
+  ✗ L1 duplicate: duplicate 3010.dat at the same place
+  ✗ L2 collision: 16091.dat "Car Steering Wheel 2L Reinforced" (line 1737 of 60216 - gascylinder.ldr, instance at root line 9) intersects 2654.dat "Moved to 2654a" (line 1321 of 60216 - firespot.ldr, instance at root line 9)
+  ✗ L2 collision: 16091.dat "Car Steering Wheel 2L Reinforced" (line 1737 of 60216 - gascylinder.ldr, instance at root line 33) intersects 2654.dat "Moved to 2654a" (line 1321 of 60216 - firespot.ldr, instance at root line 33)
+  ✗ L2 collision: 2445.dat "Plate 2 x 12" (line 1455 of 60216 - building.ldr, instance at root line 9) intersects 3941.dat "Brick 2 x 2 Round without Reinforcement" (line 1732 of 60216 - gascylinder.ldr, instance at root line 33)
+  ✗ L2 collision: 3010.dat "Brick 1 x 4" (line 1509 of 60216 - building.ldr, instance at root line 9) intersects 3010.dat "Brick 1 x 4" (line 1510 of 60216 - building.ldr, instance at root line 9)
+  ✗ L3 floating: 62 parts not connected to the main body in 60216 - main.ldr: 43713.dat (line 155), 3003.dat (line 156), 3020.dat (line 157), 4871.dat (line 159), 15573.dat (line 160), 2432.dat (line 161), …; 60216 - helicopter.ldr, 60216 - firefighter1.ldr stand apart but rest on nothing: lowest point 488.94 LDU above the floor, it touches 24316.dat (line 207), which does not hold it up
+  ✗ L3 floating: 13 parts not connected to the main body in 60216 - main.ldr: 99206.dat (line 1423), 99206.dat (line 1424), 3020.dat (line 1425), 99206.dat (line 1427), 99206.dat (line 1428), 3710.dat (line 1429), …
+  ✗ L3 floating: 10 parts not connected to the main body in 60216 - main.ldr: 3815b.dat (line 220), 60216 - 3816bp71.dat (line 221), 60216 - 3817bp71.dat (line 222), 60216 - 973p9r.dat (line 223), 3819.dat (line 224), 3818.dat (line 225), …; 60216 - firefighter3.ldr stand apart but rest on nothing: lowest point 72.12 LDU above the floor, it touches 76766.dat (line 455), which does not hold it up
+  ✗ L3 floating: 2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)
+  ✗ L3 floating: 2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)
+  ✗ L3 floating: 2 parts not connected to the main body in 60216 - main.ldr: 4740.dat (line 1842), 85959p02.dat (line 1843)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 24316.dat (line 207)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 208)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 209)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 210)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 17)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 19)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 21)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 24316.dat (line 1305)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1306)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1307)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1308)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1309)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1310)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 98138.dat (line 1311)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 30031.dat (line 134)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 2654.dat (line 1321)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1322)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 6126b.dat (line 1323)
+  ✗ L3 floating: 1 part not connected to the main body in 60216 - main.ldr: 3838.dat (line 36)
+  ! L1 rotation-rounded: 30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 30553.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4519.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 18654.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 32013.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 4274.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 98138.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L1 rotation-rounded: 3818.dat rotation is imprecise (error 0.0026); checked as the nearest rotation
+  ! L1 rotation-rounded: 3820.dat rotation is imprecise (error 0.0022); checked as the nearest rotation
+  ! L1 rotation-rounded: 60216 - 39802p01.dat rotation is imprecise (error 0.0046); checked as the nearest rotation
+  ! L3 embedded-no-connection-data: embedded part without connection data: 60216 - 3815bc01.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 60216 - 3815bp71c01.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 60216 - ropethinlq-1.ldr (not named for an official part); it connects only by its studs and by contact
+  ! L3 no-connection-data: 24 parts have no (or only generic) connection data and count as connected by contact: 60216 - ropethinlq-1.ldr×1, 87697.dat×10, 60216 - 87913.dat×2, 60216 - 15118.dat×1, 60216 - 41818.dat×1, 60216 - 41815c01-f2.dat×1, 87414.dat×6, 50861.dat×2
+  ! L3 flexible-run: flexible run of 426 segments (166.dat) checked as one body: its ends connect 60216 - 41817.dat (line 682), 60216 - 165.dat (line 773), 60216 - 165.dat (line 776), 3818.dat (line 243)
+  ! step floating-at-step: 60216 - motorcycle.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 60216 - firetruck.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 60216 - firetruck.ldr step 15: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 60216 - building.ldr step 13: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 14: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 15: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 16: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 17: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 18: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 19: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 20: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 21: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 22: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 23: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 24: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 25: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 26: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 27: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 28: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 29: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 30: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 31: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 32: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 33: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 34: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 35: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 36: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 37: 9 parts in 6 separate groups until a later step
+  ! step floating-at-step: 60216 - building.ldr step 38: 9 parts in 6 separate groups until a later step
+  · L3 embedded-official: embedded 60216 - 15118.dat checked with the connection data and description of official 15118.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 15535p03.dat checked with the connection data and description of official 15535p03.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 16178p01.dat checked with the connection data and description of official 16178p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 165.dat checked with the connection data and description of official 165.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 18895.dat checked with the connection data and description of official 18895.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 18896.dat checked with the connection data and description of official 18896.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 20310.dat checked with the connection data and description of official 20310.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 2357.dat checked with the connection data and description of official 2357.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 2447.dat checked with the connection data and description of official 2447.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 35660p01.dat checked with the connection data and description of official 35660p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3626cp74.dat checked with the connection data and description of official 3626cp74.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3626cp75.dat checked with the connection data and description of official 3626cp75.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3626cp76.dat checked with the connection data and description of official 3626cp76.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3626cp77.dat checked with the connection data and description of official 3626cp77.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3626cp8h.dat checked with the connection data and description of official 3626cp8h.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3816bp70.dat checked with the connection data and description of official 3816bp70.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3816bp71.dat checked with the connection data and description of official 3816bp71.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3817bp70.dat checked with the connection data and description of official 3817bp70.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 3817bp71.dat checked with the connection data and description of official 3817bp71.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 39802p01.dat checked with the connection data and description of official 39802p01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 41815c01-f2.dat checked with the connection data and description of official 41815c01-f2.dat (bounding boxes agree within 0.5 LDU)
+  · L3 embedded-official: embedded 60216 - 41817.dat checked with the connection data and description of official 41817.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 41818.dat checked with the connection data and description of official 41818.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 44301a.dat checked with the connection data and description of official 44301a.dat (bounding boxes agree within 0.006 LDU)
+  · L3 embedded-official: embedded 60216 - 46524.dat checked with the connection data and description of official 46524.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 59349.dat checked with the connection data and description of official 59349.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 85984.dat checked with the connection data and description of official 85984.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 87913.dat checked with the connection data and description of official 87913.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 95347.dat checked with the connection data and description of official 95347.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 973p9g.dat checked with the connection data and description of official 973p9g.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 973p9o.dat checked with the connection data and description of official 973p9o.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 973p9p.dat checked with the connection data and description of official 973p9p.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 973p9r.dat checked with the connection data and description of official 973p9r.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 60216 - 973p9t.dat checked with the connection data and description of official 973p9t.dat (bounding boxes agree within 0 LDU)
+  · L3 separate-model: 60216 - building.ldr, 60216 - toilets.ldr, 60216 - burninggascylinder.ldr stand apart from the main body (separate model in this file); 34 of its parts are reported on their own
+  · L3 separate-model: 60216 - crane.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - firefighterbot.ldr stand apart from the main body (separate model in this file); 7 of its parts are reported on their own
+  · L3 separate-model: 60216 - motorcycle.ldr stand apart from the main body (separate model in this file); 1 of its parts are reported on their own
+  · L3 separate-model: 60216 - robotoperator.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - worker2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - worker1.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - firefighter2.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - burger.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - bottle.ldr stand apart from the main body (separate model in this file)
+  · L3 separate-model: 60216 - bottle.ldr stand apart from the main body (separate model in this file)
+wrote tests/calibration/holdout/60216-1.json
+exit 1

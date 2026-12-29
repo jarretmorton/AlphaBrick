@@ -1,0 +1,1219 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/31313---mindstorms-ev3---spike3r.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 13,
+    "warnings": 29,
+    "parts": 3360,
+    "submodels": 18,
+    "steps": 67,
+    "ms": 29328
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 3360,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32524.dat \"Technic Beam 7\" (line 1080 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 1148 of 31313 - body.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 828,
+              "part": "32524.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1080
+            },
+            {
+              "id": 949,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1148
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32293.dat \"Technic Steering Link 9L\" (line 1147 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 1148 of 31313 - body.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 948,
+              "part": "32293.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1147
+            },
+            {
+              "id": 949,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1148
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6628.dat \"Technic Pin Towball with Friction\" (line 1083 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 1148 of 31313 - body.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 831,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1083
+            },
+            {
+              "id": 949,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1148
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "41678.dat \"Technic Cross Block 2 x 2 Split (Axle/Twin Pin)\" (line 961 of 31313 - tail.ldr, instance at root line 8) intersects 54271.dat \"Constraction Weapon Ball Shooter\" (line 977 of 31313 - tail.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 1593,
+              "part": "41678.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 961
+            },
+            {
+              "id": 1606,
+              "part": "54271.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 977
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "41678.dat \"Technic Cross Block 2 x 2 Split (Axle/Twin Pin)\" (line 952 of 31313 - tail.ldr, instance at root line 8) intersects 54271.dat \"Constraction Weapon Ball Shooter\" (line 977 of 31313 - tail.ldr, instance at root line 8)",
+          "parts": [
+            {
+              "id": 1585,
+              "part": "41678.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 952
+            },
+            {
+              "id": 1606,
+              "part": "54271.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 977
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 34287,
+        "testedPairs": 978,
+        "fitPairs": 471,
+        "meshingPairs": 0,
+        "collisions": 5,
+        "ms": 221,
+        "inset": 0.5,
+        "exempt": "932.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "31313 - 64391d01.dat",
+          "message": "embedded 31313 - 64391d01.dat checked with the connection data and description of official 64391d01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "31313 - 64683d01.dat",
+          "message": "embedded 31313 - 64683d01.dat checked with the connection data and description of official 64683d01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "31313 - main.ldr",
+          "message": "8 parts have no (or only generic) connection data and count as connected by contact: 933c01.dat×8",
+          "parts": [
+            {
+              "id": 37,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-2.ldr",
+              "line": 1214
+            },
+            {
+              "id": 38,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-2.ldr",
+              "line": 1217
+            },
+            {
+              "id": 956,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-3.ldr",
+              "line": 2066
+            },
+            {
+              "id": 957,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-3.ldr",
+              "line": 2069
+            },
+            {
+              "id": 1622,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-1.ldr",
+              "line": 96
+            },
+            {
+              "id": 1623,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-1.ldr",
+              "line": 99
+            },
+            {
+              "id": 2455,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-4.ldr",
+              "line": 2770
+            },
+            {
+              "id": 2456,
+              "part": "933c01.dat",
+              "color": 47,
+              "file": "31313 - ev3cable-studio-4.ldr",
+              "line": 2773
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "31313 - main.ldr",
+          "message": "flexible run of 876 segments (932.dat) checked as one body: its ends connect 95646c01.dat (line 983), 6536.dat (line 2717), 933c01.dat (line 2770), 933c01.dat (line 2773)",
+          "parts": [
+            {
+              "id": 2457,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-4_subpart1.ldr",
+              "line": 2799
+            },
+            {
+              "id": 3332,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-4_subpart1.ldr",
+              "line": 3674
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "31313 - main.ldr",
+          "message": "flexible run of 773 segments (932.dat) checked as one body: its ends connect 95658.dat (line 997), 64179.dat (line 907), 933c01.dat (line 96), 933c01.dat (line 99)",
+          "parts": [
+            {
+              "id": 1624,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-1_subpart1.ldr",
+              "line": 125
+            },
+            {
+              "id": 2396,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-1_subpart1.ldr",
+              "line": 897
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "31313 - main.ldr",
+          "message": "flexible run of 744 segments (932.dat) checked as one body: its ends connect 95658.dat (line 997), 933c01.dat (line 1214), 933c01.dat (line 1217), 64179.dat (line 907), …",
+          "parts": [
+            {
+              "id": 39,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-2_subpart1.ldr",
+              "line": 1243
+            },
+            {
+              "id": 782,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-2_subpart1.ldr",
+              "line": 1986
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "31313 - main.ldr",
+          "message": "flexible run of 587 segments (932.dat) checked as one body: its ends connect 933c01.dat (line 2066), 933c01.dat (line 2069)",
+          "parts": [
+            {
+              "id": 958,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-3_subpart1.ldr",
+              "line": 2095
+            },
+            {
+              "id": 1544,
+              "part": "932.dat",
+              "color": 0,
+              "file": "31313 - ev3cable-studio-3_subpart1.ldr",
+              "line": 2681
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "44 parts not connected to the main body in 31313 - main.ldr: 99617c01.dat (line 912), 6558.dat (line 941), 6558.dat (line 942), 6558.dat (line 943), 6558.dat (line 944), 32524.dat (line 946), …",
+          "parts": [
+            {
+              "id": 1549,
+              "part": "99617c01.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 912
+            },
+            {
+              "id": 1575,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 941
+            },
+            {
+              "id": 1576,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 942
+            },
+            {
+              "id": 1577,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 943
+            },
+            {
+              "id": 1578,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 944
+            },
+            {
+              "id": 1579,
+              "part": "32524.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 946
+            },
+            {
+              "id": 1580,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 947
+            },
+            {
+              "id": 1581,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 948
+            },
+            {
+              "id": 1582,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 949
+            },
+            {
+              "id": 1583,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 950
+            },
+            {
+              "id": 1584,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 951
+            },
+            {
+              "id": 1585,
+              "part": "41678.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 952
+            },
+            {
+              "id": 1586,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 953
+            },
+            {
+              "id": 1587,
+              "part": "32524.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 955
+            },
+            {
+              "id": 1588,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 956
+            },
+            {
+              "id": 1589,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 957
+            },
+            {
+              "id": 1590,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 958
+            },
+            {
+              "id": 1591,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 959
+            },
+            {
+              "id": 1592,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 960
+            },
+            {
+              "id": 1593,
+              "part": "41678.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 961
+            },
+            {
+              "id": 1594,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 962
+            },
+            {
+              "id": 1595,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 964
+            },
+            {
+              "id": 1596,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 965
+            },
+            {
+              "id": 1597,
+              "part": "74695.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 966
+            },
+            {
+              "id": 1598,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "31313 - tail.ldr",
+              "line": 967
+            },
+            {
+              "id": 1599,
+              "part": "74695.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 968
+            },
+            {
+              "id": 1600,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "31313 - tail.ldr",
+              "line": 969
+            },
+            {
+              "id": 1601,
+              "part": "32073.dat",
+              "color": 71,
+              "file": "31313 - tail.ldr",
+              "line": 970
+            },
+            {
+              "id": 1602,
+              "part": "32140.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 972
+            },
+            {
+              "id": 1603,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "31313 - tail.ldr",
+              "line": 973
+            },
+            {
+              "id": 1604,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 974
+            },
+            {
+              "id": 1605,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 975
+            },
+            {
+              "id": 1606,
+              "part": "54271.dat",
+              "color": 0,
+              "file": "31313 - tail.ldr",
+              "line": 977
+            },
+            {
+              "id": 1608,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "31313 - shooterclip.ldr",
+              "line": 51
+            },
+            {
+              "id": 1609,
+              "part": "32013.dat",
+              "color": 4,
+              "file": "31313 - shooterclip.ldr",
+              "line": 52
+            },
+            {
+              "id": 1610,
+              "part": "31313 - 64391d01.dat",
+              "color": 15,
+              "file": "31313 - shooterclip.ldr",
+              "line": 53
+            },
+            {
+              "id": 1611,
+              "part": "31313 - 64683d01.dat",
+              "color": 15,
+              "file": "31313 - shooterclip.ldr",
+              "line": 54
+            },
+            {
+              "id": 1612,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - shooterclip.ldr",
+              "line": 55
+            },
+            {
+              "id": 1613,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - shooterclip.ldr",
+              "line": 56
+            },
+            {
+              "id": 1614,
+              "part": "32184.dat",
+              "color": 4,
+              "file": "31313 - shooterclip.ldr",
+              "line": 58
+            },
+            {
+              "id": 1615,
+              "part": "32184.dat",
+              "color": 4,
+              "file": "31313 - shooterclip.ldr",
+              "line": 59
+            },
+            {
+              "id": 1616,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "31313 - shooterclip.ldr",
+              "line": 60
+            },
+            {
+              "id": 1617,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "31313 - shooterclip.ldr",
+              "line": 61
+            },
+            {
+              "id": 1618,
+              "part": "53550.dat",
+              "color": 0,
+              "file": "31313 - shooterclip.ldr",
+              "line": 62
+            }
+          ],
+          "group": "31313 - tail.ldr: 44 parts #d66b4cb5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "44 parts, 5 × Technic Pin Long with Friction and Slot, 2 × Technic Beam 7 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "27 parts not connected to the main body in 31313 - main.ldr: 72156.dat (line 3684), 2780.dat (line 3685), 2780.dat (line 3686), 2780.dat (line 3687), 2780.dat (line 3688), 6536.dat (line 3690), …; 31313 - beaconbug.ldr stand apart but rest on nothing: lowest point 16.55 LDU above the floor, nearest other part 9.09 LDU away (41669.dat, line 2704)",
+          "parts": [
+            {
+              "id": 3333,
+              "part": "72156.dat",
+              "color": 15,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3684
+            },
+            {
+              "id": 3334,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3685
+            },
+            {
+              "id": 3335,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3686
+            },
+            {
+              "id": 3336,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3687
+            },
+            {
+              "id": 3337,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3688
+            },
+            {
+              "id": 3338,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3690
+            },
+            {
+              "id": 3339,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3691
+            },
+            {
+              "id": 3340,
+              "part": "55013.dat",
+              "color": 72,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3692
+            },
+            {
+              "id": 3341,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3693
+            },
+            {
+              "id": 3342,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3694
+            },
+            {
+              "id": 3343,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3695
+            },
+            {
+              "id": 3344,
+              "part": "3713.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3696
+            },
+            {
+              "id": 3345,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3698
+            },
+            {
+              "id": 3346,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3699
+            },
+            {
+              "id": 3347,
+              "part": "55013.dat",
+              "color": 72,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3700
+            },
+            {
+              "id": 3348,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3701
+            },
+            {
+              "id": 3349,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3702
+            },
+            {
+              "id": 3350,
+              "part": "32523.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3703
+            },
+            {
+              "id": 3351,
+              "part": "3713.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3704
+            },
+            {
+              "id": 3352,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3706
+            },
+            {
+              "id": 3353,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3707
+            },
+            {
+              "id": 3354,
+              "part": "98347.dat",
+              "color": 15,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3708
+            },
+            {
+              "id": 3355,
+              "part": "98347.dat",
+              "color": 15,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3709
+            },
+            {
+              "id": 3356,
+              "part": "6536.dat",
+              "color": 4,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3710
+            },
+            {
+              "id": 3357,
+              "part": "98347.dat",
+              "color": 15,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3711
+            },
+            {
+              "id": 3358,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3712
+            },
+            {
+              "id": 3359,
+              "part": "98347.dat",
+              "color": 15,
+              "file": "31313 - beaconbug.ldr",
+              "line": 3713
+            }
+          ],
+          "group": "31313 - beaconbug.ldr: 27 parts #58a48d68",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "27 parts, 6 × Technic Pin with Friction and Slots, 2 × Technic Axle 8 with Stop among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "1 part not connected to the main body in 31313 - main.ldr: 2780.dat (line 1087)",
+          "parts": [
+            {
+              "id": 835,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1087
+            }
+          ],
+          "group": "31313 - body.ldr: 1 part #fc3bf82c",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pin with Friction and Slots)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "1 part not connected to the main body in 31313 - main.ldr: 6628.dat (line 1148)",
+          "parts": [
+            {
+              "id": 949,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - body.ldr",
+              "line": 1148
+            }
+          ],
+          "group": "31313 - body.ldr: 1 part #ccdd0949",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pin Towball with Friction)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 978)",
+          "parts": [
+            {
+              "id": 1607,
+              "part": "54821.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 978
+            }
+          ],
+          "group": "31313 - tail.ldr: 1 part #95ff5791",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Technic Bionicle Ball 16.5 mm) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 986)",
+          "parts": [
+            {
+              "id": 2397,
+              "part": "54821.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 986
+            }
+          ],
+          "group": "31313 - tail.ldr: 1 part #95ff5791",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Technic Bionicle Ball 16.5 mm) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - main.ldr",
+          "message": "1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 987)",
+          "parts": [
+            {
+              "id": 2398,
+              "part": "54821.dat",
+              "color": 4,
+              "file": "31313 - tail.ldr",
+              "line": 987
+            }
+          ],
+          "group": "31313 - tail.ldr: 1 part #95ff5791",
+          "recommendation": {
+            "verdict": "loose",
+            "reason": "loose items (Technic Bionicle Ball 16.5 mm) are often left free; touches the model"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31313 - claws.ldr",
+          "message": "4 parts not connected to the main body in 31313 - claws.ldr: 48989.dat (line 2697), 6628.dat (line 2698), 42610.dat (line 2699), 42610.dat (line 2700)",
+          "parts": [
+            {
+              "id": 5,
+              "part": "48989.dat",
+              "color": 71,
+              "file": "31313 - claws.ldr",
+              "line": 2697
+            },
+            {
+              "id": 6,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "31313 - claws.ldr",
+              "line": 2698
+            },
+            {
+              "id": 7,
+              "part": "42610.dat",
+              "color": 71,
+              "file": "31313 - claws.ldr",
+              "line": 2699
+            },
+            {
+              "id": 8,
+              "part": "42610.dat",
+              "color": 71,
+              "file": "31313 - claws.ldr",
+              "line": 2700
+            }
+          ],
+          "group": "31313 - claws.ldr: 4 parts #cfaaf2a9",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pin Towball with Friction)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 1524,
+        "snapEdges": 482,
+        "contactEdges": 20633,
+        "components": 8,
+        "floating": 76,
+        "flexibleRuns": 4,
+        "ms": 6133,
+        "submodelFloating": 102,
+        "repeatsDropped": 12
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - spike3r.ldr",
+          "step": 1,
+          "message": "31313 - spike3r.ldr step 1: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - spike3r.ldr",
+          "step": 2,
+          "message": "31313 - spike3r.ldr step 2: 49 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - spike3r.ldr",
+          "step": 3,
+          "message": "31313 - spike3r.ldr step 3: 57 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - spike3r.ldr",
+          "step": 4,
+          "message": "31313 - spike3r.ldr step 4: 49 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 2,
+          "message": "31313 - tail.ldr step 2: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 3,
+          "message": "31313 - tail.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 4,
+          "message": "31313 - tail.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 5,
+          "message": "31313 - tail.ldr step 5: 5 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 6,
+          "message": "31313 - tail.ldr step 6: 13 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 7,
+          "message": "31313 - tail.ldr step 7: 21 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 8,
+          "message": "31313 - tail.ldr step 8: 28 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 9,
+          "message": "31313 - tail.ldr step 9: 29 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 10,
+          "message": "31313 - tail.ldr step 10: 30 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - tail.ldr",
+          "step": 11,
+          "message": "31313 - tail.ldr step 11: 45 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 12,
+          "message": "31313 - body.ldr step 12: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 13,
+          "message": "31313 - body.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 14,
+          "message": "31313 - body.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 15,
+          "message": "31313 - body.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 16,
+          "message": "31313 - body.ldr step 16: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 17,
+          "message": "31313 - body.ldr step 17: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 18,
+          "message": "31313 - body.ldr step 18: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 19,
+          "message": "31313 - body.ldr step 19: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - body.ldr",
+          "step": 20,
+          "message": "31313 - body.ldr step 20: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31313 - claws.ldr",
+          "step": 2,
+          "message": "31313 - claws.ldr step 2: 4 parts in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

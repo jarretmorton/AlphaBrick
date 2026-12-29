@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/31038---changing-seasons.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 3,
+    "warnings": 6,
+    "parts": 545,
+    "submodels": 26,
+    "steps": 174,
+    "ms": 990
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 545,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "30565.dat \"Plate 4 x 4 with Corner Round\" (line 179 of 31038 - changing seasons.ldr, instance at root line 7) intersects 3020.dat \"Plate 2 x 4\" (line 180 of 31038 - changing seasons.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 154,
+              "part": "30565.dat",
+              "color": 2,
+              "file": "31038 - changing seasons.ldr",
+              "line": 179
+            },
+            {
+              "id": 155,
+              "part": "3020.dat",
+              "color": 70,
+              "file": "31038 - changing seasons.ldr",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 922,
+        "testedPairs": 852,
+        "fitPairs": 14,
+        "meshingPairs": 0,
+        "collisions": 1,
+        "ms": 238,
+        "inset": 0.5,
+        "exempt": "3836.dat 33078.dat 3626c.dat 30340.dat 3899.dat 11303.dat 3626cp8k.dat 973pdd.dat 3815b.dat 3818.dat 3819.dat 3820.dat 3816b.dat 3817b.dat 88286.dat 3626cp8b.dat 973p7j.dat 41879a.dat 30377.dat 30031.dat 87414.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "31038 - main.ldr",
+          "message": "12 parts have no (or only generic) connection data and count as connected by contact: 60602.dat×2, 60601.dat×4, 87414.dat×6",
+          "parts": [
+            {
+              "id": 233,
+              "part": "60602.dat",
+              "color": 47,
+              "file": "31038 - changing seasons.ldr",
+              "line": 246
+            },
+            {
+              "id": 234,
+              "part": "60602.dat",
+              "color": 47,
+              "file": "31038 - changing seasons.ldr",
+              "line": 247
+            },
+            {
+              "id": 329,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "31038 - window lh.ldr",
+              "line": 642
+            },
+            {
+              "id": 337,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "31038 - window rh.ldr",
+              "line": 658
+            },
+            {
+              "id": 346,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "31038 - changing seasons.ldr",
+              "line": 349
+            },
+            {
+              "id": 347,
+              "part": "60601.dat",
+              "color": 47,
+              "file": "31038 - changing seasons.ldr",
+              "line": 350
+            },
+            {
+              "id": 496,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - lawnmower.ldr",
+              "line": 847
+            },
+            {
+              "id": 497,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - lawnmower.ldr",
+              "line": 848
+            },
+            {
+              "id": 538,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 906
+            },
+            {
+              "id": 540,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 908
+            },
+            {
+              "id": 542,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 910
+            },
+            {
+              "id": 544,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 912
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31038 - main.ldr",
+          "message": "47 parts not connected to the main body in 31038 - main.ldr: 3795.dat (line 857), 3020.dat (line 859), 4600.dat (line 860), 4600.dat (line 861), 3795.dat (line 863), 3023.dat (line 865), …",
+          "parts": [
+            {
+              "id": 498,
+              "part": "3795.dat",
+              "color": 15,
+              "file": "31038 - car.ldr",
+              "line": 857
+            },
+            {
+              "id": 499,
+              "part": "3020.dat",
+              "color": 15,
+              "file": "31038 - car.ldr",
+              "line": 859
+            },
+            {
+              "id": 500,
+              "part": "4600.dat",
+              "color": 0,
+              "file": "31038 - car.ldr",
+              "line": 860
+            },
+            {
+              "id": 501,
+              "part": "4600.dat",
+              "color": 0,
+              "file": "31038 - car.ldr",
+              "line": 861
+            },
+            {
+              "id": 502,
+              "part": "3795.dat",
+              "color": 15,
+              "file": "31038 - car.ldr",
+              "line": 863
+            },
+            {
+              "id": 503,
+              "part": "3023.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 865
+            },
+            {
+              "id": 504,
+              "part": "3023.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 866
+            },
+            {
+              "id": 505,
+              "part": "3023.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 867
+            },
+            {
+              "id": 506,
+              "part": "3023.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 868
+            },
+            {
+              "id": 507,
+              "part": "3022.dat",
+              "color": 70,
+              "file": "31038 - car.ldr",
+              "line": 870
+            },
+            {
+              "id": 508,
+              "part": "3023.dat",
+              "color": 72,
+              "file": "31038 - car.ldr",
+              "line": 871
+            },
+            {
+              "id": 509,
+              "part": "44728.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 873
+            },
+            {
+              "id": 510,
+              "part": "44728.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 874
+            },
+            {
+              "id": 511,
+              "part": "2432.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 876
+            },
+            {
+              "id": 512,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "31038 - car.ldr",
+              "line": 877
+            },
+            {
+              "id": 513,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 879
+            },
+            {
+              "id": 514,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 880
+            },
+            {
+              "id": 515,
+              "part": "44728.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 881
+            },
+            {
+              "id": 516,
+              "part": "44728.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 882
+            },
+            {
+              "id": 517,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 884
+            },
+            {
+              "id": 518,
+              "part": "3710.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 885
+            },
+            {
+              "id": 519,
+              "part": "2420.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 887
+            },
+            {
+              "id": 520,
+              "part": "2420.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 888
+            },
+            {
+              "id": 521,
+              "part": "4081b.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 889
+            },
+            {
+              "id": 522,
+              "part": "4081b.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 890
+            },
+            {
+              "id": 523,
+              "part": "3829c01.dat",
+              "color": 14,
+              "file": "31038 - car.ldr",
+              "line": 892
+            },
+            {
+              "id": 524,
+              "part": "3069b.dat",
+              "color": 14,
+              "file": "31038 - car.ldr",
+              "line": 893
+            },
+            {
+              "id": 525,
+              "part": "2431.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 894
+            },
+            {
+              "id": 526,
+              "part": "3024.dat",
+              "color": 36,
+              "file": "31038 - car.ldr",
+              "line": 895
+            },
+            {
+              "id": 527,
+              "part": "3024.dat",
+              "color": 36,
+              "file": "31038 - car.ldr",
+              "line": 896
+            },
+            {
+              "id": 528,
+              "part": "3020.dat",
+              "color": 1,
+              "file": "31038 - car front.ldr",
+              "line": 921
+            },
+            {
+              "id": 529,
+              "part": "6141.dat",
+              "color": 47,
+              "file": "31038 - car front.ldr",
+              "line": 923
+            },
+            {
+              "id": 530,
+              "part": "6141.dat",
+              "color": 47,
+              "file": "31038 - car front.ldr",
+              "line": 924
+            },
+            {
+              "id": 531,
+              "part": "2412b.dat",
+              "color": 0,
+              "file": "31038 - car front.ldr",
+              "line": 925
+            },
+            {
+              "id": 532,
+              "part": "2431.dat",
+              "color": 71,
+              "file": "31038 - car front.ldr",
+              "line": 926
+            },
+            {
+              "id": 533,
+              "part": "15068.dat",
+              "color": 4,
+              "file": "31038 - car.ldr",
+              "line": 900
+            },
+            {
+              "id": 534,
+              "part": "11477.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 901
+            },
+            {
+              "id": 535,
+              "part": "11477.dat",
+              "color": 1,
+              "file": "31038 - car.ldr",
+              "line": 902
+            },
+            {
+              "id": 536,
+              "part": "2437.dat",
+              "color": 40,
+              "file": "31038 - car.ldr",
+              "line": 903
+            },
+            {
+              "id": 537,
+              "part": "4624.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 905
+            },
+            {
+              "id": 538,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 906
+            },
+            {
+              "id": 539,
+              "part": "4624.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 907
+            },
+            {
+              "id": 540,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 908
+            },
+            {
+              "id": 541,
+              "part": "4624.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 909
+            },
+            {
+              "id": 542,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 910
+            },
+            {
+              "id": 543,
+              "part": "4624.dat",
+              "color": 71,
+              "file": "31038 - car.ldr",
+              "line": 911
+            },
+            {
+              "id": 544,
+              "part": "87414.dat",
+              "color": 256,
+              "file": "31038 - car.ldr",
+              "line": 912
+            }
+          ],
+          "group": "31038 - car.ldr: 47 parts #66211445",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "47 parts, 2 × Plate 2 x 6, 2 × Plate 2 x 4 among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "31038 - main.ldr",
+          "message": "2 parts not connected to the main body in 31038 - main.ldr: 3023.dat (line 744), 3069bp01.dat (line 745)",
+          "parts": [
+            {
+              "id": 426,
+              "part": "3023.dat",
+              "color": 15,
+              "file": "31038 - mailbox.ldr",
+              "line": 744
+            },
+            {
+              "id": 427,
+              "part": "3069bp01.dat",
+              "color": 15,
+              "file": "31038 - mailbox.ldr",
+              "line": 745
+            }
+          ],
+          "group": "31038 - mailbox.ldr: 2 parts #af871b9e",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 1 x 2, Tile 1 x 2 with Letter Pattern)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 5082,
+        "snapEdges": 763,
+        "contactEdges": 16,
+        "components": 3,
+        "floating": 49,
+        "flexibleRuns": 0,
+        "ms": 309,
+        "submodelFloating": 51,
+        "repeatsDropped": 3
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31038 - changing seasons.ldr",
+          "step": 36,
+          "message": "31038 - changing seasons.ldr step 36: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31038 - changing seasons.ldr",
+          "step": 70,
+          "message": "31038 - changing seasons.ldr step 70: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31038 - changing seasons.ldr",
+          "step": 71,
+          "message": "31038 - changing seasons.ldr step 71: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31038 - changing seasons.ldr",
+          "step": 72,
+          "message": "31038 - changing seasons.ldr step 72: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "31038 - corner.ldr",
+          "step": 3,
+          "message": "31038 - corner.ldr step 3: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

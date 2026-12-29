@@ -1,0 +1,14 @@
+# livewire set 1394 model 1724: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 29562
+## downloadModel: HTTP 200, 73669 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 4955 - Big Rig.mpd (34589 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"4955 - Big Rig.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"FE5gQvQsXykNZ7A5es4e","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1724/4955-1.png?v=1795741772
+   url https://library.ldraw.org/media/omr_models/1725/4955-1_Cart.png?v=1795741779
+   url https://library.ldraw.org/media/omr_models/1726/4955-1_Car.png?v=1795741782
+## viewModel: HTTP 200, 27606 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1724,"mainModelName":"4955-1.mpd"}},{"name":"sync-action-modals","params":{"id":"FE5gQvQsXykNZ7A5es4e","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1724/4955-1.png?v=1795741772
+   url https://library.ldraw.org/media/omr_models/1725/4955-1_Cart.png?v=1795741779
+   url https://library.ldraw.org/media/omr_models/1726/4955-1_Car.png?v=1795741782

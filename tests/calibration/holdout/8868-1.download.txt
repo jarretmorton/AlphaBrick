@@ -1,0 +1,12 @@
+# livewire set 335 model 1411: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28868
+## downloadModel: HTTP 200, 641027 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 8868 - Airtech Claw Rig.mpd (464214 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"8868 - Airtech Claw Rig.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"FngS8r3lR0EDdF1SFZ5s","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1411/8868-1.png?v=1795739966
+   url https://library.ldraw.org/media/omr_models/366/8868-1_Dump-Truck.png?v=1795735704
+## viewModel: HTTP 200, 22123 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1411,"mainModelName":"8868-1.mpd"}},{"name":"sync-action-modals","params":{"id":"FngS8r3lR0EDdF1SFZ5s","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1411/8868-1.png?v=1795739966
+   url https://library.ldraw.org/media/omr_models/366/8868-1_Dump-Truck.png?v=1795735704

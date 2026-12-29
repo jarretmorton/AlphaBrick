@@ -1,0 +1,18 @@
+# livewire set 1453 model 1820: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 31452
+## downloadModel: HTTP 200, 64985 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 733 - Universal Building Set - Factory and Truck.mpd (18989 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"733 - Universal Building Set - Factory and Truck.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"ajnqaQCHQC2xOQ3wB5hn","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1820/733-1_Factory-and-Truck.png?v=1795742260
+   url https://library.ldraw.org/media/omr_models/1821/733-1_Formula-1-Racer.png?v=1795742263
+   url https://library.ldraw.org/media/omr_models/1822/733-1_Laboratory.png?v=1795742266
+   url https://library.ldraw.org/media/omr_models/1823/733-1_Rescue-Helicopter.png?v=1795742269
+   url https://library.ldraw.org/media/omr_models/1824/733-1_Semi-Truck.png?v=1795742276
+## viewModel: HTTP 200, 39722 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1820,"mainModelName":"733-1_Factory-and-Truck.mpd"}},{"name":"sync-action-modals","params":{"id":"ajnqaQCHQC2xOQ3wB5hn","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1820/733-1_Factory-and-Truck.png?v=1795742260
+   url https://library.ldraw.org/media/omr_models/1821/733-1_Formula-1-Racer.png?v=1795742263
+   url https://library.ldraw.org/media/omr_models/1822/733-1_Laboratory.png?v=1795742266
+   url https://library.ldraw.org/media/omr_models/1823/733-1_Rescue-Helicopter.png?v=1795742269
+   url https://library.ldraw.org/media/omr_models/1824/733-1_Semi-Truck.png?v=1795742276

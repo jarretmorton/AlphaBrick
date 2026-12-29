@@ -1,0 +1,2129 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/8274---combine-harvester.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 21,
+    "warnings": 38,
+    "parts": 1140,
+    "submodels": 144,
+    "steps": 502,
+    "ms": 1664
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 1140,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32123b.dat \"Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced\" (line 3258 of 8274 - m-1d''r.ldr, instance at root line 12) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 3261 of 8274 - m-1d''r.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 1107,
+              "part": "32123b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3258
+            },
+            {
+              "id": 1109,
+              "part": "3713.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3261
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "43093.dat \"Technic Axle Pin with Friction\" (line 2116 of 8274 - m-1p'.ldr, instance at root line 12) intersects 32009.dat \"Technic Beam 3 x 3.8 x 7 Liftarm Bent 45 Double\" (line 2641 of 8274 - m-1x'.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 598,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1p'.ldr",
+              "line": 2116
+            },
+            {
+              "id": 767,
+              "part": "32009.dat",
+              "color": 27,
+              "file": "8274 - m-1x'.ldr",
+              "line": 2641
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6558.dat \"Technic Pin Long with Friction and Slot\" (line 1609 of 8274 - m-1w.ldr, instance at root line 12) intersects 44351.dat \"Technic Panel Fairing #21\" (line 406 of 8274 - m-1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 412,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1w.ldr",
+              "line": 1609
+            },
+            {
+              "id": 904,
+              "part": "44351.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 406
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 1615 of 8274 - m-1w.ldr, instance at root line 12) intersects 44351.dat \"Technic Panel Fairing #21\" (line 406 of 8274 - m-1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 417,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1w.ldr",
+              "line": 1615
+            },
+            {
+              "id": 904,
+              "part": "44351.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 406
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32278.dat \"Technic Beam 15\" (line 1533 of 8274 - m-1s.ldr, instance at root line 12) intersects 2780.dat \"Technic Pin with Friction and Slots\" (line 2565 of 8274 - m-1v'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 385,
+              "part": "32278.dat",
+              "color": 27,
+              "file": "8274 - m-1s.ldr",
+              "line": 1533
+            },
+            {
+              "id": 748,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1v'd.ldr",
+              "line": 2565
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32278.dat \"Technic Beam 15\" (line 1533 of 8274 - m-1s.ldr, instance at root line 12) intersects 2780.dat \"Technic Pin with Friction and Slots\" (line 2566 of 8274 - m-1v'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 385,
+              "part": "32278.dat",
+              "color": 27,
+              "file": "8274 - m-1s.ldr",
+              "line": 1533
+            },
+            {
+              "id": 749,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1v'd.ldr",
+              "line": 2566
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32449.dat \"Technic Beam 4 x 0.5 Liftarm\" (line 1566 of 8274 - m-1u.ldr, instance at root line 12) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 2394 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 395,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1u.ldr",
+              "line": 1566
+            },
+            {
+              "id": 704,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2394
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32449.dat \"Technic Beam 4 x 0.5 Liftarm\" (line 1566 of 8274 - m-1u.ldr, instance at root line 12) intersects 4519.dat \"Technic Axle 3\" (line 2392 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 395,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1u.ldr",
+              "line": 1566
+            },
+            {
+              "id": 703,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2392
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32449.dat \"Technic Beam 4 x 0.5 Liftarm\" (line 1567 of 8274 - m-1u.ldr, instance at root line 12) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 2394 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 396,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1u.ldr",
+              "line": 1567
+            },
+            {
+              "id": 704,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2394
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32449.dat \"Technic Beam 4 x 0.5 Liftarm\" (line 1567 of 8274 - m-1u.ldr, instance at root line 12) intersects 4519.dat \"Technic Axle 3\" (line 2392 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 396,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1u.ldr",
+              "line": 1567
+            },
+            {
+              "id": 703,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2392
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "43093.dat \"Technic Axle Pin with Friction\" (line 1569 of 8274 - m-1u.ldr, instance at root line 12) intersects 6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 2394 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 397,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1u.ldr",
+              "line": 1569
+            },
+            {
+              "id": 704,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2394
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "43093.dat \"Technic Axle Pin with Friction\" (line 1569 of 8274 - m-1u.ldr, instance at root line 12) intersects 4519.dat \"Technic Axle 3\" (line 2392 of 8274 - m-1t'd.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 397,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1u.ldr",
+              "line": 1569
+            },
+            {
+              "id": 703,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1t'd.ldr",
+              "line": 2392
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6558.dat \"Technic Pin Long with Friction and Slot\" (line 1610 of 8274 - m-1w.ldr, instance at root line 12) intersects 44350.dat \"Technic Panel Fairing #20\" (line 124 of 8274 - m-1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 413,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1w.ldr",
+              "line": 1610
+            },
+            {
+              "id": 535,
+              "part": "44350.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 124
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 1613 of 8274 - m-1w.ldr, instance at root line 12) intersects 44350.dat \"Technic Panel Fairing #20\" (line 124 of 8274 - m-1.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 415,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1w.ldr",
+              "line": 1613
+            },
+            {
+              "id": 535,
+              "part": "44350.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 124
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3648b.dat \"Technic Gear 24 Tooth with Single Axle Hole\" (line 3140 of 8274 - m-1d''l.ldr, instance at root line 12) intersects 32039.dat \"Technic Connector (Axle/Bush) Type 1\" (line 3166 of 8274 - m-1d''m.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 1064,
+              "part": "3648b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3140
+            },
+            {
+              "id": 1076,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3166
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3648b.dat \"Technic Gear 24 Tooth with Single Axle Hole\" (line 3125 of 8274 - m-1d''k.ldr, instance at root line 12) intersects 3713.dat \"Technic Bush with Two Flanges\" (line 3126 of 8274 - m-1d''k.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 1060,
+              "part": "3648b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3125
+            },
+            {
+              "id": 1061,
+              "part": "3713.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3126
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3648b.dat \"Technic Gear 24 Tooth with Single Axle Hole\" (line 3140 of 8274 - m-1d''l.ldr, instance at root line 12) intersects 32251.dat \"Technic Beam 5 x 7 x 0.5 Liftarm Bent 90 Quarter Ellipse\" (line 3158 of 8274 - m-1d''m.ldr, instance at root line 12)",
+          "parts": [
+            {
+              "id": 1064,
+              "part": "3648b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3140
+            },
+            {
+              "id": 1070,
+              "part": "32251.dat",
+              "color": 72,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3158
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 2100,
+        "testedPairs": 1704,
+        "fitPairs": 1310,
+        "meshingPairs": 15,
+        "collisions": 17,
+        "ms": 166,
+        "inset": 0.5,
+        "exempt": "8274 - ls02.dat 8274 - ls50.dat 8274 - ls51.dat 55976.dat 45982.dat 59895.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "8274 - ls02.dat",
+          "message": "embedded part without connection data: 8274 - ls02.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "8274 - ls50.dat",
+          "message": "embedded part without connection data: 8274 - ls50.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "8274 - ls51.dat",
+          "message": "embedded part without connection data: 8274 - ls51.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "8274 - main.ldr",
+          "message": "6 parts have no (or only generic) connection data and count as connected by contact: 55976.dat×2, 45982.dat×2, 59895.dat×2",
+          "parts": [
+            {
+              "id": 965,
+              "part": "55976.dat",
+              "color": 256,
+              "file": "8274 - m-1.ldr",
+              "line": 418
+            },
+            {
+              "id": 967,
+              "part": "55976.dat",
+              "color": 256,
+              "file": "8274 - m-1.ldr",
+              "line": 420
+            },
+            {
+              "id": 969,
+              "part": "45982.dat",
+              "color": 256,
+              "file": "8274 - m-1.ldr",
+              "line": 422
+            },
+            {
+              "id": 971,
+              "part": "45982.dat",
+              "color": 256,
+              "file": "8274 - m-1.ldr",
+              "line": 424
+            },
+            {
+              "id": 1084,
+              "part": "59895.dat",
+              "color": 256,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3188
+            },
+            {
+              "id": 1085,
+              "part": "59895.dat",
+              "color": 256,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3189
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 119 segments (8274 - ls02.dat, 8274 - ls50.dat, 8274 - ls51.dat) checked as one body: its ends connect 32525.dat (line 2044), 32525.dat (line 2048), 32039.dat (line 2443), 32039.dat (line 2642)",
+          "parts": [
+            {
+              "id": 769,
+              "part": "8274 - ls02.dat",
+              "color": 0,
+              "file": "8274 - m-1.ldr",
+              "line": 163
+            },
+            {
+              "id": 887,
+              "part": "8274 - ls50.dat",
+              "color": 0,
+              "file": "8274 - m-1.ldr",
+              "line": 399
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 3054), 44374.dat (line 3257)",
+          "parts": [
+            {
+              "id": 1123,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2932
+            },
+            {
+              "id": 1123,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2932
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 2902), 44374.dat (line 3122)",
+          "parts": [
+            {
+              "id": 1124,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2933
+            },
+            {
+              "id": 1124,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2933
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 3054), 44374.dat (line 3257)",
+          "parts": [
+            {
+              "id": 1125,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2934
+            },
+            {
+              "id": 1125,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2934
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 2902), 44374.dat (line 3122)",
+          "parts": [
+            {
+              "id": 1126,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2935
+            },
+            {
+              "id": 1126,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2935
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 3054), 44374.dat (line 3257)",
+          "parts": [
+            {
+              "id": 1127,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2936
+            },
+            {
+              "id": 1127,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2936
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "8274 - main.ldr",
+          "message": "flexible run of 1 segment (8274 - ls50.dat) checked as one body: its ends connect 44374.dat (line 2902), 44374.dat (line 3122)",
+          "parts": [
+            {
+              "id": 1128,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2937
+            },
+            {
+              "id": 1128,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2937
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8274 - main.ldr",
+          "message": "164 parts not connected to the main body in 8274 - main.ldr: 32140.dat (line 2854), 6558.dat (line 2855), 6558.dat (line 2856), 32140.dat (line 2858), 4519.dat (line 2859), 32449.dat (line 2861), …",
+          "parts": [
+            {
+              "id": 976,
+              "part": "32140.dat",
+              "color": 72,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2854
+            },
+            {
+              "id": 977,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2855
+            },
+            {
+              "id": 978,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2856
+            },
+            {
+              "id": 979,
+              "part": "32140.dat",
+              "color": 72,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2858
+            },
+            {
+              "id": 980,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2859
+            },
+            {
+              "id": 981,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2861
+            },
+            {
+              "id": 982,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2862
+            },
+            {
+              "id": 983,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''a.ldr",
+              "line": 2954
+            },
+            {
+              "id": 984,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''a.ldr",
+              "line": 2955
+            },
+            {
+              "id": 985,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''a.ldr",
+              "line": 2956
+            },
+            {
+              "id": 986,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8274 - m-1d''a.ldr",
+              "line": 2957
+            },
+            {
+              "id": 987,
+              "part": "32140.dat",
+              "color": 72,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2865
+            },
+            {
+              "id": 988,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2867
+            },
+            {
+              "id": 989,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2868
+            },
+            {
+              "id": 990,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2969
+            },
+            {
+              "id": 991,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2970
+            },
+            {
+              "id": 992,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2972
+            },
+            {
+              "id": 993,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2973
+            },
+            {
+              "id": 994,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2975
+            },
+            {
+              "id": 995,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2976
+            },
+            {
+              "id": 996,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2978
+            },
+            {
+              "id": 997,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2979
+            },
+            {
+              "id": 998,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8274 - m-1d''b.ldr",
+              "line": 2981
+            },
+            {
+              "id": 999,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8274 - m-1d''c.ldr",
+              "line": 2993
+            },
+            {
+              "id": 1000,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''c.ldr",
+              "line": 2994
+            },
+            {
+              "id": 1001,
+              "part": "3749.dat",
+              "color": 19,
+              "file": "8274 - m-1d''c.ldr",
+              "line": 2995
+            },
+            {
+              "id": 1002,
+              "part": "32072.dat",
+              "color": 14,
+              "file": "8274 - m-1d''c.ldr",
+              "line": 2997
+            },
+            {
+              "id": 1003,
+              "part": "44294.dat",
+              "color": 71,
+              "file": "8274 - m-1d''d.ldr",
+              "line": 3009
+            },
+            {
+              "id": 1004,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''d.ldr",
+              "line": 3010
+            },
+            {
+              "id": 1005,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''d.ldr",
+              "line": 3012
+            },
+            {
+              "id": 1006,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2876
+            },
+            {
+              "id": 1007,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2877
+            },
+            {
+              "id": 1008,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2878
+            },
+            {
+              "id": 1009,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2880
+            },
+            {
+              "id": 1010,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2881
+            },
+            {
+              "id": 1011,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2883
+            },
+            {
+              "id": 1012,
+              "part": "32056.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2884
+            },
+            {
+              "id": 1013,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3024
+            },
+            {
+              "id": 1014,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3025
+            },
+            {
+              "id": 1015,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3026
+            },
+            {
+              "id": 1016,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3024
+            },
+            {
+              "id": 1017,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3025
+            },
+            {
+              "id": 1018,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3026
+            },
+            {
+              "id": 1019,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3024
+            },
+            {
+              "id": 1020,
+              "part": "41677.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3025
+            },
+            {
+              "id": 1021,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''e.ldr",
+              "line": 3026
+            },
+            {
+              "id": 1022,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2889
+            },
+            {
+              "id": 1023,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2891
+            },
+            {
+              "id": 1024,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2892
+            },
+            {
+              "id": 1025,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''f.ldr",
+              "line": 3038
+            },
+            {
+              "id": 1026,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1d''f.ldr",
+              "line": 3039
+            },
+            {
+              "id": 1027,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2896
+            },
+            {
+              "id": 1028,
+              "part": "44294.dat",
+              "color": 71,
+              "file": "8274 - m-1d''g.ldr",
+              "line": 3051
+            },
+            {
+              "id": 1029,
+              "part": "6538b.dat",
+              "color": 4,
+              "file": "8274 - m-1d''g.ldr",
+              "line": 3052
+            },
+            {
+              "id": 1030,
+              "part": "44374.dat",
+              "color": 135,
+              "file": "8274 - m-1d''g.ldr",
+              "line": 3054
+            },
+            {
+              "id": 1031,
+              "part": "32123b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''g.ldr",
+              "line": 3055
+            },
+            {
+              "id": 1032,
+              "part": "32123b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2900
+            },
+            {
+              "id": 1033,
+              "part": "6538b.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2901
+            },
+            {
+              "id": 1034,
+              "part": "44374.dat",
+              "color": 135,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2902
+            },
+            {
+              "id": 1035,
+              "part": "32073.dat",
+              "color": 71,
+              "file": "8274 - m-1d''h.ldr",
+              "line": 3067
+            },
+            {
+              "id": 1036,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''h.ldr",
+              "line": 3068
+            },
+            {
+              "id": 1037,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''h.ldr",
+              "line": 3070
+            },
+            {
+              "id": 1038,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2906
+            },
+            {
+              "id": 1039,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2907
+            },
+            {
+              "id": 1040,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2908
+            },
+            {
+              "id": 1041,
+              "part": "6558.dat",
+              "color": 0,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2909
+            },
+            {
+              "id": 1042,
+              "part": "3737.dat",
+              "color": 0,
+              "file": "8274 - m-1d''i.ldr",
+              "line": 3082
+            },
+            {
+              "id": 1043,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''i.ldr",
+              "line": 3083
+            },
+            {
+              "id": 1044,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''i.ldr",
+              "line": 3084
+            },
+            {
+              "id": 1045,
+              "part": "3708.dat",
+              "color": 0,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3096
+            },
+            {
+              "id": 1046,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3097
+            },
+            {
+              "id": 1047,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3098
+            },
+            {
+              "id": 1048,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3100
+            },
+            {
+              "id": 1049,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3101
+            },
+            {
+              "id": 1050,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3102
+            },
+            {
+              "id": 1051,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3103
+            },
+            {
+              "id": 1052,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3104
+            },
+            {
+              "id": 1053,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3105
+            },
+            {
+              "id": 1054,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''j.ldr",
+              "line": 3106
+            },
+            {
+              "id": 1055,
+              "part": "3708.dat",
+              "color": 0,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3118
+            },
+            {
+              "id": 1056,
+              "part": "6538b.dat",
+              "color": 4,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3119
+            },
+            {
+              "id": 1057,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3120
+            },
+            {
+              "id": 1058,
+              "part": "44374.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3122
+            },
+            {
+              "id": 1059,
+              "part": "32123b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3123
+            },
+            {
+              "id": 1060,
+              "part": "3648b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3125
+            },
+            {
+              "id": 1061,
+              "part": "3713.dat",
+              "color": 135,
+              "file": "8274 - m-1d''k.ldr",
+              "line": 3126
+            },
+            {
+              "id": 1062,
+              "part": "3708.dat",
+              "color": 0,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3138
+            },
+            {
+              "id": 1063,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3139
+            },
+            {
+              "id": 1064,
+              "part": "3648b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3140
+            },
+            {
+              "id": 1065,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''l.ldr",
+              "line": 3141
+            },
+            {
+              "id": 1066,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3153
+            },
+            {
+              "id": 1067,
+              "part": "32449.dat",
+              "color": 72,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3154
+            },
+            {
+              "id": 1068,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3155
+            },
+            {
+              "id": 1069,
+              "part": "32251.dat",
+              "color": 72,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3157
+            },
+            {
+              "id": 1070,
+              "part": "32251.dat",
+              "color": 72,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3158
+            },
+            {
+              "id": 1071,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3160
+            },
+            {
+              "id": 1072,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3161
+            },
+            {
+              "id": 1073,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3162
+            },
+            {
+              "id": 1074,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3164
+            },
+            {
+              "id": 1075,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3165
+            },
+            {
+              "id": 1076,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3166
+            },
+            {
+              "id": 1077,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''m.ldr",
+              "line": 3167
+            },
+            {
+              "id": 1078,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3179
+            },
+            {
+              "id": 1079,
+              "part": "32123b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3180
+            },
+            {
+              "id": 1080,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3182
+            },
+            {
+              "id": 1081,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3183
+            },
+            {
+              "id": 1082,
+              "part": "32123b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3185
+            },
+            {
+              "id": 1083,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3186
+            },
+            {
+              "id": 1084,
+              "part": "59895.dat",
+              "color": 256,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3188
+            },
+            {
+              "id": 1085,
+              "part": "59895.dat",
+              "color": 256,
+              "file": "8274 - m-1d''n.ldr",
+              "line": 3189
+            },
+            {
+              "id": 1086,
+              "part": "2905.dat",
+              "color": 4,
+              "file": "8274 - m-1d''o.ldr",
+              "line": 3201
+            },
+            {
+              "id": 1087,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''o.ldr",
+              "line": 3202
+            },
+            {
+              "id": 1088,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''o.ldr",
+              "line": 3203
+            },
+            {
+              "id": 1089,
+              "part": "2905.dat",
+              "color": 4,
+              "file": "8274 - m-1d''o.ldr",
+              "line": 3205
+            },
+            {
+              "id": 1090,
+              "part": "3708.dat",
+              "color": 0,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3217
+            },
+            {
+              "id": 1091,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3218
+            },
+            {
+              "id": 1092,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3219
+            },
+            {
+              "id": 1093,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3221
+            },
+            {
+              "id": 1094,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3222
+            },
+            {
+              "id": 1095,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3223
+            },
+            {
+              "id": 1096,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3224
+            },
+            {
+              "id": 1097,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3225
+            },
+            {
+              "id": 1098,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3226
+            },
+            {
+              "id": 1099,
+              "part": "41669.dat",
+              "color": 135,
+              "file": "8274 - m-1d''p.ldr",
+              "line": 3227
+            },
+            {
+              "id": 1100,
+              "part": "3737.dat",
+              "color": 0,
+              "file": "8274 - m-1d''q.ldr",
+              "line": 3239
+            },
+            {
+              "id": 1101,
+              "part": "6538b.dat",
+              "color": 71,
+              "file": "8274 - m-1d''q.ldr",
+              "line": 3240
+            },
+            {
+              "id": 1102,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''q.ldr",
+              "line": 3241
+            },
+            {
+              "id": 1103,
+              "part": "3708.dat",
+              "color": 0,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3253
+            },
+            {
+              "id": 1104,
+              "part": "6538b.dat",
+              "color": 4,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3254
+            },
+            {
+              "id": 1105,
+              "part": "3707.dat",
+              "color": 0,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3255
+            },
+            {
+              "id": 1106,
+              "part": "44374.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3257
+            },
+            {
+              "id": 1107,
+              "part": "32123b.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3258
+            },
+            {
+              "id": 1108,
+              "part": "3713.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3260
+            },
+            {
+              "id": 1109,
+              "part": "3713.dat",
+              "color": 135,
+              "file": "8274 - m-1d''r.ldr",
+              "line": 3261
+            },
+            {
+              "id": 1110,
+              "part": "32251.dat",
+              "color": 72,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3273
+            },
+            {
+              "id": 1111,
+              "part": "32251.dat",
+              "color": 72,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3274
+            },
+            {
+              "id": 1112,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3275
+            },
+            {
+              "id": 1113,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3277
+            },
+            {
+              "id": 1114,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3278
+            },
+            {
+              "id": 1115,
+              "part": "32039.dat",
+              "color": 71,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3279
+            },
+            {
+              "id": 1116,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''s.ldr",
+              "line": 3280
+            },
+            {
+              "id": 1117,
+              "part": "2905.dat",
+              "color": 4,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3292
+            },
+            {
+              "id": 1118,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3293
+            },
+            {
+              "id": 1119,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3294
+            },
+            {
+              "id": 1120,
+              "part": "2905.dat",
+              "color": 4,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3296
+            },
+            {
+              "id": 1121,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3297
+            },
+            {
+              "id": 1122,
+              "part": "44809.dat",
+              "color": 0,
+              "file": "8274 - m-1d''t.ldr",
+              "line": 3299
+            },
+            {
+              "id": 1123,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2932
+            },
+            {
+              "id": 1124,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2933
+            },
+            {
+              "id": 1125,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2934
+            },
+            {
+              "id": 1126,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2935
+            },
+            {
+              "id": 1127,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2936
+            },
+            {
+              "id": 1128,
+              "part": "8274 - ls50.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2937
+            },
+            {
+              "id": 1129,
+              "part": "32525.dat",
+              "color": 4,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3311
+            },
+            {
+              "id": 1130,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3312
+            },
+            {
+              "id": 1131,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3313
+            },
+            {
+              "id": 1132,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3314
+            },
+            {
+              "id": 1133,
+              "part": "41239.dat",
+              "color": 4,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3316
+            },
+            {
+              "id": 1134,
+              "part": "32525.dat",
+              "color": 4,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3311
+            },
+            {
+              "id": 1135,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3312
+            },
+            {
+              "id": 1136,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3313
+            },
+            {
+              "id": 1137,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3314
+            },
+            {
+              "id": 1138,
+              "part": "41239.dat",
+              "color": 4,
+              "file": "8274 - m-1d''u.ldr",
+              "line": 3316
+            },
+            {
+              "id": 1139,
+              "part": "32525.dat",
+              "color": 4,
+              "file": "8274 - m-1d''.ldr",
+              "line": 2942
+            }
+          ],
+          "group": "8274 - m-1d''.ldr: 164 parts #894843ec",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "164 parts, 3 × Technic Beam 2 x 4 Liftarm Bent 90, 4 × Technic Pin Long with Friction and Slot among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8274 - main.ldr",
+          "message": "2 parts not connected to the main body in 8274 - main.ldr: 3032.dat (line 119), 3068b.dat (line 121)",
+          "parts": [
+            {
+              "id": 522,
+              "part": "3032.dat",
+              "color": 71,
+              "file": "8274 - m-1.ldr",
+              "line": 119
+            },
+            {
+              "id": 523,
+              "part": "3068b.dat",
+              "color": 0,
+              "file": "8274 - m-1.ldr",
+              "line": 121
+            }
+          ],
+          "group": "8274 - m-1.ldr: 2 parts #afc3a889",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Plate 4 x 6, Tile 2 x 2 with Groove)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8274 - main.ldr",
+          "message": "1 part not connected to the main body in 8274 - main.ldr: 44350.dat (line 124)",
+          "parts": [
+            {
+              "id": 535,
+              "part": "44350.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 124
+            }
+          ],
+          "group": "8274 - m-1.ldr: 1 part #db2cfe2f",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Panel Fairing #20)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "8274 - main.ldr",
+          "message": "1 part not connected to the main body in 8274 - main.ldr: 44351.dat (line 406)",
+          "parts": [
+            {
+              "id": 904,
+              "part": "44351.dat",
+              "color": 27,
+              "file": "8274 - m-1.ldr",
+              "line": 406
+            }
+          ],
+          "group": "8274 - m-1.ldr: 1 part #088265ae",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Panel Fairing #21)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 3603,
+        "snapEdges": 1331,
+        "contactEdges": 380,
+        "components": 5,
+        "floating": 168,
+        "flexibleRuns": 7,
+        "ms": 629,
+        "submodelFloating": 168,
+        "repeatsDropped": 4
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 35,
+          "message": "8274 - m-1.ldr step 35: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 36,
+          "message": "8274 - m-1.ldr step 36: 2 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 37,
+          "message": "8274 - m-1.ldr step 37: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 38,
+          "message": "8274 - m-1.ldr step 38: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 39,
+          "message": "8274 - m-1.ldr step 39: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 40,
+          "message": "8274 - m-1.ldr step 40: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 41,
+          "message": "8274 - m-1.ldr step 41: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 43,
+          "message": "8274 - m-1.ldr step 43: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 44,
+          "message": "8274 - m-1.ldr step 44: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 45,
+          "message": "8274 - m-1.ldr step 45: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 46,
+          "message": "8274 - m-1.ldr step 46: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 47,
+          "message": "8274 - m-1.ldr step 47: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 48,
+          "message": "8274 - m-1.ldr step 48: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 50,
+          "message": "8274 - m-1.ldr step 50: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 51,
+          "message": "8274 - m-1.ldr step 51: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 52,
+          "message": "8274 - m-1.ldr step 52: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 54,
+          "message": "8274 - m-1.ldr step 54: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 56,
+          "message": "8274 - m-1.ldr step 56: 3 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 57,
+          "message": "8274 - m-1.ldr step 57: 4 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 59,
+          "message": "8274 - m-1.ldr step 59: 4 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 60,
+          "message": "8274 - m-1.ldr step 60: 4 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 61,
+          "message": "8274 - m-1.ldr step 61: 4 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1.ldr",
+          "step": 62,
+          "message": "8274 - m-1.ldr step 62: 4 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1c.ldr",
+          "step": 5,
+          "message": "8274 - m-1c.ldr step 5: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1c.ldr",
+          "step": 6,
+          "message": "8274 - m-1c.ldr step 6: 4 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1gf.ldr",
+          "step": 1,
+          "message": "8274 - m-1gf.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "8274 - m-1mh.ldr",
+          "step": 1,
+          "message": "8274 - m-1mh.ldr step 1: 2 parts in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

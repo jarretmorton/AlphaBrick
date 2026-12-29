@@ -1,0 +1,10 @@
+# livewire set 1363 model 1678: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28074
+## downloadModel: HTTP 200, 667833 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 42123 - McLaren Senna GTR.mpd (488924 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"42123 - McLaren Senna GTR.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"5KM4paNYezSYemuMcAPF","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1678/42123-1.png?v=1795741435
+## viewModel: HTTP 200, 15981 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1678,"mainModelName":"42123-1.mpd"}},{"name":"sync-action-modals","params":{"id":"5KM4paNYezSYemuMcAPF","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1678/42123-1.png?v=1795741435

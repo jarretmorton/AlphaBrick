@@ -1,0 +1,10 @@
+# livewire set 376 model 409: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 28070
+## downloadModel: HTTP 200, 68908 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 6389 - Fire Control Center.mpd (39737 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"6389 - Fire Control Center.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"WV7OzEQ0EKdRkNWeOC5D","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/409/6389-1.png?v=1795735940
+## viewModel: HTTP 200, 15967 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":409,"mainModelName":"6389-1.mpd"}},{"name":"sync-action-modals","params":{"id":"WV7OzEQ0EKdRkNWeOC5D","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/409/6389-1.png?v=1795735940

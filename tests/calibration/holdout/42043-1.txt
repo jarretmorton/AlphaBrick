@@ -1,0 +1,223 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/42043---mercedes-benz-arocs-3245.mpd
+  L1 file          FAIL     39 issues
+  L2 collisions    FAIL     57 issues
+  L3 connectivity  FAIL     29 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     78 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 70 blocking, 133 warnings; 7324 parts, 77 submodels, 415 steps, 29.5 s (inset 0.5 LDU)
+
+  ✗ L1 duplicate: duplicate 2780.dat at the same place
+  ✗ L1 duplicate: duplicate 41677.dat at the same place
+  ✗ L2 collision: 2817.dat "Plate 2 x 2 with Holes" (line 10218 of 42043 - cabin.ldr, instance at root line 405) intersects 62462.dat "Technic Pin Joiner Round with Slot" (line 10225 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 9617 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 98138.dat "Tile 1 x 1 Round with Groove" (line 9619 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat "Moved to 2654a" (line 9631 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 32140.dat "Technic Beam 2 x 4 Liftarm Bent 90" (line 9840 of 42043 - cabin.ldr, instance at root line 405) intersects 32348.dat "Technic Beam 4 x 4 Liftarm Bent 53.13" (line 10067 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 61184.dat "Technic Pin 1/2 with Bar 2L" (line 13761 of 42043 - cabinroof.ldr, instance at root line 405) intersects 32291.dat "Technic Cross Block 2 x 2 (Axle/Twin Pin)" (line 10175 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 61184.dat "Technic Pin 1/2 with Bar 2L" (line 13761 of 42043 - cabinroof.ldr, instance at root line 405) intersects 43093.dat "Technic Axle Pin with Friction" (line 10176 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 3069b.dat "Tile 1 x 2 with Groove" (line 9618 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat "Moved to 2654a" (line 9631 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 3069b.dat "Tile 1 x 2 with Groove" (line 9618 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 15573.dat "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud" (line 9720 of 42043 - frontbump2.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 6141.dat "Plate 1 x 1 Round" (line 9616 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 42003.dat "Technic Cross Block 1 x 3 (Axle/Pin/Pin)" (line 9890 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat "Technic Beam 5" (line 10054 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 9887 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat "Technic Beam 5" (line 10054 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 6558.dat "Technic Pin Long with Friction and Slot" (line 9877 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat "Technic Beam 5" (line 10054 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 58119.dat "Electric Power Functions 9V Battery Box (Complete)" (line 384) intersects 4519.dat "Technic Axle 3" (line 13690 of 42043 - seat.ldr, instance at root line 405)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 4254.dat "Technic Shock Absorber 6.5L Piston Rod" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 4254.dat "Technic Shock Absorber 6.5L Piston Rod" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187)
+  ✗ L2 collision: 58119.dat "Electric Power Functions 9V Battery Box (Complete)" (line 384) intersects 32523.dat "Technic Beam 3" (line 13691 of 42043 - seat.ldr, instance at root line 405)
+  ✗ L2 collision: 58119.dat "Electric Power Functions 9V Battery Box (Complete)" (line 384) intersects 32523.dat "Technic Beam 3" (line 13686 of 42043 - seat.ldr, instance at root line 405)
+  ✗ L2 collision: 58119.dat "Electric Power Functions 9V Battery Box (Complete)" (line 384) intersects 43093.dat "Technic Axle Pin with Friction" (line 13687 of 42043 - seat.ldr, instance at root line 405)
+  ✗ L2 collision: 58119.dat "Electric Power Functions 9V Battery Box (Complete)" (line 384) intersects 4519.dat "Technic Axle 3" (line 13690 of 42043 - seat.ldr, instance at root line 405)
+  ✗ L2 collision: 42043 - 18938.dat "Technic Turntable 60 Tooth Top" (line 9160 of 42043 - armbase.ldr, instance at root line 382) intersects 32270.dat "Technic Gear 12 Tooth Double Bevel" (line 9166 of 42043 - armbase.ldr, instance at root line 382)
+  ✗ L2 collision: 6628.dat "Technic Pin Towball with Friction" (line 5806 of 42043 - chassisrear2.ldr, instance at root line 256) intersects 32005.dat "Technic Steering Link 6L Type 2" (line 6074 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 3673.dat "Technic Pin" (line 5678 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5778 of 42043 - chassisrear.ldr, instance at root line 256)
+  ✗ L2 collision: 3673.dat "Technic Pin" (line 5680 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5776 of 42043 - chassisrear.ldr, instance at root line 256)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 5892 of 42043 - dumplift.ldr, instance at root line 256) intersects 2780.dat "Technic Pin with Friction and Slots" (line 5894 of 42043 - dumplift.ldr, instance at root line 256)
+  ✗ L2 collision: 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 10266 of 42043 - dashboard.ldr, instance at root line 405) intersects 41677.dat "Technic Beam 2 x 0.5 Liftarm" (line 10278 of 42043 - dashboard.ldr, instance at root line 405)
+  ✗ L2 collision: 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5776 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat "Technic Pin Towball with Friction" (line 6066 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5778 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat "Technic Pin Towball with Friction" (line 6064 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 450 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat "Technic Axle Joiner Inline Smooth" (line 9807 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 418 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat "Technic Axle Joiner Inline Smooth" (line 9807 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 6628.dat "Technic Pin Towball with Friction" (line 5651 of 42043 - chassisrear.ldr, instance at root line 256) intersects 32005.dat "Technic Steering Link 6L Type 2" (line 6073 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 450 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat "Technic Axle 3" (line 9808 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 418 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat "Technic Axle 3" (line 9808 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 449 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat "Technic Axle 3" (line 9808 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 417 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat "Technic Axle 3" (line 9808 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 6536.dat "Technic Cross Block 1 x 2 (Axle/Pin)" (line 449 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat "Technic Axle Joiner Inline Smooth" (line 9809 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 2736.dat "Technic Axle Towball" (line 1320 of 42043 - steeringgear1.ldr, instance at root line 119) intersects 32005.dat "Technic Steering Link 6L Type 2" (line 4885 of 42043 - frontaxle.ldr, instance at root line 187)
+  ✗ L2 collision: 2780.dat "Technic Pin with Friction and Slots" (line 417 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat "Technic Axle Joiner Inline Smooth" (line 9809 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 3673.dat "Technic Pin" (line 5674 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5777 of 42043 - chassisrear.ldr, instance at root line 256)
+  ✗ L2 collision: 3673.dat "Technic Pin" (line 5676 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5775 of 42043 - chassisrear.ldr, instance at root line 256)
+  ✗ L2 collision: 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5775 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat "Technic Pin Towball with Friction" (line 6067 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 15459.dat "Technic Suspension Arm 1 x 5 Type 1" (line 5777 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat "Technic Pin Towball with Friction" (line 6065 of 42043 - rearaxles.ldr, instance at root line 256)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 92907.dat "Technic Cross Block 2 x 2 x 2 Bent 90 Split (Pin/Twin Axle)" (line 192)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 92907.dat "Technic Cross Block 2 x 2 x 2 Bent 90 Split (Pin/Twin Axle)" (line 168)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 4254.dat "Technic Shock Absorber 6.5L Piston Rod" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165)
+  ✗ L2 collision: 4255.dat "Technic Shock Absorber 6.5L Cylinder" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 4254.dat "Technic Shock Absorber 6.5L Piston Rod" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187)
+  ✗ L2 collision: 32316.dat "Technic Beam 5" (line 189) intersects 32054.dat "Technic Pin Long with Stop Bush" (line 9663 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 15573.dat "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud" (line 9713 of 42043 - frontbump2.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 61184.dat "Technic Pin 1/2 with Bar 2L" (line 13760 of 42043 - cabinroof.ldr, instance at root line 405) intersects 32291.dat "Technic Cross Block 2 x 2 (Axle/Twin Pin)" (line 10172 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 61184.dat "Technic Pin 1/2 with Bar 2L" (line 13760 of 42043 - cabinroof.ldr, instance at root line 405) intersects 43093.dat "Technic Axle Pin with Friction" (line 10174 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 6141.dat "Plate 1 x 1 Round" (line 9608 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 3069b.dat "Tile 1 x 2 with Groove" (line 9611 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat "Moved to 2654a" (line 9628 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 3069b.dat "Tile 1 x 2 with Groove" (line 9611 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 98138.dat "Tile 1 x 1 Round with Groove" (line 9610 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat "Moved to 2654a" (line 9628 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 3023.dat "Moved to 3023b" (line 9609 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat "Plate 2 x 2 Round with Axlehole" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)
+  ✗ L2 collision: 43093.dat "Technic Axle Pin with Friction" (line 10166 of 42043 - cabin.ldr, instance at root line 405) intersects 87618.dat "Bar 4.5L with Handle" (line 10188 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L2 collision: 32140.dat "Technic Beam 2 x 4 Liftarm Bent 90" (line 9834 of 42043 - cabin.ldr, instance at root line 405) intersects 32348.dat "Technic Beam 4 x 4 Liftarm Bent 53.13" (line 10083 of 42043 - cabin.ldr, instance at root line 405)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 6536.dat (line 439)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5775)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5776)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5777)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5778)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 3713.dat (line 14080)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - 2ndaxle.ldr: 4255.dat (line 1521)
+  ✗ L3 floating: 144 parts not connected to the main body in 42043 - chassisrear.ldr: 4254.dat (line 6208), 4254.dat (line 6208), 4254.dat (line 6208), 4254.dat (line 6208), 64179.dat (line 5995), 15461.dat (line 5996), …
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - shock-06_5l-hard-1.ldr: 4254.dat (line 1524)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - armpiston1.ldr: 42043 - 19467c01.dat (line 10302)
+  ✗ L3 floating: 1 part not connected to the main body in 42043 - arm2ndsection.ldr: 42043 - 19467c01.dat (line 12182)
+  ! L1 rotation-rounded: 92907.dat rotation is imprecise (error 0.0048); checked as the nearest rotation
+  ! L1 rotation-rounded: 6587.dat rotation is imprecise (error 0.0030); checked as the nearest rotation
+  ! L1 rotation-rounded: 92907.dat rotation is imprecise (error 0.0048); checked as the nearest rotation
+  ! L1 rotation-rounded: 6587.dat rotation is imprecise (error 0.0048); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0040); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0021); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0022); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0023); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0026); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 40490.dat rotation is imprecise (error 0.0040); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation
+  ! L1 rotation-rounded: 3701.dat rotation is imprecise (error 0.0040); checked as the nearest rotation
+  ! L1 rotation-rounded: 87079.dat rotation is imprecise (error 0.0040); checked as the nearest rotation
+  ! L1 rotation-rounded: 87079.dat rotation is imprecise (error 0.0040); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 40490.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 3701.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 87079.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 87079.dat rotation is imprecise (error 0.0044); checked as the nearest rotation
+  ! L1 rotation-rounded: 4519.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 60483.dat rotation is imprecise (error 0.0050); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation
+  ! L1 rotation-rounded: 3713.dat rotation is imprecise (error 0.0020); checked as the nearest rotation
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42043 - 2943-v2.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 embedded-no-connection-data: embedded part without connection data: 42043 - 47223-v2-p1.dat (no official part of that name); it connects only by its studs and by contact
+  ! L3 no-connection-data: 15 parts have no (or only generic) connection data and count as connected by contact: 42043 - 2943-v2.dat×1, 2941.dat×2, 32019.dat×12
+  ! L3 flexible-run: flexible run of 2183 segments (u9190.dat, 166.dat) checked as one body: its ends connect 42043 - 2850b.dat (line 432), 2780.dat (line 433), 2780.dat (line 434), 42043 - 2850b.dat (line 435), …
+  ! L3 flexible-run: flexible run of 370 segments (166.dat) checked as one body: its ends connect 40490.dat (line 9209), 32140.dat (line 9223), 40490.dat (line 9227), 3705.dat (line 12137), …
+  ! L3 flexible-run: flexible run of 302 segments (166.dat) checked as one body: its ends connect 42003.dat (line 12844), 32291.dat (line 12858), 165.dat (line 13318), 165.dat (line 13321)
+  ! L3 flexible-run: flexible run of 302 segments (166.dat) checked as one body: its ends connect 42003.dat (line 12845), 32291.dat (line 12858), 165.dat (line 13318), 165.dat (line 13321)
+  ! L3 flexible-run: flexible run of 204 segments (166.dat) checked as one body: its ends connect 15100.dat (line 528), 6536.dat (line 148), 165.dat (line 5119), 165.dat (line 5122), …
+  ! L3 flexible-run: flexible run of 168 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12865), 165.dat (line 12917), 165.dat (line 13108), 165.dat (line 13111)
+  ! L3 flexible-run: flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12139), 32063.dat (line 9284), 165.dat (line 12663), 165.dat (line 12666)
+  ! L3 flexible-run: flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12185), 165.dat (line 12663), 165.dat (line 12666)
+  ! L3 flexible-run: flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12185), 32063.dat (line 9288), 165.dat (line 12663), 165.dat (line 12666)
+  ! L3 flexible-run: flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12139), 165.dat (line 12663), 165.dat (line 12666)
+  ! L3 flexible-run: flexible run of 153 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12865), 165.dat (line 12917), 165.dat (line 12920)
+  ! L3 flexible-run: flexible run of 57 segments (166.dat) checked as one body: its ends connect 32269.dat (line 1361), 40490.dat (line 8743), 40490.dat (line 8754), 165.dat (line 8808), …
+  ! L3 flexible-run: flexible run of 51 segments (166.dat) checked as one body: its ends connect 42003.dat (line 9340), 3713.dat (line 9341), 165.dat (line 9487), 165.dat (line 9490)
+  ! L3 flexible-run: flexible run of 41 segments (166.dat) checked as one body: its ends connect 165.dat (line 9410), 165.dat (line 9413)
+  ! L3 flexible-run: flexible run of 14 segments (166.dat) checked as one body: its ends connect 2780.dat (line 9153), 42043 - 47223-v2-p1.dat (line 9156), 165.dat (line 8900), 165.dat (line 8903)
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 6: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 7: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 8: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 10: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 11: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 12: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 15: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 16: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 17: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 18: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 19: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 20: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 21: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 22: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 23: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 24: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 25: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 26: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 27: 3 parts in 3 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 28: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 29: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 30: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 31: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 32: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 33: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 34: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 35: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 36: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 37: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 38: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 39: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 40: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 41: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 42: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 43: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 44: 149 parts in 6 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 45: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 46: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 47: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 48: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 49: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 50: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 51: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 52: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 53: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 54: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 55: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 56: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - mercedes-benz arocs 3245.ldr step 57: 5 parts in 5 separate groups until a later step
+  ! step floating-at-step: 42043 - fakeengine.ldr step 3: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - 2ndaxle.ldr step 5: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42043 - frontaxle.ldr step 5: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42043 - frontoutrigger.ldr step 9: 28 parts in 1 separate group until a later step
+  ! step floating-at-step: 42043 - chassisrear.ldr step 18: 8 parts in 8 separate groups until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 15: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 16: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 17: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 18: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 19: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 20: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 21: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 22: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 23: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - armbase.ldr step 24: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 8: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 9: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 10: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 11: 14 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 12: 17 parts in 2 separate groups until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dump.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - arm2ndsection.ldr step 5: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - arm3rdsection.ldr step 4: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dumplatch.ldr step 3: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 42043 - dumplatch.ldr step 4: 1 part in 1 separate group until a later step
+  · L3 embedded-official: embedded 42043 - 18938.dat checked with the connection data and description of official 18938.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - 18943.dat checked with the connection data and description of official 18943.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - 19466c01.dat checked with the connection data and description of official 19466c01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - 19467c01.dat checked with the connection data and description of official 19467c01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - 2850b.dat checked with the connection data and description of official 2850b.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - 33299b.dat checked with the connection data and description of official 33299b.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - u9111c01.dat checked with the connection data and description of official u9111c01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 42043 - u9145c01.dat checked with the connection data and description of official u9145c01.dat (bounding boxes agree within 0 LDU)
+wrote tests/calibration/holdout/42043-1.json
+exit 1

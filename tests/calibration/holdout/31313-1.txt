@@ -1,0 +1,56 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/31313---mindstorms-ev3---spike3r.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     5 issues
+  L3 connectivity  FAIL     13 issues
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     24 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 13 blocking, 29 warnings; 3360 parts, 18 submodels, 67 steps, 29.3 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 32524.dat "Technic Beam 7" (line 1080 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat "Technic Pin Towball with Friction" (line 1148 of 31313 - body.ldr, instance at root line 8)
+  ✗ L2 collision: 32293.dat "Technic Steering Link 9L" (line 1147 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat "Technic Pin Towball with Friction" (line 1148 of 31313 - body.ldr, instance at root line 8)
+  ✗ L2 collision: 6628.dat "Technic Pin Towball with Friction" (line 1083 of 31313 - body.ldr, instance at root line 8) intersects 6628.dat "Technic Pin Towball with Friction" (line 1148 of 31313 - body.ldr, instance at root line 8)
+  ✗ L2 collision: 41678.dat "Technic Cross Block 2 x 2 Split (Axle/Twin Pin)" (line 961 of 31313 - tail.ldr, instance at root line 8) intersects 54271.dat "Constraction Weapon Ball Shooter" (line 977 of 31313 - tail.ldr, instance at root line 8)
+  ✗ L2 collision: 41678.dat "Technic Cross Block 2 x 2 Split (Axle/Twin Pin)" (line 952 of 31313 - tail.ldr, instance at root line 8) intersects 54271.dat "Constraction Weapon Ball Shooter" (line 977 of 31313 - tail.ldr, instance at root line 8)
+  ✗ L3 floating: 44 parts not connected to the main body in 31313 - main.ldr: 99617c01.dat (line 912), 6558.dat (line 941), 6558.dat (line 942), 6558.dat (line 943), 6558.dat (line 944), 32524.dat (line 946), …
+  ✗ L3 floating: 27 parts not connected to the main body in 31313 - main.ldr: 72156.dat (line 3684), 2780.dat (line 3685), 2780.dat (line 3686), 2780.dat (line 3687), 2780.dat (line 3688), 6536.dat (line 3690), …; 31313 - beaconbug.ldr stand apart but rest on nothing: lowest point 16.55 LDU above the floor, nearest other part 9.09 LDU away (41669.dat, line 2704)
+  ✗ L3 floating: 1 part not connected to the main body in 31313 - main.ldr: 2780.dat (line 1087)
+  ✗ L3 floating: 1 part not connected to the main body in 31313 - main.ldr: 6628.dat (line 1148)
+  ✗ L3 floating: 1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 978)
+  ✗ L3 floating: 1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 986)
+  ✗ L3 floating: 1 part not connected to the main body in 31313 - main.ldr: 54821.dat (line 987)
+  ✗ L3 floating: 4 parts not connected to the main body in 31313 - claws.ldr: 48989.dat (line 2697), 6628.dat (line 2698), 42610.dat (line 2699), 42610.dat (line 2700)
+  ! L3 no-connection-data: 8 parts have no (or only generic) connection data and count as connected by contact: 933c01.dat×8
+  ! L3 flexible-run: flexible run of 876 segments (932.dat) checked as one body: its ends connect 95646c01.dat (line 983), 6536.dat (line 2717), 933c01.dat (line 2770), 933c01.dat (line 2773)
+  ! L3 flexible-run: flexible run of 773 segments (932.dat) checked as one body: its ends connect 95658.dat (line 997), 64179.dat (line 907), 933c01.dat (line 96), 933c01.dat (line 99)
+  ! L3 flexible-run: flexible run of 744 segments (932.dat) checked as one body: its ends connect 95658.dat (line 997), 933c01.dat (line 1214), 933c01.dat (line 1217), 64179.dat (line 907), …
+  ! L3 flexible-run: flexible run of 587 segments (932.dat) checked as one body: its ends connect 933c01.dat (line 2066), 933c01.dat (line 2069)
+  ! step floating-at-step: 31313 - spike3r.ldr step 1: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 31313 - spike3r.ldr step 2: 49 parts in 6 separate groups until a later step
+  ! step floating-at-step: 31313 - spike3r.ldr step 3: 57 parts in 8 separate groups until a later step
+  ! step floating-at-step: 31313 - spike3r.ldr step 4: 49 parts in 6 separate groups until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 2: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 3: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 4: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 5: 5 parts in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 6: 13 parts in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 7: 21 parts in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 8: 28 parts in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 9: 29 parts in 1 separate group until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 10: 30 parts in 2 separate groups until a later step
+  ! step floating-at-step: 31313 - tail.ldr step 11: 45 parts in 2 separate groups until a later step
+  ! step floating-at-step: 31313 - body.ldr step 12: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 13: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 14: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 15: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 16: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 17: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 18: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 31313 - body.ldr step 19: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 31313 - body.ldr step 20: 2 parts in 2 separate groups until a later step
+  ! step floating-at-step: 31313 - claws.ldr step 2: 4 parts in 1 separate group until a later step
+  · L3 embedded-official: embedded 31313 - 64391d01.dat checked with the connection data and description of official 64391d01.dat (bounding boxes agree within 0 LDU)
+  · L3 embedded-official: embedded 31313 - 64683d01.dat checked with the connection data and description of official 64683d01.dat (bounding boxes agree within 0 LDU)
+wrote tests/calibration/holdout/31313-1.json
+exit 1

@@ -1,0 +1,16 @@
+# livewire set 1018 model 1215: csrf yes, update https://library.ldraw.org/livewire-c8d7718a/update, 3 components, action at 30442
+## downloadModel: HTTP 200, 602823 bytes, application/json
+   effects: returns, html, partials, download, dispatches
+   downloaded 31313 - Mindstorms EV3 - Spike3r.mpd (426979 bytes)
+   {"returns":[null],"partials":[],"download":{"name":"31313 - Mindstorms EV3 - Spike3r.mpd","contentType":"text/plain"},"dispatches":[{"name":"sync-action-modals","params":{"id":"WoCGe3BBtXehf1EdeeHF","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1215/31313-1_Spike3r.png?v=1758944953
+   url https://library.ldraw.org/media/omr_models/1216/31313-1_Track3r.png?v=1758944953
+   url https://library.ldraw.org/media/omr_models/1530/31313-1_Spike3r.png?v=1795740756
+   url https://library.ldraw.org/media/omr_models/1531/31313-1_Track3r.png?v=1795740765
+## viewModel: HTTP 200, 33572 bytes, application/json
+   effects: returns, html, partials, dispatches
+   {"returns":[null],"partials":[],"dispatches":[{"name":"open-modal","params":{"id":"ldbi"}},{"name":"ldbi-render-model","params":{"modelId":1215,"mainModelName":"31313-1_Spike3r.mpd"}},{"name":"sync-action-modals","params":{"id":"WoCGe3BBtXehf1EdeeHF","newActionNestingIndex":null,"shouldOverlayParentActions":false}}]}
+   url https://library.ldraw.org/media/omr_models/1215/31313-1_Spike3r.png?v=1758944953
+   url https://library.ldraw.org/media/omr_models/1216/31313-1_Track3r.png?v=1758944953
+   url https://library.ldraw.org/media/omr_models/1530/31313-1_Spike3r.png?v=1795740756
+   url https://library.ldraw.org/media/omr_models/1531/31313-1_Track3r.png?v=1795740765

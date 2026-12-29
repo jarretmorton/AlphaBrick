@@ -1,0 +1,4313 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/42043---mercedes-benz-arocs-3245.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 70,
+    "warnings": 133,
+    "parts": 7324,
+    "submodels": 77,
+    "steps": 415,
+    "ms": 29474
+  },
+  "levels": {
+    "L1": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "92907.dat rotation is imprecise (error 0.0048); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1166,
+              "part": "92907.dat",
+              "color": 0,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 192
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "6587.dat rotation is imprecise (error 0.0030); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1167,
+              "part": "6587.dat",
+              "color": 28,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 193
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "92907.dat rotation is imprecise (error 0.0048); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1168,
+              "part": "92907.dat",
+              "color": 0,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 194
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "6587.dat rotation is imprecise (error 0.0048); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 1170,
+              "part": "6587.dat",
+              "color": 28,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 196
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0040); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 2825,
+              "part": "165.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-10.ldr",
+              "line": 10582
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0021); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3072,
+              "part": "165.dat",
+              "color": 375,
+              "file": "42043 - pneumatichose-13.ldr",
+              "line": 10912
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0022); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3378,
+              "part": "165.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-15.ldr",
+              "line": 11296
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0023); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3561,
+              "part": "165.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-16.ldr",
+              "line": 11520
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0026); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3731,
+              "part": "165.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-17.ldr",
+              "line": 11731
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0050); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 3912,
+              "part": "165.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-18.ldr",
+              "line": 11953
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4085,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9260
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4086,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9261
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4087,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9262
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4088,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9263
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "40490.dat rotation is imprecise (error 0.0040); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4089,
+              "part": "40490.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9264
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4090,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9265
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0028); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4091,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9266
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3701.dat rotation is imprecise (error 0.0040); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4092,
+              "part": "3701.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9267
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "87079.dat rotation is imprecise (error 0.0040); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4093,
+              "part": "87079.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9268
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "87079.dat rotation is imprecise (error 0.0040); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4094,
+              "part": "87079.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9269
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4095,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9270
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4096,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9271
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4097,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9272
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4098,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9273
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "40490.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4099,
+              "part": "40490.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9274
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4100,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9275
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "2780.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4101,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9276
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3701.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4102,
+              "part": "3701.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9277
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "87079.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4103,
+              "part": "87079.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9278
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "87079.dat rotation is imprecise (error 0.0044); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 4104,
+              "part": "87079.dat",
+              "color": 4,
+              "file": "42043 - armbase.ldr",
+              "line": 9279
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "4519.dat rotation is imprecise (error 0.0050); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5191,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - arm3rdsection.ldr",
+              "line": 12851
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "60483.dat rotation is imprecise (error 0.0050); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5192,
+              "part": "60483.dat",
+              "color": 72,
+              "file": "42043 - arm3rdsection.ldr",
+              "line": 12852
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5218,
+              "part": "165.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-22.ldr",
+              "line": 12920
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5373,
+              "part": "165.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-23.ldr",
+              "line": 13111
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5543,
+              "part": "165.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13321
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "165.dat rotation is imprecise (error 0.0025); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 5847,
+              "part": "165.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13321
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "warn",
+          "code": "rotation-rounded",
+          "message": "3713.dat rotation is imprecise (error 0.0020); checked as the nearest rotation",
+          "parts": [
+            {
+              "id": 6155,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "42043 - armbase.ldr",
+              "line": 9305
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 2780.dat at the same place",
+          "parts": [
+            {
+              "id": 1880,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - dumplift.ldr",
+              "line": 5892
+            },
+            {
+              "id": 1882,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - dumplift.ldr",
+              "line": 5894
+            }
+          ]
+        },
+        {
+          "level": "L1",
+          "severity": "block",
+          "code": "duplicate",
+          "message": "duplicate 41677.dat at the same place",
+          "parts": [
+            {
+              "id": 6616,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "42043 - dashboard.ldr",
+              "line": 10266
+            },
+            {
+              "id": 6627,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "42043 - dashboard.ldr",
+              "line": 10278
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "parts": 7324,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2817.dat \"Plate 2 x 2 with Holes\" (line 10218 of 42043 - cabin.ldr, instance at root line 405) intersects 62462.dat \"Technic Pin Joiner Round with Slot\" (line 10225 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 7027,
+              "part": "2817.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10218
+            },
+            {
+              "id": 7033,
+              "part": "62462.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10225
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 9617 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6393,
+              "part": "3023.dat",
+              "color": 57,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9617
+            },
+            {
+              "id": 6404,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9630
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "98138.dat \"Tile 1 x 1 Round with Groove\" (line 9619 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat \"Moved to 2654a\" (line 9631 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6395,
+              "part": "98138.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9619
+            },
+            {
+              "id": 6405,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9631
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32140.dat \"Technic Beam 2 x 4 Liftarm Bent 90\" (line 9840 of 42043 - cabin.ldr, instance at root line 405) intersects 32348.dat \"Technic Beam 4 x 4 Liftarm Bent 53.13\" (line 10067 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6538,
+              "part": "32140.dat",
+              "color": 72,
+              "file": "42043 - cabin.ldr",
+              "line": 9840
+            },
+            {
+              "id": 6867,
+              "part": "32348.dat",
+              "color": 72,
+              "file": "42043 - cabin.ldr",
+              "line": 10067
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "61184.dat \"Technic Pin 1/2 with Bar 2L\" (line 13761 of 42043 - cabinroof.ldr, instance at root line 405) intersects 32291.dat \"Technic Cross Block 2 x 2 (Axle/Twin Pin)\" (line 10175 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6973,
+              "part": "61184.dat",
+              "color": 71,
+              "file": "42043 - cabinroof.ldr",
+              "line": 13761
+            },
+            {
+              "id": 6988,
+              "part": "32291.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10175
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "61184.dat \"Technic Pin 1/2 with Bar 2L\" (line 13761 of 42043 - cabinroof.ldr, instance at root line 405) intersects 43093.dat \"Technic Axle Pin with Friction\" (line 10176 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6973,
+              "part": "61184.dat",
+              "color": 71,
+              "file": "42043 - cabinroof.ldr",
+              "line": 13761
+            },
+            {
+              "id": 6989,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - cabin.ldr",
+              "line": 10176
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3069b.dat \"Tile 1 x 2 with Groove\" (line 9618 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat \"Moved to 2654a\" (line 9631 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6394,
+              "part": "3069b.dat",
+              "color": 72,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9618
+            },
+            {
+              "id": 6405,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9631
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3069b.dat \"Tile 1 x 2 with Groove\" (line 9618 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6394,
+              "part": "3069b.dat",
+              "color": 72,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9618
+            },
+            {
+              "id": 6404,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9630
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15573.dat \"Plate 1 x 2 with Groove with 1 Centre Stud, without Understud\" (line 9720 of 42043 - frontbump2.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6352,
+              "part": "15573.dat",
+              "color": 0,
+              "file": "42043 - frontbump2.ldr",
+              "line": 9720
+            },
+            {
+              "id": 6404,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9630
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6141.dat \"Plate 1 x 1 Round\" (line 9616 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9630 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6392,
+              "part": "6141.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9616
+            },
+            {
+              "id": 6404,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9630
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "42003.dat \"Technic Cross Block 1 x 3 (Axle/Pin/Pin)\" (line 9890 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat \"Technic Beam 5\" (line 10054 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6584,
+              "part": "42003.dat",
+              "color": 72,
+              "file": "42043 - cabin.ldr",
+              "line": 9890
+            },
+            {
+              "id": 6856,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10054
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 9887 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat \"Technic Beam 5\" (line 10054 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6582,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 9887
+            },
+            {
+              "id": 6856,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10054
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6558.dat \"Technic Pin Long with Friction and Slot\" (line 9877 of 42043 - cabin.ldr, instance at root line 405) intersects 32316.dat \"Technic Beam 5\" (line 10054 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6573,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - cabin.ldr",
+              "line": 9877
+            },
+            {
+              "id": 6856,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10054
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58119.dat \"Electric Power Functions 9V Battery Box (Complete)\" (line 384) intersects 4519.dat \"Technic Axle 3\" (line 13690 of 42043 - seat.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6296,
+              "part": "58119.dat",
+              "color": 71,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 384
+            },
+            {
+              "id": 6700,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - seat.ldr",
+              "line": 13690
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 4254.dat \"Technic Shock Absorber 6.5L Piston Rod\" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165)",
+          "parts": [
+            {
+              "id": 1050,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1051,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1524
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 4254.dat \"Technic Shock Absorber 6.5L Piston Rod\" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187)",
+          "parts": [
+            {
+              "id": 1157,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1158,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1524
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58119.dat \"Electric Power Functions 9V Battery Box (Complete)\" (line 384) intersects 32523.dat \"Technic Beam 3\" (line 13691 of 42043 - seat.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6296,
+              "part": "58119.dat",
+              "color": 71,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 384
+            },
+            {
+              "id": 6701,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "42043 - seat.ldr",
+              "line": 13691
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58119.dat \"Electric Power Functions 9V Battery Box (Complete)\" (line 384) intersects 32523.dat \"Technic Beam 3\" (line 13686 of 42043 - seat.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6296,
+              "part": "58119.dat",
+              "color": 71,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 384
+            },
+            {
+              "id": 6674,
+              "part": "32523.dat",
+              "color": 1,
+              "file": "42043 - seat.ldr",
+              "line": 13686
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58119.dat \"Electric Power Functions 9V Battery Box (Complete)\" (line 384) intersects 43093.dat \"Technic Axle Pin with Friction\" (line 13687 of 42043 - seat.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6296,
+              "part": "58119.dat",
+              "color": 71,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 384
+            },
+            {
+              "id": 6675,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - seat.ldr",
+              "line": 13687
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "58119.dat \"Electric Power Functions 9V Battery Box (Complete)\" (line 384) intersects 4519.dat \"Technic Axle 3\" (line 13690 of 42043 - seat.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6296,
+              "part": "58119.dat",
+              "color": 71,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 384
+            },
+            {
+              "id": 6678,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - seat.ldr",
+              "line": 13690
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "42043 - 18938.dat \"Technic Turntable 60 Tooth Top\" (line 9160 of 42043 - armbase.ldr, instance at root line 382) intersects 32270.dat \"Technic Gear 12 Tooth Double Bevel\" (line 9166 of 42043 - armbase.ldr, instance at root line 382)",
+          "parts": [
+            {
+              "id": 2368,
+              "part": "42043 - 18938.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9160
+            },
+            {
+              "id": 2373,
+              "part": "32270.dat",
+              "color": 0,
+              "file": "42043 - armbase.ldr",
+              "line": 9166
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6628.dat \"Technic Pin Towball with Friction\" (line 5806 of 42043 - chassisrear2.ldr, instance at root line 256) intersects 32005.dat \"Technic Steering Link 6L Type 2\" (line 6074 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1762,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - chassisrear2.ldr",
+              "line": 5806
+            },
+            {
+              "id": 2162,
+              "part": "32005.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6074
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3673.dat \"Technic Pin\" (line 5678 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5778 of 42043 - chassisrear.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1804,
+              "part": "3673.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5678
+            },
+            {
+              "id": 2016,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5778
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3673.dat \"Technic Pin\" (line 5680 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5776 of 42043 - chassisrear.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1806,
+              "part": "3673.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5680
+            },
+            {
+              "id": 2014,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5776
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 5892 of 42043 - dumplift.ldr, instance at root line 256) intersects 2780.dat \"Technic Pin with Friction and Slots\" (line 5894 of 42043 - dumplift.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1880,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - dumplift.ldr",
+              "line": 5892
+            },
+            {
+              "id": 1882,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - dumplift.ldr",
+              "line": 5894
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "41677.dat \"Technic Beam 2 x 0.5 Liftarm\" (line 10266 of 42043 - dashboard.ldr, instance at root line 405) intersects 41677.dat \"Technic Beam 2 x 0.5 Liftarm\" (line 10278 of 42043 - dashboard.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6616,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "42043 - dashboard.ldr",
+              "line": 10266
+            },
+            {
+              "id": 6627,
+              "part": "41677.dat",
+              "color": 71,
+              "file": "42043 - dashboard.ldr",
+              "line": 10278
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5776 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 6066 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 2014,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5776
+            },
+            {
+              "id": 2155,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6066
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5778 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 6064 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 2016,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5778
+            },
+            {
+              "id": 2153,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6064
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 450 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 9807 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 96,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - fakeengine.ldr",
+              "line": 450
+            },
+            {
+              "id": 6508,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9807
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 418 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 9807 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 43,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - fakeengine.ldr",
+              "line": 418
+            },
+            {
+              "id": 6508,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9807
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6628.dat \"Technic Pin Towball with Friction\" (line 5651 of 42043 - chassisrear.ldr, instance at root line 256) intersects 32005.dat \"Technic Steering Link 6L Type 2\" (line 6073 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1780,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5651
+            },
+            {
+              "id": 2161,
+              "part": "32005.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6073
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 450 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat \"Technic Axle 3\" (line 9808 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 96,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - fakeengine.ldr",
+              "line": 450
+            },
+            {
+              "id": 6509,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9808
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 418 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat \"Technic Axle 3\" (line 9808 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 43,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - fakeengine.ldr",
+              "line": 418
+            },
+            {
+              "id": 6509,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9808
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 449 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat \"Technic Axle 3\" (line 9808 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 95,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - fakeengine.ldr",
+              "line": 449
+            },
+            {
+              "id": 6509,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9808
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 417 of 42043 - fakeengine.ldr, instance at root line 56) intersects 4519.dat \"Technic Axle 3\" (line 9808 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 42,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - fakeengine.ldr",
+              "line": 417
+            },
+            {
+              "id": 6509,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9808
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6536.dat \"Technic Cross Block 1 x 2 (Axle/Pin)\" (line 449 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 9809 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 95,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - fakeengine.ldr",
+              "line": 449
+            },
+            {
+              "id": 6510,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9809
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2736.dat \"Technic Axle Towball\" (line 1320 of 42043 - steeringgear1.ldr, instance at root line 119) intersects 32005.dat \"Technic Steering Link 6L Type 2\" (line 4885 of 42043 - frontaxle.ldr, instance at root line 187)",
+          "parts": [
+            {
+              "id": 901,
+              "part": "2736.dat",
+              "color": 71,
+              "file": "42043 - steeringgear1.ldr",
+              "line": 1320
+            },
+            {
+              "id": 1123,
+              "part": "32005.dat",
+              "color": 0,
+              "file": "42043 - frontaxle.ldr",
+              "line": 4885
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "2780.dat \"Technic Pin with Friction and Slots\" (line 417 of 42043 - fakeengine.ldr, instance at root line 56) intersects 59443.dat \"Technic Axle Joiner Inline Smooth\" (line 9809 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 42,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - fakeengine.ldr",
+              "line": 417
+            },
+            {
+              "id": 6510,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - cabin.ldr",
+              "line": 9809
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3673.dat \"Technic Pin\" (line 5674 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5777 of 42043 - chassisrear.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1800,
+              "part": "3673.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5674
+            },
+            {
+              "id": 2015,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5777
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3673.dat \"Technic Pin\" (line 5676 of 42043 - chassisrear.ldr, instance at root line 256) intersects 15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5775 of 42043 - chassisrear.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 1802,
+              "part": "3673.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5676
+            },
+            {
+              "id": 2013,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5775
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5775 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 6067 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 2013,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5775
+            },
+            {
+              "id": 2156,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6067
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15459.dat \"Technic Suspension Arm 1 x 5 Type 1\" (line 5777 of 42043 - chassisrear.ldr, instance at root line 256) intersects 6628.dat \"Technic Pin Towball with Friction\" (line 6065 of 42043 - rearaxles.ldr, instance at root line 256)",
+          "parts": [
+            {
+              "id": 2015,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5777
+            },
+            {
+              "id": 2154,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6065
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 92907.dat \"Technic Cross Block 2 x 2 x 2 Bent 90 Split (Pin/Twin Axle)\" (line 192)",
+          "parts": [
+            {
+              "id": 1152,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1166,
+              "part": "92907.dat",
+              "color": 0,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 192
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 92907.dat \"Technic Cross Block 2 x 2 x 2 Bent 90 Split (Pin/Twin Axle)\" (line 168)",
+          "parts": [
+            {
+              "id": 1045,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1061,
+              "part": "92907.dat",
+              "color": 0,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 168
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165) intersects 4254.dat \"Technic Shock Absorber 6.5L Piston Rod\" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 165)",
+          "parts": [
+            {
+              "id": 1045,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1046,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1524
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4255.dat \"Technic Shock Absorber 6.5L Cylinder\" (line 1521 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187) intersects 4254.dat \"Technic Shock Absorber 6.5L Piston Rod\" (line 1524 of 42043 - shock-06_5l-hard-1.ldr, instance at root line 187)",
+          "parts": [
+            {
+              "id": 1152,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            },
+            {
+              "id": 1153,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1524
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32316.dat \"Technic Beam 5\" (line 189) intersects 32054.dat \"Technic Pin Long with Stop Bush\" (line 9663 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 1164,
+              "part": "32316.dat",
+              "color": 0,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 189
+            },
+            {
+              "id": 6460,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9663
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "15573.dat \"Plate 1 x 2 with Groove with 1 Centre Stud, without Understud\" (line 9713 of 42043 - frontbump2.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6345,
+              "part": "15573.dat",
+              "color": 0,
+              "file": "42043 - frontbump2.ldr",
+              "line": 9713
+            },
+            {
+              "id": 6401,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9627
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "61184.dat \"Technic Pin 1/2 with Bar 2L\" (line 13760 of 42043 - cabinroof.ldr, instance at root line 405) intersects 32291.dat \"Technic Cross Block 2 x 2 (Axle/Twin Pin)\" (line 10172 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6972,
+              "part": "61184.dat",
+              "color": 71,
+              "file": "42043 - cabinroof.ldr",
+              "line": 13760
+            },
+            {
+              "id": 6985,
+              "part": "32291.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10172
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "61184.dat \"Technic Pin 1/2 with Bar 2L\" (line 13760 of 42043 - cabinroof.ldr, instance at root line 405) intersects 43093.dat \"Technic Axle Pin with Friction\" (line 10174 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6972,
+              "part": "61184.dat",
+              "color": 71,
+              "file": "42043 - cabinroof.ldr",
+              "line": 13760
+            },
+            {
+              "id": 6987,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - cabin.ldr",
+              "line": 10174
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "6141.dat \"Plate 1 x 1 Round\" (line 9608 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6384,
+              "part": "6141.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9608
+            },
+            {
+              "id": 6401,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9627
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3069b.dat \"Tile 1 x 2 with Groove\" (line 9611 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat \"Moved to 2654a\" (line 9628 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6387,
+              "part": "3069b.dat",
+              "color": 72,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9611
+            },
+            {
+              "id": 6402,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9628
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3069b.dat \"Tile 1 x 2 with Groove\" (line 9611 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6387,
+              "part": "3069b.dat",
+              "color": 72,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9611
+            },
+            {
+              "id": 6401,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9627
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "98138.dat \"Tile 1 x 1 Round with Groove\" (line 9610 of 42043 - frontbumper.ldr, instance at root line 386) intersects 2654.dat \"Moved to 2654a\" (line 9628 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6386,
+              "part": "98138.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9610
+            },
+            {
+              "id": 6402,
+              "part": "2654.dat",
+              "color": 47,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9628
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3023.dat \"Moved to 3023b\" (line 9609 of 42043 - frontbumper.ldr, instance at root line 386) intersects 4032a.dat \"Plate 2 x 2 Round with Axlehole\" (line 9627 of 42043 - frontbumper.ldr, instance at root line 386)",
+          "parts": [
+            {
+              "id": 6385,
+              "part": "3023.dat",
+              "color": 57,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9609
+            },
+            {
+              "id": 6401,
+              "part": "4032a.dat",
+              "color": 71,
+              "file": "42043 - frontbumper.ldr",
+              "line": 9627
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "43093.dat \"Technic Axle Pin with Friction\" (line 10166 of 42043 - cabin.ldr, instance at root line 405) intersects 87618.dat \"Bar 4.5L with Handle\" (line 10188 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6959,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - cabin.ldr",
+              "line": 10166
+            },
+            {
+              "id": 6999,
+              "part": "87618.dat",
+              "color": 0,
+              "file": "42043 - cabin.ldr",
+              "line": 10188
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "32140.dat \"Technic Beam 2 x 4 Liftarm Bent 90\" (line 9834 of 42043 - cabin.ldr, instance at root line 405) intersects 32348.dat \"Technic Beam 4 x 4 Liftarm Bent 53.13\" (line 10083 of 42043 - cabin.ldr, instance at root line 405)",
+          "parts": [
+            {
+              "id": 6532,
+              "part": "32140.dat",
+              "color": 72,
+              "file": "42043 - cabin.ldr",
+              "line": 9834
+            },
+            {
+              "id": 6882,
+              "part": "32348.dat",
+              "color": 72,
+              "file": "42043 - cabin.ldr",
+              "line": 10083
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 22842,
+        "testedPairs": 5715,
+        "fitPairs": 3882,
+        "meshingPairs": 62,
+        "collisions": 57,
+        "ms": 435,
+        "inset": 0.5,
+        "exempt": "u9190.dat 166.dat 32019.dat 75902p04.dat"
+      }
+    },
+    "L3": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 18938.dat",
+          "message": "embedded 42043 - 18938.dat checked with the connection data and description of official 18938.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 18943.dat",
+          "message": "embedded 42043 - 18943.dat checked with the connection data and description of official 18943.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 19466c01.dat",
+          "message": "embedded 42043 - 19466c01.dat checked with the connection data and description of official 19466c01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 19467c01.dat",
+          "message": "embedded 42043 - 19467c01.dat checked with the connection data and description of official 19467c01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 2850b.dat",
+          "message": "embedded 42043 - 2850b.dat checked with the connection data and description of official 2850b.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42043 - 2943-v2.dat",
+          "message": "embedded part without connection data: 42043 - 2943-v2.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - 33299b.dat",
+          "message": "embedded 42043 - 33299b.dat checked with the connection data and description of official 33299b.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "embedded-no-connection-data",
+          "subject": "42043 - 47223-v2-p1.dat",
+          "message": "embedded part without connection data: 42043 - 47223-v2-p1.dat (no official part of that name); it connects only by its studs and by contact"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - u9111c01.dat",
+          "message": "embedded 42043 - u9111c01.dat checked with the connection data and description of official u9111c01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "42043 - u9145c01.dat",
+          "message": "embedded 42043 - u9145c01.dat checked with the connection data and description of official u9145c01.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "15 parts have no (or only generic) connection data and count as connected by contact: 42043 - 2943-v2.dat×1, 2941.dat×2, 32019.dat×12",
+          "parts": [
+            {
+              "id": 1664,
+              "part": "42043 - 2943-v2.dat",
+              "color": 1,
+              "file": "42043 - frontoutrigger.ldr",
+              "line": 5439
+            },
+            {
+              "id": 1666,
+              "part": "2941.dat",
+              "color": 0,
+              "file": "42043 - frontoutrigger.ldr",
+              "line": 5441
+            },
+            {
+              "id": 2212,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 313
+            },
+            {
+              "id": 2214,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 315
+            },
+            {
+              "id": 2216,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 317
+            },
+            {
+              "id": 2218,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 319
+            },
+            {
+              "id": 2220,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 321
+            },
+            {
+              "id": 2222,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 323
+            },
+            {
+              "id": 2224,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 325
+            },
+            {
+              "id": 2226,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 327
+            },
+            {
+              "id": 2228,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 329
+            },
+            {
+              "id": 2230,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 331
+            },
+            {
+              "id": 2232,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 333
+            },
+            {
+              "id": 2234,
+              "part": "32019.dat",
+              "color": 256,
+              "file": "42043 - mercedes-benz arocs 3245.ldr",
+              "line": 335
+            },
+            {
+              "id": 6172,
+              "part": "2941.dat",
+              "color": 0,
+              "file": "42043 - bucket2.ldr",
+              "line": 9371
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 2183 segments (u9190.dat, 166.dat) checked as one body: its ends connect 42043 - 2850b.dat (line 432), 2780.dat (line 433), 2780.dat (line 434), 42043 - 2850b.dat (line 435), …",
+          "parts": [
+            {
+              "id": 171,
+              "part": "u9190.dat",
+              "color": 0,
+              "file": "42043 - powerfuncmotorl-1_subpart1.ldr",
+              "line": 622
+            },
+            {
+              "id": 4084,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-18.ldr",
+              "line": 12127
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 370 segments (166.dat) checked as one body: its ends connect 40490.dat (line 9209), 32140.dat (line 9223), 40490.dat (line 9227), 3705.dat (line 12137), …",
+          "parts": [
+            {
+              "id": 4147,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-19.ldr",
+              "line": 12225
+            },
+            {
+              "id": 4518,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-20.ldr",
+              "line": 12632
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 302 segments (166.dat) checked as one body: its ends connect 42003.dat (line 12844), 32291.dat (line 12858), 165.dat (line 13318), 165.dat (line 13321)",
+          "parts": [
+            {
+              "id": 5544,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13324
+            },
+            {
+              "id": 5845,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13625
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 302 segments (166.dat) checked as one body: its ends connect 42003.dat (line 12845), 32291.dat (line 12858), 165.dat (line 13318), 165.dat (line 13321)",
+          "parts": [
+            {
+              "id": 5848,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13324
+            },
+            {
+              "id": 6149,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-25.ldr",
+              "line": 13625
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 204 segments (166.dat) checked as one body: its ends connect 15100.dat (line 528), 6536.dat (line 148), 165.dat (line 5119), 165.dat (line 5122), …",
+          "parts": [
+            {
+              "id": 1314,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-1.ldr",
+              "line": 5125
+            },
+            {
+              "id": 1517,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-1.ldr",
+              "line": 5328
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 168 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12865), 165.dat (line 12917), 165.dat (line 13108), 165.dat (line 13111)",
+          "parts": [
+            {
+              "id": 5374,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-23.ldr",
+              "line": 13114
+            },
+            {
+              "id": 5541,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-23.ldr",
+              "line": 13281
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12139), 32063.dat (line 9284), 165.dat (line 12663), 165.dat (line 12666)",
+          "parts": [
+            {
+              "id": 4531,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12669
+            },
+            {
+              "id": 4690,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12828
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12185), 165.dat (line 12663), 165.dat (line 12666)",
+          "parts": [
+            {
+              "id": 4693,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12669
+            },
+            {
+              "id": 4852,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12828
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12185), 32063.dat (line 9288), 165.dat (line 12663), 165.dat (line 12666)",
+          "parts": [
+            {
+              "id": 4855,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12669
+            },
+            {
+              "id": 5014,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12828
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 160 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12139), 165.dat (line 12663), 165.dat (line 12666)",
+          "parts": [
+            {
+              "id": 5017,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12669
+            },
+            {
+              "id": 5176,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-21.ldr",
+              "line": 12828
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 153 segments (166.dat) checked as one body: its ends connect 32291.dat (line 12865), 165.dat (line 12917), 165.dat (line 12920)",
+          "parts": [
+            {
+              "id": 5219,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-22.ldr",
+              "line": 12923
+            },
+            {
+              "id": 5371,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-22.ldr",
+              "line": 13075
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 57 segments (166.dat) checked as one body: its ends connect 32269.dat (line 1361), 40490.dat (line 8743), 40490.dat (line 8754), 165.dat (line 8808), …",
+          "parts": [
+            {
+              "id": 2417,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-2.ldr",
+              "line": 8814
+            },
+            {
+              "id": 2473,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-2.ldr",
+              "line": 8870
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 51 segments (166.dat) checked as one body: its ends connect 42003.dat (line 9340), 3713.dat (line 9341), 165.dat (line 9487), 165.dat (line 9490)",
+          "parts": [
+            {
+              "id": 6244,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-8.ldr",
+              "line": 9493
+            },
+            {
+              "id": 6294,
+              "part": "166.dat",
+              "color": 256,
+              "file": "42043 - pneumatichose-8.ldr",
+              "line": 9543
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 41 segments (166.dat) checked as one body: its ends connect 165.dat (line 9410), 165.dat (line 9413)",
+          "parts": [
+            {
+              "id": 6201,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-7.ldr",
+              "line": 9416
+            },
+            {
+              "id": 6241,
+              "part": "166.dat",
+              "color": 496,
+              "file": "42043 - pneumatichose-7.ldr",
+              "line": 9456
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "flexible-run",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "flexible run of 14 segments (166.dat) checked as one body: its ends connect 2780.dat (line 9153), 42043 - 47223-v2-p1.dat (line 9156), 165.dat (line 8900), 165.dat (line 8903)",
+          "parts": [
+            {
+              "id": 2477,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-3.ldr",
+              "line": 8906
+            },
+            {
+              "id": 2490,
+              "part": "166.dat",
+              "color": 273,
+              "file": "42043 - pneumatichose-3.ldr",
+              "line": 8919
+            }
+          ]
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 6536.dat (line 439)",
+          "parts": [
+            {
+              "id": 86,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - fakeengine.ldr",
+              "line": 439
+            }
+          ],
+          "group": "42043 - fakeengine.ldr: 1 part #5fe7c2b4",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Cross Block 1 x 2 (Axle/Pin))"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5775)",
+          "parts": [
+            {
+              "id": 2013,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5775
+            }
+          ],
+          "group": "42043 - chassisrear.ldr: 1 part #298da6c5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Suspension Arm 1 x 5 Type 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5776)",
+          "parts": [
+            {
+              "id": 2014,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5776
+            }
+          ],
+          "group": "42043 - chassisrear.ldr: 1 part #298da6c5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Suspension Arm 1 x 5 Type 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5777)",
+          "parts": [
+            {
+              "id": 2015,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5777
+            }
+          ],
+          "group": "42043 - chassisrear.ldr: 1 part #298da6c5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Suspension Arm 1 x 5 Type 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 15459.dat (line 5778)",
+          "parts": [
+            {
+              "id": 2016,
+              "part": "15459.dat",
+              "color": 71,
+              "file": "42043 - chassisrear.ldr",
+              "line": 5778
+            }
+          ],
+          "group": "42043 - chassisrear.ldr: 1 part #298da6c5",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Suspension Arm 1 x 5 Type 1)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "message": "1 part not connected to the main body in 42043 - mercedes-benz arocs 3245.ldr: 3713.dat (line 14080)",
+          "parts": [
+            {
+              "id": 7232,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "42043 - dumplatch.ldr",
+              "line": 14080
+            }
+          ],
+          "group": "42043 - dumplatch.ldr: 1 part #02a535c3",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Bush with Two Flanges)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - 2ndaxle.ldr",
+          "message": "1 part not connected to the main body in 42043 - 2ndaxle.ldr: 4255.dat (line 1521)",
+          "parts": [
+            {
+              "id": 62,
+              "part": "4255.dat",
+              "color": 14,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1521
+            }
+          ],
+          "group": "42043 - shock-06_5l-hard-1.ldr: 1 part #f7bdb069",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Shock Absorber 6.5L Cylinder)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - chassisrear.ldr",
+          "message": "144 parts not connected to the main body in 42043 - chassisrear.ldr: 4254.dat (line 6208), 4254.dat (line 6208), 4254.dat (line 6208), 4254.dat (line 6208), 64179.dat (line 5995), 15461.dat (line 5996), …",
+          "parts": [
+            {
+              "id": 275,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-soft-1.ldr",
+              "line": 6208
+            },
+            {
+              "id": 277,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-soft-1.ldr",
+              "line": 6208
+            },
+            {
+              "id": 279,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-soft-1.ldr",
+              "line": 6208
+            },
+            {
+              "id": 281,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-soft-1.ldr",
+              "line": 6208
+            },
+            {
+              "id": 282,
+              "part": "64179.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 5995
+            },
+            {
+              "id": 283,
+              "part": "15461.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 5996
+            },
+            {
+              "id": 284,
+              "part": "87083.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 5997
+            },
+            {
+              "id": 285,
+              "part": "32269.dat",
+              "color": 19,
+              "file": "42043 - rearaxles.ldr",
+              "line": 5998
+            },
+            {
+              "id": 286,
+              "part": "62520.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 5999
+            },
+            {
+              "id": 287,
+              "part": "62520.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6000
+            },
+            {
+              "id": 288,
+              "part": "62519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6001
+            },
+            {
+              "id": 289,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6002
+            },
+            {
+              "id": 290,
+              "part": "32269.dat",
+              "color": 19,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6003
+            },
+            {
+              "id": 291,
+              "part": "3713.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6004
+            },
+            {
+              "id": 292,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6006
+            },
+            {
+              "id": 293,
+              "part": "62821.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6007
+            },
+            {
+              "id": 294,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6008
+            },
+            {
+              "id": 295,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6009
+            },
+            {
+              "id": 296,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6010
+            },
+            {
+              "id": 297,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6011
+            },
+            {
+              "id": 298,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6013
+            },
+            {
+              "id": 299,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6014
+            },
+            {
+              "id": 300,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6015
+            },
+            {
+              "id": 301,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6016
+            },
+            {
+              "id": 302,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6017
+            },
+            {
+              "id": 303,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6018
+            },
+            {
+              "id": 304,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6019
+            },
+            {
+              "id": 305,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6020
+            },
+            {
+              "id": 306,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6021
+            },
+            {
+              "id": 307,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6022
+            },
+            {
+              "id": 308,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6024
+            },
+            {
+              "id": 309,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6025
+            },
+            {
+              "id": 310,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6026
+            },
+            {
+              "id": 311,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6027
+            },
+            {
+              "id": 312,
+              "part": "59426.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6028
+            },
+            {
+              "id": 313,
+              "part": "59426.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6029
+            },
+            {
+              "id": 314,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6031
+            },
+            {
+              "id": 315,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6032
+            },
+            {
+              "id": 316,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6033
+            },
+            {
+              "id": 317,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6034
+            },
+            {
+              "id": 318,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6035
+            },
+            {
+              "id": 319,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6036
+            },
+            {
+              "id": 320,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6037
+            },
+            {
+              "id": 321,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6038
+            },
+            {
+              "id": 322,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6040
+            },
+            {
+              "id": 323,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6041
+            },
+            {
+              "id": 324,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6042
+            },
+            {
+              "id": 325,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6043
+            },
+            {
+              "id": 326,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6044
+            },
+            {
+              "id": 327,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6045
+            },
+            {
+              "id": 328,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6046
+            },
+            {
+              "id": 329,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6047
+            },
+            {
+              "id": 330,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6048
+            },
+            {
+              "id": 331,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6049
+            },
+            {
+              "id": 332,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6051
+            },
+            {
+              "id": 333,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6052
+            },
+            {
+              "id": 334,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6053
+            },
+            {
+              "id": 335,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6054
+            },
+            {
+              "id": 336,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6055
+            },
+            {
+              "id": 337,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6056
+            },
+            {
+              "id": 338,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6057
+            },
+            {
+              "id": 339,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6058
+            },
+            {
+              "id": 340,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6059
+            },
+            {
+              "id": 341,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6060
+            },
+            {
+              "id": 342,
+              "part": "99009.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6086
+            },
+            {
+              "id": 343,
+              "part": "99010.dat",
+              "color": 0,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6087
+            },
+            {
+              "id": 344,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6088
+            },
+            {
+              "id": 345,
+              "part": "32073.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6089
+            },
+            {
+              "id": 346,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6090
+            },
+            {
+              "id": 347,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6091
+            },
+            {
+              "id": 348,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6092
+            },
+            {
+              "id": 349,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6093
+            },
+            {
+              "id": 350,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6095
+            },
+            {
+              "id": 351,
+              "part": "32073.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6096
+            },
+            {
+              "id": 352,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6097
+            },
+            {
+              "id": 353,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6098
+            },
+            {
+              "id": 354,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6099
+            },
+            {
+              "id": 355,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxlesturntable.ldr",
+              "line": 6100
+            },
+            {
+              "id": 356,
+              "part": "64179.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6110
+            },
+            {
+              "id": 357,
+              "part": "32269.dat",
+              "color": 19,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6111
+            },
+            {
+              "id": 358,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6112
+            },
+            {
+              "id": 359,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6113
+            },
+            {
+              "id": 360,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6115
+            },
+            {
+              "id": 361,
+              "part": "62821.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6116
+            },
+            {
+              "id": 362,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6117
+            },
+            {
+              "id": 363,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6118
+            },
+            {
+              "id": 364,
+              "part": "6589.dat",
+              "color": 19,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6119
+            },
+            {
+              "id": 365,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6120
+            },
+            {
+              "id": 366,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6122
+            },
+            {
+              "id": 367,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6123
+            },
+            {
+              "id": 368,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6124
+            },
+            {
+              "id": 369,
+              "part": "6558.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6125
+            },
+            {
+              "id": 370,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6126
+            },
+            {
+              "id": 371,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6127
+            },
+            {
+              "id": 372,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6128
+            },
+            {
+              "id": 373,
+              "part": "63869.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6129
+            },
+            {
+              "id": 374,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6130
+            },
+            {
+              "id": 375,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6131
+            },
+            {
+              "id": 376,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6133
+            },
+            {
+              "id": 377,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6134
+            },
+            {
+              "id": 378,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6135
+            },
+            {
+              "id": 379,
+              "part": "4519.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6136
+            },
+            {
+              "id": 380,
+              "part": "59426.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6137
+            },
+            {
+              "id": 381,
+              "part": "59426.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6138
+            },
+            {
+              "id": 382,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6140
+            },
+            {
+              "id": 383,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6141
+            },
+            {
+              "id": 384,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6142
+            },
+            {
+              "id": 385,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6143
+            },
+            {
+              "id": 386,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6144
+            },
+            {
+              "id": 387,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6145
+            },
+            {
+              "id": 388,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6146
+            },
+            {
+              "id": 389,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6147
+            },
+            {
+              "id": 390,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6149
+            },
+            {
+              "id": 391,
+              "part": "32184.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6150
+            },
+            {
+              "id": 392,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6151
+            },
+            {
+              "id": 393,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6152
+            },
+            {
+              "id": 394,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6153
+            },
+            {
+              "id": 395,
+              "part": "32062.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6154
+            },
+            {
+              "id": 396,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6155
+            },
+            {
+              "id": 397,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6156
+            },
+            {
+              "id": 398,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6157
+            },
+            {
+              "id": 399,
+              "part": "6632.dat",
+              "color": 72,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6158
+            },
+            {
+              "id": 400,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6160
+            },
+            {
+              "id": 401,
+              "part": "32054.dat",
+              "color": 4,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6161
+            },
+            {
+              "id": 402,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6162
+            },
+            {
+              "id": 403,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6163
+            },
+            {
+              "id": 404,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6164
+            },
+            {
+              "id": 405,
+              "part": "6536.dat",
+              "color": 71,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6165
+            },
+            {
+              "id": 406,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6166
+            },
+            {
+              "id": 407,
+              "part": "43093.dat",
+              "color": 1,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6167
+            },
+            {
+              "id": 408,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6168
+            },
+            {
+              "id": 409,
+              "part": "2780.dat",
+              "color": 0,
+              "file": "42043 - rearaxles2.ldr",
+              "line": 6169
+            },
+            {
+              "id": 410,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6064
+            },
+            {
+              "id": 411,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6065
+            },
+            {
+              "id": 412,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6066
+            },
+            {
+              "id": 413,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6067
+            },
+            {
+              "id": 414,
+              "part": "60483.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6068
+            },
+            {
+              "id": 415,
+              "part": "60483.dat",
+              "color": 72,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6069
+            },
+            {
+              "id": 416,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6070
+            },
+            {
+              "id": 417,
+              "part": "6628.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6071
+            },
+            {
+              "id": 418,
+              "part": "32005.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6073
+            },
+            {
+              "id": 419,
+              "part": "32005.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6074
+            },
+            {
+              "id": 420,
+              "part": "3705.dat",
+              "color": 0,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6075
+            },
+            {
+              "id": 421,
+              "part": "59443.dat",
+              "color": 71,
+              "file": "42043 - rearaxles.ldr",
+              "line": 6076
+            }
+          ],
+          "group": "42043 - shock-06_5l-soft-1.ldr: 144 parts #a2571303",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "144 parts, 2 × Technic Beam 7 x 5 with Open Center 5 x 3, Technic Connector 3 x 1 x 2 with Peghole and Two Pins (Inline Slits) among them: a large group is likely missing one connection"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - shock-06_5l-hard-1.ldr",
+          "message": "1 part not connected to the main body in 42043 - shock-06_5l-hard-1.ldr: 4254.dat (line 1524)",
+          "parts": [
+            {
+              "id": 1,
+              "part": "4254.dat",
+              "color": 0,
+              "file": "42043 - shock-06_5l-hard-1.ldr",
+              "line": 1524
+            }
+          ],
+          "group": "42043 - shock-06_5l-hard-1.ldr: 1 part #fd48e5df",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Shock Absorber 6.5L Piston Rod)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - armpiston1.ldr",
+          "message": "1 part not connected to the main body in 42043 - armpiston1.ldr: 42043 - 19467c01.dat (line 10302)",
+          "parts": [
+            {
+              "id": 5,
+              "part": "42043 - 19467c01.dat",
+              "color": 0,
+              "file": "42043 - armpiston1.ldr",
+              "line": 10302
+            }
+          ],
+          "group": "42043 - armpiston1.ldr: 1 part #d9f2a6a6",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pneumatic Cylinder 2 x 11 Piston Head and Rod)"
+          }
+        },
+        {
+          "level": "L3",
+          "severity": "block",
+          "code": "floating",
+          "model": "42043 - arm2ndsection.ldr",
+          "message": "1 part not connected to the main body in 42043 - arm2ndsection.ldr: 42043 - 19467c01.dat (line 12182)",
+          "parts": [
+            {
+              "id": 414,
+              "part": "42043 - 19467c01.dat",
+              "color": 0,
+              "file": "42043 - arm2ndsection.ldr",
+              "line": 12182
+            }
+          ],
+          "group": "42043 - arm2ndsection.ldr: 1 part #70875045",
+          "recommendation": {
+            "verdict": "mistake",
+            "reason": "touches the model, but no stud, pin or clip joins it: likely misplaced slightly (Technic Pneumatic Cylinder 2 x 11 Piston Head and Rod)"
+          }
+        }
+      ],
+      "stats": {
+        "snaps": 10855,
+        "snapEdges": 3973,
+        "contactEdges": 20841,
+        "components": 7,
+        "floating": 6,
+        "flexibleRuns": 15,
+        "ms": 10887,
+        "submodelFloating": 159,
+        "repeatsDropped": 11
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 6,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 6: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 7,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 7: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 8,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 9,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 10,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 10: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 11,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 11: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 12,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 12: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 13,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 14,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 15,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 16,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 16: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 17,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 17: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 18,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 18: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 19,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 19: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 20,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 20: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 21,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 21: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 22,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 22: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 23,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 23: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 24,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 24: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 25,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 25: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 26,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 26: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 27,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 27: 3 parts in 3 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 28,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 28: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 29,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 29: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 30,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 30: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 31,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 31: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 32,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 32: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 33,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 33: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 34,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 34: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 35,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 35: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 36,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 36: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 37,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 37: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 38,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 38: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 39,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 39: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 40,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 40: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 41,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 41: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 42,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 42: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 43,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 43: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 44,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 44: 149 parts in 6 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 45,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 45: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 46,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 46: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 47,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 47: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 48,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 48: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 49,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 49: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 50,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 50: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 51,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 51: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 52,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 52: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 53,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 53: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 54,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 54: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 55,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 55: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 56,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 56: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - mercedes-benz arocs 3245.ldr",
+          "step": 57,
+          "message": "42043 - mercedes-benz arocs 3245.ldr step 57: 5 parts in 5 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - fakeengine.ldr",
+          "step": 3,
+          "message": "42043 - fakeengine.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - 2ndaxle.ldr",
+          "step": 5,
+          "message": "42043 - 2ndaxle.ldr step 5: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - frontaxle.ldr",
+          "step": 5,
+          "message": "42043 - frontaxle.ldr step 5: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - frontoutrigger.ldr",
+          "step": 9,
+          "message": "42043 - frontoutrigger.ldr step 9: 28 parts in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - chassisrear.ldr",
+          "step": 18,
+          "message": "42043 - chassisrear.ldr step 18: 8 parts in 8 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 15,
+          "message": "42043 - armbase.ldr step 15: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 16,
+          "message": "42043 - armbase.ldr step 16: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 17,
+          "message": "42043 - armbase.ldr step 17: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 18,
+          "message": "42043 - armbase.ldr step 18: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 19,
+          "message": "42043 - armbase.ldr step 19: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 20,
+          "message": "42043 - armbase.ldr step 20: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 21,
+          "message": "42043 - armbase.ldr step 21: 2 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 22,
+          "message": "42043 - armbase.ldr step 22: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 23,
+          "message": "42043 - armbase.ldr step 23: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - armbase.ldr",
+          "step": 24,
+          "message": "42043 - armbase.ldr step 24: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 8,
+          "message": "42043 - dump.ldr step 8: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 9,
+          "message": "42043 - dump.ldr step 9: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 10,
+          "message": "42043 - dump.ldr step 10: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 11,
+          "message": "42043 - dump.ldr step 11: 14 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 12,
+          "message": "42043 - dump.ldr step 12: 17 parts in 2 separate groups until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 13,
+          "message": "42043 - dump.ldr step 13: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dump.ldr",
+          "step": 14,
+          "message": "42043 - dump.ldr step 14: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - arm2ndsection.ldr",
+          "step": 5,
+          "message": "42043 - arm2ndsection.ldr step 5: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - arm3rdsection.ldr",
+          "step": 4,
+          "message": "42043 - arm3rdsection.ldr step 4: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dumplatch.ldr",
+          "step": 3,
+          "message": "42043 - dumplatch.ldr step 3: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "42043 - dumplatch.ldr",
+          "step": 4,
+          "message": "42043 - dumplatch.ldr step 4: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}

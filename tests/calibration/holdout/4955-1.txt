@@ -1,0 +1,26 @@
+brick 0.1.0 (9b33f1f92bb2)
+brick check .cache/alphabrick/omr/4955---big-rig.mpd
+  L1 file          pass     
+  L2 collisions    FAIL     7 issues
+  L3 connectivity  warn     1 issue
+  L4 real-world    skipped  Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)
+  step             warn     5 issues
+  pool             skipped  no pool in build.yaml
+  FAIL: 7 blocking, 6 warnings; 548 parts, 32 submodels, 171 steps, 1.1 s (inset 0.5 LDU)
+
+  ✗ L2 collision: 3022.dat "Plate 2 x 2" (line 48 of 4955 - truck.ldr, instance at root line 7) intersects 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (line 384 of 4955 - truck s13.ldr, instance at root line 7)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 144 of 4955 - truck.ldr, instance at root line 7) intersects 50967.dat "Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch" (line 177 of 4955 - truck.ldr, instance at root line 7)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 468 of 4955 - truck s21.ldr, instance at root line 7) intersects 50967.dat "Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch" (line 176 of 4955 - truck.ldr, instance at root line 7)
+  ✗ L2 collision: 30553.dat "Hinge Arm Locking with Dual Finger and Axlehole" (line 483 of 4955 - truck s30.ldr, instance at root line 7) intersects 3069bpc3.dat "Tile 1 x 2 with Red "82" and Yellow and White Gauges Pattern" (line 633 of 4955 - truck s39.ldr, instance at root line 7)
+  ✗ L2 collision: 3022.dat "Plate 2 x 2" (line 46 of 4955 - truck.ldr, instance at root line 7) intersects 30360.dat "Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs" (line 384 of 4955 - truck s13.ldr, instance at root line 7)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 469 of 4955 - truck s21.ldr, instance at root line 7) intersects 50967.dat "Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch" (line 178 of 4955 - truck.ldr, instance at root line 7)
+  ✗ L2 collision: 4070.dat "Brick 1 x 1 with Headlight" (line 143 of 4955 - truck.ldr, instance at root line 7) intersects 50967.dat "Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch" (line 179 of 4955 - truck.ldr, instance at root line 7)
+  ! L3 no-connection-data: 8 parts have no (or only generic) connection data and count as connected by contact: 40620.dat×2, 44309.dat×6
+  ! step floating-at-step: 4955 - truck s19.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 4955 - truck s34 s4.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 4955 - truck s35 s4.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 4955 - truck s40.ldr step 1: 1 part in 1 separate group until a later step
+  ! step floating-at-step: 4955 - truck s41.ldr step 1: 1 part in 1 separate group until a later step
+  · L3 embedded-official: embedded 4955 - 44567a.dat checked with the connection data and description of official 44567a.dat (bounding boxes agree within 0 LDU)
+wrote tests/calibration/holdout/4955-1.json
+exit 1

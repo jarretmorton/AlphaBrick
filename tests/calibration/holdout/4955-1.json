@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "model": ".cache/alphabrick/omr/4955---big-rig.mpd",
+  "checker": {
+    "version": "0.1.0",
+    "inset": 0.5
+  },
+  "summary": {
+    "pass": false,
+    "blocking": 7,
+    "warnings": 6,
+    "parts": 548,
+    "submodels": 32,
+    "steps": 171,
+    "ms": 1099
+  },
+  "levels": {
+    "L1": {
+      "status": "pass",
+      "issues": [],
+      "stats": {
+        "parts": 548,
+        "unresolved": 0
+      }
+    },
+    "L2": {
+      "status": "fail",
+      "issues": [
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3022.dat \"Plate 2 x 2\" (line 48 of 4955 - truck.ldr, instance at root line 7) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 384 of 4955 - truck s13.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 31,
+              "part": "3022.dat",
+              "color": 72,
+              "file": "4955 - truck.ldr",
+              "line": 48
+            },
+            {
+              "id": 75,
+              "part": "30360.dat",
+              "color": 71,
+              "file": "4955 - truck s13.ldr",
+              "line": 384
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 144 of 4955 - truck.ldr, instance at root line 7) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 177 of 4955 - truck.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 164,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 144
+            },
+            {
+              "id": 194,
+              "part": "50967.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 177
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 468 of 4955 - truck s21.ldr, instance at root line 7) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 176 of 4955 - truck.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 153,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "4955 - truck s21.ldr",
+              "line": 468
+            },
+            {
+              "id": 193,
+              "part": "50967.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 176
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "30553.dat \"Hinge Arm Locking with Dual Finger and Axlehole\" (line 483 of 4955 - truck s30.ldr, instance at root line 7) intersects 3069bpc3.dat \"Tile 1 x 2 with Red \"82\" and Yellow and White Gauges Pattern\" (line 633 of 4955 - truck s39.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 232,
+              "part": "30553.dat",
+              "color": 0,
+              "file": "4955 - truck s30.ldr",
+              "line": 483
+            },
+            {
+              "id": 335,
+              "part": "3069bpc3.dat",
+              "color": 71,
+              "file": "4955 - truck s39.ldr",
+              "line": 633
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "3022.dat \"Plate 2 x 2\" (line 46 of 4955 - truck.ldr, instance at root line 7) intersects 30360.dat \"Cylinder 3 x 6 x 2.667 Horizontal with Hollow Studs\" (line 384 of 4955 - truck s13.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 29,
+              "part": "3022.dat",
+              "color": 72,
+              "file": "4955 - truck.ldr",
+              "line": 46
+            },
+            {
+              "id": 72,
+              "part": "30360.dat",
+              "color": 71,
+              "file": "4955 - truck s13.ldr",
+              "line": 384
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 469 of 4955 - truck s21.ldr, instance at root line 7) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 178 of 4955 - truck.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 159,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "4955 - truck s21.ldr",
+              "line": 469
+            },
+            {
+              "id": 195,
+              "part": "50967.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 178
+            }
+          ]
+        },
+        {
+          "level": "L2",
+          "severity": "block",
+          "code": "collision",
+          "message": "4070.dat \"Brick 1 x 1 with Headlight\" (line 143 of 4955 - truck.ldr, instance at root line 7) intersects 50967.dat \"Slope Brick Curved 8 x 1 x 1 & 2/3 with Arch\" (line 179 of 4955 - truck.ldr, instance at root line 7)",
+          "parts": [
+            {
+              "id": 163,
+              "part": "4070.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 143
+            },
+            {
+              "id": 196,
+              "part": "50967.dat",
+              "color": 0,
+              "file": "4955 - truck.ldr",
+              "line": 179
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "candidatePairs": 902,
+        "testedPairs": 865,
+        "fitPairs": 74,
+        "meshingPairs": 0,
+        "collisions": 7,
+        "ms": 285,
+        "inset": 0.5,
+        "exempt": "4349.dat 30162.dat 44309.dat"
+      }
+    },
+    "L3": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "L3",
+          "severity": "info",
+          "code": "embedded-official",
+          "subject": "4955 - 44567a.dat",
+          "message": "embedded 4955 - 44567a.dat checked with the connection data and description of official 44567a.dat (bounding boxes agree within 0 LDU)"
+        },
+        {
+          "level": "L3",
+          "severity": "warn",
+          "code": "no-connection-data",
+          "model": "4955 - main.ldr",
+          "message": "8 parts have no (or only generic) connection data and count as connected by contact: 40620.dat×2, 44309.dat×6",
+          "parts": [
+            {
+              "id": 258,
+              "part": "40620.dat",
+              "color": 71,
+              "file": "4955 - truck.ldr",
+              "line": 237
+            },
+            {
+              "id": 259,
+              "part": "40620.dat",
+              "color": 71,
+              "file": "4955 - truck.ldr",
+              "line": 238
+            },
+            {
+              "id": 524,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 331
+            },
+            {
+              "id": 526,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 333
+            },
+            {
+              "id": 528,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 335
+            },
+            {
+              "id": 530,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 337
+            },
+            {
+              "id": 532,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 339
+            },
+            {
+              "id": 534,
+              "part": "44309.dat",
+              "color": 256,
+              "file": "4955 - truck.ldr",
+              "line": 341
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "snaps": 4955,
+        "snapEdges": 732,
+        "contactEdges": 34,
+        "components": 1,
+        "floating": 0,
+        "flexibleRuns": 0,
+        "ms": 358,
+        "submodelFloating": 0,
+        "repeatsDropped": 0
+      }
+    },
+    "L4": {
+      "status": "skipped",
+      "issues": [],
+      "note": "Rebrickable dumps not fetched (node scripts/fetch-rebrickable.ts)"
+    },
+    "step": {
+      "status": "warn",
+      "issues": [
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "4955 - truck s19.ldr",
+          "step": 1,
+          "message": "4955 - truck s19.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "4955 - truck s34 s4.ldr",
+          "step": 1,
+          "message": "4955 - truck s34 s4.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "4955 - truck s35 s4.ldr",
+          "step": 1,
+          "message": "4955 - truck s35 s4.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "4955 - truck s40.ldr",
+          "step": 1,
+          "message": "4955 - truck s40.ldr step 1: 1 part in 1 separate group until a later step"
+        },
+        {
+          "level": "step",
+          "severity": "warn",
+          "code": "floating-at-step",
+          "model": "4955 - truck s41.ldr",
+          "step": 1,
+          "message": "4955 - truck s41.ldr step 1: 1 part in 1 separate group until a later step"
+        }
+      ],
+      "note": "L3 runs on every cumulative step; L2 at a step is a subset of the final L2, so only final collisions are listed."
+    },
+    "pool": {
+      "status": "skipped",
+      "issues": [],
+      "note": "no pool in build.yaml"
+    }
+  }
+}
