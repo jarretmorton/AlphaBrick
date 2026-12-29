@@ -24,6 +24,7 @@ Technic. Start inset 0.5 LDU (0.2 mm).
 | Own triangle test: coplanar faces facing each other are contact; facing the same way with shared area is overlap | three-mesh-bvh's test reported coplanar, non-overlapping stud sides of stacked plates as hits | 889-1, 1621-1 |
 | Rotation: ortho error ≤ 0.002 pass, ≤ 0.06 warn (`rotation-rounded`), else block; L2/L3 use the orthonormalised pose | real models carry 2–3-decimal rounded matrices (up to 0.053) | 10174-1 |
 | Mirrored matrices warn (not block) for flexible parts and stickers | hose segments are placed mirrored | 7140-1 (755/756) |
+| A piece an LDCad path file repeats along its path (`PATH_SKIN` `donPart`) may be stretched there, except chain and tread links | cables and rubber bands are drawn from stretched pieces | 8868-1 (993, a drawn band) |
 | Flexible parts (tyre, rubber, flexible hose, string, sticker, wire, flex cable) and minifig parts exempt from L2 | they deform or interpenetrate by design | 7140-1, 10174-1 |
 | Clips, towball sockets and control sticks tested at a 2 LDU inset | they flex around bars | 10174-1 |
 | Female square (S) holes accept any male shape; bars fit axle holes | studs into square holes; 3959 in 3960 | 889-1 |
@@ -469,7 +470,8 @@ Recorded unchanged (holdout Action on main 9b33f1f, checker 16e4f6e; raw output 
   (6389-1) and four overlaps at the cabin roof (42043-1). The session that ran the set also judged it.
 - In `verdicts.yaml` a false alarm that a rule or data change could still fix is `open` with "false alarm" in its
   note, as in held-out 6 and 7; those count as false alarms here.
-- Nothing is fixed from this set. Held-out runs pause here (Jarret, Dec 29). Triage: `triage.md`, "Triage of held-out 8".
+- Since Dec 29 (2c998cf) set 8 is tuning data: the stretched pieces (401) and the missing connection data (26, and 4 hairline
+  overlaps that go with it) are fixed (`triage.md`, "Held-out 8 fixes"). The rates above stay as run. Held-out runs pause here (Jarret, Dec 29).
 
 ## False alarms per 1000 parts (J32, Dec 25)
 

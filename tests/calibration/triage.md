@@ -871,7 +871,7 @@ turntable teeth on a gear (J8b).
 ## Triage of held-out 8 (Dec 29, checker 16e4f6e)
 
 717 flags, 481 false alarms, 6 unsettled. One line per cause; each flag's note is in the set's `verdicts.yaml`.
-Nothing is fixed from it.
+"Not fixed yet" is as judged that day; what was fixed since is in the table at the end.
 
 - x1 (42123-1): the 65487 beam is turned the wrong way round its pin, so it reaches into the panel; the same beam on the other side points up and is clear (triage: model, M)
 - x2 (42123-1): the tilted front fairing runs a little into the side panel, 4.4 LDU off its nearest hole (triage: model, M)
@@ -961,3 +961,16 @@ Nothing is fixed from it.
 - x14 (60216-1): loose on purpose: water shots in the shooter or in the air; the model is right (false alarm)
 - x1 (60216-1): the handlebars are 1.00 LDU off the frame's clip (triage: model, M)
 - x1 (60216-1): loose on purpose: spare air tanks stored on the trailer; the model is right (false alarm; triage M)
+
+### Held-out 8 fixes (Dec 29, 2c998cf)
+
+| Cause | Fix | Flags |
+|---|---|---|
+| Stretched cable (993) and rubber bands (an author's own part) | a piece that an LDCad path file names as its `donPart` may be stretched where that path places it; the same part anywhere else, and rigid chain or tread links, are judged as before | 401 |
+| Flames in a dish's hollow studs | `p/stud6a.dat`: the open stud's r 4 hole | 10 |
+| Roller door slats in grooved bricks | hand-written entries: the slot of 4216, 4217 and 88393, the end pins of 4218a and 4219a | 9 |
+| Shock absorber (4254 in 4255), pneumatic cylinder (u9113 in u9306), EV3 motor hub (99617c01 in 99550c01) | hand-written entries; as a known fit, the rod's hairline overlaps with its cylinder clear too | 6 + 4 |
+| A pin's stud in a plate's tube (3032) | `undersides.txt`: the inside of every open stud tube, on 2,929 parts | 1 |
+
+Not changed: loose on purpose (35), overlaps by a hair at exact joints (11), loose only in a sub-model (3),
+turntable teeth on a gear (J8b).
