@@ -15,6 +15,7 @@ on:
       - tsconfig.base.json
       - data/part-map.json
       - data/part-index.json
+      - data/shadow-extra/**
       - scripts/build-app-parts.ts
       - scripts/pack-included.ts
       - packages/cli/src/commands/pack.ts
@@ -29,6 +30,7 @@ on:
       - tsconfig.base.json
       - data/part-map.json
       - data/part-index.json
+      - data/shadow-extra/**
       - scripts/build-app-parts.ts
       - scripts/pack-included.ts
       - packages/cli/src/commands/pack.ts
