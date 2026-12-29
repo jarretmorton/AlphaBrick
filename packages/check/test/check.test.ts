@@ -45,6 +45,22 @@ describe('checkModel', () => {
     expect(codes(skewed, 'L1')).toContain('block:rotation');
   });
 
+  it('L1: a piece stretched along an LDCad path passes, the same part stretched anywhere else blocks (held-out 8)', async () => {
+    const piece = (name: string, description: string) => `0 FILE parts/${name}\n0 ${description}\n0 Name: ${name}\n0 !LDRAW_ORG Part\n0 BFC CERTIFY CCW\n1 16 0 0 0 4 0 0 0 4 0 0 0 4 box.dat\n0 NOFILE\n`;
+    const parts = piece('piece.dat', 'Band Piece') + piece('link.dat', 'Technic Link Tread Test');
+    const band = (donPart: string, part = donPart) =>
+      `0 FILE band.ldr\n0 Band\n0 Name: band.ldr\n0 !LDCAD PATH_SKIN [donCol=16] [donPart=${donPart}] [donYSize=100%]\n` +
+      `1 4 0 -4 14 1 0.4 0 0 2.5 0 0 0 1 ${part}\n1 4 0 -20 14 1 0.3 0 0 2.2 0 0 0 1 ${part}\n0 NOFILE\n`;
+    const text = (extra: string, files: string) => model(['4 0 0 0']).replace('0 NOFILE\n', `${extra}\n0 NOFILE\n${files}${parts}`);
+    const placed = `1 16 0 0 0 ${I} band.ldr`;
+    expect(codes(await check(text(placed, band('piece.dat'))), 'L1')).not.toContain('block:rotation');
+    expect(codes(await check(text(placed, band('Piece.DAT', 'piece.dat'))), 'L1')).not.toContain('block:rotation');
+    // stretched outside its path file; another part in the path file; a rigid tread link on a path
+    expect(codes(await check(text(`${placed}\n1 4 0 -40 0 1 0 0 0 2 0 0 0 1 piece.dat`, band('piece.dat'))), 'L1')).toContain('block:rotation');
+    expect(codes(await check(text(placed, band('piece.dat', 'link.dat'))), 'L1')).toContain('block:rotation');
+    expect(codes(await check(text(placed, band('link.dat'))), 'L1')).toContain('block:rotation');
+  });
+
   it('L2: overlapping bricks block; touching faces do not', async () => {
     const r = await check(model(['4 0 0 0', '1 10 0 0']));
     expect(codes(r, 'L2')).toContain('block:collision');

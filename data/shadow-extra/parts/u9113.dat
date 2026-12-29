@@ -1,0 +1,5 @@
+0 AlphaBrick shadow supplement for "~Technic Pneumatic Cylinder  2 x 11 Piston Rod"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The rod itself: r 6, 150 long. It runs through the hole of a u9306 cap.
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 6 150] [slide=true] [pos=0 150 0]

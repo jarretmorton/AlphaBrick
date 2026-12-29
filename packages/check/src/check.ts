@@ -85,6 +85,23 @@ export const SEGMENT_DESCRIPTION = /\b(Tube|Tubing|Hose|Cable)\b.*\bSegment\b|^~
 const LSYNTH_NAME = /(^|[\s-])ls\d+\.dat$/i;
 
 /**
+ * The parts each LDCad path file stretches along its path (`PATH_SKIN`
+ * `donPart`), by file: a cable or rubber band drawn from many short pieces.
+ * Only where the generated path places them; the same part anywhere else is
+ * judged as usual (held-out 8, a cable and two rubber bands). Chain and tread
+ * links follow a path too, but are rigid, so they are left out by the caller.
+ */
+function pathPieces(doc: LDrawDocument): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const f of doc.files.values())
+    for (const l of f.lines) {
+      const m = l.kind === 0 && /^\s*!LDCAD\s+PATH_SKIN\b.*\[donPart=([^\]]+)\]/.exec(l.text);
+      if (m) out.set(f.name, (out.get(f.name) ?? new Set()).add(canonicalName(m[1])));
+    }
+  return out;
+}
+
+/**
  * Drive parts whose teeth or dogs mesh with each other; a pair of two is
  * compared at COMPLIANT_INSET (J4 #2). Known limit: gear discs are thin, so at
  * this inset two gears overlapping in one plane are not caught either (two
@@ -218,10 +235,12 @@ export async function checkModel(
   const embedded = await embeddedOfficial(resolver, cm, [...new Set(parts.filter((p) => p.origin === 'inline').map((p) => p.part))]);
 
   const description = (part: string) => partDescription(resolver, embedded.official.get(part) ?? part);
-  const segment = (part: string) => SEGMENT_DESCRIPTION.test(description(part)) || (resolver.get(part)?.origin === 'inline' && LSYNTH_NAME.test(part));
+  const segmentPart = (part: string) => SEGMENT_DESCRIPTION.test(description(part)) || (resolver.get(part)?.origin === 'inline' && LSYNTH_NAME.test(part));
+  const pieces = pathPieces(doc);
+  const segment = (p: PartInstance) => segmentPart(p.part) || (!!pieces.get(p.file)?.has(p.part) && !DRIVE_DESCRIPTION.test(description(p.part)));
   // L2/L3 judge the intended pose: rounded rotations are snapped to the nearest
   // rotation; flexible segments keep their scale (it is their length)
-  const pose = (p: PartInstance) => (segment(p.part) ? p : proper(p));
+  const pose = (p: PartInstance) => (segment(p) ? p : proper(p));
   const l1 = checkL1(doc, resolver, parts, missing, {
     colors: opts.colors ?? new Set(),
     // flat stickers and rotationally symmetric flexible segments are mirrored in real OMR files
@@ -233,8 +252,9 @@ export async function checkModel(
   const usable = parts.filter((p) => p.origin !== 'missing').map(pose);
 
   const flexible = (part: string) => FLEXIBLE_DESCRIPTION.test(description(part)) || MINIFIG_DESCRIPTION.test(description(part));
-  const exempt = opts.l2Exempt ?? ((part: string) => (opts.l2Minifigs ? FLEXIBLE_DESCRIPTION.test(description(part)) : flexible(part)) || segment(part));
-  const exemptParts = [...new Set(usable.map((p) => p.part).filter(exempt))];
+  const exempt = (p: PartInstance) =>
+    opts.l2Exempt ? opts.l2Exempt(p.part) : (opts.l2Minifigs ? FLEXIBLE_DESCRIPTION.test(description(p.part)) : flexible(p.part)) || segment(p);
+  const exemptParts = [...new Set(usable.filter(exempt).map((p) => p.part))];
 
   // generated hose paths (LDCad PATH_CAP / PATH_POINT metas): their tube ends join the hose run (held-out 2 cluster 4)
   const hosePaths = new Set([...doc.files.values()].filter((f) => f.lines.some((l) => l.kind === 0 && /^\s*!LDCAD\s+PATH_(CAP|POINT|SKIN)\b/.test(l.text))).map((f) => f.name));

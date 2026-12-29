@@ -129,7 +129,7 @@ export interface CollisionResult {
 
 export interface L2Options {
   /** Parts never tested for collision (flexible parts, stickers...), by part name. */
-  exempt?: (part: string) => boolean;
+  exempt?: (p: PartInstance) => boolean;
   /** Pairs never tested for collision, though each part is tested against others (a figure's head and hair). */
   exemptPair?: (a: string, b: string) => boolean;
   /** Parts with compliant features (clips, sockets) tested with `compliant.inset`. */
@@ -160,7 +160,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
   for (const [i, j] of candidates) {
     const a = parts[i];
     const b = parts[j];
-    if (opts.exempt?.(a.part) || opts.exempt?.(b.part) || opts.exemptPair?.(a.part, b.part)) continue;
+    if (opts.exempt?.(a) || opts.exempt?.(b) || opts.exemptPair?.(a.part, b.part)) continue;
     const ma = store.collision(a.part);
     const mb = store.collision(b.part);
     if (!ma || !mb) continue;

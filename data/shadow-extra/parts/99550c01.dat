@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Electric Mindstorms EV3 Large Motor Case"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The hub turns in the motor case, both drawn about the same centre. A generic
+0 // pair, so it joins only when the two centres coincide.
+0 !LDCAD SNAP_GEN [group=ab-ev3-hub] [gender=F] [bounding=cyl 29 60]

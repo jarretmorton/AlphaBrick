@@ -1,0 +1,7 @@
+0 AlphaBrick shadow supplement for "Roller Door Normal (obsolete drawing)"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The end pins (r 4, x 76 to 85) run up and down in the slots of 4216, 4217 and
+0 // 88393 bricks. Listed as they fill the slot: an upright r 4 piece at half its depth.
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 4 8] [slide=true] [pos=82.5 4 0]
+0 !LDCAD SNAP_CYL [gender=M] [caps=none] [secs=R 4 8] [slide=true] [pos=-82.5 4 0]

@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "~Technic Shock Absorber  6.5L Cylinder"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // No Shadow file (its pin hole comes from connhole.dat). The guides inside the
+0 // cylinder (y 39 to 56) hold the shaft of a 4254 piston rod.
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=A 6 17] [slide=true] [pos=0 56 0]

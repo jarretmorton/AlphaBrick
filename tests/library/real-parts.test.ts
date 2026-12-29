@@ -732,3 +732,21 @@ describe.skipIf(!haveLibrary || !haveShadow)('data checked before held-out 6: pa
     expect(Math.abs(bar.axis[0])).toBe(1);
   });
 });
+
+// Connection data held-out 8 found missing (Dec 29)
+describe.skipIf(!haveLibrary || !haveShadow)('data fixed after held-out 8: parts that join now', () => {
+  const left = '0 0 -1 0 1 0 1 0 0';
+  const cases: [string, string[], (off: number) => string][] = [
+    ['a flame in the open stud of a 2654a dish', [`57 0 0 0 ${I} 2654a.dat`], (o) => `57 ${-10 + o} -6 -10 1 0 0 0 0 -1 0 1 0 6126b.dat`],
+    ['a 4218a door slat in the slot of a 4216 brick', [`4 -90 0 0 ${left} 4216.dat`], (o) => `15 0 12 ${o} ${I} 4218a.dat`],
+    ['the lower pins of a 4219a slat in a 4217 brick', [`4 -90 0 -120 ${left} 4217.dat`], (o) => `15 0 -11 ${o} ${I} 4219a.dat`],
+    ['a 4254 shock absorber rod in its 4255 cylinder', [`4 0 0 0 ${I} 4255.dat`], (o) => `0 ${o} 110 0 ${I} 4254.dat`],
+    ['a 19467c01 piston rod in its 19466c01 cylinder', [`14 0 0 0 ${I} 19466c01.dat`], (o) => `0 ${o} -263 0 ${I} 19467c01.dat`],
+    ['an EV3 motor hub in its case', [`15 0 0 0 ${I} 99550c01.dat`], (o) => `4 0 ${o} 0 ${I} 99617c01.dat`],
+    ['a stud in a tube of a 3032 plate', [`4 0 0 0 ${I} 3024.dat`], (o) => `1 ${o} -8 0 ${I} 3032.dat`],
+  ];
+  it.each(cases)('%s, and not 1.5 LDU off', async (_name, base, part) => {
+    expect(blocking(await check([...base, part(0)]))).not.toContain('L3:floating');
+    expect(blocking(await check([...base, part(1.5)]))).toContain('L3:floating');
+  });
+});

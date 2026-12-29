@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "Stud Open For Round 2x2 Parts without Base Edges"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The hole of the open stud, as p/stud2a.dat's: drawn r 4 and 4 deep.
+0 // A flame, bar or pin stands in it (OMR 60216-1, flames on dishes).
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 4 4] [pos=0 -4 0] [ori=1 0 0 0 -1 0 0 0 -1]

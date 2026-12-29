@@ -40,9 +40,15 @@ and is meant to be offered upstream.
 | p/stud2a.dat | Stud Open without Base Edges: the r 4 hole, which Shadow gives stud2 but not stud2a; 191 parts had no hole from it | found while checking 25893a, Dec 25 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
-| undersides.txt | stud holes on 1,270 parts the Shadow library gives no underside (or less than half of it), and the R8 rim of 244 round 1 x 1 bottoms, read from the part drawings (generated: `scripts/undersides.ts`) | OMR 6990-1 (2428, 2426c01), 3315-1 (6255, 4727), Dec 29 |
+| undersides.txt | the inside of the open stud tubes (stud4) of 2,929 more parts, which takes a stud or a stud-sized pin (OMR 8274-1, a 4274 in a 3032); stud holes on 1,270 parts the Shadow library gives no underside (or less than half of it), and the R8 rim of 244 round 1 x 1 bottoms, read from the part drawings (generated: `scripts/undersides.ts`) | OMR 6990-1 (2428, 2426c01), 3315-1 (6255, 4727), Dec 29 |
 | parts/4218b.dat, 4219b.dat | Roller Door: the top rod as a plain R 4 bar, besides its hinge fingers | OMR 3315-1 (rod in a hollow stud and a clip), Dec 29 |
 | parts/97784.dat | Cupcake Case: the cup on top, which holds a round 1 x 1 plate | OMR 3315-1, Dec 29 |
+| p/stud6a.dat | Stud Open for round 2 x 2 parts, without base edges: the r 4 hole, which Shadow gives stud2 (and J30 gave stud2a) but not stud6a | OMR 60216-1 (flames on 2654a dishes), Dec 29 |
+| parts/4216, 4217, 88393 (.dat) | the upright slot for a roller door, as an r 4 channel (one at each end of 4217) | OMR 6389-1 (garage door), Dec 29 |
+| parts/4218a.dat, 4219a.dat | Roller Door, obsolete drawings: the end pins, as they fill that slot | OMR 6389-1, Dec 29 |
+| parts/4254.dat, 4255.dat | Technic Shock Absorber 6.5L: the rod's axle-shaped shaft and the guides it slides in; all the complete absorbers use these two | OMR 42043-1, Dec 29 |
+| parts/u9113.dat, u9306.dat | Technic Pneumatic Cylinder 2 x 11: the piston rod and the hole in the cap it runs through | OMR 42043-1, Dec 29 |
+| parts/99617c01.dat, 99550c01.dat | EV3 Large Motor: the drive hub in the case, a generic pair at their shared centre | OMR 31313-1, Dec 29 |
 
 The gap between each 2 x 2 group of studs, which holds the R8 rim of a round
 1 x 1 part, needs no data: `studGaps` in packages/core adds it to every part.

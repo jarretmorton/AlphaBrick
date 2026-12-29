@@ -1,0 +1,5 @@
+0 AlphaBrick shadow supplement for "~Technic Pneumatic Cylinder  2 x  2 x  1 Cap with Port Slot with Flat Top"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The r 6 hole through the cap that the piston rod runs in.
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 6 2] [slide=true] [pos=0 2 0]

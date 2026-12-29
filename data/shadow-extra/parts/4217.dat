@@ -1,0 +1,9 @@
+0 AlphaBrick shadow supplement for "Brick  1 x 14 with Groove"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The upright slot in the front face that guides a roller door: 8 wide, 5 deep,
+0 // the brick's full height. Listed as an r 4 channel at half its depth; the pins
+0 // on the door slats (4218a, 4219a) have the matching entry.
+0 // This brick has one at each end.
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 4 24] [slide=true] [pos=120 24 -7.5]
+0 !LDCAD SNAP_CYL [gender=F] [caps=none] [secs=R 4 24] [slide=true] [pos=-120 24 -7.5]

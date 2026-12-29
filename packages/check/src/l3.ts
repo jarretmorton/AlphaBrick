@@ -345,7 +345,7 @@ export function connectionGraph(
   cm: ConnectionModel,
   store: MeshStore,
   tol: L3Tolerances = DEFAULT_L3,
-  segment?: (part: string) => boolean,
+  segment?: (p: PartInstance) => boolean,
   sticker?: (part: string) => boolean,
 ): { edges: Edge[]; noData: number[]; snapCount: number } {
   const local = parts.map((p, i) => ({ ...p, id: i }));
@@ -405,7 +405,7 @@ export function connectionGraph(
   // contact for parts without connection data; flexible segments (hose and
   // tube pieces, scaled in place) chain to each other and to their end parts
   // across a gap of up to tol.flexGap
-  const seg = new Set(segment ? local.filter((p) => segment(p.part)).map((p) => p.id) : []);
+  const seg = new Set(segment ? local.filter((p) => segment(p)).map((p) => p.id) : []);
   // stickers have no connection data: attached to the face they lie on within tol.stickerGap
   const stk = new Set(sticker ? local.filter((p) => sticker(p.part)).map((p) => p.id) : []);
   if (noData.length || seg.size) {
@@ -464,7 +464,7 @@ export function checkL3(
   store: MeshStore,
   model: string,
   tol: L3Tolerances = DEFAULT_L3,
-  opts: { separateModels?: boolean; segment?: (part: string) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
+  opts: { separateModels?: boolean; segment?: (p: PartInstance) => boolean; hosePath?: (file: string) => boolean; sticker?: (part: string) => boolean } = {},
 ): L3Result {
   const t0 = performance.now();
   const { edges, noData: rawNoData, snapCount } = connectionGraph(parts, cm, store, tol, opts.segment, opts.sticker);
@@ -485,7 +485,7 @@ export function checkL3(
     });
     for (const members of byFile.values()) for (let x = 1; x < members.length; x++) edges.push({ a: members[x - 1], b: members[x], kind: 'hose' });
   }
-  const isSeg = (i: number) => !!opts.segment?.(parts[i].part);
+  const isSeg = (i: number) => !!opts.segment?.(parts[i]);
   // flexible segments are reported per run below, not as parts without data
   const noData = rawNoData.filter((i) => !isSeg(i));
   const uf = new UnionFind(parts.length);

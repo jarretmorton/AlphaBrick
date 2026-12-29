@@ -24,7 +24,7 @@ export interface L1Options {
    * Flexible segments (J4 #1), placed scaled or mirrored to draw a hose: not
    * checked for a proper rotation. L3 reports each run of them instead.
    */
-  scaleOk?: (part: string) => boolean;
+  scaleOk?: (p: PartInstance) => boolean;
 }
 
 export function checkL1(
@@ -71,7 +71,7 @@ export function checkL1(
   const tol = opts.rotationTolerance ?? 2e-3;
   const warnTol = opts.rotationWarn ?? 0.06;
   for (const p of parts) {
-    if (opts.scaleOk?.(p.part)) continue;
+    if (opts.scaleOk?.(p)) continue;
     const { orthoError, det } = rotationError(p.matrix);
     if (det < 0) {
       const ok = opts.mirrorOk?.(p.part);

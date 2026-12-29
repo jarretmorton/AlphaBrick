@@ -6,7 +6,8 @@
  *   node scripts/undersides.ts <part>...     print these parts' lines only
  *
  * H lines are stud holes, for parts with no underside data or less than half of
- * what the drawing shows. R lines are round 1 x 1 bottoms, whose rim (outer
+ * what the drawing shows, and the inside of each open stud tube, which takes a
+ * stud or a stud-sized pin between the usual positions. R lines are round 1 x 1 bottoms, whose rim (outer
  * radius 8) fits between four studs. See `undersideMetas` in core for the format.
  */
 import { spawn } from 'node:child_process';
@@ -14,7 +15,7 @@ import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { availableParallelism } from 'node:os';
-import { ConnectionModel, Resolver, type Snap } from '@alphabrick/core';
+import { apply, applyDir, ConnectionModel, identity, mul, Resolver, type Mat, type Snap } from '@alphabrick/core';
 import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
 import { MeshStore, partDescription } from '@alphabrick/check';
 import { roundBottom, undersideHoles, type Hole } from './underside.ts';
@@ -55,6 +56,25 @@ function ends(s: Snap): Hole[] {
   return y.map((v) => [s.origin[0], v, s.origin[2]]);
 }
 
+/** The open lower ends of the part's stud tubes (stud4, inner radius 6). */
+function tubes(resolver: Resolver, part: string): Hole[] {
+  const out: Hole[] = [];
+  const walk = (name: string, m: Mat, depth: number) => {
+    for (const ref of (depth < 9 && resolver.get(name)?.file.refs) || []) {
+      const wm = mul(m, ref.matrix);
+      if (!/^stud4a?\.dat$/i.test(ref.file.split(/[\\/]/).pop()!)) {
+        walk(ref.file, wm, depth + 1);
+        continue;
+      }
+      const [open, shut, x] = [apply(wm, 0, -4, 0), apply(wm, 0, 0, 0), applyDir(wm, 1, 0, 0)];
+      const upright = Math.hypot(open[0] - shut[0], open[2] - shut[2]) < 0.01 && open[1] - shut[1] > 3.9;
+      if (upright && Math.abs(Math.hypot(...x) - 1) < 0.01) out.push([open[0], open[1], open[2]]);
+    }
+  };
+  walk(part, identity(), 0);
+  return out.sort((a, b) => a[1] - b[1] || a[0] - b[0] || a[2] - b[2]);
+}
+
 async function lines(part: string): Promise<string[]> {
   const resolver = new Resolver(defaultLibrarySources(), undefined, { libraryFirst: true });
   await resolver.loadTree(part);
@@ -77,6 +97,7 @@ async function lines(part: string): Promise<string[]> {
   const at = (a: Hole, b: Hole) => Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.6 && Math.abs(a[1] - b[1]) < 1.1;
   const found = undersideHoles(mesh.positions, anchor).filter((h) => !known.some((k) => at(h, k)));
   const holes = found.length > known.length ? found : [];
+  for (const t of tubes(resolver, part)) if (![...known, ...holes].some((k) => at(t, k))) holes.push(t);
   const rims = snaps.filter((s) => s.gender === 'M' && s.secs.some((q) => q.shape === 'R' && Math.abs(q.radius - 8) < 0.3)).flatMap(ends);
   const rings = [...known, ...found].filter((h) => !rims.some((k) => Math.hypot(h[0] - k[0], h[2] - k[2]) < 0.6) && roundBottom(mesh.positions, h));
   const name = part.replace(/\.dat$/, '');

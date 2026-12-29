@@ -1,0 +1,6 @@
+0 AlphaBrick shadow supplement for "~Technic Shock Absorber  6.5L Piston Rod"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // The axle-shaped shaft (y -15 to -60) that slides in the 4255 cylinder. The
+0 // Shadow file has the pin hole only.
+0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=A 6 45] [slide=true] [pos=0 -15 0]
