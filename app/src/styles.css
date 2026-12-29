@@ -113,7 +113,7 @@ header.top .brand {
   --fs-2xl: 24px; --fs-xl: 20px; --fs-sm: 12px; --fs-xs: 11px;
 }
 header.top .brand::after { content: ''; position: absolute; inset: -4px 0; } /* taps up to 44px high */
-header.top .brand .logo { display: block; flex: none; border-radius: 7px; }
+header.top .brand .logo { display: block; flex: none; }
 header.top .brand-text { display: flex; flex-direction: column; height: 100%; min-width: 0; text-align: left; white-space: nowrap; }
 header.top .brand-line { margin-top: -2px; font-size: var(--fs-2xl); line-height: 20px; }
 header.top .brand-name { font-weight: 700; }
