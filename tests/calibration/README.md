@@ -338,6 +338,50 @@ when its cause is the checker, the data or a known limit (J10f), loose items
 included (J21); a low-confidence call is unsettled (J17a). Loose-item warnings do not
 block, so they are not flags, but they are counted beside the rate.
 
+## Held-out result 7
+
+Recorded unchanged (holdout Action on main fc32834, checker e32697f; raw output in
+`tests/calibration/holdout/`):
+
+| Set | Parts | Result | Blocking by code | Time |
+|---|---|---|---|---|
+| 42060-1 Roadwork Crew | 365 | FAIL: 14 blocking | L2 collision 10, L3 floating 4 | 0.7 s |
+| 8865-1 Test Car | 910 | FAIL: 23 blocking | L2 collision 20, L3 floating 3 | 1.3 s |
+| 3315-1 Olivia's House | 728 | FAIL: 18 blocking | L2 collision 4, L3 floating 14 | 0.8 s |
+| 8156-1 Ferrari FXX | 624 | FAIL: 22 blocking | L2 collision 22 | 0.7 s |
+| 6990-1 Monorail Transport System | 1141 | FAIL: 60 blocking | L1 mirrored 41, L2 collision 4, L3 floating 15 | 3.1 s |
+
+**False alarms: 85 of 137 (62.0%), none unsettled. Far over the 10% target.** 39 of
+the 85 are one cable in 6990-1; without them it would be 46 of 98 (46.9%).
+
+| Set | Flags | False alarms | Model errors |
+|---|---|---|---|
+| 42060-1 | 14 | 3 (21%) | 11 |
+| 8865-1 | 23 | 4 (17%) | 19 |
+| 3315-1 | 18 | 15 (83%) | 3 |
+| 8156-1 | 22 | 6 (27%) | 16 |
+| 6990-1 | 60 | 57 (95%) | 3 |
+| **all** | **137** | **85 (62.0%)** | **52** |
+
+| Cause of the false alarms | Flags |
+|---|---|
+| One cable, drawn as 39 stretched, mirrored pieces (993): the flexible list has "Electric Wire", not "Electric Cable" | 39 |
+| Missing connection data: 2428 rack and 2426c01 winder (7), round parts between four studs (7), 4218b door rods (2), 97784 cupcake case (2) | 18 |
+| Loose on purpose, not covered by J26 or J35: lift-off containers, a vehicle, a lawnmower, cutlery, a baking dish, food in a blender | 10 |
+| Exact joints whose drawings overlap by a hair: 50967 slopes (6), wheel hub and suspension arm (4), two dishes (1) | 11 |
+| Gears on a rack or track the drive-part list does not know (3), a chain tread round its sprockets (3), Friends hair on a head (1) | 7 |
+
+- The rate is worse than sets 4-6. 72 of the 85 are in the monorail
+  and the Friends house, mostly from kinds of part no earlier fix covered: cables, racks,
+  containers, mini-doll kitchen items. The three vehicles alone give 13 of 59 (22.0%), also over the target.
+- Per 1000 parts: 22.6 false alarms (12.2 without the cable), against 3.0 in held-out 6.
+- 5 loose items warned instead of blocking (J26): 2 in 42060-1, 3 in 3315-1. None is a model error.
+- 15 of the model errors and 11 of the false alarms are medium-confidence calls; none is low. The session that ran the
+  set also judged it.
+- In `verdicts.yaml` a false alarm that a rule or data change could still fix is `open` with "false alarm" in its
+  note, as in held-out 6; those count as false alarms here.
+- Nothing has been tuned on these sets yet. Triage: `triage.md`, "Triage of held-out 7".
+
 ## False alarms per 1000 parts (J32, Dec 25)
 
 The share of flags depends on how many real mistakes a model has: a clean model has
@@ -353,10 +397,11 @@ which has no target.
 | 4 | 2406 | 123 | 17 | 13.8% | 7.1 | 44.1 |
 | 5 | 3574 | 165 | 57 | 34.5% | 15.9 | 29.4 |
 | 6 | 1650 | 17 | 5 | 29.4% | 3.0 | 7.3 |
+| 7 | 3768 | 137 | 85 | 62.0% | 22.6 | 13.8 |
 
 Parts and flags are those of each official run; verdicts are as of Dec 25 (J21
 applied). Unsettled flags are not counted as false alarms: 12, 13, 0, 13 (low
-confidence, counted as model errors here), 3 and 0. Sets 1-5 are the checker as it was
+confidence, counted as model errors here), 3, 0 and 0. Sets 1-5 are the checker as it was
 then, before their fixes. Set 6's models also have far fewer mistakes, so its low
 number is partly the models, not only the checker.
 
