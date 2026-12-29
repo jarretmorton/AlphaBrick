@@ -61,8 +61,10 @@ const STATE: Record<DraftStatus['state'], string> = { saved: 'Saved', unsaved: '
 
 export interface DraftBarOptions {
   status: DraftStatus;
-  /** The check of the text shown now; null while it runs. */
+  /** The latest check, null before the first one. */
   live: LiveResult | null;
+  /** A newer check is running: the last counts stay in place, so nothing moves. */
+  checking: boolean;
   liveError: string | null;
   problems(level: string): void;
   openCheck(): void;
@@ -90,11 +92,11 @@ export function draftActions(o: DraftActionsOptions): HTMLElement[] {
 
 export function draftBar(o: DraftBarOptions): (HTMLElement | null)[] {
   const { live, status } = o;
-  const chip = (n: number, one: string, many: string, onclick: () => void) => (n ? h('button', { type: 'button', class: 'small draft-chip', onclick }, `${n} ${n === 1 ? one : many}`) : null);
+  const chip = (n: number, one: string, many: string, onclick: () => void) => (n ? h('button', { type: 'button', class: 'small draft-chip', disabled: o.checking, onclick }, `${n} ${n === 1 ? one : many}`) : null);
   const clean = live && !live.collisions && !live.loose && !live.other;
   return [
     h('span', { class: `draft-state state-${status.state}`, title: status.error?.message ?? '' }, STATE[status.state]),
-    o.liveError ? h('span', { class: 'draft-check' }, 'Check unavailable') : !live ? h('span', { class: 'draft-check muted' }, 'Checking…') : clean ? h('span', { class: 'draft-check ok' }, 'No problems') : null,
+    o.liveError ? h('span', { class: 'draft-check' }, 'Check unavailable') : !live || (o.checking && clean) ? h('span', { class: 'draft-check muted' }, 'Checking…') : clean ? h('span', { class: 'draft-check ok' }, 'No problems') : null,
     live ? chip(live.collisions, 'collision', 'collisions', () => o.problems('L2')) : null,
     live ? chip(live.loose, 'loose group', 'loose groups', () => o.problems('L3')) : null,
     live ? chip(live.other, 'other problem', 'other problems', o.openCheck) : null,

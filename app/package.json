@@ -1,6 +1,6 @@
 {
   "name": "@alphabrick/app",
-  "version": "0.30.7",
+  "version": "0.30.8",
   "private": true,
   "type": "module",
   "license": "MIT",

@@ -1749,7 +1749,8 @@ export class ModelPage {
       this.draftBarEl,
       ...draftBar({
         status,
-        live: this.liveResult?.text === this.draftText ? this.liveResult : null,
+        live: this.liveError ? null : this.liveResult,
+        checking: this.liveResult?.text !== this.draftText,
         liveError: this.liveError,
         problems: (l) => this.showProblems(l),
         openCheck: () => this.go({ tab: 'check', step: undefined }),
@@ -2075,7 +2076,8 @@ export class ModelPage {
       this.stage.after(el);
       this.el.classList.add('rp-open');
       // opened from far down the Check tab: bring it up under the pinned view
-      const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom;
+      // (its own margin is not a gap: counting it moved the page a little at every tool)
+      const gap = el.getBoundingClientRect().top - this.stage.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(el).marginTop) || 0);
       if (Math.abs(gap) > 1) scroller()?.scrollBy?.(0, gap);
     }
     this.infoCard.hidden = true;

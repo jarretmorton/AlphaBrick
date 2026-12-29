@@ -549,10 +549,14 @@ body.lb-open main { overflow: hidden; }
 .loose-review p { margin: 6px 0 0; }
 
 /* shared draft: its bar under the header, the way in, and the parts palette */
-.draft-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: 1 1 100%; font-size: var(--fs-md); }
-.draft-state { font-weight: 600; }
+/* One height and one place for each thing, whatever it says: this row changes with every edit, and the view below must not move. */
+.draft-bar { display: flex; flex-wrap: wrap; align-items: center; min-height: var(--btn-sm); gap: 4px 10px; flex: 1 1 100%; font-size: var(--fs-md); }
+.draft-state { min-width: 4.5em; font-weight: 600; }
 .draft-state.state-offline, .draft-state.state-stopped { color: var(--err); }
 .draft-chip { color: var(--err); border-color: var(--err-line); }
+/* most checks end within a second, so the counts only fade when one takes longer */
+.draft-chip:disabled { opacity: 1; animation: chip-wait 0.2s 1s forwards; }
+@keyframes chip-wait { to { opacity: 0.5; } }
 .draft-error { flex: 1 1 100%; margin: 0; color: var(--err); }
 .draft-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
 .draft-card h3 { margin: 0 0 4px; font-size: var(--fs-lg); }
