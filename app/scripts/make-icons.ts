@@ -9,12 +9,12 @@
  * icon crops to his head and antennas, without the hands (option 43), so it
  * still reads at 16 px; the `body` crop (head, torso, hands) is kept for reuse.
  *
- *   app/public/icon.svg            master: rounded tile with baseplate studs
+ *   app/public/icon.svg            master: square tile with baseplate studs
  *   app/public/favicon.svg         the same, plain green (studs are noise at 16-32 px);
  *                                  the tab icon and the header mark
  *   app/public/favicon-32.png      for browsers that ignore SVG favicons
- *   app/public/apple-touch-icon.png  180 px, square and full-bleed (iOS rounds it)
- *   app/public/icon-192.png, icon-512.png  home-screen icons named in site.webmanifest
+ *   app/public/apple-touch-icon.png  180 px (iOS rounds it)
+ *   app/public/icon-192.png, icon-512.png  the master as PNGs; the README shows the 512
  *   app/public/icon-maskable-192.png, -512.png  the manifest's only icons, "any maskable":
  *                                  the same picture shrunk to 2/3 on a baseplate that runs
  *                                  to the edges. Android treats a web app's icon as a full
@@ -23,6 +23,8 @@
  *                                  screen; at 2/3 the launcher's crop is exactly the 73 frame.
  *                                  Both purposes, because Edge on Android may pick the "any"
  *                                  icon and crop it the same way (HarkenJot found the same).
+ *
+ * Every icon is square, as in the other Utility apps; phones round their own.
  *
  *   node scripts/make-icons.ts
  *
@@ -103,29 +105,25 @@ const CROPS = {
 /** Android's adaptive-icon viewport: the middle 72 dp of a 108 dp layer. */
 const ADAPTIVE = 72 / 108;
 
-function svg(opts: { studs: boolean; rounded: boolean; crop: keyof typeof CROPS; adaptive?: boolean }): string {
+function svg(opts: { studs: boolean; crop: keyof typeof CROPS; adaptive?: boolean }): string {
   const crop = CROPS[opts.crop];
   // adaptive: the whole picture at 2/3 about the centre, studs carried out past the edges
   const inner = opts.adaptive ? `<g transform="translate(50,50) scale(${ADAPTIVE}) translate(-50,-50)">` : '';
-  const clip = opts.rounded ? '<defs><clipPath id="t"><rect width="100" height="100" rx="22"/></clipPath></defs>' : '';
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    clip +
-    `<g${opts.rounded ? ' clip-path="url(#t)"' : ''}>` +
     `<rect width="100" height="100" fill="${GREEN}"/>` +
     inner +
     (opts.studs ? (opts.adaptive ? studs(-38, 150) : studs()) : '') +
     `<g transform="${crop.transform}">${alphy({ hands: crop.hands, outline: crop.outline })}</g>` +
     (opts.adaptive ? '</g>' : '') +
-    '</g></svg>\n'
+    '</svg>\n'
   );
 }
 
 mkdirSync(out, { recursive: true });
-const master = svg({ studs: true, rounded: true, crop: 'up' });
-const favicon = svg({ studs: false, rounded: true, crop: 'up' });
-const square = svg({ studs: true, rounded: false, crop: 'up' });
-const adaptive = svg({ studs: true, rounded: false, crop: 'up', adaptive: true });
+const master = svg({ studs: true, crop: 'up' });
+const favicon = svg({ studs: false, crop: 'up' });
+const adaptive = svg({ studs: true, crop: 'up', adaptive: true });
 writeFileSync(join(out, 'icon.svg'), master);
 writeFileSync(join(out, 'favicon.svg'), favicon);
 
@@ -138,7 +136,7 @@ async function png(source: string, size: number, name: string) {
   await page.locator('#i').screenshot({ path: join(out, name), omitBackground: true });
 }
 await png(favicon, 32, 'favicon-32.png');
-await png(square, 180, 'apple-touch-icon.png');
+await png(master, 180, 'apple-touch-icon.png');
 await png(master, 192, 'icon-192.png');
 await png(master, 512, 'icon-512.png');
 // the manifest's icons: 2/3 size, so Android's adaptive crop shows the 73 frame
