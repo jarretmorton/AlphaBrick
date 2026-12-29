@@ -10,7 +10,7 @@ import { add, axisAngle, localAfter, norm, rotationBetween, rotMat, scale, sub, 
 
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-interface WorldSnap {
+export interface WorldSnap {
   part: number;
   snap: Snap;
   start: [number, number, number];
@@ -119,6 +119,78 @@ export function connectCandidates(o: ConnectInput, opts: { nearA?: number; nearB
     out.sort((a, b) => a.score - b.score);
   }
   return out;
+}
+
+/** The connection points of parts that move as one, placed in the model. */
+export function placedPoints(parts: { world: Mat; snaps: Snap[] }[]): WorldSnap[] {
+  return parts.flatMap((p, i) => placeSnaps(p.snaps, p.world).map((s) => worldSnap(i, s)));
+}
+
+/** Does any point of one connect with a point of the other? */
+export function joins(a: WorldSnap[], b: WorldSnap[]): boolean {
+  return a.some((x) => b.some((y) => Math.hypot(...sub(x.start, y.start)) < x.total + y.total + 1 && snapsConnect(x, y, DEFAULT_L3)));
+}
+
+export interface Landing {
+  /** How far the parts move from where they were (model coordinates), without turning. */
+  by: Vec3;
+  /** Connections made with the target part there. */
+  links: number;
+}
+
+/**
+ * Where parts dragged over another one could land without turning: each place
+ * puts one of their connection points into one of the target's near `hit`,
+ * confirmed by the checker's own rule. Nearest first, judged by how far
+ * `anchor` (the middle of their underside) ends up beside `hit`, with a
+ * little preference for places that hold better.
+ */
+export function landings(moving: WorldSnap[], target: WorldSnap[], anchor: Vec3, hit: Vec3, opts: { near?: number; count?: number } = {}): Landing[] {
+  const by = target.map((w) => ({ w, d: Math.hypot(...sub(w.snap.origin, hit)) })).sort((a, b) => a.d - b.d);
+  const near = by.slice(0, opts.near ?? 12).map((x) => x.w);
+  const around = by.slice(0, 60).map((x) => x.w);
+  const goal = sub(hit, anchor);
+  const found = new Map<string, { by: Vec3; cost: number; a: WorldSnap; b: WorldSnap }>();
+  for (const wb of near) {
+    const b = wb.snap;
+    for (const wa of moving) {
+      const a = wa.snap;
+      if (!mates(a, b)) continue;
+      const along = dot(a.axis, b.axis);
+      const centred = a.t0 < 0 || b.t0 < 0;
+      if (along < 0.999 && !(centred && along < -0.999)) continue;
+      const base = sub(b.origin, a.origin);
+      let shifts = [0];
+      if (centred) {
+        const [a0, a1] = interval(wa, a.origin, b.axis);
+        const [b0, b1] = interval(wb, b.origin, b.axis);
+        shifts = [0, b0 - a0, b1 - a1];
+      }
+      for (const s of shifts) {
+        const v = add(base, scale(b.axis, s));
+        const key = v.map((x) => x.toFixed(2)).join();
+        const off = sub(v, goal);
+        const deep = dot(off, b.axis);
+        const cost = Math.hypot(...sub(off, scale(b.axis, deep))) + Math.abs(deep) / 10;
+        const old = found.get(key);
+        if (!old || cost < old.cost) found.set(key, { by: v, cost, a: wa, b: wb });
+      }
+    }
+  }
+  const shifted = (w: WorldSnap, v: Vec3): WorldSnap => ({ ...w, start: add(w.start, v), snap: { ...w.snap, origin: add(w.snap.origin, v) } });
+  const best: (Landing & { cost: number })[] = [];
+  for (const f of [...found.values()].sort((x, y) => x.cost - y.cost)) {
+    if (best.length >= (opts.count ?? 16)) break;
+    if (!snapsConnect(shifted(f.a, f.by), f.b, DEFAULT_L3)) continue;
+    let links = 0;
+    for (const m of moving) {
+      const at = shifted(m, f.by);
+      // points further apart than any two sections reach can't connect
+      for (const t of around) if (Math.hypot(...sub(at.start, t.start)) < at.total + t.total + 1 && snapsConnect(at, t, DEFAULT_L3)) links++;
+    }
+    best.push({ by: f.by.map((x) => Math.round(x * 1e4) / 1e4) as Vec3, links, cost: f.cost - 3 * Math.min(links, 4) });
+  }
+  return best.sort((x, y) => x.cost - y.cost).map(({ by, links }) => ({ by, links }));
 }
 
 /** A snap's extent along direction d, measured from point p. */

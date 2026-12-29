@@ -23,6 +23,17 @@ vi.mock('../src/viewer/view3d.ts', () => ({
     requestRender() {}
     renderNow() {}
     dispose() {}
+    cancelDrag() {}
+    pickAt() {
+      return null;
+    }
+    // straight from above, one pixel per LDU
+    screenOf([x, , z]: number[]) {
+      return [x, z];
+    }
+    levelAt(x: number, z: number, y: number) {
+      return [x, y, z];
+    }
   },
 }));
 const { ModelPage } = await import('../src/ui/model-page.ts');
@@ -205,7 +216,7 @@ describe('the shared draft in the page', () => {
     await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
     const p = page as any;
     const names = (el: Element) => [...el.querySelectorAll('.part-tools button')].map((b) => b.textContent);
-    const all = ['Other spot', 'Undo', 'Redo', 'Rotate', 'Connect', 'Color', 'Swap', 'Delete'];
+    const all = ['Other spot', 'Copy', 'Undo', 'Redo', 'Rotate', 'Connect', 'Color', 'Swap', 'Select', 'Delete'];
     p.onPick(p.current.parts[0]);
     expect(names(p.infoCard)).toEqual(all);
     button('Rotate').click();
@@ -214,14 +225,106 @@ describe('the shared draft in the page', () => {
     button('Add part').click();
     await until('the palette opens', () => document.querySelector('.palette'));
     expect(p.infoCard.hidden).toBe(true);
-    expect(names(document.querySelector('.palette')!)).toEqual(all);
+    expect(names(document.querySelector('.palette')!)).toEqual(all.filter((n) => n !== 'Select'));
     (document.querySelector('.palette [data-tool=rotate]') as HTMLElement).click();
     expect(document.querySelector('.palette')).toBeNull();
     (document.querySelector('.rot-btn') as HTMLElement).click();
     button('Done').click();
-    expect(names(document.querySelector('.palette')!)).toEqual(all);
+    expect(names(document.querySelector('.palette')!)).toEqual(all.filter((n) => n !== 'Select'));
     (document.querySelector('.palette [data-tool=delete]') as HTMLElement).click();
     await until('the part goes', () => !refs(p.draftText).length);
     expect(document.querySelector('.palette')).not.toBeNull();
   }, 30_000);
+
+  describe('several parts', () => {
+    const L = (x: number, y: number, z: number, part: string) => `1 4 ${x} ${y} ${z} 1 0 0 0 1 0 0 0 1 ${part}`;
+    const places = (t: string) => t.split('\n').filter((l) => /^1 /.test(l)).map((l) => l.split(' ').slice(1, 5).join(' ') + ' ' + l.split(' ').pop());
+    let p: any;
+    beforeEach(async () => {
+      gh.push('main', FILE, `0 FILE cart.ldr\n0 cart\n${L(0, 0, 0, '3020.dat')}\n${L(100, 0, 0, '3020.dat')}\n${L(200, 0, 0, '3020.dat')}\n`, 'x');
+      page = new ModelPage({ kind: 'repo', slug: 'cart', tab: 'view', draft: true });
+      document.body.append(page.el);
+      await until('the draft opens', () => button('Add part') && !button('Add part').disabled);
+      p = page as any;
+      const lib = await import('../src/lib/connect.ts');
+      p.collider = () => false;
+      p.loadConnect = async () => ({ lib, cm: { preload: async () => {}, snaps: () => [] } });
+    });
+    const frame = () => new Promise((r) => setTimeout(r, 40));
+
+    it('selects by tapping, colors and deletes them as one step', async () => {
+      const at = (i: number) => p.current.parts[i];
+      p.onPick(at(0));
+      (p.infoCard.querySelector('[data-tool=select]') as HTMLElement).click();
+      p.onPick(at(1));
+      p.onPick(null); // a miss changes nothing
+      expect(p.infoCard.textContent).toContain('2 parts selected');
+      p.onPick(at(2));
+      p.onPick(at(1));
+      expect(p.infoCard.textContent).toContain('2 parts selected');
+      (p.infoCard.querySelector('[data-tool=delete]') as HTMLElement).click();
+      await until('they go', () => places(p.draftText).length === 1);
+      expect(places(p.draftText)).toEqual(['4 100 0 0 3020.dat']);
+      p.userUndo();
+      expect(places(p.draftText)).toHaveLength(3);
+      // Ctrl-click adds without the button, a plain tap starts over
+      p.onPick(at(0));
+      p.onPick(at(2), true);
+      expect(p.selectedRefs()).toHaveLength(2);
+      p.onPick(at(1));
+      expect(p.selectedRefs()).toHaveLength(1);
+    });
+
+    it('drags the selection as one, and keeps what Claude pushed meanwhile', async () => {
+      p.onPick(p.current.parts[0]);
+      p.onPick(p.current.parts[1], true);
+      p.view.pickAt = () => p.picked;
+      const d = p.grab(100, 0, false);
+      p.view.pickAt = () => null;
+      d.start();
+      d.move(3, 58);
+      await frame();
+      gh.push(DRAFT, FILE, `${p.draftText.trimEnd()}\n${L(300, 0, 0, '3022.dat')}\n`, 'cart: add 3022');
+      await until('it arrives', () => p.held.length, 12_000);
+      expect(places(p.draftText)).toHaveLength(3); // not in the middle of a drag
+      d.end();
+      await until('all of it shows', () => places(p.draftText).includes('4 0 0 60 3020.dat'));
+      expect(places(p.draftText).sort()).toEqual(['4 0 0 60 3020.dat', '4 100 0 60 3020.dat', '4 200 0 0 3020.dat', '4 300 0 0 3022.dat']);
+      expect(p.selectedRefs()).toHaveLength(2);
+      button('Undo').click();
+      expect(places(p.draftText).sort()).toEqual(['4 0 0 0 3020.dat', '4 100 0 0 3020.dat', '4 200 0 0 3020.dat', '4 300 0 0 3022.dat']);
+    }, 30_000);
+
+    it('goes back when there is no room, and on Escape', async () => {
+      const before = p.draftText;
+      p.collider = () => true;
+      p.onPick(p.current.parts[0]);
+      for (const stop of ['end', 'cancel'] as const) {
+        p.view.pickAt = () => p.picked;
+        const d = p.grab(0, 0, false);
+        p.view.pickAt = () => null;
+        d.start();
+        d.move(100, 0);
+        await frame();
+        d[stop]();
+        await frame();
+        expect(p.draftText).toBe(before);
+        expect(p.cardNote).toBe(stop === 'end' ? 'No room there, so it went back.' : '');
+        p.cardNote = '';
+      }
+    });
+
+    it('copies the selection next to it and selects the copy', async () => {
+      p.onPick(p.current.parts[0]);
+      p.onPick(p.current.parts[1], true);
+      (p.infoCard.querySelector('[data-tool=copy]') as HTMLElement).click();
+      await until('the copies show', () => places(p.draftText).length === 5);
+      const refs = p.selectedRefs();
+      expect(refs).toHaveLength(2);
+      expect(Math.abs(refs[1].matrix[0] - refs[0].matrix[0])).toBe(100);
+      expect(p.draftText.split('\n').slice(2, 5)).toEqual([L(0, 0, 0, '3020.dat'), L(100, 0, 0, '3020.dat'), L(200, 0, 0, '3020.dat')]);
+      button('Undo').click();
+      expect(places(p.draftText)).toHaveLength(3);
+    });
+  });
 });

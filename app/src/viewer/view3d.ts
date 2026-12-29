@@ -12,6 +12,14 @@ import { ContactShadow } from './shadow.ts';
 
 const FOV = 35;
 
+/** One drag of parts over the model, in client pixels from where it began. */
+export interface Drag {
+  start(): void;
+  move(dx: number, dy: number): void;
+  end(): void;
+  cancel(): void;
+}
+
 export class View3D {
   readonly canvas: HTMLCanvasElement;
   readonly renderer: THREE.WebGLRenderer;
@@ -39,7 +47,11 @@ export class View3D {
   private model: ModelScene | null = null;
   private frame = 0;
   private ro: ResizeObserver;
-  onPick: ((p: PartInstance | null) => void) | null = null;
+  /** `add`: Shift, Ctrl or Cmd was held. */
+  onPick: ((p: PartInstance | null, add: boolean) => void) | null = null;
+  /** A finger or the mouse went down on the model: return handlers to drag parts, null to turn the view. */
+  onGrab: ((x: number, y: number, touch: boolean) => Drag | null) | null = null;
+  private drag: { id: number; x: number; y: number; touch: boolean; moving: boolean; to: Drag } | null = null;
   /** Called after each rendered frame (used for timing). */
   onFrame: (() => void) | null = null;
   /** Called after the theme changed and the background was updated (the page re-applies part colors). */
@@ -79,12 +91,17 @@ export class View3D {
     this.controls.addEventListener('change', () => this.requestRender());
 
     // tap/click (no drag) picks a part
+    // dragging parts: seen before the orbit controls get it, so the view stays still
+    container.addEventListener('pointerdown', this.grab, true);
+    this.canvas.addEventListener('pointermove', this.dragMove);
+    this.canvas.addEventListener('pointerup', this.dragEnd);
+    this.canvas.addEventListener('pointercancel', this.cancelDrag);
     let down: { x: number; y: number; t: number } | null = null;
     this.canvas.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY, t: performance.now() }));
     this.canvas.addEventListener('pointerup', (e) => {
       if (!down || !this.onPick) return;
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      if (moved < 6 && performance.now() - down.t < 500) this.onPick(this.pickAt(e.clientX, e.clientY));
+      if (moved < 6 && performance.now() - down.t < 500) this.onPick(this.pickAt(e.clientX, e.clientY), e.shiftKey || e.ctrlKey || e.metaKey);
       down = null;
     });
 
@@ -92,6 +109,51 @@ export class View3D {
     this.ro.observe(container);
     this.resize();
   }
+
+  private grab = (e: PointerEvent) => {
+    if (this.drag) return this.cancelDrag(); // a second finger
+    if (e.target !== this.canvas || e.button !== 0 || !e.isPrimary || e.shiftKey || e.ctrlKey || e.metaKey) return;
+    const touch = e.pointerType !== 'mouse';
+    const to = this.onGrab?.(e.clientX, e.clientY, touch);
+    if (!to) return;
+    this.controls.enabled = false;
+    this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch, moving: false, to };
+    try {
+      this.canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // the pointer is already gone
+    }
+  };
+
+  private dragMove = (e: PointerEvent) => {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    const [dx, dy] = [e.clientX - d.x, e.clientY - d.y];
+    if (!d.moving) {
+      if (Math.hypot(dx, dy) < 6) return;
+      d.moving = true;
+      d.to.start();
+    }
+    // a finger hides what is under it: the part rises above it as the drag gets going
+    d.to.move(dx, dy - (d.touch ? Math.min(44, Math.hypot(dx, dy) * 0.6) : 0));
+  };
+
+  private dragEnd = (e: PointerEvent) => {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    this.controls.enabled = true;
+    if (d.moving) d.to.end();
+  };
+
+  /** Give up the drag that is going on: the parts stay where they were. */
+  cancelDrag = () => {
+    const d = this.drag;
+    if (!d) return;
+    this.drag = null;
+    this.controls.enabled = true;
+    if (d.moving) d.to.cancel();
+  };
 
   private resize() {
     const parent = this.canvas.parentElement;
@@ -261,13 +323,35 @@ export class View3D {
     return [d.x, -d.y, -d.z];
   }
 
-  pickAt(clientX: number, clientY: number): PartInstance | null {
-    if (!this.model) return null;
+  /** The part at a point of the window; `skip`: ids of parts to look through. */
+  pickAt(clientX: number, clientY: number, skip?: Set<number>): PartInstance | null {
+    return this.model?.pick(this.ray(clientX, clientY), skip) ?? null;
+  }
+
+  private ray(clientX: number, clientY: number): THREE.Raycaster {
     const r = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     const ray = new THREE.Raycaster();
+    this.camera.updateMatrixWorld();
     ray.setFromCamera(ndc, this.camera);
-    return this.model.pick(ray);
+    return ray;
+  }
+
+  /** Where the line of sight through a window point meets the level y (model coordinates), null when it doesn't. */
+  levelAt(clientX: number, clientY: number, y: number): [number, number, number] | null {
+    const { origin: o, direction: d } = this.ray(clientX, clientY).ray;
+    // the model is turned half a turn about x: (x, y, z) shows as (x, -y, -z)
+    const t = (-y - o.y) / d.y;
+    if (!Number.isFinite(t) || (this.camera === this.persp && t <= 0)) return null;
+    return [o.x + t * d.x, y, -(o.z + t * d.z)];
+  }
+
+  /** The window point where a model point shows. */
+  screenOf([x, y, z]: readonly [number, number, number]): [number, number] {
+    this.camera.updateMatrixWorld();
+    const p = new THREE.Vector3(x, -y, -z).project(this.camera);
+    const r = this.canvas.getBoundingClientRect();
+    return [r.left + ((p.x + 1) / 2) * r.width, r.top + ((1 - p.y) / 2) * r.height];
   }
 
   requestRender() {
@@ -297,6 +381,8 @@ export class View3D {
   }
 
   dispose() {
+    this.cancelDrag();
+    this.container.removeEventListener('pointerdown', this.grab, true);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.pulseTimer);
     removeEventListener(THEME_EVENT, this.themeListener);

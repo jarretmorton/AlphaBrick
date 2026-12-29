@@ -10,6 +10,12 @@ export function emptyModel(slug: string, title: string): string {
 
 /** The text with one part added at the end of a model file (its last step), and the new line's number. */
 export function addPartLine(text: string, file: string, part: string, color: number, matrix: Mat): { text: string; line: number } {
+  const { text: out, lines } = addPartLines(text, file, [{ part, color, matrix }]);
+  return { text: out, line: lines[0] };
+}
+
+/** The same for several parts, in order. */
+export function addPartLines(text: string, file: string, parts: { part: string; color: number; matrix: Mat }[]): { text: string; lines: number[] } {
   const doc = parseLDraw(text);
   const f = doc.files.get(file);
   if (!f) throw new SwapError(`The model has no ${file}.`);
@@ -19,9 +25,9 @@ export function addPartLine(text: string, file: string, part: string, color: num
   let end = k >= 0 && starts[k + 1] ? starts[k + 1].i : lines.length;
   while (end > 0 && /^\s*(0\s+NOFILE\b.*)?$/.test(lines[end - 1])) end--;
   const eol = lines.length > 1 && lines[0].endsWith('\r') ? '\r' : '';
-  lines.splice(end, 0, `1 ${colorCode(color)} ${matrixText(matrix)} ${part}${eol}`);
-  if (end === lines.length - 1) lines.push('');
-  return { text: lines.join('\n'), line: end + 1 };
+  lines.splice(end, 0, ...parts.map((p) => `1 ${colorCode(p.color)} ${matrixText(p.matrix)} ${p.part}${eol}`));
+  if (end + parts.length === lines.length) lines.push('');
+  return { text: lines.join('\n'), lines: parts.map((_, i) => end + 1 + i) };
 }
 
 export interface PartChanges {

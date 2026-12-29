@@ -246,6 +246,7 @@ button.danger { color: var(--err); }
 button.small, .button.small { min-height: var(--btn-sm); padding: 2px 10px; font-size: var(--fs-sm); }
 /* part card tools: icon and word; on phones the icon alone (the name stays its label) */
 .tool-btn { display: inline-flex; align-items: center; gap: 6px; }
+.tool-btn[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon .icon-fill:not([fill]) { fill: currentColor; fill-opacity: 0.3; }
 @media (max-width: 599px) {
@@ -319,6 +320,8 @@ canvas.view3d { display: block; touch-action: none; }
 .spinner { width: 28px; height: 28px; border: 3px solid var(--input-line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .info-card { position: absolute; left: 8px; bottom: 8px; right: 8px; max-width: 360px; background: var(--float); border: 1px solid var(--line); border-radius: 10px; padding: 8px 36px 8px 10px; font-size: var(--fs-md); z-index: 3; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+/* below the buttons at the top right of the view */
+.info-card.up { bottom: auto; top: 56px; }
 .info-card .name { font-weight: 700; }
 .info-card .close { position: absolute; top: 4px; right: 4px; min-height: var(--btn-sm); width: 28px; padding: 0; border: 0; background: none; font-size: var(--fs-xl); }
 .side { display: flex; flex-direction: column; min-height: 0; }

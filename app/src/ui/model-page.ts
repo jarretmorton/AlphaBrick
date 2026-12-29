@@ -14,11 +14,12 @@ import { baseCandidates, loadPartIndex } from '../lib/part-index.ts';
 import { groupKey, readLooseOk, type LooseApproval } from '../lib/loose.ts';
 import type { Collider } from '../lib/collide.ts';
 import type { ConnectCandidate } from '../lib/connect.ts';
-import { boxCentre, parseStep, rotateAbout, worldBox, type RotateAxis } from '../lib/edit.ts';
+import { boxCentre, localAfter, parseStep, rotateAbout, translation, worldBox, type RotateAxis } from '../lib/edit.ts';
+import { copySpot } from '../lib/copy-spot.ts';
 import { colorWarnings, groupColors, l4Warning, readOnlyColor, sameColorRefs, sharedSubmodels, type PickColor, type Produced } from '../lib/color-edit.ts';
 import { EDGE_COLOR, MAIN_COLOR } from '../lib/colors.ts';
 import { DraftSession, draftBlocked, NoModelError, opensAsDraft, type DraftStatus, type RemoteChange } from '../lib/draft.ts';
-import { addPartLine, changeSummary, partChanges } from '../lib/draft-edit.ts';
+import { addPartLine, addPartLines, changeSummary, partChanges } from '../lib/draft-edit.ts';
 import { LiveCheck, type LiveResult } from '../lib/live-check.ts';
 import { saveEdits } from '../lib/save.ts';
 import { applyEdits, colorCode, editKind, editSummary, readAlternates, readSources, saveMode, type LineEdit } from '../lib/swap.ts';
@@ -46,6 +47,7 @@ import { readTime, StageLog } from './stage-log.ts';
 import { ask } from './ask.ts';
 import { draftActions, draftBar, draftCard, draftHelp, remoteText } from './draft-bar.ts';
 import { partPalette, type Palette } from './palette.ts';
+import { PartDrag, type Drop } from './part-drag.ts';
 import { photoGrid, photoLoader } from './photos.ts';
 import { renderPanel } from './render-panel.ts';
 import { icon, type ToolIcon } from './icons.ts';
@@ -311,7 +313,8 @@ export class ModelPage {
       this.view.applyRender(this.renderSettings);
       this.renderBtn.hidden = false;
       this.fsBtn.hidden = false;
-      this.view.onPick = (p) => this.onPick(p);
+      this.view.onPick = (p, add) => this.onPick(p, add);
+      this.view.onGrab = (x, y, touch) => this.grab(x, y, touch);
       this.view.onTheme = () => this.refreshScenes(); // faded parts blend toward the (new) background
       const m0 = performance.now();
       const scene = this.sceneFor(this.fileName());
@@ -461,6 +464,8 @@ export class ModelPage {
     }
     if (fileChanged || tabChanged) {
       this.picked = null;
+      this.also.clear();
+      this.selecting = false;
       this.highlight = null;
       this.issueIds = null;
       this.infoCard.hidden = true;
@@ -492,7 +497,10 @@ export class ModelPage {
   }
 
   private stateFn(): (p: PartInstance) => InstanceState {
-    const base = this.baseState();
+    const view = this.baseState();
+    const lifted = this.dragging ? this.lineKeys(new Set(this.selectedRefs())) : null;
+    // a dragged part is drawn where it would land; where it was shows see-through
+    const base = lifted ? (p: PartInstance) => (lifted.has(`${p.file}|${p.line}`) ? { visible: true, ghost: true } : { ...view(p), fade: 0 }) : view;
     if (!this.draft || this.route.tab === 'steps' || this.issueIds) return base;
     // a part someone else just changed glows for a moment; colliding parts for as long as they collide
     const [red, green] = [this.lineKeys(this.collided), this.lineKeys(this.flash)];
@@ -522,7 +530,8 @@ export class ModelPage {
     if (this.picked) {
       const id = this.picked.id;
       const fade = this.palette ? 0.35 : 0.7;
-      return (p) => ({ visible: true, fade: p.id === id ? 0 : fade });
+      const also = this.lineKeys(this.also);
+      return (p) => ({ visible: true, fade: p.id === id || also.has(`${p.file}|${p.line}`) ? 0 : fade });
     }
     return () => ({ visible: true });
   }
@@ -538,7 +547,7 @@ export class ModelPage {
     return Math.min(Math.max(0, s), n - 1);
   }
 
-  private onPick(p: PartInstance | null) {
+  private onPick(p: PartInstance | null, add = false) {
     if (this.route.tab === 'diff' || !this.model) return;
     if (this.connecting) {
       if (p) void this.connectTo(p);
@@ -548,7 +557,13 @@ export class ModelPage {
       if (p) this.matching.onSource(p);
       return;
     }
-    this.picked = p;
+    if (this.canSelect() && (this.selecting || add)) {
+      if (!p || !this.toggle(p)) return;
+    } else {
+      this.also.clear();
+      this.selecting = false;
+      this.picked = p;
+    }
     this.highlight = null;
     this.cardNote = '';
     if (this.palette) {
@@ -566,18 +581,53 @@ export class ModelPage {
 
   /** The picked part's card, or none. */
   private drawCard() {
-    const p = this.picked;
-    this.infoCard.hidden = !p;
-    if (!p) return;
+    this.infoCard.hidden = !this.picked;
+    if (!this.picked) return;
+    this.fillCard(this.picked);
+    this.placeCard();
+  }
+
+  /** On a phone the card is as wide as the view: put it at the top when it would lie on the part, which must stay in reach to drag. */
+  private placeCard() {
+    this.infoCard.classList.remove('up');
+    if (!this.canSelect() || !this.view || this.wide.matches) return;
+    const at = this.selectedParts().map((p) => this.view!.screenOf(boxCentre(worldBox(p.matrix, partGeometry(this.model!, p.part)))));
+    const covered = () => {
+      const box = this.infoCard.getBoundingClientRect();
+      // how deep each part's middle lies under the card, with a little room round it
+      return at.reduce((t, [x, y]) => t + (x > box.left && x < box.right ? Math.max(0, Math.min(y - box.top, box.bottom - y) + 12) : 0), 0);
+    };
+    const below = covered();
+    if (!below) return;
+    this.infoCard.classList.add('up');
+    if (covered() >= below) this.infoCard.classList.remove('up');
+  }
+
+  private fillCard(p: PartInstance) {
     const m = this.model!;
     const c = m.colors.get(p.color);
+    const close = h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.deselect() }, icon('close'));
+    const note = this.cardNote ? h('div', { class: 'card-note', 'aria-live': 'polite' }, this.cardNote) : null;
+    if (this.selecting || this.also.size) {
+      const n = this.also.size + 1;
+      replace(
+        this.infoCard,
+        close,
+        h('div', { class: 'name' }, `${n} part${n === 1 ? '' : 's'} selected`),
+        h('div', { class: 'muted' }, this.selecting ? 'Tap parts to add them or take them out.' : 'Drag one to move them all.'),
+        note,
+        this.groupTools(),
+      );
+      return;
+    }
     replace(
       this.infoCard,
-      h('button', { class: 'close', 'aria-label': 'Close', onclick: () => this.onPick(null) }, icon('close')),
+      close,
       h('div', { class: 'name' }, m.partName(p.part)),
       h('div', null, swatch(c.value), ` ${c.name} · ${p.part.replace(/\.dat$/, '')}`),
       h('div', { class: 'muted' }, `Step ${p.step + 1} · ${p.file}:${p.line}${p.origin === 'missing' ? ' · geometry missing' : ''}`),
-      this.cardNote ? h('div', { class: 'card-note', 'aria-live': 'polite' }, this.cardNote) : null,
+      this.canSelect() && !note ? h('div', { class: 'muted' }, 'Drag it to move it.') : null,
+      note,
       this.refOf(p) ? this.partTools(p) : null,
     );
   }
@@ -587,7 +637,7 @@ export class ModelPage {
     return h(
       'div',
       { class: 'part-tools' },
-      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.undoButtons()),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'small', onclick: () => void this.otherSpot() }, 'Other spot'), this.draft && !this.connecting ? this.copyButton() : null, this.undoButtons()),
       h(
         'div',
         { class: 'actions' },
@@ -595,17 +645,50 @@ export class ModelPage {
         this.connecting ? null : tool('connect', 'Connect', 'Connect', () => this.openConnect(p)),
         tool('color', 'Color', 'Color', () => void this.openColor(p), this.model!.colors.get(p.color).value),
         tool('alternates', 'Alternates', 'Swap', () => void this.openPicker(p)),
+        this.canSelect() ? this.selectButton() : null,
         tool('delete', 'Delete', 'Delete', () => this.deletePart(p), undefined, 'danger'),
       ),
     );
   }
 
+  /** The buttons for several parts at once. */
+  private groupTools(): HTMLElement {
+    const p = this.picked!;
+    return h(
+      'div',
+      { class: 'part-tools' },
+      h('div', { class: 'actions' }, this.copyButton(), this.undoButtons()),
+      h(
+        'div',
+        { class: 'actions' },
+        tool('color', 'Color', 'Color', () => void this.openColor(p, this.selectedRefs()), this.model!.colors.get(p.color).value),
+        this.selectButton(),
+        tool('delete', 'Delete', 'Delete', () => this.deleteSelected(), undefined, 'danger'),
+      ),
+    );
+  }
+
+  private copyButton() {
+    return h('button', { type: 'button', class: 'small', 'data-tool': 'copy', onclick: () => void this.copyParts(this.selectedRefs()) }, 'Copy');
+  }
+
+  private selectButton() {
+    const b = tool('select', 'Select more parts', 'Select', () => {
+      this.selecting = !this.selecting;
+      this.cardNote = '';
+      this.drawCard();
+    });
+    b.setAttribute('aria-pressed', String(this.selecting));
+    return b;
+  }
+
   private undoButtons() {
-    const button = (text: string, can: boolean, onclick: () => void) => h('button', { type: 'button', class: 'small', disabled: !can, onclick }, text);
-    return [
-      button('Undo', this.undoStack.length > 0, () => this.userUndo()),
-      this.draft ? button('Redo', this.redoStack.length > 0, () => this.redo()) : null,
-    ];
+    if (!this.draft) return [h('button', { type: 'button', class: 'small', disabled: !this.undoStack.length, onclick: () => this.userUndo() }, 'Undo')];
+    const undo = tool('undo', 'Undo', 'Undo', () => this.userUndo());
+    const redo = tool('redo', 'Redo', 'Redo', () => this.redo());
+    undo.disabled = !this.undoStack.length;
+    redo.disabled = !this.redoStack.length;
+    return [undo, redo];
   }
 
   /** The person asked for Undo, so Redo can bring the step back. (Tools also call undo() to take back their own previews.) */
@@ -651,12 +734,20 @@ export class ModelPage {
   }
 
   private onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape' && this.dragging) {
+      this.view?.cancelDrag();
+      return;
+    }
     if (e.key === 'Escape' && this.matching) {
       this.matching.cancel();
       return;
     }
     if (e.key === 'Escape' && this.toolEl) {
       this.doneTool();
+      return;
+    }
+    if (e.key === 'Escape' && (this.selecting || this.also.size)) {
+      this.deselect();
       return;
     }
     if (e.key === 'Escape' && this.renderPanelEl) {
@@ -677,9 +768,28 @@ export class ModelPage {
 
   /** Editing keys in a shared draft; true when the key did something. */
   private editKey(e: KeyboardEvent): boolean {
-    if ((e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]') || this.connecting || this.matching) return false;
+    if ((e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]') || this.connecting || this.matching || this.dragging) return false;
     const key = e.key.toLowerCase();
+    const some = !!this.picked && this.canSelect();
+    if (key === 'delete' || key === 'backspace') {
+      if (!some) return false;
+      this.deleteSelected();
+      return true;
+    }
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return false;
+    if (key === 'c' && some && !getSelection()?.toString()) {
+      this.clip = this.selectedRefs();
+      this.say(`Copied ${this.clip.length === 1 ? 'the part' : `${this.clip.length} parts`}. Ctrl+V puts a copy in the model.`);
+      return true;
+    }
+    if (key === 'v' && this.clip.some((r) => this.textRefs.has(r))) {
+      void this.copyParts(this.clip);
+      return true;
+    }
+    if (key === 'd' && some) {
+      void this.copyParts(this.selectedRefs());
+      return true;
+    }
     if (key === 'z' && !e.shiftKey) this.userUndo();
     else if (key === 'y' || (key === 'z' && e.shiftKey)) this.redo();
     else return false;
@@ -791,7 +901,7 @@ export class ModelPage {
           )
         : null,
       h('div', { class: 'actions' }, h('button', { onclick: () => this.view?.fit() }, 'Fit view')),
-      h('p', { class: 'hint' }, 'Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan · tap a part for its name.'),
+      h('p', { class: 'hint' }, `Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan · tap a part for its name${this.draft ? ', then drag it to move it. Shift-click selects several.' : '.'}`),
     ]);
     if (this.source instanceof RepoSource) {
       const slot = h('div');
@@ -1652,8 +1762,9 @@ export class ModelPage {
   }
 
   /** Show a newer draft text, keeping the picked part and any open tool on their lines. */
-  private showText(text: string, lines?: Map<number, number>, pick?: number) {
+  private showText(text: string, lines?: Map<number, number>, pick?: number | number[]) {
     const m = this.model!;
+    const picks = pick == null ? null : [pick].flat();
     const picked = this.picked ? this.refOf(this.picked) : null;
     if (!m.setText(text, lines)) {
       // a part drawn inside the file changed: start the view again from the draft, which is saved or kept on this device
@@ -1666,9 +1777,14 @@ export class ModelPage {
     if (this.route.file && !m.files.some((f) => f.name === this.route.file)) this.go({ file: undefined, step: undefined }, true);
     this.drawFileSelect();
     this.issueIds = null; // numbered for the old text
-    for (const s of [this.collided, this.flash]) for (const r of s) if (!this.textRefs.has(r)) s.delete(r);
+    if (picks) {
+      this.also.clear();
+      for (const r of this.textRefs.keys()) if (picks.slice(1).includes(r.line)) this.also.add(r);
+    }
+    for (const s of [this.collided, this.flash, this.also]) for (const r of s) if (!this.textRefs.has(r)) s.delete(r);
     if (this.connecting && !this.textRefs.has(this.connecting.ref)) this.connecting = null;
-    const want = pick != null ? [...this.textRefs.keys()].find((r) => r.line === pick) : picked;
+    let want = picks ? [...this.textRefs.keys()].find((r) => r.line === picks[0]) : picked;
+    if (want && !this.textRefs.has(want)) this.also.delete((want = [...this.also][0]));
     this.afterEdit(want && this.textRefs.has(want) ? want : null);
     // the part an open tool was working on is gone
     if (picked && !this.picked && this.toolEl && !this.palette) this.doneTool();
@@ -1695,6 +1811,166 @@ export class ModelPage {
     this.live?.run(text);
   }
 
+  // ---- several parts, dragging and copying --------------------------------------
+
+  /** Lines selected besides the picked part's, and whether a tap adds to them. */
+  private also = new Set<RefLine>();
+  private selecting = false;
+  private dragging = false;
+  /** Claude's changes that came in during a drag, shown when it ends. */
+  private held: RemoteChange[] = [];
+  /** Lines copied with Ctrl+C. */
+  private clip: RefLine[] = [];
+
+  /** Can parts be selected together, dragged and copied here? In a shared draft, on the 3D tab. */
+  private canSelect(): boolean {
+    return !!this.draft && this.route.tab === 'view' && !this.toolEl;
+  }
+
+  private selectedRefs(): RefLine[] {
+    const ref = this.picked && this.refOf(this.picked);
+    return ref ? [ref, ...[...this.also].filter((r) => r !== ref)] : [];
+  }
+
+  /** The shown part of each selected line, the picked one first. */
+  private selectedParts(): PartInstance[] {
+    const parts = this.current?.parts ?? [];
+    return this.selectedRefs().flatMap((r, i) => {
+      if (!i) return [this.picked!];
+      const file = this.textRefs.get(r)?.file;
+      return parts.find((p) => p.line === r.line && p.file === file) ?? [];
+    });
+  }
+
+  /** Add a part to the selection or take it out; false when it can't be. */
+  private toggle(p: PartInstance): boolean {
+    const ref = this.refOf(p);
+    if (!ref) return false;
+    const now = this.picked && this.refOf(this.picked);
+    if (now === ref) {
+      const next = [...this.also][0];
+      this.also.delete(next);
+      this.picked = next ? (this.current!.parts.find((q) => this.refOf(q) === next) ?? null) : null;
+      if (!this.picked) this.selecting = false;
+    } else if (!this.also.delete(ref)) {
+      if (now) this.also.add(now);
+      this.picked = p;
+    }
+    return true;
+  }
+
+  private deselect() {
+    this.selecting = false;
+    this.onPick(null);
+  }
+
+  private deleteSelected() {
+    const refs = this.selectedRefs();
+    if (!refs.length || !this.model) return;
+    this.picked = null;
+    this.also.clear();
+    this.selecting = false;
+    void this.act(refs, () => refs.forEach((r) => this.model!.hidden.set(r, this.fileOfRef(r))));
+  }
+
+  /** A press on the selected parts starts a drag; anywhere else turns the view. */
+  private grab(x: number, y: number, touch: boolean): PartDrag | null {
+    const p = this.picked;
+    const scene = this.current;
+    const view = this.view;
+    if (!p || !scene || !view || this.seeking || this.route.tab !== 'view' || !this.draft || (this.toolEl && !this.palette) || !this.refOf(p)) return null;
+    const refs = new Set(this.selectedRefs());
+    const hit = view.pickAt(x, y);
+    const own = (q: PartInstance) => refs.has(this.refOf(q)!);
+    if (!hit || !own(hit)) {
+      // a small part is hard to hit with a finger: near its middle is enough, unless another part is in front
+      const [cx, cy] = view.screenOf(boxCentre(worldBox(p.matrix, partGeometry(this.model!, p.part))));
+      if (hit || !touch || Math.hypot(cx - x, cy - y) > 24) return null;
+    }
+    const parts = this.selectedParts();
+    return new PartDrag({
+      view,
+      scene,
+      parts,
+      along: own,
+      box: (part) => partGeometry(this.model!, part),
+      tools: this.loadConnect().then(({ lib, cm }) => ({ lib, cm, collider: this.collider! })),
+      started: () => {
+        this.dragging = true;
+        this.infoCard.hidden = true;
+        this.render();
+      },
+      dropped: (to, why) => this.dropped(parts, to, why),
+    });
+  }
+
+  private dropped(parts: PartInstance[], to: Drop | null, why: 'same' | 'full' | 'miss' | 'cancel') {
+    this.dragging = false;
+    const m = this.model!;
+    const refs = parts.map((p) => this.refOf(p)!);
+    const at = refs.map((r) => r.matrix);
+    const held = this.held.splice(0);
+    for (const c of held) this.onRemote(c);
+    if (this.disposed) return;
+    // Claude may have moved or removed one of them meanwhile
+    const changed = held.length > 0 && refs.some((r, i) => !this.textRefs.has(r) || r.matrix !== at[i] && r.matrix.some((v, k) => Math.abs(v - at[i][k]) > 1e-6));
+    if (to && !changed) {
+      const by = translation(to.by);
+      void this.act(refs, () => refs.forEach((r, i) => (r.matrix = localAfter(parts[i].matrix, at[i], by))));
+    } else this.render();
+    this.drawCard();
+    if (this.palette) this.infoCard.hidden = true;
+    const on = to?.on ? m.partName(to.on.part) : '';
+    if (changed) this.say('Claude changed it while you were dragging, so it stays where Claude put it.');
+    else if (to) this.say(on ? `On ${on}: ${to.links} connection${to.links === 1 ? '' : 's'}.` : 'On the ground, not attached to anything.');
+    else if (why === 'full') this.say('No room there, so it went back.');
+    else if (why === 'miss') this.say('Nothing there fits it the way it is turned. Try Rotate or Connect.');
+  }
+
+  /** Put a copy of these lines next to them, at the first clear place, and select it. */
+  private async copyParts(refs: RefLine[]) {
+    const m = this.model;
+    const scene = this.current;
+    if (!m || !this.draft || !scene || this.seeking) return;
+    const parts = refs.flatMap((r) => scene.parts.find((p) => this.refOf(p) === r) ?? []);
+    if (!parts.length) return;
+    this.seeking = true;
+    let by: Vec3 | null = null;
+    try {
+      const { lib, cm } = await this.loadConnect();
+      await Promise.all([...new Set(parts.map((p) => p.part))].map((p) => cm.preload(p)));
+      if (this.disposed || this.current !== scene) return;
+      by = copySpot(parts, scene.parts, { box: (p) => partGeometry(m, p), points: (p) => lib.placedPoints([{ world: p.matrix, snaps: cm.snaps(p.part) }]), collider: this.collider!, joins: lib.joins });
+    } catch (e) {
+      return this.say(`Not copied: could not load connection data. ${(e as Error).message}`);
+    } finally {
+      this.seeking = false;
+    }
+    const t = translation(by);
+    const before = this.draftText;
+    let text = before;
+    // one model file at a time; a later file's new lines push nothing before them
+    const files = [...new Set(parts.map((p) => p.file))].sort((a, b) => (m.doc.files.get(b)!.refs[0]?.line ?? 0) - (m.doc.files.get(a)!.refs[0]?.line ?? 0));
+    let fresh: number[] = [];
+    for (const file of files) {
+      const own = parts.filter((p) => p.file === file).map((p) => ({ p, ref: this.refOf(p)! }));
+      const r = addPartLines(text, file, own.map(({ p, ref }) => ({ part: ref.file, color: ref.color, matrix: localAfter(p.matrix, ref.matrix, t) })));
+      text = r.text;
+      fresh = [...r.lines, ...fresh.map((l) => l + r.lines.length)];
+    }
+    const added = new Set(fresh);
+    const lines = new Map<number, number>();
+    for (let i = 1, to = 1, n = before.split('\n').length; i <= n; i++, to++) {
+      while (added.has(to)) to++;
+      lines.set(i, to);
+    }
+    this.selecting = false;
+    this.takeEdit(text, lines, fresh);
+    const shown = this.selectedParts();
+    if (shown.length) this.view?.reveal(boxCentre(worldBox(shown[0].matrix, partGeometry(m, shown[0].part))));
+    this.say(this.palette ? 'Copied.' : 'Copied. Drag the copy where you want it.');
+  }
+
   /** The tools changed these lines in memory: make it the draft's text, as one undoable step. */
   private commitLines(refs: RefLine[]) {
     const m = this.model!;
@@ -1719,7 +1995,7 @@ export class ModelPage {
     this.takeEdit(text, lines);
   }
 
-  private takeEdit(text: string, lines?: Map<number, number>, pick?: number) {
+  private takeEdit(text: string, lines?: Map<number, number>, pick?: number | number[]) {
     this.undoStack.push({ before: this.draftText, after: text });
     this.redoStack = [];
     this.showText(text, lines, pick);
@@ -1728,6 +2004,7 @@ export class ModelPage {
 
   /** Someone else's edits, already merged into the draft. */
   private onRemote(c: RemoteChange) {
+    if (this.dragging) return void this.held.push(c);
     this.spots = null; // the parts around may have moved
     const changes = partChanges(c.before, c.after);
     const lines = new Set([...changes.added, ...changes.changed.map((x) => x.after)].map((r) => r.line));
@@ -1869,6 +2146,8 @@ export class ModelPage {
 
   private async openPalette() {
     if (this.palette) return this.doneTool();
+    this.also.clear();
+    this.selecting = false;
     const map = await loadPartMap();
     if (!this.model || this.disposed) return;
     const m = this.model;
@@ -2382,15 +2661,16 @@ export class ModelPage {
     return m.colors.isKnown(c) ? m.colors.get(c).name : (this.colorNames.get(c) ?? `color ${c}`);
   }
 
-  private async openColor(p: PartInstance) {
+  /** `group`: color these lines together, whatever parts they are. */
+  private async openColor(p: PartInstance, group?: RefLine[]) {
     const m = this.model;
     const ref = this.refOf(p);
     if (!m || !ref) return;
     const id = canonicalName(ref.file).replace(/\.dat$/, '');
     const startColor = ref.color;
     // the "All N" scope is fixed when the tool opens, as in the Alternates picker
-    const same = sameColorRefs(this.modelRefs().map((x) => x.ref), ref, m.hidden);
-    let scope: 'one' | 'all' = 'one';
+    const same = group ? group.filter((r) => !readOnlyColor(r.color)) : sameColorRefs(this.modelRefs().map((x) => x.ref), ref, m.hidden);
+    let scope: 'one' | 'all' = group ? 'all' : 'one';
     let query = '';
     let list: PickColor[] = [];
     let produced: Produced = { available: false, codes: null };
@@ -2526,7 +2806,7 @@ export class ModelPage {
       replace(lists, h('p', { class: 'muted hint' }, `${startColor === EDGE_COLOR ? 'Edge color 24' : 'A direct color'} is left as written: the Color tool does not change it.`));
     } else stopMatch();
     const scopeEl =
-      !readOnly && same.length > 1
+      !readOnly && !group && same.length > 1
         ? h(
             'div',
             { class: 'pk-scope', role: 'radiogroup', 'aria-label': 'Which parts to color' },
@@ -2555,7 +2835,7 @@ export class ModelPage {
       this.toolPanel(
         'Color',
         `Color of ${m.partName(ref.file)}`,
-        h('p', { class: 'pk-current' }, `${m.partName(ref.file)} · ${id}`),
+        h('p', { class: 'pk-current' }, group ? `${group.length} parts selected` : `${m.partName(ref.file)} · ${id}`),
         current,
         scopeEl,
         readOnly ? null : matchBox,

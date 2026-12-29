@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { matFromLDraw, parseLDraw, type Mat, type Snap } from '@alphabrick/core';
 import { describe, expect, it } from 'vitest';
-import { connectCandidates, nextRotation } from '../src/lib/connect.ts';
+import { connectCandidates, joins, landings, nextRotation, placedPoints } from '../src/lib/connect.ts';
 import { axisAngle, fmt, matrixText, rotationBetween, tidy, rotate } from '../src/lib/edit.ts';
 import { loadModel } from '../src/lib/model.ts';
 import { applyEdits, editKind, editMessage, setLine, targetsFor, type LineEdit } from '../src/lib/swap.ts';
@@ -82,6 +82,21 @@ describe('connect', () => {
     for (const c of list) expect(c.local[7]).toBe(1); // still upright
     expect(list[0].collides).toBe(false);
     expect(list.at(-1)!.collides || list.every((c) => !c.collides)).toBe(true);
+  });
+
+  it('lands a dragged brick on the studs nearest the pointer, without turning it', () => {
+    const at = (x: number, y: number, z: number, snaps = brick) => placedPoints([{ world: M(x, y, z, 1, 0, 0, 0, 1, 0, 0, 0, 1), snaps }]);
+    const moving = at(200, -50, 30);
+    const anchor: [number, number, number] = [200, -26, 30];
+    const over = (hit: [number, number, number]) => landings(moving, at(0, 0, 0), anchor, hit);
+    // over the middle: squarely on both studs; well past one end: hanging on that one
+    expect(over([1, 0, 0])[0]).toEqual({ by: [-200, 26, -30], links: 2 });
+    expect(over([34, 0, 0])[0]).toEqual({ by: [-180, 26, -30], links: 1 });
+    // upside down it has nothing to hold on with
+    const flipped = placedPoints([{ world: M(200, -50, 30, 1, 0, 0, 0, -1, 0, 0, 0, -1), snaps: brick }]);
+    expect(landings(flipped, at(0, 0, 0, [stud(-10), stud(10)]), anchor, [0, 0, 0])).toEqual([]);
+    expect(joins(at(0, -24, 0), at(0, 0, 0))).toBe(true);
+    expect(joins(at(0, -30, 0), at(0, 0, 0))).toBe(false);
   });
 
   it('finds nothing between parts with no matching points', () => {

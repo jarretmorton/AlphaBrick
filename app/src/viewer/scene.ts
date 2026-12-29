@@ -348,22 +348,69 @@ export class ModelScene {
   /** Where the last pick() hit, in model (LDraw) coordinates; null if it hit nothing. */
   lastPoint: [number, number, number] | null = null;
 
-  /** The part under a ray, if any. */
-  pick(ray: THREE.Raycaster): PartInstance | null {
+  /** The part under a ray, if any; looking through the parts in `skip` (ids). */
+  pick(ray: THREE.Raycaster, skip?: Set<number>): PartInstance | null {
     // a scene shown since the last frame has not had its transforms updated yet
     this.root.updateMatrixWorld(true);
     const meshes: THREE.Object3D[] = [];
     for (const set of this.sets) for (const cat of ['opaque', 'trans'] as const) for (const s of set.meshes[cat] ?? []) if (s.mesh.visible) meshes.push(s.mesh);
-    const hit = ray.intersectObjects(meshes, false)[0];
+    const idOf = (h: THREE.Intersection) => (h.object.userData.ids as Int32Array)[h.instanceId!];
+    const hit = ray.intersectObjects(meshes, false).find((h) => h.instanceId != null && !skip?.has(idOf(h)));
     this.lastPoint = null;
-    if (!hit || hit.instanceId == null) return null;
+    if (!hit) return null;
     const lp = this.root.worldToLocal(hit.point.clone());
     this.lastPoint = [lp.x, lp.y, lp.z];
-    const id = ((hit.object as THREE.InstancedMesh).userData.ids as Int32Array)[hit.instanceId];
+    const id = idOf(hit);
     return this.parts.find((p) => p.id === id) ?? null;
   }
 
+  /** Parts being dragged, drawn where they would land. */
+  private carried: { group: THREE.Group; mats: THREE.Material[]; faces: THREE.MeshStandardMaterial[] } | null = null;
+
+  /** Draw these parts on their own, so moving them needs no rebuild; carryBy() puts them somewhere. */
+  carry(parts: PartInstance[]) {
+    this.drop();
+    const group = new THREE.Group();
+    const line = new THREE.LineBasicMaterial({ color: 0x202020 });
+    const faces: THREE.MeshStandardMaterial[] = [];
+    const face = (code: number) => {
+      const c = this.color(code);
+      const m = this.mats[c.trans ? 'trans' : 'opaque'].clone();
+      m.color.copy(c.rgb);
+      faces.push(m);
+      return m;
+    };
+    for (const p of parts) {
+      const g = partGeometry(this.model, p.part);
+      const at = new THREE.Group();
+      at.matrixAutoUpdate = false;
+      at.matrix.fromArray(toMatrix4Elements(p.matrix) as unknown as number[]);
+      if (g.main) at.add(new THREE.Mesh(g.main, face(p.color)));
+      for (const f of g.fixed) at.add(new THREE.Mesh(f.geometry, face(f.color)));
+      if (g.edges) at.add(new THREE.LineSegments(g.edges, line));
+      group.add(at);
+    }
+    this.root.add(group);
+    this.carried = { group, mats: [line, ...faces], faces };
+  }
+
+  /** Move the carried parts; `clash`: there is no room there. */
+  carryBy([x, y, z]: readonly [number, number, number], clash: boolean) {
+    if (!this.carried) return;
+    this.carried.group.position.set(x, y, z);
+    for (const m of this.carried.faces) m.emissive.setHex(clash ? GLOW.clash[1] : 0);
+  }
+
+  /** Stop drawing the carried parts. */
+  drop() {
+    if (!this.carried) return;
+    this.root.remove(this.carried.group);
+    for (const m of this.carried.mats) m.dispose();
+    this.carried = null;
+  }
+
   dispose() {
+    this.drop();
     // geometries are cached per model and shared between scenes: only drop GPU-side instance buffers
     for (const set of this.sets) {
       for (const cat of CATS) for (const s of set.meshes[cat] ?? []) s.mesh.dispose();

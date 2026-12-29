@@ -79,7 +79,7 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   to open, split into fetch, parse, meshes and first frame.
 - **Part card tools**: a tapped part's card and the Add part palette (for the
   part just added) have the same buttons. First row: **Other spot**, **Undo**
-  and, in a shared draft, **Redo**. Second row, each an icon (`src/ui/icons.ts`) with a word:
+  and, in a shared draft, **Copy** and **Redo**. Second row, each an icon (`src/ui/icons.ts`) with a word:
   **Rotate**, **Connect**, **Color**, **Swap** (Alternates) and **Delete**. A
   tool opened from the palette goes back to it when it closes. On screens under 600 px wide the
   buttons show the icon only; the tool's name stays the button's label (read
@@ -194,6 +194,19 @@ resolver, flattening, part meshes). Deployed to GitHub Pages by
   one added, at the first spot its connections fit without a collision;
   it then has the same buttons as a part card. A spot that would clash is never
   offered, and when every spot is taken nothing is added. A part that has nothing to fit there stands beside the model.
+- **Moving parts** (in a shared draft, on the 3D tab; `src/ui/part-drag.ts`): tap a
+  part, then drag it. It is drawn where it would land, and a see-through copy
+  stays where it was. Over another part it goes to the nearest place where their
+  connection points fit (`landings` in `src/lib/connect.ts`) and nothing
+  clashes; over empty ground, beside the model on a half-stud grid. It never
+  turns by itself: use Rotate first, or Connect. With no room it glows and goes
+  back when let go; Escape or a second finger gives up. Dragging anywhere else
+  turns the view. What Claude changes during a drag shows when it ends.
+- **Several parts**: **Select** on the card, then tap parts to add or remove them
+  (or Shift- or Ctrl-click). They move, copy, change color and delete together,
+  as one step. **Copy** puts a copy at the nearest clear place, on top when it
+  holds there (`src/lib/copy-spot.ts`), and selects it. On a computer: Ctrl+C and
+  Ctrl+V, Ctrl+D to copy at once, Delete.
 - **Messages** (`src/ui/stage-log.ts`): what Claude changed, and what saving did,
   types itself out from the top of the view, behind the build (the canvas is
   see-through and the page paints the background), and fades after about 5 to
