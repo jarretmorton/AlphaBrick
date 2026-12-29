@@ -313,6 +313,31 @@ Recorded unchanged (holdout Action on main c55c939, checker b5ee6b2; raw output 
   unprinted brick, so the 3062b joins and 7641-1 has 11 blocking flags, not 12. The
   result above stays as recorded; the next fair measurement needs new sets. Triage: `triage.md`, "Triage of held-out 6".
 
+## Held-out 7: the choice (Dec 29, before any download)
+
+Drawn as held-out 6 was, with five sets instead of three for a steadier number. From
+the same OMR set list (1501 sets, read Dec 24), without any set used before, ordered by
+the SHA-256 of `held-out-7 <set number>`, the first of each group that has at least 300
+pieces and whose OMR page reports no missing parts:
+
+| Group | Set | OMR set:model | Passed over |
+|---|---|---|---|
+| Technic, 2012 or later | 42060-1 Roadwork Crew (2017) | 337:368 | none |
+| Technic, before 2012 | 8865-1 Test Car (1988) | 1040:1241 | none |
+| A theme not used before, 2010 or later | 3315-1 Olivia's House (Friends, 2012) | 314:1100 | 41615-1: 180 pieces |
+| A theme not used before, before 2010 | 8156-1 Ferrari FXX 1:17 (Racers, 2008) | 1184:1466 | none |
+| A theme used before, not Technic, any year | 6990-1 Monorail Transport System (Space, 1988) | 294:322 | 6428-1 and 4491-1: about 18 and 100 pieces |
+
+Themes used before now include Architecture and City; Duplo, Fabuland and figure themes
+stay out. Four authors; Philo made two of them. 6990-1 shares its monorail track and
+train with 6399-1 (held-out 3), whose data gaps are fixed, so it is less fresh than the others.
+
+The checker is e32697f (J34 and J35 in; the later commits change only the app). Method as for held-out 1-6:
+the `holdout` Action on main, once, result recorded unchanged. A flag is a false alarm
+when its cause is the checker, the data or a known limit (J10f), loose items
+included (J21); a low-confidence call is unsettled (J17a). Loose-item warnings do not
+block, so they are not flags, but they are counted beside the rate.
+
 ## False alarms per 1000 parts (J32, Dec 25)
 
 The share of flags depends on how many real mistakes a model has: a clean model has
