@@ -2,7 +2,11 @@
  * Fallback LDraw color table, used when a packed model carries no !COLOUR
  * preamble. Values follow LDConfig.ldr (LDraw, CC BY 4.0); BrickLink color
  * IDs are a built-in fallback that data/part-map.json overrides when present.
+ * Every other LDConfig color (rubber, metal contacts, canvas...) comes from
+ * data/ldraw-colors.json: parts use those codes inside their own files.
  */
+import list from '../../../data/ldraw-colors.json' with { type: 'json' };
+
 export interface Color {
   code: number;
   name: string;
@@ -92,12 +96,18 @@ const TABLE: [number, string, string, number | undefined, number?][] = [
   [503, 'Very Light Grey', '#BCB4A5', 49],
 ];
 
+const BLACK = '#1B2A34';
+const edgeOf = (value: string) => (value === BLACK ? '#808080' : '#333333');
+
 export const FALLBACK_COLORS: Map<number, Color> = new Map(
   TABLE.map(([code, name, value, bricklink, alpha]) => [
     code,
-    { code, name, value, edge: code === 0 ? '#808080' : '#333333', bricklink, ...(alpha ? { alpha } : {}) },
+    { code, name, value, edge: edgeOf(value), bricklink, ...(alpha ? { alpha } : {}) },
   ]),
 );
+for (const [code, name, value, , alpha] of list.colors as [number, string, string, string, number?][]) {
+  if (!FALLBACK_COLORS.has(code)) FALLBACK_COLORS.set(code, { code, name, value, edge: edgeOf(value), ...(alpha ? { alpha } : {}) });
+}
 
 export const MAIN_COLOR = 16;
 export const EDGE_COLOR = 24;

@@ -58,6 +58,13 @@ describe('colors', () => {
     expect(c.get(0x2ff0000).value).toBe('#FF0000');
     expect(c.get(99999).name).toMatch(/Unknown/);
   });
+  it('knows the codes parts use inside their own files, such as rubber tires and metal contacts', () => {
+    const c = new ColorTable();
+    expect(c.get(256)).toMatchObject({ name: 'Rubber Black', value: '#1B2A34', edge: '#808080' });
+    expect(c.get(494)).toMatchObject({ name: 'Electric Contact Alloy', value: '#D0D0D0' });
+    expect(c.get(495).value).not.toBe('#FF00FF');
+    expect(c.get(4).bricklink).toBe(5);
+  });
 });
 
 describe('parts list and export', async () => {
