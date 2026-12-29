@@ -387,6 +387,35 @@ the 85 are one cable in 6990-1; without them it would be 46 of 98 (46.9%).
   were missing undersides, 1 in held-out 5 (6195-1) had been left unsettled, and 2 are in a tuning model.
   Their recorded rates are not recounted. Triage: `triage.md`, "Triage of held-out 7".
 
+## Held-out 8: the choice (Dec 29, before any download)
+
+Drawn as held-out 7 was, with ten sets instead of five, because one odd model swung that
+rate (Jarret's go-ahead, Dec 29; held-out runs pause after this one). From the same OMR set
+list (1501 sets, read Dec 24), without any set used before, ordered by the SHA-256 of
+`held-out-8 <set number>`: the first two of each group that have at least 300 pieces and
+whose OMR page reports no missing parts. Where a page has several models, its first.
+
+| Group | Set | OMR set:model | Passed over |
+|---|---|---|---|
+| Technic, 2012 or later | 42123-1 McLaren Senna GTR (2021) | 1363:1678 | none |
+| | 42043-1 Mercedes-Benz Arocs 3245 (2015) | 53:57 | 42071-1, 42044-1: 171 and 113 pieces |
+| Technic, before 2012 | 8868-1 Airtech Claw Rig (1992) | 335:1411 | 8826-1: 95 pieces |
+| | 8274-1 Combine Harvester (2007) | 850:969 | none |
+| A theme not used before, 2010 or later | 31313-1 Mindstorms EV3, Spike3r (2013) | 1018:1215 | 41605-1, 41634-1, 41594-1, 40782-1 (299), 41493-1, 75892-1, 30542-1, 6911-1, 40273-1, 41502-1: under 300 pieces; 75953-1: missing parts |
+| | 31038-1 Changing Seasons (Creator, 2015) | 204:1391 | 40195-1, 41072-1: under 300 pieces; 21302-1: missing parts |
+| A theme not used before, before 2010 | 733-1 Universal Building Set, Factory and Truck (1980) | 1453:1820 | 4838-1, 1869-1, 4019-1: under 300 pieces |
+| | 4955-1 Big Rig (Creator, 2007) | 1394:1724 | none |
+| A theme used before, not Technic, any year | 6389-1 Fire Control Center (Town, 1990) | 376:409 | 3740-1, 6035-1, 30103-1, 2846-1, 60101-1, 3931-1: under 300 pieces |
+| | 60216-1 Downtown Fire Brigade (City, 2019) | 1115:1323 | none |
+
+Themes used before now include Friends and Racers. Piece counts are from set databases and,
+for the small sets passed over, partly from memory of them. Four of the ten are by Philo.
+
+The checker is 16e4f6e (J42 in). Method as for held-out 1-7: the `holdout` Action on main,
+once, result recorded unchanged. A flag is a false alarm when its cause is the checker, the
+data or a known limit (J10f), loose items included (J21); a low-confidence call is unsettled
+(J17a).
+
 ## False alarms per 1000 parts (J32, Dec 25)
 
 The share of flags depends on how many real mistakes a model has: a clean model has
