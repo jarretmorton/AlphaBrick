@@ -380,7 +380,12 @@ the 85 are one cable in 6990-1; without them it would be 46 of 98 (46.9%).
   set also judged it.
 - In `verdicts.yaml` a false alarm that a rule or data change could still fix is `open` with "false alarm" in its
   note, as in held-out 6; those count as false alarms here.
-- Nothing has been tuned on these sets yet. Triage: `triage.md`, "Triage of held-out 7".
+- Since Dec 29 (16e4f6e) set 7 is tuning data: the cable, missing connection data, gear and figure-hair causes are
+  fixed for the whole parts library, which clears 61 of the 85 false alarms and none of the 52 model errors
+  (3315-1 18 to 9, 6990-1 60 to 8). The result above stays as recorded; the next fair measurement needs new sets.
+- The same change clears 6 flags elsewhere: 3 in held-out 2 (10020-1, 6285-1) that had been judged model errors
+  were missing undersides, 1 in held-out 5 (6195-1) had been left unsettled, and 2 are in a tuning model.
+  Their recorded rates are not recounted. Triage: `triage.md`, "Triage of held-out 7".
 
 ## False alarms per 1000 parts (J32, Dec 25)
 

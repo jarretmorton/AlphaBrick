@@ -852,3 +852,18 @@ part number (18 current lettered parts) and the two data candidates left from De
 - x1 (6990-1): loose on purpose: a small vehicle carried on the train; the model is right (false alarm; triage M)
 - x3 (6990-1): a round part pressed between four studs, exact; the 2450 plate and 2683 motor case have no gap in the data (false alarm; triage: data, H, not fixed yet)
 - x1 (6990-1): the stanchion is 1.00 LDU off the track above it (triage: model, H)
+
+### Held-out 7 fixes (Dec 29, 16e4f6e)
+
+| Cause | Fix | Flags |
+|---|---|---|
+| Mirrored, stretched cable (993) | bare electric and flexible cable counts as flexible; cables sold with plugs do not | 39 |
+| No underside (2428, 2426c01) | `undersides.txt`: stud holes read from the drawings of 1,270 parts | 7 |
+| Between four studs (2450, 2683) | `studGaps`: worked out for every part | 3 |
+| No rim (6255, 4727) | `undersides.txt`: the R8 rim of 244 round 1 x 1 bottoms | 4 |
+| 4218b rod, 97784 cup | hand-written entries | 4 |
+| Rack winder on rack, monorail gear on track | toothed parts outside the Technic names are drive parts; track on track is not | 3 |
+| Hair on a Friends head | two different body parts of a figure may overlap | 1 |
+
+Not changed: overlaps by a hair at exact joints (11), loose on purpose (10), chain treads round sprockets (3),
+turntable teeth on a gear (J8b).
