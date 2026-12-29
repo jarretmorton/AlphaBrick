@@ -28,15 +28,32 @@ export const DEFAULT_INSET = 0.5;
  * models (rubber stretched over rims, flexible tubing...). Matched against the
  * part's LDraw description (following "~Moved to" aliases). Chain links
  * interlock by design (lane C: 92338c01 links 208/209 in serpent-island).
- * Exempt parts are listed in the L2 stats.
+ * Exempt parts are listed in the L2 stats. Loose cable counts, whether it is
+ * called wire or cable (held-out 7: 39 mirrored pieces of 993); cables sold
+ * with their plugs do not, since a plug is a rigid part.
  */
-export const FLEXIBLE_DESCRIPTION = /^~?(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Technic Flex Cable|Chain)\b/i;
+export const FLEXIBLE_DESCRIPTION =
+  /^[~=]*(Tyre|Tire|Rubber|Hose Flexible|String|Sticker|Electric Wire|Electric Cable\b(?!.*\b(Converter|Extension|with (.* )?Plugs?)\b)|Electric (Mindstorms NXT|Power Functions\b.*\bRibbon) Cable (Segment|End)|Electric Technic Fiber Optics Cable|Cable (\S+ Curved )?Flexible|Technic Flex Cable|Chain)\b/i;
 
 /**
  * Minifig parts come assembled and their LDraw geometry overlaps at the
  * pivots (hips/legs, torso/arms, hands): exempt from L2.
  */
-export const MINIFIG_DESCRIPTION = /^~?Minifig\b/i;
+export const MINIFIG_DESCRIPTION = /^[~=]*Minifig\b/i;
+
+/**
+ * The other figures (Friends, Elves, Fabuland, Duplo, Troll...): two different
+ * body parts or worn parts of a figure overlap where they join, as a minifig's
+ * do (held-out 7, hair on a Friends head). Only such pairs are exempt: a figure
+ * pushed into a brick, or a "Figure Friends" knife into a fork, still collides.
+ */
+const FIGURE_DESCRIPTION =
+  /^[~=]*Figure (?!Fuel)(?:(?! with ).)*?\b(Head|Hair(?! (?:Brush|Dryer))|Torso|Hips|Legs?|Arm|Hand(?! Mirror|-held)|Body|Neck|Bust|Cap|Hat|Helmet|Skirt|Cape|Glasses|Sunglasses|Wrist Cuff|Feet|Shoes)\b/i;
+export function figurePair(a: string, b: string): boolean {
+  const x = FIGURE_DESCRIPTION.exec(a)?.[1].toLowerCase();
+  const y = FIGURE_DESCRIPTION.exec(b)?.[1].toLowerCase();
+  return !!x && !!y && x !== y;
+}
 
 /**
  * Parts with interference fits by design: clips spread to grip tile edges and
@@ -48,7 +65,7 @@ export const COMPLIANT_DESCRIPTION = /\b(Clip|Towball Socket|Control Stick)\b/i;
 export const COMPLIANT_INSET = 2;
 
 /** Stickers (approved Dec 13 late night): no connection data, attached to the face they lie on within 2 LDU. */
-export const STICKER_DESCRIPTION = /^~?Sticker\b/i;
+export const STICKER_DESCRIPTION = /^[~=]*Sticker\b/i;
 
 /**
  * Soft parts (held-out 2 cluster 4, approved Dec 13 late night): pneumatic
@@ -72,8 +89,16 @@ const LSYNTH_NAME = /(^|[\s-])ls\d+\.dat$/i;
  * compared at COMPLIANT_INSET (J4 #2). Known limit: gear discs are thin, so at
  * this inset two gears overlapping in one plane are not caught either (two
  * 16-tooth gears 6 LDU apart clear at 1.5). Only the gear spacing would tell.
+ * Toothed parts outside the Technic names count too (held-out 7: a rack winder
+ * on its rack, a monorail motor on its track), but two pieces of track do not:
+ * they butt together and have nothing to mesh.
  */
-export const DRIVE_DESCRIPTION = /^~?Technic (Gear|Worm|Differential|Transmission|Chain Tread|Link Tread)\b|\b(Clutch|Sprocket)\b/i;
+export const DRIVE_DESCRIPTION =
+  /^[~=]*(Technic (Gear|Worm|Differential|Transmission|Chain Tread|Link Tread|Steering Rack)|Rack|Plate Gear|Monorail Track)\b|\b(Clutch|Sprocket|Gears? \d+ (Large )?Tooth|(\d+|Twelve) Tooth (Double Bevel )?Gears?|Partial Gear|Inner Gear|Gear Rack|Gear Tips|Hole for (Gear )?Worm)\b/i;
+const TRACK_DESCRIPTION = /^[~=]*(Monorail Track|Track with Gear Rack)\b/i;
+export function drivePair(a: string, b: string): boolean {
+  return DRIVE_DESCRIPTION.test(a) && DRIVE_DESCRIPTION.test(b) && !(TRACK_DESCRIPTION.test(a) && TRACK_DESCRIPTION.test(b));
+}
 
 export interface CheckOptions {
   /** Collision inset in LDU (Plan Section 8: start 0.5 LDU = 0.2 mm). */
@@ -318,8 +343,9 @@ export async function checkModel(
   const compliant = { test: (part: string) => COMPLIANT_DESCRIPTION.test(description(part)) || SOFT_DESCRIPTION.test(description(part)), store: new MeshStore(resolver, Math.max(COMPLIANT_INSET, inset)) };
   // pairs joined by an axle, pin or bar (J4 #3) or by a ball in its socket (J8b) are nominal fits: compared at the compliant inset
   const fitPairs = new Set((mainEdges ?? []).filter((e) => e.fit).map((e) => `${e.a},${e.b}`));
-  const meshing = { test: (part: string) => DRIVE_DESCRIPTION.test(description(part)), store: compliant.store };
-  const l2 = checkL2(store, usable, { exempt, compliant, fits: { pairs: fitPairs, store: compliant.store }, meshing });
+  const meshing = { test: (a: string, b: string) => drivePair(description(a), description(b)), store: compliant.store };
+  const exemptPair = opts.l2Minifigs ? undefined : (a: string, b: string) => figurePair(description(a), description(b));
+  const l2 = checkL2(store, usable, { exempt, exemptPair, compliant, fits: { pairs: fitPairs, store: compliant.store }, meshing });
   if (opts.clearance) {
     const stores = opts.clearance.map((i) => new MeshStore(resolver, i));
     for (const [k, [i, j]] of l2.pairs.entries()) {

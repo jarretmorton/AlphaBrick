@@ -130,6 +130,8 @@ export interface CollisionResult {
 export interface L2Options {
   /** Parts never tested for collision (flexible parts, stickers...), by part name. */
   exempt?: (part: string) => boolean;
+  /** Pairs never tested for collision, though each part is tested against others (a figure's head and hair). */
+  exemptPair?: (a: string, b: string) => boolean;
   /** Parts with compliant features (clips, sockets) tested with `compliant.inset`. */
   compliant?: { test: (part: string) => boolean; store: MeshStore };
   /**
@@ -142,7 +144,7 @@ export interface L2Options {
    * of two is tested with `meshing.store`, since LDraw draws meshing teeth
    * interpenetrating (J4 #2).
    */
-  meshing?: { test: (part: string) => boolean; store: MeshStore };
+  meshing?: { test: (a: string, b: string) => boolean; store: MeshStore };
 }
 
 export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options = {}): CollisionResult {
@@ -158,7 +160,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
   for (const [i, j] of candidates) {
     const a = parts[i];
     const b = parts[j];
-    if (opts.exempt?.(a.part) || opts.exempt?.(b.part)) continue;
+    if (opts.exempt?.(a.part) || opts.exempt?.(b.part) || opts.exemptPair?.(a.part, b.part)) continue;
     const ma = store.collision(a.part);
     const mb = store.collision(b.part);
     if (!ma || !mb) continue;
@@ -167,7 +169,7 @@ export function checkL2(store: MeshStore, parts: PartInstance[], opts: L2Options
       fitPairs++;
       if (!compliantHit(opts.fits.store, a, b)) continue;
     }
-    if (opts.meshing && opts.meshing.test(a.part) && opts.meshing.test(b.part)) {
+    if (opts.meshing?.test(a.part, b.part)) {
       meshingPairs++;
       if (!compliantHit(opts.meshing.store, a, b)) continue;
     }

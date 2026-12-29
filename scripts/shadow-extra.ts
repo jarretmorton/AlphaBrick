@@ -5,8 +5,6 @@
  *
  *   node scripts/shadow-extra.ts tubes <part>...  a stud fits inside each open
  *       stud tube (p/stud4.dat, inner radius 6) the Shadow data leaves out
- *   node scripts/shadow-extra.ts gaps <part>...   an R8 ring (the bottom of a
- *       round 1 x 1 part) fits in the gap between each 2 x 2 group of studs
  *   add --dry to print instead of writing.
  *
  * Needs the LDraw and Shadow libraries (scripts/fetch-*.ts, or the
@@ -20,8 +18,8 @@ import { partDescription } from '@alphabrick/check';
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const [mode, ...parts] = args.filter((a) => a !== '--dry');
-if (!['tubes', 'gaps'].includes(mode) || !parts.length) {
-  console.error('usage: node scripts/shadow-extra.ts tubes|gaps <part>... [--dry]');
+if (!['tubes'].includes(mode) || !parts.length) {
+  console.error('usage: node scripts/shadow-extra.ts tubes <part>... [--dry]');
   process.exit(2);
 }
 
@@ -79,33 +77,15 @@ function tubes(part: string): string[] {
   return [...new Set(out)];
 }
 
-function gaps(part: string): string[] {
-  const studs = cm.snaps(part).filter((s) => s.kind === 'cyl' && s.gender === 'M' && s.secs[0]?.shape === 'R' && s.secs[0].radius === 6);
-  const out: string[] = [];
-  for (const s of studs) {
-    const a = s.axis;
-    const axes: Vec3[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].filter((v) => Math.abs(v[0] * a[0] + v[1] * a[1] + v[2] * a[2]) < 1e-6) as Vec3[];
-    if (axes.length !== 2) continue; // studs on axis-aligned faces only
-    const [u, v] = axes;
-    const at = (i: number, j: number): Vec3 => [s.origin[0] + 20 * (i * u[0] + j * v[0]), s.origin[1] + 20 * (i * u[1] + j * v[1]), s.origin[2] + 20 * (i * u[2] + j * v[2])];
-    const has = (p: Vec3) => studs.some((t) => same(t.axis, a) && near(t.origin, p));
-    if (!has(at(1, 0)) || !has(at(0, 1)) || !has(at(1, 1))) continue;
-    const c: Vec3 = [s.origin[0] + 10 * (u[0] + v[0]), s.origin[1] + 10 * (u[1] + v[1]), s.origin[2] + 10 * (u[2] + v[2])];
-    if (!hasFemale(part, c, a)) out.push(snapLine('F', 'R 8 4', c, a));
-  }
-  return [...new Set(out)];
-}
-
 const WHY: Record<string, string> = {
   tubes: 'A stud fits inside each open stud tube (inner radius 6), positions from the p/stud4.dat placements.',
-  gaps: 'An R8 ring (the bottom of a round 1 x 1 part) fits between each 2 x 2 group of studs, positions from the stud snaps.',
 };
 
 for (const part of parts) {
   const name = part.toLowerCase().endsWith('.dat') ? part.toLowerCase() : `${part.toLowerCase()}.dat`;
   await resolver.loadTree(name);
   await cm.preload(name);
-  const lines = mode === 'tubes' ? tubes(name) : gaps(name);
+  const lines = tubes(name);
   const begin = `0 // generated ${mode} (scripts/shadow-extra.ts): ${WHY[mode]}`;
   const block = lines.length ? [begin, ...lines, `0 // end ${mode}`] : [];
   const file = new URL(`../data/shadow-extra/parts/${name}`, import.meta.url);

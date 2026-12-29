@@ -40,9 +40,20 @@ and is meant to be offered upstream.
 | p/stud2a.dat | Stud Open without Base Edges: the r 4 hole, which Shadow gives stud2 but not stud2a; 191 parts had no hole from it | found while checking 25893a, Dec 25 |
 
 | parts/3021, 3020, 3795, 3034, 3832, 2445, 91988, 4282 (.dat) | a stud inside each centre tube of 2-wide plates (generated: `scripts/shadow-extra.ts tubes`) | OMR 1972-1 (3034), 8258-1 (2445) |
-| parts/44728, 3032, 3030, 4032a, 309p04 (.dat) | the gap between four studs, for the R8 bottom ring of round 1 x 1 parts (generated: `scripts/shadow-extra.ts gaps`) | OMR 10174-1 (6141 on 44728), 374-1 (3144 on 3030), 928-1 (3062b on 3032), 6285-1 (6141 on 4032a), 6399-1 (3741a flower stems on the 309p04 road baseplate) |
-| parts/3022, 3020, 3021, 3795, 3034, 3832, 2445, 91988, 4282, 11212, 3031, 3035, 3029, 3958, 3036, 3033, 3028, 3456, 3027, 3026, 41539, 728, 92438 (.dat) | the same gaps on every other plain plate from 2 x 2 up (`gaps` mode) | OMR 10185-1 (6141 and 3957a on 3022 and 3020), Dec 24 |
-| every unprinted brick with a 2 x 2 group of studs and "Brick <n> x <m>" in its name, 111 files (6143, 3003, 3001, 3941, ...) | the same gaps (`gaps` mode) | OMR 7641-1 (3062b on 6143), Dec 25 |
+| undersides.txt | stud holes on 1,270 parts the Shadow library gives no underside (or less than half of it), and the R8 rim of 244 round 1 x 1 bottoms, read from the part drawings (generated: `scripts/undersides.ts`) | OMR 6990-1 (2428, 2426c01), 3315-1 (6255, 4727), Dec 29 |
+| parts/4218b.dat, 4219b.dat | Roller Door: the top rod as a plain R 4 bar, besides its hinge fingers | OMR 3315-1 (rod in a hollow stud and a clip), Dec 29 |
+| parts/97784.dat | Cupcake Case: the cup on top, which holds a round 1 x 1 plate | OMR 3315-1, Dec 29 |
+
+The gap between each 2 x 2 group of studs, which holds the R8 rim of a round
+1 x 1 part, needs no data: `studGaps` in packages/core adds it to every part.
+
+`undersides.txt` finds a stud hole where a stud can go up from below, touches
+walls, tubes or pins on all sides and has a free way in. Checked on 300 parts
+whose underside the Shadow library does describe: it found 84% of their 4,631
+holes, and what it found beyond them was inside stud tubes (radius 6) in the
+cases looked at. Parts with no connection data at all are left out: they count
+as joined to whatever they touch. Parts that hide a hole behind drawn detail are
+missed, not guessed.
 
 Generated blocks come from `node scripts/shadow-extra.ts <mode> <part>...`,
 which reads the part's own geometry and Shadow data and writes only what is

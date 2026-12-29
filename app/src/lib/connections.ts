@@ -14,6 +14,7 @@ export const SHADOW_BASE = 'https://raw.githubusercontent.com/RolandMelkert/LDCa
 
 type Raw = Record<string, () => Promise<string>>;
 const extra = import.meta.glob('../../../data/shadow-extra/**/*.dat', { query: '?raw', import: 'default' }) as Raw;
+const undersides = import.meta.glob('../../../data/shadow-extra/undersides.txt', { query: '?raw', import: 'default' }) as Raw;
 const overrides = import.meta.glob('../../../connections/*/parts/*.dat', { query: '?raw', import: 'default' }) as Raw;
 
 const base = (path: string) => path.slice(path.lastIndexOf('/') + 1).toLowerCase();
@@ -29,6 +30,7 @@ export async function makeShadowLibrary(fetchImpl?: (u: string) => Promise<Respo
   http.enabled = true;
   const extraFiles = await readAll(extra, underExtra);
   const lib = new ShadowLibrary([http, new MemorySource(new Map(extraFiles))]);
+  for (const [, t] of await readAll(undersides)) lib.addUndersides(t);
   for (const [n, t] of await readAll(overrides)) lib.addInline(n, t);
   return lib;
 }

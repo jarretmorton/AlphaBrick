@@ -231,6 +231,7 @@ function addScaled(a: Vec3, d: Vec3, t: number): [number, number, number] {
 export class ShadowLibrary {
   private sources: FileSource[];
   private metas = new Map<string, SnapMeta[]>();
+  private undersides = new Map<string, SnapMeta[]>();
   /** Sources are merged: metas from every source that has the file, in order. */
   constructor(source: FileSource | null | FileSource[]) {
     this.sources = Array.isArray(source) ? source : source ? [source] : [];
@@ -239,6 +240,11 @@ export class ShadowLibrary {
   /** Inline shadow content (e.g. connections/spike files) keyed by part name. */
   addInline(name: string, text: string) {
     this.metas.set(canonicalName(name), extractMetas(parseLDraw(text, name).files.values().next().value));
+  }
+
+  /** Underside snaps for many parts in one file (data/shadow-extra/undersides.txt), merged like another source. */
+  addUndersides(text: string) {
+    for (const [name, metas] of undersideMetas(text)) this.undersides.set(canonicalName(name), metas);
   }
 
   async load(name: string): Promise<SnapMeta[]> {
@@ -254,6 +260,7 @@ export class ShadowLibrary {
         break;
       }
     }
+    list.push(...(this.undersides.get(n) ?? []));
     this.metas.set(n, list);
     return list;
   }
@@ -261,6 +268,63 @@ export class ShadowLibrary {
   get(name: string): SnapMeta[] | undefined {
     return this.metas.get(canonicalName(name));
   }
+}
+
+/**
+ * Lines `<part> H|R <x> <y> <z> [<nx> <nz>]`: nx by nz places 20 LDU apart from
+ * x, z, opening downward at height y. H is a stud hole (F R 6 4); R is the rim of a
+ * round 1 x 1 bottom (M R 8 4), which fits between four studs.
+ */
+export function undersideMetas(text: string): Map<string, SnapMeta[]> {
+  const out = new Map<string, SnapMeta[]>();
+  for (const line of text.split('\n')) {
+    if (!line || line.startsWith('//')) continue;
+    const [part, kind, ...rest] = line.trim().split(/\s+/);
+    const [x, y, z, nx = 1, nz = 1] = rest.map(Number);
+    const name = `${part}.dat`;
+    const list = out.get(name) ?? [];
+    out.set(name, list);
+    for (let i = 0; i < nx; i++)
+      for (let j = 0; j < nz; j++) {
+        const at = (h: number) => `[pos=${x + 20 * i} ${h} ${z + 20 * j}]`;
+        const meta = parseSnapMeta(kind === 'R' ? `!LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 8 4] ${at(y - 4)} [ori=1 0 0 0 -1 0 0 0 -1]` : `!LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] ${at(y)}`);
+        if (meta) list.push(meta);
+      }
+  }
+  return out;
+}
+
+/**
+ * The gap between each 2 x 2 group of studs holds the rim of a round 1 x 1 part
+ * (outer radius 8): a ring for every group, on any part and any axis-aligned face,
+ * unless the data has one there already.
+ */
+export function studGaps(snaps: Snap[]): Snap[] {
+  const studs = snaps.filter((s) => s.kind === 'cyl' && s.gender === 'M' && s.secs[0]?.shape === 'R' && s.secs[0].radius === 6);
+  if (studs.length < 4) return [];
+  const key = (p: ArrayLike<number>, a: ArrayLike<number>) => [p[0], p[1], p[2]].map((v) => Math.round(v * 10)).join(',') + '|' + [a[0], a[1], a[2]].map((v) => Math.round(v)).join(',');
+  const at = new Set(studs.map((s) => key(s.origin, s.axis)));
+  const holes = new Set(snaps.filter((s) => s.kind === 'cyl' && s.gender === 'F' && s.secs[0]?.radius === 8).flatMap((s) => [key(s.origin, s.axis), key(s.origin, s.axis.map((v) => -v))]));
+  const out: Snap[] = [];
+  const done = new Set<string>();
+  for (const s of studs) {
+    const k = [0, 1, 2].findIndex((i) => Math.abs(s.axis[i]) > 0.9999);
+    if (k < 0) continue;
+    const [u, v] = [0, 1, 2].filter((i) => i !== k);
+    const move = (i: number, j: number): Vec3 => {
+      const p: Vec3 = [s.origin[0], s.origin[1], s.origin[2]];
+      p[u] += i;
+      p[v] += j;
+      return p;
+    };
+    if (!at.has(key(move(20, 0), s.axis)) || !at.has(key(move(0, 20), s.axis)) || !at.has(key(move(20, 20), s.axis))) continue;
+    const c = move(10, 10);
+    const ck = key(c, s.axis);
+    if (done.has(ck) || holes.has(ck)) continue;
+    done.add(ck);
+    out.push({ ...s, gender: 'F', origin: c, secs: [{ ...s.secs[0], radius: 8, length: 4 }], id: undefined });
+  }
+  return out;
 }
 
 function extractMetas(f: LDrawFile | undefined): SnapMeta[] {
@@ -315,6 +379,7 @@ export class ConnectionModel {
   alias(name: string, official: string): void {
     this.aliases.set(canonicalName(name), canonicalName(official));
     this.cache.delete(canonicalName(name));
+    this.placed.delete(canonicalName(name));
   }
 
   /** True when a file has connection metas of its own: inline, or in the Shadow library (call preload first). */
@@ -337,14 +402,22 @@ export class ConnectionModel {
     return own.length > 0 && own.every((m) => !m.params.pos) && !this.shadow.get(n)?.length;
   }
 
-  /** Snaps of a part (call preload first). */
-  snaps(name: string, depth = 0): Snap[] {
+  private placed = new Map<string, Snap[]>();
+  /** Snaps of a part, with the gaps between its studs (call preload first). */
+  snaps(name: string): Snap[] {
+    const n = canonicalName(name);
+    let hit = this.placed.get(n);
+    if (!hit) this.placed.set(n, (hit = withGaps(this.collect(n))));
+    return hit;
+  }
+
+  private collect(name: string, depth = 0): Snap[] {
     const n = canonicalName(name);
     const hit = this.cache.get(n);
     if (hit) return hit;
     const to = this.aliases.get(n);
     if (to && to !== n && depth <= 32) {
-      const acc = this.snaps(to, depth + 1);
+      const acc = this.collect(to, depth + 1);
       this.cache.set(n, acc);
       return acc;
     }
@@ -353,7 +426,7 @@ export class ConnectionModel {
     const f = this.resolver.get(n)?.file;
     if (f) {
       for (const r of f.refs) {
-        for (const s of this.snaps(r.file, depth + 1)) acc.push(transformSnap(s, r.matrix, scaleOf(s)));
+        for (const s of this.collect(r.file, depth + 1)) acc.push(transformSnap(s, r.matrix, scaleOf(s)));
       }
     }
     const metas = [...(f ? inlineMetas(f) : []), ...(this.shadow.get(n) ?? [])];
@@ -364,7 +437,7 @@ export class ConnectionModel {
       } else if (meta.type === 'SNAP_INCL') {
         const ref = meta.params.ref;
         if (!ref) continue;
-        const inc = this.snaps(ref, depth + 1);
+        const inc = this.collect(ref, depth + 1);
         const base = metaMatrix(meta.params);
         for (const off of gridOffsets(meta.params.grid)) {
           const o = apply(base, off[0], off[1], off[2]);
@@ -390,6 +463,11 @@ export class ConnectionModel {
   hasData(name: string): boolean {
     return this.snaps(name).length > 0;
   }
+}
+
+function withGaps(snaps: Snap[]): Snap[] {
+  const gaps = studGaps(snaps);
+  return gaps.length ? [...snaps, ...gaps] : snaps;
 }
 
 function scaleOf(s: Snap): string {

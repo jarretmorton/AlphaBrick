@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ConnectionModel, parseLDraw, Resolver, type Snap } from '@alphabrick/core';
 import { cachePaths, defaultLibrarySources, defaultShadowLibrary } from '@alphabrick/core/node';
-import { checkModel, DEFAULT_L3, snapsConnect, type CheckReport } from '@alphabrick/check';
+import { checkModel, DEFAULT_L3, drivePair, figurePair, FLEXIBLE_DESCRIPTION, snapsConnect, type CheckReport } from '@alphabrick/check';
 
 const haveLibrary = existsSync(join(cachePaths().ldraw, 'parts')) || !!process.env.ALPHABRICK_LIBRARY_URL;
 const haveShadow = existsSync(join(cachePaths().shadow, 'parts')) || !!process.env.ALPHABRICK_SHADOW_URL;
@@ -109,6 +109,53 @@ describe.skipIf(!haveLibrary || !haveShadow)('connection data supplements (J4 #9
   it('a pin through a wall hole of 61904 connects (three-axis Shadow grid)', async () => {
     const r = await check([`4 0 0 0 ${I} 61904.dat`, `1 25 0 -30 ${I} 2780.dat`]);
     expect(blocking(r).filter((c) => c.startsWith('L3'))).toEqual([]);
+  });
+});
+
+// causes of held-out 7's false alarms, each with a wrong placement that must still block
+describe.skipIf(!haveLibrary || !haveShadow)('held-out 7 fixes', () => {
+  it('a round part between four studs connects on special and printed parts too', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 2450.dat`, `1 -10 -24 10 ${I} 3062b.dat`]))).toEqual([]);
+    expect(blocking(await check([`4 0 0 0 ${I} 3001p01.dat`, `1 0 -24 0 ${I} 3062b.dat`]))).toEqual([]);
+    expect((await check([`4 0 0 0 ${I} 2450.dat`, `1 -5 -24 10 ${I} 3062b.dat`])).summary.pass).toBe(false);
+  });
+  it('a plant base between the four studs of a round brick connects; 5 LDU off does not', async () => {
+    expect(blocking(await check([`70 0 0 0 ${I} 3941.dat`, `2 0 -16 0 ${I} 6255.dat`]))).toEqual([]);
+    expect((await check([`70 0 0 0 ${I} 3941.dat`, `2 5 -16 0 ${I} 6255.dat`])).summary.pass).toBe(false);
+  });
+  it('a rack takes studs from below, on its holes only', async () => {
+    expect(blocking(await check([`4 0 0 0 ${I} 3034.dat`, `7 0 -14 10 ${I} 2428.dat`]))).toEqual([]);
+    expect((await check([`4 0 0 0 ${I} 3034.dat`, `7 0 -20 10 ${I} 2428.dat`])).summary.pass).toBe(false);
+  });
+  it('a stretched, mirrored piece of cable is fine; the same matrix on a plate blocks', async () => {
+    const m = '1 0 0 0 1 0 0 0 -4';
+    expect(blocking(await check([`0 0 0 0 ${m} 993.dat`])).filter((c) => c.startsWith('L1'))).toEqual([]);
+    expect(blocking(await check([`0 0 0 0 ${m} 3023.dat`])).filter((c) => c.startsWith('L1'))).not.toEqual([]);
+  });
+});
+
+describe('part names (held-out 7)', () => {
+  it('bare cable is flexible; plugs, motors with a cable and bricks with a cable cutout are not', () => {
+    for (const d of ['~Electric Cable 3LDU Twin', '~Electric Cable 3LDU Twin End for Plug Twin', '~Electric Mindstorms NXT Cable Segment', '~Electric Power Functions 4-Wire Ribbon Cable Segment', 'Cable Flexible 22L with 2 Bar Connectors', 'Cable 8L Curved Flexible with Bars', '=Tyre 6.4/ 75 x 8 Shallow Offset Tread'])
+      expect(FLEXIBLE_DESCRIPTION.test(d), d).toBe(true);
+    for (const d of ['Electric Cable Converter with NXT and RCX Connectors', 'Electric Cable White with Plugs (Type 1) Twin Hollow Pin', 'Electric Plug (Type 1) Twin with Hollow Pin with Cable End', 'Electric Control+ L Motor with Coiled Cable', 'Brick 1 x 2 with Cable Cutout', '~Electric Mindstorms EV3 Cable Connector Socket'])
+      expect(FLEXIBLE_DESCRIPTION.test(d), d).toBe(false);
+  });
+  it('racks, winders and monorail gears mesh; two pieces of track do not', () => {
+    expect(drivePair('Rack Winder 2 x 4 x 2 Axle', 'Rack 1 x 20')).toBe(true);
+    expect(drivePair('~Monorail Motor - Brass Metal Twelve Tooth Gear', 'Monorail Track Ramp Upper Section')).toBe(true);
+    expect(drivePair('Technic Gear 8 Tooth', '=Technic Gear 24 Tooth with Single Axle Hole')).toBe(true);
+    expect(drivePair('Monorail Track Straight 4 x 8', 'Monorail Track Ramp Upper Section')).toBe(false);
+    expect(drivePair('Rack 1 x 20', 'Plate 2 x 4')).toBe(false);
+    expect(drivePair('Technic Gear 8 Tooth', 'Technic Gearbox 4 x 4 x 2')).toBe(false);
+  });
+  it('a figure\'s own parts may overlap; its accessories and doubled parts may not', () => {
+    expect(figurePair('Figure Friends Female Head with Blue Eyes Pattern', 'Figure Friends Hair Long Wavy')).toBe(true);
+    expect(figurePair('Figure Friends Girl Torso', 'Figure Friends Hips and Legs')).toBe(true);
+    expect(figurePair('Figure Friends Head', 'Figure Friends Head')).toBe(false);
+    expect(figurePair('Figure Friends Cutlery Knife', 'Figure Friends Cutlery Fork')).toBe(false);
+    expect(figurePair('Figure Friends Head', 'Figure Friends Hair Dryer')).toBe(false);
+    expect(figurePair('Figure Friends Legs', 'Plate 2 x 2')).toBe(false);
   });
 });
 

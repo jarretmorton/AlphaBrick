@@ -1,0 +1,5 @@
+0 AlphaBrick shadow supplement for "Figure Friends Cupcake Case"
+0 Author: AlphaBrick
+0 !LICENSE CC BY-SA 4.0, see LICENSE
+0 // the cup on top (y -13.48 to -7.98, narrowest radius 8.28) takes the round bottom of a 1 x 1 plate as the icing
+0 !LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 8 5.5] [pos=0 -7.98 0]

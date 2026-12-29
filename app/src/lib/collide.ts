@@ -9,6 +9,7 @@ import {
   COMPLIANT_DESCRIPTION,
   COMPLIANT_INSET,
   DEFAULT_INSET,
+  figurePair,
   FLEXIBLE_DESCRIPTION,
   MeshStore,
   MINIFIG_DESCRIPTION,
@@ -26,6 +27,7 @@ export function makeCollider(resolver: Resolver): Collider {
   const desc = (part: string) => partDescription(resolver, part);
   const opts = {
     exempt: (part: string) => FLEXIBLE_DESCRIPTION.test(desc(part)) || MINIFIG_DESCRIPTION.test(desc(part)),
+    exemptPair: (a: string, b: string) => figurePair(desc(a), desc(b)),
     compliant: { test: (part: string) => COMPLIANT_DESCRIPTION.test(desc(part)), store: compliantStore },
   };
   const inst = (id: number, x: { part: string; matrix: Mat }) =>

@@ -203,8 +203,10 @@ export function connectionDirs(): string[] {
  * The Shadow library plus shadow-extra, with every connections/<set>/parts/*.dat
  * replacing the stock Shadow file of the same name (whole-file override).
  */
-export function defaultShadowLibrary(opts: { cache?: string; connections?: string[] } = {}): ShadowLibrary {
+export function defaultShadowLibrary(opts: { cache?: string; connections?: string[]; undersides?: boolean } = {}): ShadowLibrary {
   const lib = new ShadowLibrary(defaultShadowSource(opts));
+  const undersides = join(shadowExtraDir(), 'undersides.txt');
+  if (opts.undersides !== false && existsSync(undersides)) lib.addUndersides(readFileSync(undersides, 'utf8'));
   for (const dir of opts.connections ?? connectionDirs()) {
     const parts = join(dir, 'parts');
     if (!existsSync(parts)) continue;

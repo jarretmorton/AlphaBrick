@@ -15,6 +15,8 @@ import {
   partMesh,
   Resolver,
   rotationError,
+  MemorySource,
+  type Snap,
 } from '../src/index.ts';
 
 const fixture = readFileSync(new URL('../../../tests/fixtures/two-bricks.mpd', import.meta.url), 'utf8');
@@ -150,7 +152,9 @@ describe('connections', () => {
     shadow.addInline('plate.dat', '0 !LDCAD SNAP_CLEAR [id=studC]\n0 !LDCAD SNAP_INCL [ref=stud.dat] [grid=C 2 C 2 20 20]\n');
     const doc = parseLDraw('0 FILE plate.dat\n0 !LDRAW_ORG Part\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 stud.dat\n0 FILE stud.dat\n0 !LDRAW_ORG Primitive\n');
     const cm = new ConnectionModel(new Resolver([], doc), shadow);
-    expect(cm.snaps('plate.dat')).toHaveLength(4);
+    const s = cm.snaps('plate.dat');
+    expect(s.filter((x) => x.gender === 'M')).toHaveLength(4);
+    expect(s).toHaveLength(5); // and the gap between them
   });
   it('counts a hole added by two stacked patches once', async () => {
     // hub.dat includes hubp01.dat (as u9363 includes u9363p01); both patches add the same hole
@@ -163,5 +167,29 @@ describe('connections', () => {
     );
     const cm = new ConnectionModel(new Resolver([], doc), shadow);
     expect(cm.snaps('hub.dat').map((s) => s.origin[2])).toEqual([-20, 20]);
+  });
+});
+
+describe('undersides and the gaps between studs (held-out 7)', () => {
+  const model = async (text: string, extra = '') => {
+    const resolver = new Resolver([new MemorySource({ 'parts/a.dat': text })]);
+    await resolver.loadTree('a.dat');
+    const shadow = new ShadowLibrary(null);
+    if (extra) shadow.addUndersides(extra);
+    const cm = new ConnectionModel(resolver, shadow);
+    await cm.preload('a.dat');
+    return cm.snaps('a.dat');
+  };
+  const studs = (grid: string) => `0 Plate\n0 !LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4] [grid=${grid}]\n`;
+  const rings = (s: Snap[]) => s.filter((x) => x.gender === 'F' && x.secs[0].radius === 8).map((x) => x.origin.map((v) => v + 0));
+  it('puts one ring in each 2 x 2 group of studs', async () => {
+    expect(rings(await model(studs('C 3 C 2 20 20')))).toEqual([[-10, 0, 0], [10, 0, 0]]);
+    expect(rings(await model(studs('C 4 1 20 0')))).toEqual([]);
+    expect(rings(await model(studs('C 2 C 2 40 40')))).toEqual([]);
+  });
+  it('reads stud holes and round rims from undersides.txt', async () => {
+    const s = await model('0 Brick\n', '// note\na H -10 24 0 2 1\na R 0 24 0\nb H 0 8 0\n');
+    expect(s.map((x) => [x.gender, x.secs[0].radius, ...x.origin].join(' '))).toEqual(['F 6 -10 24 0', 'F 6 10 24 0', 'M 8 0 20 0']);
+    expect(s[2].axis[1]).toBe(1);
   });
 });
